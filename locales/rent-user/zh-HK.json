@@ -52,7 +52,8 @@
       "overdue": "已到期",
       "pickup": "待綁定",
       "progress": "租賃中",
-      "return": "即將到期"
+      "return": "即將到期",
+      "buyout": "已買斷"
     },
     "orders": {
       "cancelOrder": "取消訂單",
@@ -329,6 +330,31 @@
       "disabled": "停用",
       "enabled": "啟用",
       "processing": "處理中"
+    },
+    "businessMode": {
+      "lease": "租賃",
+      "rentToOwn": "以租代購"
+    },
+    "rto": {
+      "periodLabel": "第 {k}/{n} 期",
+      "colPeriod": "期次",
+      "colBill": "帳期",
+      "colPerf": "履約狀態",
+      "perfNormal": "正常",
+      "perfOverdue": "逾期",
+      "totalPeriods": "總期數",
+      "periodRent": "每期租金",
+      "rentedLabel": "已租 {k} / {n} 期",
+      "nextDue": "下期應付",
+      "dueDate": "到期日",
+      "voided": "已作廢",
+      "notPayable": "不可支付",
+      "financeSummary": "資金彙總",
+      "financeDetail": "資金明細",
+      "buyoutTime": "買斷時間",
+      "buyout": "買斷",
+      "bizModeLabel": "業務模式",
+      "periodUnit": "期"
     }
   },
   "user": {
@@ -445,7 +471,13 @@
         "orderRefundingTitle": "退款處理中",
         "orderRefundingBodyTpl": "您的訂單{orderNo}退款中，退款金額{amount}，預計1–7個工作日原路退回。",
         "orderRefundedTitle": "退款成功",
-        "orderRefundedBodyTpl": "您的訂單{orderNo}退款{amount}已退回原支付渠道，請注意查收。"
+        "orderRefundedBodyTpl": "您的訂單{orderNo}退款{amount}已退回原支付渠道，請注意查收。",
+        "installmentPaidTitle": "帳期扣款成功",
+        "installmentPaidBodyTpl": "您的訂單第{k}/{n}期扣款成功，扣款{amount}，下期扣款日{nextDate}。",
+        "installmentFailedTitle": "帳期扣款失敗",
+        "installmentFailedBodyTpl": "您的訂單第{k}/{n}期扣款失敗，原因{failReason}，請盡快充值以免逾期。",
+        "installmentOverdueTitle": "帳期已逾期",
+        "installmentOverdueBodyTpl": "您的訂單第{k}/{n}期已逾期{days}天，請盡快完成支付。"
       },
       "noBattery": "暫無電池"
     },
@@ -705,10 +737,24 @@
       "settingsGroupInner": "應用內",
       "settingsOsRow": "手機系統通知",
       "settingsPageRow": "訊息中心頁",
-      "settingsEmailRow": "郵件通知"
+      "settingsEmailRow": "郵件通知",
+      "categoryOrderRenew": "訂單續租",
+      "categoryOrderRenewDesc": "自動續租成功與失敗通知",
+      "categoryInstallment": "訂單帳期",
+      "categoryInstallmentDesc": "帳期扣款成功、失敗與逾期通知（以租代購）"
     },
     "renew": {
       "walletAutoDeduct": "續租費用從錢包自動扣除"
+    },
+    "rto": {
+      "selfBuyout": "自助買斷",
+      "buyoutTitle": "確認自助買斷",
+      "buyoutDesc": "買斷價 {price}（含未付 {u} 期 {unpaidAmount} + 剩餘 {n} 期 × 每期租金）。確認後一次支付並轉為「已買斷」，剩餘帳期作廢、不再扣款。",
+      "buyoutBlocked": "目前沒有可買斷的期次",
+      "buyoutSuccess": "買斷成功，訂單已轉為已買斷",
+      "buyoutPrice": "買斷價",
+      "periodPaid": "已支付",
+      "periodUnpaid": "待支付"
     }
   }
 }

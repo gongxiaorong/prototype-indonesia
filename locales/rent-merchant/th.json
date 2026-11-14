@@ -53,7 +53,8 @@
       "overdue": "หมดอายุ",
       "pickup": "รอผูก",
       "progress": "กำลังเช่า",
-      "return": "ใกล้ครบกำหนด"
+      "return": "ใกล้ครบกำหนด",
+      "buyout": "ซื้อขาดแล้ว"
     },
     "orders": {
       "cancelOrder": "ยกเลิกคำสั่งซื้อ",
@@ -247,7 +248,8 @@
       "second": "วินาที",
       "rangeTo": "ถึง",
       "startDate": "วันที่เริ่ม",
-      "endDate": "วันที่สิ้นสุด"
+      "endDate": "วันที่สิ้นสุด",
+      "times": "ครั้ง"
     },
     "label": {
       "account": "บัญชี",
@@ -326,6 +328,33 @@
       "disabled": "ปิดใช้งาน",
       "enabled": "เปิดใช้งาน",
       "processing": "กำลังดำเนินการ"
+    },
+    "businessMode": {
+      "lease": "เช่า",
+      "rentToOwn": "เช่าซื้อ"
+    },
+    "rto": {
+      "periodLabel": "งวดที่ {k}/{n}",
+      "colPeriod": "งวดที่",
+      "colBill": "รอบบิล",
+      "colPerf": "สถานะการชำระ",
+      "perfNormal": "ปกติ",
+      "perfOverdue": "เกินกำหนด",
+      "totalPeriods": "จำนวนงวดทั้งหมด",
+      "periodRent": "ค่าเช่าต่องวด",
+      "rentedLabel": "เช่าแล้ว {k} / {n} งวด",
+      "nextDue": "ยอดที่ต้องชำระถัดไป",
+      "dueDate": "วันครบกำหนด",
+      "voided": "ยกเลิกแล้ว",
+      "notPayable": "ไม่สามารถชำระได้",
+      "financeSummary": "สรุปการเงิน",
+      "financeDetail": "รายละเอียดการเงิน",
+      "buyoutTime": "เวลาซื้อขาด",
+      "buyout": "ซื้อขาด",
+      "bizModeLabel": "รูปแบบธุรกิจ",
+      "periodUnit": "งวด",
+      "minutesAfter": "นาทีถัดไป",
+      "daysAfter": "วันถัดไป"
     }
   },
   "merchant": {
@@ -904,7 +933,10 @@
       "settingsGroupInner": "ในแอป",
       "settingsPageRow": "หน้าศูนย์ข้อความ",
       "masterRow": "รับการแจ้งเตือน",
-      "osDeniedRow": "สิทธิ์การแจ้งเตือนระบบ"
+      "osDeniedRow": "สิทธิ์การแจ้งเตือนระบบ",
+      "groupOrderRenew": "ต่ออายุคำสั่งซื้อ",
+      "groupInstallment": "งวดคำสั่งซื้อ",
+      "channelRequired": "กรุณาเลือกช่องทางอย่างน้อยหนึ่งช่อง"
     },
     "map": {
       "noResult": "ไม่พบสถานที่ที่เกี่ยวข้อง"
@@ -919,7 +951,8 @@
       "toExpiringMinutes": "นาที แล้วสถานะจะเปลี่ยนเป็น \"ใกล้หมดอายุ\"",
       "toExpiringDays": "วัน แล้วสถานะจะเปลี่ยนเป็น \"ใกล้หมดอายุ\"",
       "toBreachMinutes": "นาที แล้วสถานะจะเปลี่ยนเป็น \"ถูกล็อกจากการผิดสัญญา\"",
-      "toBreachDays": "วัน แล้วสถานะจะเปลี่ยนเป็น \"ถูกล็อกจากการผิดสัญญา\""
+      "toBreachDays": "วัน แล้วสถานะจะเปลี่ยนเป็น \"ถูกล็อกจากการผิดสัญญา\"",
+      "otherPlans": "แพ็กเกจอื่น"
     },
     "unit": {
       "copies": "เอกสาร"
@@ -938,7 +971,29 @@
       "orderOverdueBody": "คำสั่งซื้อ {orderNo} หมดอายุแล้ว โปรดเตือนผู้ใช้คืนโดยเร็ว",
       "orderBreachBody": "คำสั่งซื้อ {orderNo} เกินกำหนด {days} วัน อุปกรณ์ถูกล็อกระยะไกล โปรดติดตาม",
       "orderRefundingBody": "คำสั่งซื้อ {orderNo} เริ่มคืนเงิน {amount} อยู่ระหว่างดำเนินการ 1-7 วันทำการ",
-      "orderRefundedBody": "คืนเงิน {amount} สำหรับคำสั่งซื้อ {orderNo} สำเร็จไปยังช่องทางเดิมแล้ว"
+      "orderRefundedBody": "คืนเงิน {amount} สำหรับคำสั่งซื้อ {orderNo} สำเร็จไปยังช่องทางเดิมแล้ว",
+      "installmentPaidTitle": "ชำระงวดสำเร็จ",
+      "installmentPaidBody": "คำสั่งซื้องวดที่ {k}/{n} เรียกเก็บสำเร็จ {amount}",
+      "installmentFailedTitle": "ชำระงวดไม่สำเร็จ",
+      "installmentFailedBody": "เรียกเก็บคำสั่งซื้องวดที่ {k}/{n} ไม่สำเร็จ: {failReason} กรุณาติดตามคำสั่งซื้อนี้",
+      "installmentOverdueTitle": "งวดเกินกำหนด",
+      "installmentOverdueBody": "คำสั่งซื้องวดที่ {k}/{n} เกินกำหนด {days} วัน กรุณาติดตาม"
+    },
+    "rto": {
+      "sectionTitle": "เช่าซื้อ",
+      "preRemind": "แจ้งเตือนก่อนครบกำหนด",
+      "overdueTimes": "จำนวนครั้งที่เกินกำหนด",
+      "lockVehicle": "ล็อกยานพาหนะเมื่อเกินกำหนด",
+      "lockBattery": "ล็อกแบตเตอรี่เมื่อเกินกำหนด",
+      "retry": "ลองเรียกเก็บซ้ำ",
+      "failThreshold": "จำนวนครั้งที่ล้มเหลว",
+      "selfBuyout": "อนุญาตให้ซื้อขาดด้วยตนเอง",
+      "selfBuyoutTip": "เมื่อปิด แอปจะซ่อนทางเข้าซื้อขาด",
+      "relatedOrder": "คำสั่งซื้อที่เกี่ยวข้อง",
+      "relatedUser": "ผู้ใช้ที่เกี่ยวข้อง",
+      "userInfo": "ข้อมูลผู้ใช้",
+      "terminate": "ยุติการผ่อน",
+      "terminateConfirm": "ยุติการผ่อนของคำสั่งซื้อเช่าซื้อนี้หรือไม่ งวดที่เหลือจะไม่ถูกเรียกเก็บ"
     }
   },
   "user": {

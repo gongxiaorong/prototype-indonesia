@@ -52,7 +52,8 @@
       "overdue": "Expired",
       "pickup": "Pending Binding",
       "progress": "Renting",
-      "return": "Due Soon"
+      "return": "Due Soon",
+      "buyout": "Bought out"
     },
     "orders": {
       "cancelOrder": "Cancel Order",
@@ -329,6 +330,31 @@
       "disabled": "Disabled",
       "enabled": "Enabled",
       "processing": "Processing"
+    },
+    "businessMode": {
+      "lease": "Lease",
+      "rentToOwn": "Rent to own"
+    },
+    "rto": {
+      "periodLabel": "Period {k}/{n}",
+      "colPeriod": "Period",
+      "colBill": "Billing period",
+      "colPerf": "Payment status",
+      "perfNormal": "Normal",
+      "perfOverdue": "Overdue",
+      "totalPeriods": "Total periods",
+      "periodRent": "Rent per period",
+      "rentedLabel": "Rented {k} / {n} periods",
+      "nextDue": "Next payment",
+      "dueDate": "Due date",
+      "voided": "Voided",
+      "notPayable": "Not payable",
+      "financeSummary": "Payment summary",
+      "financeDetail": "Payment details",
+      "buyoutTime": "Buyout time",
+      "buyout": "Buyout",
+      "bizModeLabel": "Business mode",
+      "periodUnit": "periods"
     }
   },
   "user": {
@@ -445,7 +471,13 @@
         "orderRefundingTitle": "Refund in Progress",
         "orderRefundingBodyTpl": "Your order {orderNo} is being refunded. Refund amount: {amount}, expected to be returned to the original payment method within 1–7 business days.",
         "orderRefundedTitle": "Refund Successful",
-        "orderRefundedBodyTpl": "{amount} for order {orderNo} has been refunded to the original payment method. Please check your account."
+        "orderRefundedBodyTpl": "{amount} for order {orderNo} has been refunded to the original payment method. Please check your account.",
+        "installmentPaidTitle": "Period payment succeeded",
+        "installmentPaidBodyTpl": "Your order period {k}/{n} was charged successfully: {amount}. Next charge date {nextDate}.",
+        "installmentFailedTitle": "Period payment failed",
+        "installmentFailedBodyTpl": "Charge for period {k}/{n} failed: {failReason}. Please top up to avoid overdue.",
+        "installmentOverdueTitle": "Period overdue",
+        "installmentOverdueBodyTpl": "Your order period {k}/{n} is {days} days overdue. Please pay as soon as possible."
       },
       "noBattery": "No Batteries"
     },
@@ -705,10 +737,24 @@
       "settingsGroupInner": "Inside App",
       "settingsOsRow": "Phone System Notifications",
       "settingsPageRow": "Message Center Page",
-      "settingsEmailRow": "Email Notification"
+      "settingsEmailRow": "Email Notification",
+      "categoryOrderRenew": "Order renewal",
+      "categoryOrderRenewDesc": "Auto renewal success and failure notices",
+      "categoryInstallment": "Order periods",
+      "categoryInstallmentDesc": "Period charge success, failure and overdue notices (rent to own)"
     },
     "renew": {
       "walletAutoDeduct": "Renewal fee auto-deducted from wallet"
+    },
+    "rto": {
+      "selfBuyout": "Self buyout",
+      "buyoutTitle": "Confirm buyout",
+      "buyoutDesc": "Buyout price {price} (incl. {u} unpaid period(s) {unpaidAmount} + {n} remaining period(s) × period rent). Confirming pays it in one go and marks the order as Bought out; remaining periods become void and are no longer charged.",
+      "buyoutBlocked": "No period available for buyout",
+      "buyoutSuccess": "Buyout succeeded, order is now “Bought out”",
+      "buyoutPrice": "Buyout price",
+      "periodPaid": "Paid",
+      "periodUnpaid": "Unpaid"
     }
   }
 }

@@ -53,7 +53,8 @@
       "overdue": "已到期",
       "pickup": "待綁定",
       "progress": "租賃中",
-      "return": "即將到期"
+      "return": "即將到期",
+      "buyout": "已買斷"
     },
     "orders": {
       "cancelOrder": "取消訂單",
@@ -247,7 +248,8 @@
       "second": "秒",
       "rangeTo": "至",
       "startDate": "開始日期",
-      "endDate": "結束日期"
+      "endDate": "結束日期",
+      "times": "次"
     },
     "label": {
       "account": "帳號",
@@ -326,6 +328,33 @@
       "disabled": "停用",
       "enabled": "啟用",
       "processing": "處理中"
+    },
+    "businessMode": {
+      "lease": "租賃",
+      "rentToOwn": "以租代購"
+    },
+    "rto": {
+      "periodLabel": "第 {k}/{n} 期",
+      "colPeriod": "期次",
+      "colBill": "帳期",
+      "colPerf": "履約狀態",
+      "perfNormal": "正常",
+      "perfOverdue": "逾期",
+      "totalPeriods": "總期數",
+      "periodRent": "每期租金",
+      "rentedLabel": "已租 {k} / {n} 期",
+      "nextDue": "下期應付",
+      "dueDate": "到期日",
+      "voided": "已作廢",
+      "notPayable": "不可支付",
+      "financeSummary": "資金彙總",
+      "financeDetail": "資金明細",
+      "buyoutTime": "買斷時間",
+      "buyout": "買斷",
+      "bizModeLabel": "業務模式",
+      "periodUnit": "期",
+      "minutesAfter": "分鐘後",
+      "daysAfter": "天後"
     }
   },
   "merchant": {
@@ -904,7 +933,10 @@
       "settingsGroupInner": "應用內",
       "settingsPageRow": "訊息中心頁",
       "masterRow": "接收訊息通知",
-      "osDeniedRow": "系統通知權限"
+      "osDeniedRow": "系統通知權限",
+      "groupOrderRenew": "訂單續租",
+      "groupInstallment": "訂單帳期",
+      "channelRequired": "請至少選擇一個推送渠道"
     },
     "map": {
       "noResult": "沒有找到相關地點"
@@ -919,7 +951,8 @@
       "toExpiringMinutes": "分鐘，自動變更為「即將到期」狀態",
       "toExpiringDays": "天，自動變更為「即將到期」狀態",
       "toBreachMinutes": "分鐘，自動變更為「違約鎖單」狀態",
-      "toBreachDays": "天，自動變更為「違約鎖單」狀態"
+      "toBreachDays": "天，自動變更為「違約鎖單」狀態",
+      "otherPlans": "其他方案"
     },
     "unit": {
       "copies": "份"
@@ -938,7 +971,29 @@
       "orderOverdueBody": "訂單{orderNo}已到期，提醒用戶盡快歸還，避免產生逾期費用。",
       "orderBreachBody": "訂單{orderNo}已逾期{days}天，設備已執行遠端鎖定，請及時跟進處理。",
       "orderRefundingBody": "訂單{orderNo}發起退款{amount}，退款處理中，預計1-7個工作日原路退回。",
-      "orderRefundedBody": "訂單{orderNo}退款{amount}已成功退回至用戶原付款渠道。"
+      "orderRefundedBody": "訂單{orderNo}退款{amount}已成功退回至用戶原付款渠道。",
+      "installmentPaidTitle": "帳期扣款成功",
+      "installmentPaidBody": "訂單第{k}/{n}期扣款成功，扣款{amount}。",
+      "installmentFailedTitle": "帳期扣款失敗",
+      "installmentFailedBody": "訂單第{k}/{n}期扣款失敗，原因為{failReason}，請關注該訂單後續狀態。",
+      "installmentOverdueTitle": "帳期已逾期",
+      "installmentOverdueBody": "訂單第{k}/{n}期已逾期{days}天，請及時跟進處理。"
+    },
+    "rto": {
+      "sectionTitle": "以租代購",
+      "preRemind": "預到期提醒",
+      "overdueTimes": "累計逾期次數",
+      "lockVehicle": "逾期自動鎖車輛",
+      "lockBattery": "逾期自動鎖電池",
+      "retry": "扣款重試",
+      "failThreshold": "扣款失敗次數閾值",
+      "selfBuyout": "允許用戶自助買斷",
+      "selfBuyoutTip": "關閉後 C 端不展示自助買斷入口",
+      "relatedOrder": "關聯訂單",
+      "relatedUser": "關聯用戶",
+      "userInfo": "用戶信息",
+      "terminate": "終止分期",
+      "terminateConfirm": "確認終止該以租代購訂單的分期？終止後剩餘帳期不再扣款。"
     }
   },
   "user": {

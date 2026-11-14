@@ -53,7 +53,8 @@
       "overdue": "已到期",
       "pickup": "待绑定",
       "progress": "租赁中",
-      "return": "即将到期"
+      "return": "即将到期",
+      "buyout": "已买断"
     },
     "orders": {
       "cancelOrder": "取消订单",
@@ -247,7 +248,8 @@
       "second": "秒",
       "rangeTo": "至",
       "startDate": "开始日期",
-      "endDate": "结束日期"
+      "endDate": "结束日期",
+      "times": "次"
     },
     "label": {
       "account": "账号",
@@ -326,6 +328,33 @@
       "disabled": "禁用",
       "enabled": "启用",
       "processing": "处理中"
+    },
+    "businessMode": {
+      "lease": "租赁",
+      "rentToOwn": "以租代购"
+    },
+    "rto": {
+      "periodLabel": "第 {k}/{n} 期",
+      "colPeriod": "期次",
+      "colBill": "账期",
+      "colPerf": "履约状态",
+      "perfNormal": "正常",
+      "perfOverdue": "逾期",
+      "totalPeriods": "总期数",
+      "periodRent": "每期租金",
+      "rentedLabel": "已租 {k} / {n} 期",
+      "nextDue": "下期应付",
+      "dueDate": "到期日",
+      "voided": "已作废",
+      "notPayable": "不可支付",
+      "financeSummary": "资金汇总",
+      "financeDetail": "资金明细",
+      "buyoutTime": "买断时间",
+      "buyout": "买断",
+      "bizModeLabel": "业务模式",
+      "periodUnit": "期",
+      "minutesAfter": "分钟后",
+      "daysAfter": "天后"
     }
   },
   "merchant": {
@@ -904,7 +933,10 @@
       "settingsGroupInner": "应用内",
       "settingsPageRow": "消息中心页",
       "masterRow": "接收消息通知",
-      "osDeniedRow": "系统通知权限"
+      "osDeniedRow": "系统通知权限",
+      "groupOrderRenew": "订单续租",
+      "groupInstallment": "订单账期",
+      "channelRequired": "请至少选择一个推送渠道"
     },
     "map": {
       "noResult": "没有找到相关地点"
@@ -919,7 +951,8 @@
       "toExpiringMinutes": "分钟，自动变更为「即将到期」状态",
       "toExpiringDays": "天，自动变更为「即将到期」状态",
       "toBreachMinutes": "分钟，自动变更为「违约锁单」状态",
-      "toBreachDays": "天，自动变更为「违约锁单」状态"
+      "toBreachDays": "天，自动变更为「违约锁单」状态",
+      "otherPlans": "其他方案"
     },
     "unit": {
       "copies": "份"
@@ -938,7 +971,29 @@
       "orderOverdueBody": "订单{orderNo}已到期，提醒用户尽快归还，避免产生逾期费用。",
       "orderBreachBody": "订单{orderNo}已逾期{days}天，设备已执行远程锁定，请及时跟进处理。",
       "orderRefundingBody": "订单{orderNo}发起退款{amount}，退款处理中，预计1-7个工作日原路退回。",
-      "orderRefundedBody": "订单{orderNo}退款{amount}已成功退回至用户原支付渠道。"
+      "orderRefundedBody": "订单{orderNo}退款{amount}已成功退回至用户原支付渠道。",
+      "installmentPaidTitle": "账期扣款成功",
+      "installmentPaidBody": "订单第{k}/{n}期扣款成功，扣款{amount}。",
+      "installmentFailedTitle": "账期扣款失败",
+      "installmentFailedBody": "订单第{k}/{n}期扣款失败，原因为{failReason}，请关注该订单后续状态。",
+      "installmentOverdueTitle": "账期已逾期",
+      "installmentOverdueBody": "订单第{k}/{n}期已逾期{days}天，请及时跟进处理。"
+    },
+    "rto": {
+      "sectionTitle": "以租代购",
+      "preRemind": "预到期提醒",
+      "overdueTimes": "累计逾期次数",
+      "lockVehicle": "逾期自动锁车辆",
+      "lockBattery": "逾期自动锁电池",
+      "retry": "扣款重试",
+      "failThreshold": "扣款失败次数阈值",
+      "selfBuyout": "允许用户自助买断",
+      "selfBuyoutTip": "关闭后 C 端不展示自助买断入口",
+      "relatedOrder": "关联订单",
+      "relatedUser": "关联用户",
+      "userInfo": "用户信息",
+      "terminate": "终止分期",
+      "terminateConfirm": "确认终止该以租代购订单的分期？终止后剩余账期不再扣款。"
     }
   },
   "user": {

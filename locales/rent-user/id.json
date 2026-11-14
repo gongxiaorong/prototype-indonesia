@@ -52,7 +52,8 @@
       "overdue": "Berakhir",
       "pickup": "Belum Diikat",
       "progress": "Disewa",
-      "return": "Segera Berakhir"
+      "return": "Segera Berakhir",
+      "buyout": "Sudah dibeli"
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
@@ -329,6 +330,31 @@
       "disabled": "Nonaktif",
       "enabled": "Aktif",
       "processing": "Diproses"
+    },
+    "businessMode": {
+      "lease": "Sewa",
+      "rentToOwn": "Sewa beli"
+    },
+    "rto": {
+      "periodLabel": "Periode {k}/{n}",
+      "colPeriod": "Periode",
+      "colBill": "Periode tagihan",
+      "colPerf": "Status pembayaran",
+      "perfNormal": "Normal",
+      "perfOverdue": "Terlambat",
+      "totalPeriods": "Total periode",
+      "periodRent": "Sewa per periode",
+      "rentedLabel": "Tersewa {k} / {n} periode",
+      "nextDue": "Tagihan berikutnya",
+      "dueDate": "Jatuh tempo",
+      "voided": "Dibatalkan",
+      "notPayable": "Tidak dapat dibayar",
+      "financeSummary": "Ringkasan dana",
+      "financeDetail": "Rincian dana",
+      "buyoutTime": "Waktu beli putus",
+      "buyout": "Beli putus",
+      "bizModeLabel": "Mode bisnis",
+      "periodUnit": "periode"
     }
   },
   "user": {
@@ -445,7 +471,13 @@
         "orderRefundingTitle": "Pengembalian Dana Diproses",
         "orderRefundingBodyTpl": "Pesanan Anda {orderNo} sedang dalam proses pengembalian dana. Jumlah pengembalian {amount}, diperkirakan kembali ke metode pembayaran asal dalam 1–7 hari kerja.",
         "orderRefundedTitle": "Pengembalian Dana Berhasil",
-        "orderRefundedBodyTpl": "Pengembalian dana {amount} untuk pesanan {orderNo} telah dikirim ke metode pembayaran asal. Harap periksa."
+        "orderRefundedBodyTpl": "Pengembalian dana {amount} untuk pesanan {orderNo} telah dikirim ke metode pembayaran asal. Harap periksa.",
+        "installmentPaidTitle": "Pembayaran periode berhasil",
+        "installmentPaidBodyTpl": "Pesanan Anda periode {k}/{n} berhasil ditagih: {amount}. Tanggal penagihan berikutnya {nextDate}.",
+        "installmentFailedTitle": "Pembayaran periode gagal",
+        "installmentFailedBodyTpl": "Penagihan periode {k}/{n} gagal: {failReason}. Segera isi saldo agar tidak terlambat.",
+        "installmentOverdueTitle": "Periode terlambat",
+        "installmentOverdueBodyTpl": "Pesanan Anda periode {k}/{n} terlambat {days} hari. Segera lakukan pembayaran."
       },
       "noBattery": "Tidak ada baterai"
     },
@@ -705,10 +737,24 @@
       "settingsGroupInner": "Di Dalam Aplikasi",
       "settingsOsRow": "Notifikasi Sistem Ponsel",
       "settingsPageRow": "Halaman Pusat Pesan",
-      "settingsEmailRow": "Notifikasi Email"
+      "settingsEmailRow": "Notifikasi Email",
+      "categoryOrderRenew": "Perpanjangan pesanan",
+      "categoryOrderRenewDesc": "Notifikasi perpanjangan otomatis berhasil dan gagal",
+      "categoryInstallment": "Periode pesanan",
+      "categoryInstallmentDesc": "Notifikasi penagihan periode berhasil, gagal dan terlambat (sewa beli)"
     },
     "renew": {
       "walletAutoDeduct": "Biaya perpanjangan dipotong otomatis dari dompet"
+    },
+    "rto": {
+      "selfBuyout": "Beli putus mandiri",
+      "buyoutTitle": "Konfirmasi beli putus",
+      "buyoutDesc": "Harga buyout {price} (termasuk {u} periode belum dibayar {unpaidAmount} + {n} periode tersisa × sewa per periode). Konfirmasi akan membayar sekaligus dan status menjadi \"Sudah dibeli\"; periode tersisa dibatalkan dan tidak ditagih lagi.",
+      "buyoutBlocked": "Tidak ada periode yang dapat di-buyout",
+      "buyoutSuccess": "Beli putus berhasil, pesanan kini “Sudah dibeli”",
+      "buyoutPrice": "Harga beli putus",
+      "periodPaid": "Sudah dibayar",
+      "periodUnpaid": "Belum dibayar"
     }
   }
 }

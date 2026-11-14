@@ -53,7 +53,8 @@
       "overdue": "Berakhir",
       "pickup": "Belum Diikat",
       "progress": "Disewa",
-      "return": "Segera Berakhir"
+      "return": "Segera Berakhir",
+      "buyout": "Sudah dibeli"
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
@@ -247,7 +248,8 @@
       "second": "Detik",
       "rangeTo": "sampai",
       "startDate": "Tanggal Mulai",
-      "endDate": "Tanggal Selesai"
+      "endDate": "Tanggal Selesai",
+      "times": "kali"
     },
     "label": {
       "account": "Akun",
@@ -326,6 +328,33 @@
       "disabled": "Nonaktif",
       "enabled": "Aktif",
       "processing": "Diproses"
+    },
+    "businessMode": {
+      "lease": "Sewa",
+      "rentToOwn": "Sewa beli"
+    },
+    "rto": {
+      "periodLabel": "Periode {k}/{n}",
+      "colPeriod": "Periode",
+      "colBill": "Periode tagihan",
+      "colPerf": "Status pembayaran",
+      "perfNormal": "Normal",
+      "perfOverdue": "Terlambat",
+      "totalPeriods": "Total periode",
+      "periodRent": "Sewa per periode",
+      "rentedLabel": "Tersewa {k} / {n} periode",
+      "nextDue": "Tagihan berikutnya",
+      "dueDate": "Jatuh tempo",
+      "voided": "Dibatalkan",
+      "notPayable": "Tidak dapat dibayar",
+      "financeSummary": "Ringkasan dana",
+      "financeDetail": "Rincian dana",
+      "buyoutTime": "Waktu beli putus",
+      "buyout": "Beli putus",
+      "bizModeLabel": "Mode bisnis",
+      "periodUnit": "periode",
+      "minutesAfter": "menit kemudian",
+      "daysAfter": "hari kemudian"
     }
   },
   "merchant": {
@@ -904,7 +933,10 @@
       "settingsGroupInner": "Di dalam aplikasi",
       "settingsPageRow": "Halaman pusat pesan",
       "masterRow": "Terima notifikasi",
-      "osDeniedRow": "Izin notifikasi sistem"
+      "osDeniedRow": "Izin notifikasi sistem",
+      "groupOrderRenew": "Perpanjangan pesanan",
+      "groupInstallment": "Periode pesanan",
+      "channelRequired": "Pilih minimal satu kanal"
     },
     "map": {
       "noResult": "Tempat terkait tidak ditemukan"
@@ -919,7 +951,8 @@
       "toExpiringMinutes": "menit, lalu status berubah menjadi \"Segera Berakhir\"",
       "toExpiringDays": "hari, lalu status berubah menjadi \"Segera Berakhir\"",
       "toBreachMinutes": "menit, lalu status berubah menjadi \"Terkunci Wanprestasi\"",
-      "toBreachDays": "hari, lalu status berubah menjadi \"Terkunci Wanprestasi\""
+      "toBreachDays": "hari, lalu status berubah menjadi \"Terkunci Wanprestasi\"",
+      "otherPlans": "Paket lain"
     },
     "unit": {
       "copies": "dokumen"
@@ -938,7 +971,29 @@
       "orderOverdueBody": "Pesanan {orderNo} telah jatuh tempo. Ingatkan pengguna segera mengembalikan.",
       "orderBreachBody": "Pesanan {orderNo} terlambat {days} hari. Perangkat dikunci jarak jauh; mohon tindak lanjuti.",
       "orderRefundingBody": "Pengembalian dana {amount} untuk pesanan {orderNo} sedang diproses, 1-7 hari kerja.",
-      "orderRefundedBody": "Pengembalian dana {amount} untuk pesanan {orderNo} telah dikembalikan ke metode pembayaran asal."
+      "orderRefundedBody": "Pengembalian dana {amount} untuk pesanan {orderNo} telah dikembalikan ke metode pembayaran asal.",
+      "installmentPaidTitle": "Pembayaran periode berhasil",
+      "installmentPaidBody": "Pesanan periode {k}/{n} berhasil ditagih: {amount}.",
+      "installmentFailedTitle": "Pembayaran periode gagal",
+      "installmentFailedBody": "Penagihan pesanan periode {k}/{n} gagal: {failReason}. Mohon pantau pesanan ini.",
+      "installmentOverdueTitle": "Periode terlambat",
+      "installmentOverdueBody": "Pesanan periode {k}/{n} terlambat {days} hari. Mohon ditindaklanjuti."
+    },
+    "rto": {
+      "sectionTitle": "Sewa beli",
+      "preRemind": "Pengingat sebelum jatuh tempo",
+      "overdueTimes": "Ambang jumlah keterlambatan",
+      "lockVehicle": "Kunci kendaraan saat terlambat",
+      "lockBattery": "Kunci baterai saat terlambat",
+      "retry": "Percobaan penagihan ulang",
+      "failThreshold": "Ambang kegagalan penagihan",
+      "selfBuyout": "Izinkan beli putus mandiri",
+      "selfBuyoutTip": "Jika dimatikan, aplikasi menyembunyikan entri beli putus",
+      "relatedOrder": "Pesanan terkait",
+      "relatedUser": "Pengguna terkait",
+      "userInfo": "Info pengguna",
+      "terminate": "Hentikan periode",
+      "terminateConfirm": "Hentikan periode pesanan sewa beli ini? Periode tersisa tidak akan ditagih lagi."
     }
   },
   "user": {

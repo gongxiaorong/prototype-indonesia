@@ -52,7 +52,8 @@
       "overdue": "หมดอายุ",
       "pickup": "รอผูก",
       "progress": "กำลังเช่า",
-      "return": "ใกล้ครบกำหนด"
+      "return": "ใกล้ครบกำหนด",
+      "buyout": "ซื้อขาดแล้ว"
     },
     "orders": {
       "cancelOrder": "ยกเลิกคำสั่งซื้อ",
@@ -329,6 +330,31 @@
       "disabled": "ปิดใช้งาน",
       "enabled": "เปิดใช้งาน",
       "processing": "กำลังดำเนินการ"
+    },
+    "businessMode": {
+      "lease": "เช่า",
+      "rentToOwn": "เช่าซื้อ"
+    },
+    "rto": {
+      "periodLabel": "งวดที่ {k}/{n}",
+      "colPeriod": "งวดที่",
+      "colBill": "รอบบิล",
+      "colPerf": "สถานะการชำระ",
+      "perfNormal": "ปกติ",
+      "perfOverdue": "เกินกำหนด",
+      "totalPeriods": "จำนวนงวดทั้งหมด",
+      "periodRent": "ค่าเช่าต่องวด",
+      "rentedLabel": "เช่าแล้ว {k} / {n} งวด",
+      "nextDue": "ยอดที่ต้องชำระถัดไป",
+      "dueDate": "วันครบกำหนด",
+      "voided": "ยกเลิกแล้ว",
+      "notPayable": "ไม่สามารถชำระได้",
+      "financeSummary": "สรุปการเงิน",
+      "financeDetail": "รายละเอียดการเงิน",
+      "buyoutTime": "เวลาซื้อขาด",
+      "buyout": "ซื้อขาด",
+      "bizModeLabel": "รูปแบบธุรกิจ",
+      "periodUnit": "งวด"
     }
   },
   "user": {
@@ -445,7 +471,13 @@
         "orderRefundingTitle": "กำลังดำเนินการคืนเงิน",
         "orderRefundingBodyTpl": "คำสั่งซื้อ {orderNo} อยู่ระหว่างการคืนเงิน จำนวนเงินคืน {amount} คาดว่าจะคืนกลับช่องทางเดิมภายใน 1–7 วันทำการ",
         "orderRefundedTitle": "คืนเงินสำเร็จ",
-        "orderRefundedBodyTpl": "เงินคืน {amount} สำหรับคำสั่งซื้อ {orderNo} คืนกลับช่องทางชำระเงินเดิมแล้ว กรุณาตรวจสอบ"
+        "orderRefundedBodyTpl": "เงินคืน {amount} สำหรับคำสั่งซื้อ {orderNo} คืนกลับช่องทางชำระเงินเดิมแล้ว กรุณาตรวจสอบ",
+        "installmentPaidTitle": "ชำระงวดสำเร็จ",
+        "installmentPaidBodyTpl": "คำสั่งซื้อของคุณงวดที่ {k}/{n} เรียกเก็บสำเร็จ {amount} วันเรียกเก็บถัดไป {nextDate}",
+        "installmentFailedTitle": "ชำระงวดไม่สำเร็จ",
+        "installmentFailedBodyTpl": "เรียกเก็บงวดที่ {k}/{n} ไม่สำเร็จ: {failReason} กรุณาเติมเงินเพื่อไม่ให้เกินกำหนด",
+        "installmentOverdueTitle": "งวดเกินกำหนด",
+        "installmentOverdueBodyTpl": "คำสั่งซื้อของคุณงวดที่ {k}/{n} เกินกำหนด {days} วัน กรุณาชำระโดยเร็ว"
       },
       "noBattery": "ไม่มีแบตเตอรี่"
     },
@@ -705,10 +737,24 @@
       "settingsGroupInner": "ในแอป",
       "settingsOsRow": "การแจ้งเตือนระบบมือถือ",
       "settingsPageRow": "หน้าศูนย์ข้อความ",
-      "settingsEmailRow": "การแจ้งเตือนทางอีเมล"
+      "settingsEmailRow": "การแจ้งเตือนทางอีเมล",
+      "categoryOrderRenew": "ต่ออายุคำสั่งซื้อ",
+      "categoryOrderRenewDesc": "แจ้งเตือนการต่ออายุอัตโนมัติสำเร็จและล้มเหลว",
+      "categoryInstallment": "งวดคำสั่งซื้อ",
+      "categoryInstallmentDesc": "แจ้งเตือนการเรียกเก็บงวดสำเร็จ ล้มเหลว และเกินกำหนด (เช่าซื้อ)"
     },
     "renew": {
       "walletAutoDeduct": "ค่าต่ออายุถูกหักจากกระเป๋าเงินโดยอัตโนมัติ"
+    },
+    "rto": {
+      "selfBuyout": "ซื้อขาดด้วยตนเอง",
+      "buyoutTitle": "ยืนยันการซื้อขาด",
+      "buyoutDesc": "ราคาซื้อขาด {price} (รวม {u} งวดที่ยังไม่ชำระ {unpaidAmount} + {n} งวดที่เหลือ × ค่าเช่าต่องวด) เมื่อยืนยันจะชำระทั้งหมดและเปลี่ยนเป็น \"ซื้อขาดแล้ว\" งวดที่เหลือจะถูกยกเลิกและไม่เรียกเก็บอีก",
+      "buyoutBlocked": "ไม่มีงวดที่สามารถซื้อขาดได้",
+      "buyoutSuccess": "ซื้อขาดสำเร็จ คำสั่งซื้อเป็น “ซื้อขาดแล้ว”",
+      "buyoutPrice": "ราคาซื้อขาด",
+      "periodPaid": "ชำระแล้ว",
+      "periodUnpaid": "ยังไม่ชำระ"
     }
   }
 }

@@ -53,7 +53,8 @@
       "overdue": "Expired",
       "pickup": "Pending Binding",
       "progress": "Renting",
-      "return": "Due Soon"
+      "return": "Due Soon",
+      "buyout": "Bought out"
     },
     "orders": {
       "cancelOrder": "Cancel Order",
@@ -247,7 +248,8 @@
       "second": "Second",
       "rangeTo": "to",
       "startDate": "Start Date",
-      "endDate": "End Date"
+      "endDate": "End Date",
+      "times": "times"
     },
     "label": {
       "account": "Account",
@@ -326,6 +328,33 @@
       "disabled": "Disabled",
       "enabled": "Enabled",
       "processing": "Processing"
+    },
+    "businessMode": {
+      "lease": "Lease",
+      "rentToOwn": "Rent to own"
+    },
+    "rto": {
+      "periodLabel": "Period {k}/{n}",
+      "colPeriod": "Period",
+      "colBill": "Billing period",
+      "colPerf": "Payment status",
+      "perfNormal": "Normal",
+      "perfOverdue": "Overdue",
+      "totalPeriods": "Total periods",
+      "periodRent": "Rent per period",
+      "rentedLabel": "Rented {k} / {n} periods",
+      "nextDue": "Next payment",
+      "dueDate": "Due date",
+      "voided": "Voided",
+      "notPayable": "Not payable",
+      "financeSummary": "Payment summary",
+      "financeDetail": "Payment details",
+      "buyoutTime": "Buyout time",
+      "buyout": "Buyout",
+      "bizModeLabel": "Business mode",
+      "periodUnit": "periods",
+      "minutesAfter": "minutes later",
+      "daysAfter": "days later"
     }
   },
   "merchant": {
@@ -904,7 +933,10 @@
       "settingsGroupInner": "In app",
       "settingsPageRow": "Message center page",
       "masterRow": "Receive notifications",
-      "osDeniedRow": "System notification permission"
+      "osDeniedRow": "System notification permission",
+      "groupOrderRenew": "Order renewal",
+      "groupInstallment": "Order periods",
+      "channelRequired": "Select at least one channel"
     },
     "map": {
       "noResult": "No matching places found"
@@ -919,7 +951,8 @@
       "toExpiringMinutes": "minutes, then status changes to \"Expiring Soon\"",
       "toExpiringDays": "days, then status changes to \"Expiring Soon\"",
       "toBreachMinutes": "minutes, then status changes to \"Default Locked\"",
-      "toBreachDays": "days, then status changes to \"Default Locked\""
+      "toBreachDays": "days, then status changes to \"Default Locked\"",
+      "otherPlans": "Other plans"
     },
     "unit": {
       "copies": "document(s)"
@@ -938,7 +971,29 @@
       "orderOverdueBody": "Order {orderNo} is overdue. Please remind the user to return it to avoid extra fees.",
       "orderBreachBody": "Order {orderNo} is {days} days overdue. The device has been remotely locked; please follow up.",
       "orderRefundingBody": "Refund of {amount} for order {orderNo} is processing; expect 1-7 business days to return.",
-      "orderRefundedBody": "Refund of {amount} for order {orderNo} has been returned to the original payment method."
+      "orderRefundedBody": "Refund of {amount} for order {orderNo} has been returned to the original payment method.",
+      "installmentPaidTitle": "Period payment succeeded",
+      "installmentPaidBody": "Order period {k}/{n} charged successfully: {amount}.",
+      "installmentFailedTitle": "Period payment failed",
+      "installmentFailedBody": "Order period {k}/{n} failed to charge: {failReason}. Please follow up on this order.",
+      "installmentOverdueTitle": "Period overdue",
+      "installmentOverdueBody": "Order period {k}/{n} is {days} days overdue. Please follow up."
+    },
+    "rto": {
+      "sectionTitle": "Rent to own",
+      "preRemind": "Pre-due reminder",
+      "overdueTimes": "Overdue count threshold",
+      "lockVehicle": "Lock vehicle when overdue",
+      "lockBattery": "Lock battery when overdue",
+      "retry": "Charge retry",
+      "failThreshold": "Failure threshold",
+      "selfBuyout": "Allow self buyout",
+      "selfBuyoutTip": "When off, the app hides the self buyout entry",
+      "relatedOrder": "Related order",
+      "relatedUser": "Related user",
+      "userInfo": "User info",
+      "terminate": "Terminate installments",
+      "terminateConfirm": "Terminate installments for this rent-to-own order? Remaining periods will no longer be charged."
     }
   },
   "user": {
