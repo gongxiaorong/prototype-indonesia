@@ -53,7 +53,8 @@
       "pickup": "Pending Binding",
       "progress": "Renting",
       "return": "Due Soon",
-      "buyout": "Bought out"
+      "buyout": "Bought out",
+      "completed": "Completed"
     },
     "orders": {
       "cancelOrder": "Cancel Order",
@@ -184,7 +185,8 @@
       "saveSuccess": "Saved successfully",
       "copySuccess": "Copied",
       "codeSent": "Verification code sent",
-      "accountSaved": "Account saved"
+      "accountSaved": "Account saved",
+      "orderEnded": "Order ended"
     },
     "vehicles": {
       "addVinPlaceholder": "Please enter VIN",
@@ -756,5 +758,31 @@
       "periodPaid": "Paid",
       "periodUnpaid": "Unpaid"
     }
+  },
+  "orderCard": {
+    "status": {
+      "pickup": "To pick up",
+      "inUse": "In use",
+      "toReturn": "To return",
+      "overdue": "Overdue",
+      "breach": "Breach",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "buyout": "Bought out"
+    },
+    "tipDue": "You have bills due",
+    "tipOverdue": "Overdue by {n} day(s)",
+    "tipBreach": "Locked for breach",
+    "overduePeriods": "{n} period(s) overdue",
+    "duePrefix": "Due",
+    "periodUnit": "period(s)",
+    "copied": "Copied",
+    "btnCancel": "Cancel order",
+    "btnEnd": "End order",
+    "btnTerminate": "Terminate installments",
+    "btnPickup": "Pick up",
+    "btnReturn": "Return vehicle",
+    "btnPay": "Pay now",
+    "btnBuyout": "Apply for buyout"
   }
 }

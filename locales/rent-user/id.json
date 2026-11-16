@@ -53,7 +53,8 @@
       "pickup": "Belum Diikat",
       "progress": "Disewa",
       "return": "Segera Berakhir",
-      "buyout": "Sudah dibeli"
+      "buyout": "Sudah dibeli",
+      "completed": "Selesai"
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
@@ -184,7 +185,8 @@
       "saveSuccess": "Berhasil disimpan",
       "copySuccess": "Disalin",
       "codeSent": "Kode verifikasi terkirim",
-      "accountSaved": "Akun disimpan"
+      "accountSaved": "Akun disimpan",
+      "orderEnded": "Pesanan diakhiri"
     },
     "vehicles": {
       "addVinPlaceholder": "Masukkan nomor rangka",
@@ -756,5 +758,31 @@
       "periodPaid": "Sudah dibayar",
       "periodUnpaid": "Belum dibayar"
     }
+  },
+  "orderCard": {
+    "status": {
+      "pickup": "Menunggu diambil",
+      "inUse": "Sedang digunakan",
+      "toReturn": "Menunggu pengembalian",
+      "overdue": "Terlambat",
+      "breach": "Wanprestasi",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "buyout": "Sudah dibeli"
+    },
+    "tipDue": "Ada tagihan belum dibayar",
+    "tipOverdue": "Terlambat {n} hari",
+    "tipBreach": "Dikunci karena wanprestasi",
+    "overduePeriods": "{n} periode terlambat",
+    "duePrefix": "Belum dibayar",
+    "periodUnit": "periode",
+    "copied": "Disalin",
+    "btnCancel": "Batalkan pesanan",
+    "btnEnd": "Akhiri pesanan",
+    "btnTerminate": "Hentikan cicilan",
+    "btnPickup": "Ambil unit",
+    "btnReturn": "Kembalikan kendaraan",
+    "btnPay": "Bayar sekarang",
+    "btnBuyout": "Ajukan buyout"
   }
 }

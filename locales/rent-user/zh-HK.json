@@ -53,7 +53,8 @@
       "pickup": "待綁定",
       "progress": "租賃中",
       "return": "即將到期",
-      "buyout": "已買斷"
+      "buyout": "已買斷",
+      "completed": "已完成"
     },
     "orders": {
       "cancelOrder": "取消訂單",
@@ -184,7 +185,8 @@
       "saveSuccess": "儲存成功",
       "copySuccess": "複製成功",
       "codeSent": "驗證碼已發送",
-      "accountSaved": "帳號已儲存"
+      "accountSaved": "帳號已儲存",
+      "orderEnded": "訂單已結束"
     },
     "vehicles": {
       "addVinPlaceholder": "請輸入車架號",
@@ -756,5 +758,31 @@
       "periodPaid": "已支付",
       "periodUnpaid": "待支付"
     }
+  },
+  "orderCard": {
+    "status": {
+      "pickup": "待取用",
+      "inUse": "租用中",
+      "toReturn": "待歸還",
+      "overdue": "逾期",
+      "breach": "違約",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "buyout": "已買斷"
+    },
+    "tipDue": "有帳單待支付",
+    "tipOverdue": "已逾期 {n} 天",
+    "tipBreach": "已違約鎖單",
+    "overduePeriods": "逾期 {n} 期",
+    "duePrefix": "待支付",
+    "periodUnit": "期",
+    "copied": "已複製",
+    "btnCancel": "取消訂單",
+    "btnEnd": "結束訂單",
+    "btnTerminate": "終止分期",
+    "btnPickup": "去取車",
+    "btnReturn": "歸還車輛",
+    "btnPay": "去支付",
+    "btnBuyout": "申請買斷"
   }
 }

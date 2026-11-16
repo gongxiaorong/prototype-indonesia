@@ -54,7 +54,8 @@
       "pickup": "待绑定",
       "progress": "租赁中",
       "return": "即将到期",
-      "buyout": "已买断"
+      "buyout": "已买断",
+      "completed": "已完成"
     },
     "orders": {
       "cancelOrder": "取消订单",
@@ -182,7 +183,8 @@
       "saveSuccess": "保存成功",
       "copySuccess": "复制成功",
       "codeSent": "验证码已发送",
-      "accountSaved": "账号已保存"
+      "accountSaved": "账号已保存",
+      "orderEnded": "订单已结束"
     },
     "vehicles": {
       "addVinPlaceholder": "请输入车架号",
@@ -310,7 +312,8 @@
       "sort": "排序",
       "clear": "清空",
       "useCurrentLocation": "使用当前定位",
-      "confirmLabel": "确认"
+      "confirmLabel": "确认",
+      "clearAll": "清除全部"
     },
     "promo": {
       "slogan": "花小钱 骑雅迪",
@@ -821,7 +824,8 @@
       "splitDepLess": "原押金{orig}，各渠道合计{sum}，当前减少{diff}",
       "cancelReasonMax": "取消原因不超过 {n} 字",
       "endReasonRequired": "请输入结束原因",
-      "endReasonMax": "结束原因不超过 {n} 字"
+      "endReasonMax": "结束原因不超过 {n} 字",
+      "searchAllPlaceholder": "搜索订单"
     },
     "perm": {
       "permViewOrderDetail": "查看订单详情",
@@ -1001,5 +1005,31 @@
       "rentedPeriods": "已租期数",
       "periodUnit": "期"
     }
+  },
+  "orderCard": {
+    "status": {
+      "pickup": "待取用",
+      "inUse": "租用中",
+      "toReturn": "待归还",
+      "overdue": "逾期",
+      "breach": "违约",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "buyout": "已买断"
+    },
+    "tipDue": "有账单待支付",
+    "tipOverdue": "已逾期 {n} 天",
+    "tipBreach": "已违约锁单",
+    "overduePeriods": "逾期 {n} 期",
+    "duePrefix": "待支付",
+    "periodUnit": "期",
+    "copied": "已复制",
+    "btnCancel": "取消订单",
+    "btnEnd": "结束订单",
+    "btnTerminate": "终止分期",
+    "btnPickup": "去取车",
+    "btnReturn": "归还车辆",
+    "btnPay": "去支付",
+    "btnBuyout": "申请买断"
   }
 }

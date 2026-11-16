@@ -1,161 +1,211 @@
 ---
 name: rto-mobile-adaptation
 overview: 按平台端 RTO 一/二期规则，为 C 端用户 App 与 B 端商户移动端补齐「以租代购」业务模式：数据与枚举、双端订单列表/详情、两套费用明细、自助买断、四组消息推送、资产关联用户、门店分期配置与统一词表。
+design:
+  architecture:
+    framework: vue
+  styleKeywords:
+    - 订单卡片
+    - 五段骨架
+    - 分层信息
+    - 状态色语义
+  fontSystem:
+    fontFamily: PingFang SC
+    heading:
+      size: 15px
+      weight: 600
+    subheading:
+      size: 13px
+      weight: 500
+    body:
+      size: 12px
+      weight: 400
+  colorSystem:
+    primary:
+      - "#1F2937"
+      - "#6B7280"
+      - "#9CA3AF"
+    background:
+      - "#FFFFFF"
+      - "#F3F4F6"
+      - "#F9FAFB"
+    text:
+      - "#1F2937"
+      - "#6B7280"
+      - "#9CA3AF"
+    functional:
+      - "#F59E0B"
+      - "#2563EB"
+      - "#DC2626"
+      - "#FFF7ED"
+      - "#C2410C"
+      - "#FEF2F2"
+      - "#B91C1C"
 todos:
-  - id: rto-core
-    content: 扩展共享数据模型：businessMode、totalPeriods、periodRent、installmentBills、buyout 状态与派生函数，新增 2 条 RTO 演示订单
-    status: completed
-  - id: rto-i18n
-    content: 补齐两端五语文案：业务模式、已买断、账期表头、履约状态、买断流程、四组消息事件，并重新打包
-    status: completed
+  - id: oc-toolkit-i18n
+    content: 新增 ocMoneyNum/ocOrderNo/ocDate/ocOcStatus/ocBills/ocPlanLine/ocTermText/ocActions 共享工具与两端五语 orderCard.* 文案并打包
+    status: pending
+  - id: oc-component
+    content: 实现 order-card 组件（五段骨架、提示条、账单区、操作行）并注册到双端 createApp
+    status: pending
     dependencies:
-      - rto-core
-  - id: user-plan-list
-    content: C 端方案页与确认页按业务模式切换价格，RTO 展示每期租金/押金/总期数；订单列表加业务模式标签
-    status: completed
+      - oc-toolkit-i18n
+  - id: oc-user-list
+    content: C 端订单列表改用 order-card，接线去取车/取消/归还/去支付/申请买断
+    status: pending
     dependencies:
-      - rto-core
-      - rto-i18n
-  - id: user-detail-buyout
-    content: C 端订单详情：已租 x/N、下期应付、履约状态、买断时间、隐藏续租，实现自助买断弹窗与作废流程
-    status: completed
+      - oc-component
+  - id: oc-merchant-list
+    content: B 端订单列表改用 order-card，接线取消/结束订单/终止分期与手机号拨号
+    status: pending
     dependencies:
-      - user-plan-list
-  - id: user-fee
-    content: C 端费用明细按 RTO 切换两套列，资金汇总/明细分段，作废账期灰化且不可支付，退款按单期展示
-    status: completed
+      - oc-component
+  - id: oc-verify
+    content: "[mcp:Playwright MCP Server] 双端走查各状态与三类资产，按验收清单逐条自检并截图 C/B 各一张"
+    status: pending
     dependencies:
-      - user-detail-buyout
-  - id: mc-order
-    content: B 端订单列表与详情：业务模式、已买断、用户信息列名、终止分期按钮、隐藏自动续租、RTO 费用卡
-    status: completed
-    dependencies:
-      - rto-core
-      - rto-i18n
-  - id: mc-fee-assets
-    content: B 端费用明细两套列与账期改价/退款入口；资产列表与详情补关联用户两行链接、关联订单、已买断状态
-    status: completed
-    dependencies:
-      - mc-order
-  - id: mc-notify-config
-    content: 消息推送改四组 10 事件并校验分组渠道，订单配置新增以租代购分期配置，用户端消息分组同步四组
-    status: completed
-    dependencies:
-      - rto-core
-      - rto-i18n
-  - id: verify-doc
-    content: Playwright 双端走查 RTO 全链路，同步 notify-events-timing.md 与词表，输出改动文件/已对齐项/待确认项三清单
-    status: completed
-    dependencies:
-      - user-fee
-      - mc-fee-assets
-      - mc-notify-config
+      - oc-user-list
+      - oc-merchant-list
 ---
 
-## 产品概述
+## 需求概述
 
-按平台端 RTO（以租代购）一期 `a526bdf` 与二期 `3193706` 的规则，为租车移动端（C 端用户 App + B 端商户移动端）补齐以租代购业务模式：方案展示、订单列表/详情、两套费用明细、自助买断、四组消息推送、资产关联用户与门店分期配置。术语严格遵循交接文档第 4 节统一词表，不新增仅后台具备的能力。
+按 `mobile-order-card-spec.md` 在移动端原型（B 端商户 App / C 端用户 App）内落地统一的「订单卡片」组件，替换两端订单列表现有卡片，一套结构覆盖 B/C 两端 × 租赁/以租代购 × 车辆/电池/车电套餐 × 全部订单状态。
 
 ## 核心功能
 
-- **以租代购方案展示**：方案/商品页与确认页区分 `租赁` / `以租代购`，RTO 展示每期租金、押金、总期数 N，期租金不得显示为租赁单价
-- **订单列表与详情**：展示业务模式标签；完整支持 `已买断` 状态；RTO 显示 `已租 x / N 期`、下期应付金额与到期日、逾期标记、履约状态（正常/逾期）
-- **账期明细**：RTO 费用明细按期展示 `第 k/N 期`、账期区间、应付金额、支付状态、履约状态；卡片分「资金汇总」「资金明细」两段；退款入口落在单个账期、不跨期混排
-- **自助买断（仅 C 端）**：入口按门店「允许用户自助买断」显隐；弹窗展示买断价（剩余未出账期数 × 期租金）；确认后订单转「已买断」，剩余账期置「已作废 / 不可支付」
-- **续租边界**：RTO 订单不出现续租入口、自动续租开关与续租页签；续租能力只保留在纯租赁
-- **B 端终止分期**：RTO 订单操作按钮由「结束订单」改为「终止分期」，复用同一弹窗与流程
-- **消息推送四组**：`订单状态` / `订单续租` / `订单账期` / `费用与退款` 共 10 个事件，支持分组级渠道设置
-- **资产与配置**：资产列表「关联用户」为账号 + 手机号两行可点链接；资产详情仅「租用中」显示「关联订单」；已买断资产运营状态为「已买断」；门店订单配置新增以租代购分期配置
+- **五段骨架**：归属行（门店全名，可折行不截断）→ 标识行（`No. …`末6位 + 以租代购标签 + 状态贴右）→ 主体行（68×68 主图 + 文字区）→ 提示条（待支付/逾期/违约）→ 账单区（方案或期数 + 实付金额）→ 操作行（业务按钮）
+- **两端差异**：B 端主体三行（资产名 / 姓名+手机号可拨号 / 租期），C 端主体两行（资产名 / 租期，第二行留空不绑数据），卡片高度一致
+- **租期规则**：租赁显示租期起止，RTO 显示当前账期区间且右端日期橙色；未绑定资产（待取用）整行不渲染
+- **账单口径**：RTO 按有效账单计算已付期数、实付金额、逾期期数、最大逾期天数、待支付金额；未出账期数不计入欠款；租赁实付取订单金额
+- **操作行**：B 端取消订单 / 结束订单 / 终止分期；C 端去取车 / 取消订单 / 归还车辆 / 去支付 / 申请买断；终态（已完成/已取消/已买断）与无按钮场景整行连同分隔线不渲染
+- **交互**：整卡进详情；点单号只复制并提示；B 端点手机号拨号；按钮阻止冒泡；按压整卡背景变化
 
-## 视觉与交互要点
+## 视觉与格式要求
 
-沿用现有设计体系（`kv-card` / `kv-row` / `form-field` / `confirm-dialog` / `od-*` 卡片），不引入新风格。业务模式用胶囊标签区分（租赁中性色、以租代购金色系）；`已买断` 与 `逾期` 分别用金色、红色状态文字；作废账期整行降饱和并附「已作废」标记，操作按钮不可点。
+金额统一 `Rp {整数}`，千分位 `.`，无小数、无缩写；`Rp` 小字灰色与数字 18px/600 分层；等宽数字右对齐。卡片内不出现「已支付」「查看详情」字样。
+
+## 范围边界
+
+仅订单列表卡片；不改订单详情页，不做筛选面板、排序、骨架屏、下拉刷新。
 
 ## 技术选型
 
-沿用现有单文件原型技术栈，不引入新依赖：
+沿用现有单文件原型技术栈，不引入依赖：
 
 | 层 | 现状 | 本次用法 |
 | --- | --- | --- |
-| 视图 | Vue 3（CDN 生产版）+ in-DOM 模板 | 继续在 `index.html` 内扩展，遵守模板铁律（kebab-case、显式闭合、单根、指令值必须是函数） |
-| 样式 | UnoCSS 运行时 + `layer-*` 静态 token | 复用 `.kv-*` / `.ff-*` / `.od-*` / `.conf-*`，RTO 标签沿用现有胶囊类 |
-| 数据 | 单份 `orders` ref（双端共享）+ `initI18nData()` 生成 | 在共享层扩展字段，两端共用同一套派生逻辑 |
-| 文案 | `locales/rent-user`、`locales/rent-merchant` 各 5 语 + `scripts/i18n_bundle.mjs` | 先改 `zh-CN` 再同步 `zh-HK/en/id/th`，脚本打包并校验五语 key 集合一致 |
+| 视图 | Vue 3（CDN 生产版）+ in-DOM 模板 | 新增共享组件 `order-card`，字符串模板写法与 `kv-card` / `bottom-sheet` 一致 |
+| 组件注册 | `registerSheetKit(app)` 在双端 mount 前各调用一次，`luci` 已挂 `globalProperties` | 新增 `registerOrderCard(app)` 或并入现有注册函数，双端同时可用 |
+| 数据 | 共享 `orders` ref + `initI18nData()` 种子 | 卡片直接消费订单对象，不新增字段 |
+| 文案 | `locales/rent-user`、`locales/rent-merchant` 各 5 语 + `scripts/i18n_bundle.mjs` 强校验 | 两端各新增同批 `orderCard.*` 键，五语同步 |
 
 
 ## 实现方案
 
-### 1. 数据模型（兼容式扩展，不改存量订单）
+### 1. 共享层新增卡片纯函数（约 7700 附近，与 `rto*` 派生同处）
 
-在共享作用域定义 RTO 常量与工具，订单对象按需带字段；老订单无 `businessMode` 一律视为 `lease`，因此现有 60 条演示订单与全部既有筛选/统计不受影响。
+不改动现有 `ORDER_ST_I18N` / `ORDER_ST_COLOR` / `sl()` / `stg()`，避免影响订单详情与其它列表；卡片内使用独立映射：
 
-- 订单新增：`businessMode('lease'|'rentToOwn')`、`totalPeriods`、`periodRent`、`buyoutTime`
-- 账期新增：`installmentBills[]`，每条含 `billNo / periodNo / periodCount / startTime / endTime / dueDate / rentAmount / payStatus('待支付'|'已支付') / performanceStatus('正常'|'逾期') / overdueDays / payTime / payChannel / voided`
-- 第 1 期由订单自身承载（`amount` 为期租金、`deposit` 为首期押金），`installmentBills` 只存第 2..N 期，避免双份数据；`第 k/N 期` 文案由 `periodNo/periodCount` 生成
-- 状态新增 `buyout`，并同步三处映射：`ORDER_ST_COLOR`、`ORDER_ST_I18N`、双端 `statusRank`（顺序 created→pickup→progress→return→overdue→breach→complete→buyout→cancelled）
-- 颜色：`buyout` 用金色 `#B8860B`（与后台 gold 语义一致，移动端按现有 13px 状态文字承载）
+```text
+ocMoneyNum(n)          // 只返回数字串：整数、id-ID 千分位（.）、无小数
+ocOrderNo(id)          // 'No. …' + 末 6 位
+ocDate(s)              // 'YYYY-MM-DD HH:mm:ss' → 'YYYY.MM.DD'，非法返回 ''
+ocOcStatus(status)     // { textKey, color }：created/pickup→待取用#F59E0B；progress→租用中#2563EB；return→待归还#2563EB；overdue→逾期#DC2626；breach→违约#DC2626；complete|completed→已完成#9CA3AF；cancelled→已取消#9CA3AF；buyout→已买断#9CA3AF
+ocBills(order)         // 严格按规范口径：validBills/paidPeriods/paidAmount/dueBills/overduePeriods/maxOverdueDays/dueAmount
+ocPlanLine(order)      // 租赁：plan 原文（已含 ×N 时不再拼接，否则 plan + ' ×' + planCount + 单位）；RTO：方案基名 + ' × ' + paidPeriods + '/' + totalPeriods + ' 期'
+ocTermText(order)      // 租赁 rentStart~rentEnd；RTO installmentBills 当前期 startTime~endTime；无则 ''
+ocActions(order, side) // 返回 [{key, labelKey, primary}]，最大两个
+```
 
-派生函数（共享，纯函数、无副作用）：
+- 复用现有 `isRto()`、`rtoValidBills()`、`rtoPaidPeriods()`
+- 未出账期数不参与任何金额计算；禁止「订单总价 − 已付」
+- RTO 实付与待付严格取 `installmentBills`（首期由订单承载、不在账单内，按文档口径不计入，作为交付说明中的待确认项）
 
-- `isRto(o)`：业务模式判断，缺省 false
-- `rtoBills(o)`：有效账期（排除 `voided`）用于聚合与「下期应付」
-- `rtoPaidPeriods(o)`：已支付期数（含第 1 期），供 `已租 x / N 期`
-- `rtoNextDue(o)`：下一条待支付账期（含到期日与金额），无则返回 null
-- `rtoUnbilledCount(o)`：剩余未出账期数 = `totalPeriods - (已出账期数)`
-- `rtoBuyoutPrice(o)`：买断价 = `rtoUnbilledCount(o) × periodRent`，并校验「已出账未付账期需先结清」才允许发起
-- `rtoAggOf(o)`：RTO 的租金/押金/合计聚合（订单第 1 期 + 有效账期），与租赁 `feeStatAgg` 分流
+### 2. `order-card` 组件（五段骨架）
 
-### 2. 费用明细两套结构（按 businessMode 分流，不改同一套列）
+```text
+props:  order:Object, side:'merchant'|'user'
+emits:  open(order) / copy(id) / call(phone) / action(key, order)
+计算：  st=ocOcStatus, bills=ocBills, planLine=ocPlanLine, term=ocTermText, acts=ocActions
+结构：  根节点单根 div（整卡 @click=open，active:bg-[#F9FAFB]）
+        ① 归属行 text-[15px] font-medium #1F2937，允许换行，不 truncate
+        ② 标识行 No.…+RTO 标签+状态（flex justify-between，状态 shrink-0）
+        ③ 主体行 主图 68×68 rounded-lg bg-[#F3F4F6]（luci 图标按 type 取 bike/battery/package）+ 文字区 ml-3
+        ④ 提示条 v-if，rounded-md px-2 py-1 text-[12px]
+        ⑤ 账单区 border-t，py-3：左列 13px #6B7280；右列 18px/600 tabular-nums
+        ⑥ 操作行 v-if="acts.length"，border-t，按钮右对齐，主按钮描边、次按钮纯文字
+```
 
-现有 `feeRows` 是「主订单 + 续租单」扁平映射，本次不推翻，而是改为**数据同源、渲染分流**：
+- 主图无图片字段，仅用现有 `luci` 图标，不臆造 URL
+- `vin` 不参与渲染，`vin` 为空不会产生 `-` 或空行
+- C 端不渲染第 2 行（留空占位），高度由主图 68px 保证与 B 端一致
+- 所有按钮 `@click.stop`；单号 `@click.stop`；手机号 `@click.stop`
 
-- 数据层：`feeRowsOf(o)` 对 RTO 返回账期行（`kindLabel` 为 `第 k/N 期`，携带 `periodNo/periodCount/periodRange/payStatusLabel/perfStatus/perfColor/voided/billNo`），对租赁返回现有结果（`kindLabel` 为订单类型 + 续租单）
-- 渲染层：同一 `kv-card` 容器内用 `v-if="isRto"` 切换两套 `kv-row` 序列，避免复制整页；标题区先渲染「资金汇总」「资金明细」两个小标题（用 `.kv-head` 同款间距 token）
-- 账期行的「操作」：待支付且未作废时显示「去支付」（C 端）与更多操作（B 端：改价 / 退款）；作废行灰化、无按钮
-- 退款记录入口按 `billNo` 过滤单期记录，列表页顶部文案带期次，不做跨期合并
+### 3. 两端列表接入
 
-### 3. C 端买断流程（唯一新增资金动作，仅 C 端）
-
-入口在订单详情基础信息卡下方，条件：`isRto && status 属于 progress/return/overdue/breach && 门店配置允许自助买断 && 存在可买断期数`。点击弹 `confirm-dialog`（B 型不必，居中弹窗即可），正文展示买断价与「买断后剩余账期作废」。确认后：
-
-1. 写 `status='buyout'`、`buyoutTime=now()`
-2. `installmentBills` 全部置 `voided=true`（保留展示、不可支付），`payStatus` 不变
-3. 释放绑定设备（复用现有结束订单的设备释放函数），toast 提示买断成功
-4. 详情页状态与时间标签即时切换为「已买断 / 买断时间」
-
-### 4. B 端终止分期
-
-复用现有「结束订单」动作链路（`ordersDoPrimary` / `primaryLabel` / 弹窗），仅把 RTO 下的按钮与弹窗标题改为「终止分期」，流程与字段不变；不新增后端概念。
-
-### 5. 消息推送四组（覆盖现有 2 组 7 条）
-
-`msgCatOpts` 改为四组：`orderStatus` / `orderRenew` / `installment` / `feeRefund`；`msgEventOpts` 扩到 10 条并按 `cat` 归组：
-
-| 分组 | 事件 key |
-| --- | --- |
-| 订单状态 | `orderExpiring` / `orderOverdue` / `orderBreach` |
-| 订单续租 | `renewSuccess` / `renewFailed` |
-| 订单账期 | `installmentPaid` / `installmentFailed` / `installmentOverdue` |
-| 费用与退款 | `orderRefunding` / `orderRefunded` |
+| 端 | 位置 | 接入方式 |
+| --- | --- | --- |
+| C 端 | `<page :open="showOrderList">` 卡片区（当前 `data-page-node-id="0uZRAFYAVxEYBY7YIjTtN5"`） | `<order-card v-for="o in currentOrderList" :order="o" side="user" @open="openOrderDetailFromList" @action="onUserCardAction" />` |
+| B 端 | `<page :open="ordersOV==='olist'">` 卡片区（`v-for="(o,i) in oFiltered"`） | `<order-card v-for="o in oFiltered" :order="o" side="merchant" @open="ordersOpenDetail" @call="ocCallPhone" @action="onMcCardAction" />` |
 
 
-分组级渠道沿用现有 `msgCfg.channel[cat]`（已是分组维度），补充「分组开启时至少选一个渠道」的保存校验与提示；账号级通知偏好（`notifyPrefs.cats` / `mcNotifyPrefs.cats`）同步扩到四组，避免缺键导致开关失效。用户端消息中心与系统通知页的分类列表同样扩到四组。
+动作接线（在父级新增两个分发函数，不改详情页）：
 
-### 6. 门店分期配置（B 端「订单配置」页新增分组）
+```text
+onUserCardAction(key,o):
+  pickUp / return → openOrderDetailFromList(o)        // 去取车、归还车辆进详情
+  cancel          → 装载上下文后 cancelOrder()
+  pay             → openOrderDetailFromList(o) 后进入费用明细/去支付
+  buyout          → openOrderDetailFromList(o) → nextTick(openBuyout)
+onMcCardAction(key,o):
+  cancel / end / terminate → 先 do_=o、dSt=o.status，再走 ordersDoPrimary()（RTO 文案已是「终止分期」）
+ocCallPhone(phone) → window.location.href='tel:'+phone（空号不渲染点击）
+```
 
-沿用 `.od-card` + `.od-sec` + `.od-indent` + `.ff-box.mini` 现有控件形态，新增「以租代购」卡：预到期提醒（时/分）、累计逾期次数、逾期自动锁车辆/锁电池、扣款重试（时/天）、扣款失败阈值、允许用户自助买断开关；`cfg` 增加对应字段与 `cfgErr` 范围校验，保存走现有 `saveCfg`。
+- C 端数据链路保持 `currentOrderList` 现有映射（含 `installmentBills`、`rentStart/rentEnd`、`bizMode`），不新增字段
+- B 端直接用原始订单对象（`account/phone/item/plan/planCount/installmentBills` 均存在）
+- 列表页空态、下拉刷新、筛选 pill 全部保持不动
 
-### 7. 资产关联用户
+### 4. i18n（两端同批 key，五语齐全）
 
-- 列表：车辆/电池卡新增「关联用户」行，两行 12px 蓝色链接（账号 / 手机号），整段可点跳用户详情；无绑定时显示 `-`
-- 详情：现有 `veh-detail-user-card` 的文案改为「关联用户」，账号与手机号分别可点；`租用中` 时下方追加「关联订单」行并可跳订单详情
-- 追加单，不改动绑定/解绑动作名
+新增命名空间 `orderCard.*`：`rtoTag`、`hintPendingBill`、`hintOverdue`、`hintBreach`、`overduePeriods`、`duePrefix`、`copied`、`status.{created,pickup,inUse,toReturn,overdue,breach,completed,cancelled,buyout}`、`action.{pickUp,returnVehicle,cancelOrder,endOrder,terminate,pay,buyout}`、`periodUnit`。
+
+- 中文值严格用规范词：待取用 / 租用中 / 待归还 / 逾期 / 违约 / 已完成 / 已取消 / 已买断；有账单待支付 / 已逾期 N 天 / 已违约锁单；逾期 N 期 / 待支付
+- 改完跑 `node scripts/i18n_bundle.mjs`，确认五语 key 集合一致
+
+### 5. 验证方式
+
+用 Playwright 打开 `index.html`，分别在两端定位到含 `created`、`progress`、`overdue/breach`、`complete/cancelled/buyout`、RTO 进行中、RTO 已买断、车辆/电池/套餐的卡片，逐条核对验收清单（含用 `getBoundingClientRect` 比对 B/C 卡片高度差 ≤1px、卡片内文不含「已支付」「查看详情」），并截图 B 端一张、C 端一张。
 
 ## 实施注意
 
-- **in-DOM 模板约束**：新增节点必须显式闭合、`v-if` 与 `v-for` 不混用、`data-od-id` 唯一（历史出现过重复 id 导致选择器命中错误元素，本次新增节点统一加 `rto-` 前缀区分）
-- **i18n 一致性**：两端同义文案中文值必须逐字一致（`租赁`/`以租代购`/`已买断`/`终止分期`/`期次`/`账期`/`履约状态`/`用户信息`/`关联用户`），数字后缀 key 一律不建；改完跑 `node scripts/i18n_bundle.mjs` 并确认五语 key 集合一致
-- **性能**：账期最多 N≤36 行，派生函数均为 O(n) 且只在 `computed` 内调用，不做逐行重复 `t()` 之外的遍历；列表页聚合口径与详情保持同源，避免两端金额不一致
-- **兼容性**：所有新字段可选、老数据默认 `lease`；现有筛选 pill、状态排序、统计卡片行为不变
-- **范围红线**：不加后台买断入口、不做账期级退款、不做 RTO 续租；C 端不加终止分期入口
-- **验证分档**：结构性改动（新增页面区块、状态与流程）必须走 Playwright 双端实机 + 截图；纯文案改动只做静态断言
+- in-DOM 模板铁律：显式闭合、单根、`v-if` 与 `v-for` 不混用、`data-od-id` 唯一（卡片内统一 `oc-*` 前缀）
+- 卡片内所有数值只读现有字段，派生计算用 O(n)（n≤36 期），在 computed 内完成
+- 不改 `ORDER_ST_COLOR` / `ORDER_ST_I18N` / `sl()` / `stg()`，避免波及其它页面
+- 禁止新增下单/支付以外的业务能力；操作行只复用既有函数
+
+## 设计说明
+
+严格按 `mobile-order-card-spec.md` 落地，不引入新视觉语言，全部尺寸/颜色取自规范。
+
+### 卡片结构（自上而下）
+
+1. **归属行**：门店全名，15px / 500 / `#1F2937`，左对齐、允许折两行、禁止省略号；超长时将字号降到 13px 再折行
+2. **标识行**：左「No. …末6位」13px `#9CA3AF` 等宽；其右 8px 处「以租代购」标签（12px、圆角 4px、1px 描边 `#D1D5DB`、文字 `#6B7280`）；状态固定行右端 13px / 500
+3. **主体行**：左 68×68 圆角 8px 浅灰底主图（按资产类型取车辆/电池/套餐图标），右文字区距主图 12px、垂直居中；B 端三行（资产名 15px/600、姓名+手机号 13px `#6B7280`、租期 12px `#9CA3AF`），C 端两行（资产名 + 租期）
+4. **提示条**：圆角 6px、左右内边距 8px、12px 字；待支付橙 `#FFF7ED`/`#C2410C`，逾期与违约红 `#FEF2F2`/`#B91C1C`
+5. **账单区**：分隔线上下各 12px；左列方案/期数 13px `#6B7280`，右列实付金额（`Rp` 12px `#9CA3AF` + 数字 18px/600 `#1F2937`，等宽右对齐）；逾期/违约第二行右侧待支付金额红色 `#DC2626`
+6. **操作行**：按钮右对齐最多两个，主按钮描边（品牌色底/描边），次按钮纯文字；整行在无按钮时不渲染
+
+### 间距与反馈
+
+列表项间距 12px、卡片内边距 16px；整卡按压背景 `#F9FAFB`；点击区域为除按钮外的整卡。
+
+## Agent Extensions
+
+### MCP
+
+- **Playwright MCP Server**
+- Purpose: 打开本地 `index.html`，在 B/C 两端走查各类订单卡片，读取 DOM 结构与计算样式，逐条核对验收清单并截图
+- Expected outcome: 输出 B 端、C 端各一张订单卡片截图，以及字号/颜色/高度一致性/金额格式/操作按钮显隐的实测结论

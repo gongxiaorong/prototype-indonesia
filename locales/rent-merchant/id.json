@@ -54,7 +54,8 @@
       "pickup": "Belum Diikat",
       "progress": "Disewa",
       "return": "Segera Berakhir",
-      "buyout": "Sudah dibeli"
+      "buyout": "Sudah dibeli",
+      "completed": "Selesai"
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
@@ -182,7 +183,8 @@
       "saveSuccess": "Berhasil disimpan",
       "copySuccess": "Disalin",
       "codeSent": "Kode verifikasi terkirim",
-      "accountSaved": "Akun disimpan"
+      "accountSaved": "Akun disimpan",
+      "orderEnded": "Pesanan diakhiri"
     },
     "vehicles": {
       "addVinPlaceholder": "Masukkan nomor rangka",
@@ -310,7 +312,8 @@
       "sort": "Urutan",
       "clear": "Kosongkan",
       "useCurrentLocation": "Gunakan Lokasi Saat Ini",
-      "confirmLabel": "Konfirmasi"
+      "confirmLabel": "Konfirmasi",
+      "clearAll": "Hapus semua"
     },
     "promo": {
       "slogan": "Naik Yadea lebih hemat",
@@ -821,7 +824,8 @@
       "splitDepLess": "Jaminan awal {orig}, total seluruh kanal {sum}, berkurang {diff}",
       "cancelReasonMax": "Alasan pembatalan maksimal {n} karakter",
       "endReasonRequired": "Masukkan alasan berakhir",
-      "endReasonMax": "Alasan berakhir maksimal {n} karakter"
+      "endReasonMax": "Alasan berakhir maksimal {n} karakter",
+      "searchAllPlaceholder": "Cari pesanan"
     },
     "perm": {
       "permViewOrderDetail": "Lihat Detail Pesanan",
@@ -1001,5 +1005,31 @@
       "rentedPeriods": "Periode tersewa",
       "periodUnit": "periode"
     }
+  },
+  "orderCard": {
+    "status": {
+      "pickup": "Menunggu diambil",
+      "inUse": "Sedang digunakan",
+      "toReturn": "Menunggu pengembalian",
+      "overdue": "Terlambat",
+      "breach": "Wanprestasi",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "buyout": "Sudah dibeli"
+    },
+    "tipDue": "Ada tagihan belum dibayar",
+    "tipOverdue": "Terlambat {n} hari",
+    "tipBreach": "Dikunci karena wanprestasi",
+    "overduePeriods": "{n} periode terlambat",
+    "duePrefix": "Belum dibayar",
+    "periodUnit": "periode",
+    "copied": "Disalin",
+    "btnCancel": "Batalkan pesanan",
+    "btnEnd": "Akhiri pesanan",
+    "btnTerminate": "Hentikan cicilan",
+    "btnPickup": "Ambil unit",
+    "btnReturn": "Kembalikan kendaraan",
+    "btnPay": "Bayar sekarang",
+    "btnBuyout": "Ajukan buyout"
   }
 }

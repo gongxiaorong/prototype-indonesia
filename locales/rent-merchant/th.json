@@ -54,7 +54,8 @@
       "pickup": "รอผูก",
       "progress": "กำลังเช่า",
       "return": "ใกล้ครบกำหนด",
-      "buyout": "ซื้อขาดแล้ว"
+      "buyout": "ซื้อขาดแล้ว",
+      "completed": "เสร็จสิ้น"
     },
     "orders": {
       "cancelOrder": "ยกเลิกคำสั่งซื้อ",
@@ -182,7 +183,8 @@
       "saveSuccess": "บันทึกสำเร็จ",
       "copySuccess": "คัดลอกแล้ว",
       "codeSent": "ส่งรหัสยืนยันแล้ว",
-      "accountSaved": "บันทึกบัญชีแล้ว"
+      "accountSaved": "บันทึกบัญชีแล้ว",
+      "orderEnded": "จบคำสั่งซื้อแล้ว"
     },
     "vehicles": {
       "addVinPlaceholder": "กรุณากรอกหมายเลขตัวถัง",
@@ -310,7 +312,8 @@
       "sort": "เรียงลำดับ",
       "clear": "ล้าง",
       "useCurrentLocation": "ใช้ตำแหน่งปัจจุบัน",
-      "confirmLabel": "ยืนยัน"
+      "confirmLabel": "ยืนยัน",
+      "clearAll": "ล้างทั้งหมด"
     },
     "promo": {
       "slogan": "ขี่ Yadea ในราคาประหยัด",
@@ -821,7 +824,8 @@
       "splitDepLess": "เงินประกันเดิม {orig} รวมทุกช่องทาง {sum} ลดลง {diff}",
       "cancelReasonMax": "เหตุผลการยกเลิกไม่เกิน {n} ตัวอักษร",
       "endReasonRequired": "กรุณากรอกเหตุผลการสิ้นสุด",
-      "endReasonMax": "เหตุผลการสิ้นสุดไม่เกิน {n} ตัวอักษร"
+      "endReasonMax": "เหตุผลการสิ้นสุดไม่เกิน {n} ตัวอักษร",
+      "searchAllPlaceholder": "ค้นหาคำสั่งซื้อ"
     },
     "perm": {
       "permViewOrderDetail": "ดูรายละเอียดคำสั่งซื้อ",
@@ -1001,5 +1005,31 @@
       "rentedPeriods": "จำนวนงวดที่เช่า",
       "periodUnit": "งวด"
     }
+  },
+  "orderCard": {
+    "status": {
+      "pickup": "รอรับสินค้า",
+      "inUse": "กำลังใช้งาน",
+      "toReturn": "รอคืน",
+      "overdue": "เกินกำหนด",
+      "breach": "ผิดสัญญา",
+      "completed": "เสร็จสิ้น",
+      "cancelled": "ยกเลิกแล้ว",
+      "buyout": "ซื้อขาดแล้ว"
+    },
+    "tipDue": "มีบิลค้างชำระ",
+    "tipOverdue": "เกินกำหนด {n} วัน",
+    "tipBreach": "ถูกล็อกเนื่องจากผิดสัญญา",
+    "overduePeriods": "ค้างชำระ {n} งวด",
+    "duePrefix": "ค้างชำระ",
+    "periodUnit": "งวด",
+    "copied": "คัดลอกแล้ว",
+    "btnCancel": "ยกเลิกคำสั่งซื้อ",
+    "btnEnd": "จบคำสั่งซื้อ",
+    "btnTerminate": "ยุติการผ่อน",
+    "btnPickup": "ไปรับสินค้า",
+    "btnReturn": "คืนยานพาหนะ",
+    "btnPay": "ชำระเงิน",
+    "btnBuyout": "ขอซื้อขาด"
   }
 }
