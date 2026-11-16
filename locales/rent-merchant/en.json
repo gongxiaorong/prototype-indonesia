@@ -285,7 +285,8 @@
       "model": "Model",
       "other": "Other",
       "unitWeek": "Weeks",
-      "unitMonth": "Month"
+      "unitMonth": "Month",
+      "updateTime": "Updated"
     },
     "action": {
       "cancel": "Cancel",
@@ -531,7 +532,7 @@
       "roleStaff": "Staff",
       "userInfo": "User Info",
       "selectAll": "Select All",
-      "csInfo": "Customer Service Info",
+      "csInfo": "Support config",
       "confirmDeleteCSTitle": "Delete Customer Service",
       "noPositions": "No Positions",
       "roleAdmin": "Admin",
@@ -584,7 +585,10 @@
       "unbindBatteryTitle": "Unbind Battery",
       "rangeInteger": "Please enter an integer between {min} and {max}",
       "pricing": "Pricing",
-      "menuMessage": "Message Push"
+      "menuMessage": "Message Push",
+      "grpPricing": "Product management",
+      "grpOperation": "Operations",
+      "grpSystem": "System"
     },
     "home": {
       "noMatchingAlertsSub": "No alerts match the current filters",
@@ -954,8 +958,8 @@
       "autoRenewDays": "Auto-renew in days",
       "toExpiringMinutes": "minutes, then status changes to \"Expiring Soon\"",
       "toExpiringDays": "days, then status changes to \"Expiring Soon\"",
-      "toBreachMinutes": "minutes, then status changes to \"Default Locked\"",
-      "toBreachDays": "days, then status changes to \"Default Locked\"",
+      "toBreachMinutes": "minutes, then status changes to \"Overdue Locked\"",
+      "toBreachDays": "days, then status changes to \"Overdue Locked\"",
       "otherPlans": "Other plans"
     },
     "unit": {

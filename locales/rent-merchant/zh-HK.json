@@ -285,7 +285,8 @@
       "model": "型號",
       "other": "其他",
       "unitWeek": "週",
-      "unitMonth": "月"
+      "unitMonth": "月",
+      "updateTime": "更新時間"
     },
     "action": {
       "cancel": "取消",
@@ -531,7 +532,7 @@
       "roleStaff": "員工",
       "userInfo": "用戶資料",
       "selectAll": "全選",
-      "csInfo": "客戶服務資訊",
+      "csInfo": "客服配置",
       "confirmDeleteCSTitle": "刪除客戶服務",
       "noPositions": "暫無職位",
       "roleAdmin": "管理員",
@@ -584,7 +585,10 @@
       "unbindBatteryTitle": "解綁電池",
       "rangeInteger": "請輸入 {min}–{max} 之間的整數",
       "pricing": "定價",
-      "menuMessage": "訊息推送"
+      "menuMessage": "訊息推送",
+      "grpPricing": "產品管理",
+      "grpOperation": "運營配置",
+      "grpSystem": "系統管理"
     },
     "home": {
       "noMatchingAlertsSub": "當前篩選下無匹配告警",
@@ -954,8 +958,8 @@
       "autoRenewDays": "天自動續租",
       "toExpiringMinutes": "分鐘，自動變更為「即將到期」狀態",
       "toExpiringDays": "天，自動變更為「即將到期」狀態",
-      "toBreachMinutes": "分鐘，自動變更為「違約鎖單」狀態",
-      "toBreachDays": "天，自動變更為「違約鎖單」狀態",
+      "toBreachMinutes": "分鐘，自動變更為「超期鎖單」狀態",
+      "toBreachDays": "天，自動變更為「超期鎖單」狀態",
       "otherPlans": "其他方案"
     },
     "unit": {

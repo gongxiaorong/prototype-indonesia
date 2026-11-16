@@ -287,7 +287,8 @@
       "model": "รุ่น",
       "other": "อื่นๆ",
       "unitWeek": "สัปดาห์",
-      "unitMonth": "เดือน"
+      "unitMonth": "เดือน",
+      "updateTime": "อัปเดต"
     },
     "action": {
       "cancel": "ยกเลิก",

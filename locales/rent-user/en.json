@@ -287,7 +287,8 @@
       "model": "Model",
       "other": "Other",
       "unitWeek": "Weeks",
-      "unitMonth": "Month"
+      "unitMonth": "Month",
+      "updateTime": "Updated"
     },
     "action": {
       "cancel": "Cancel",

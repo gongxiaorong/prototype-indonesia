@@ -287,7 +287,8 @@
       "model": "型號",
       "other": "其他",
       "unitWeek": "週",
-      "unitMonth": "月"
+      "unitMonth": "月",
+      "updateTime": "更新時間"
     },
     "action": {
       "cancel": "取消",

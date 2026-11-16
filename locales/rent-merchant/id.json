@@ -285,7 +285,8 @@
       "model": "Model",
       "other": "Lainnya",
       "unitWeek": "Minggu",
-      "unitMonth": "Bulan"
+      "unitMonth": "Bulan",
+      "updateTime": "Diperbarui"
     },
     "action": {
       "cancel": "Batal",
@@ -531,7 +532,7 @@
       "roleStaff": "Karyawan",
       "userInfo": "Info Pengguna",
       "selectAll": "Pilih Semua",
-      "csInfo": "Info Layanan Pelanggan",
+      "csInfo": "Konfigurasi dukungan",
       "confirmDeleteCSTitle": "Hapus Layanan Pelanggan",
       "noPositions": "Tidak ada posisi",
       "roleAdmin": "Admin",
@@ -584,7 +585,10 @@
       "unbindBatteryTitle": "Lepas Baterai",
       "rangeInteger": "Masukkan bilangan bulat antara {min} dan {max}",
       "pricing": "Penetapan harga",
-      "menuMessage": "Push Pesan"
+      "menuMessage": "Push Pesan",
+      "grpPricing": "Manajemen produk",
+      "grpOperation": "Operasional",
+      "grpSystem": "Sistem"
     },
     "home": {
       "noMatchingAlertsSub": "Tidak ada peringatan yang cocok dengan filter saat ini",
@@ -954,8 +958,8 @@
       "autoRenewDays": "Perpanjangan otomatis dalam hari",
       "toExpiringMinutes": "menit, lalu status berubah menjadi \"Segera Berakhir\"",
       "toExpiringDays": "hari, lalu status berubah menjadi \"Segera Berakhir\"",
-      "toBreachMinutes": "menit, lalu status berubah menjadi \"Terkunci Wanprestasi\"",
-      "toBreachDays": "hari, lalu status berubah menjadi \"Terkunci Wanprestasi\"",
+      "toBreachMinutes": "menit, lalu status berubah menjadi \"Terkunci Terlambat\"",
+      "toBreachDays": "hari, lalu status berubah menjadi \"Terkunci Terlambat\"",
       "otherPlans": "Paket lain"
     },
     "unit": {

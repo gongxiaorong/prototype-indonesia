@@ -285,7 +285,8 @@
       "model": "型号",
       "other": "其他",
       "unitWeek": "周",
-      "unitMonth": "月"
+      "unitMonth": "月",
+      "updateTime": "更新时间"
     },
     "action": {
       "cancel": "取消",
@@ -531,7 +532,7 @@
       "roleStaff": "员工",
       "userInfo": "用户资料",
       "selectAll": "全选",
-      "csInfo": "客服信息",
+      "csInfo": "客服配置",
       "confirmDeleteCSTitle": "删除客服",
       "noPositions": "暂无职位",
       "roleAdmin": "管理员",
@@ -584,7 +585,10 @@
       "unbindBatteryTitle": "解绑电池",
       "rangeInteger": "请输入 {min}–{max} 之间的整数",
       "pricing": "定价",
-      "menuMessage": "消息推送"
+      "menuMessage": "消息推送",
+      "grpPricing": "产品管理",
+      "grpOperation": "运营配置",
+      "grpSystem": "系统管理"
     },
     "home": {
       "noMatchingAlertsSub": "当前筛选下无匹配告警",
@@ -954,8 +958,8 @@
       "autoRenewDays": "天自动续租",
       "toExpiringMinutes": "分钟，自动变更为「即将到期」状态",
       "toExpiringDays": "天，自动变更为「即将到期」状态",
-      "toBreachMinutes": "分钟，自动变更为「违约锁单」状态",
-      "toBreachDays": "天，自动变更为「违约锁单」状态",
+      "toBreachMinutes": "分钟，自动变更为「超期锁单」状态",
+      "toBreachDays": "天，自动变更为「超期锁单」状态",
       "otherPlans": "其他方案"
     },
     "unit": {

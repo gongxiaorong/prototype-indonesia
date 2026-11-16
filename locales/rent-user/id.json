@@ -287,7 +287,8 @@
       "model": "Model",
       "other": "Lainnya",
       "unitWeek": "Minggu",
-      "unitMonth": "Bulan"
+      "unitMonth": "Bulan",
+      "updateTime": "Diperbarui"
     },
     "action": {
       "cancel": "Batal",

@@ -3794,30 +3794,34 @@ body.host-single-m #root-user{display:none}
 </transition-group>
 </template>
 <template v-if="orderEntries.length||can('recharge_order.list')">
-<div class="flex justify-between items-center mb-3 mt-5"><span class="text-[15px] font-semibold">{{ $t('merchant.perm.permOrderManage') }}</span></div>
-<div class="grid grid-cols-2 gap-2.5">
-<div v-for="e in orderEntries" :key="e.v" data-cp @click="homeOpenOrders(e.v)" class="bg-white border border-[#E5E5E5] rounded-xl py-4 flex flex-col items-center cursor-pointer active:bg-[#F6F7F9] select-none" :data-od-id="'home-order-entry-'+e.v" style="box-shadow:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06)">
-<div class="w-11 h-11 rounded-xl bg-[#EBF1FD] flex items-center justify-center mb-2"><span v-html="luci(e.icon,'w-6 h-6 text-[var(--accent)]')"></span></div>
-<span class="text-[14px] font-semibold text-[#1A1A1A] text-center">{{ e.l }}</span>
+<div class="flex justify-between items-center mb-3 mt-5"><span class="text-[15px] font-semibold" data-od-id="home-order-manage-title">{{ $t('merchant.perm.permOrderManage') }}</span></div>
+<kv-card data-od-id="home-order-manage-card">
+<div class="grid grid-cols-4 gap-x-1 gap-y-3.5">
+<div v-for="e in orderEntries" :key="e.v" data-cp @click="homeOpenOrders(e.v)" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" :data-od-id="'home-order-entry-'+e.v">
+<div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci(e.icon,'w-5 h-5')"></span></div>
+<span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ e.l }}</span>
 </div>
-<div v-if="can('charge_order.list')" data-cp @click="coOpenList" class="bg-white border border-[#E5E5E5] rounded-xl py-4 flex flex-col items-center cursor-pointer active:bg-[#F6F7F9] select-none" data-od-id="home-charge-order-entry" style="box-shadow:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06)">
-<div class="w-11 h-11 rounded-xl bg-[#EBF1FD] flex items-center justify-center mb-2"><span v-html="luci('plug-zap','w-6 h-6 text-[var(--accent)]')"></span></div>
-<span class="text-[14px] font-semibold text-[#1A1A1A] text-center">{{ $t('merchant.chargingOrder.title') }}</span>
+<div v-if="can('charge_order.list')" data-cp @click="coOpenList" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" data-od-id="home-charge-order-entry">
+<div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci('plug-zap','w-5 h-5')"></span></div>
+<span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ $t('merchant.chargingOrder.title') }}</span>
 </div>
-<div v-if="can('recharge_order.list')" data-cp @click="roOpenList" class="bg-white border border-[#E5E5E5] rounded-xl py-4 flex flex-col items-center cursor-pointer active:bg-[#F6F7F9] select-none" data-od-id="home-recharge-order-entry" style="box-shadow:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06)">
-<div class="w-11 h-11 rounded-xl bg-[#EBF1FD] flex items-center justify-center mb-2"><span v-html="luci('wallet','w-6 h-6 text-[var(--accent)]')"></span></div>
-<span class="text-[14px] font-semibold text-[#1A1A1A] text-center">{{ $t('common.label.rechargeOrder') }}</span>
+<div v-if="can('recharge_order.list')" data-cp @click="roOpenList" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" data-od-id="home-recharge-order-entry">
+<div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci('wallet','w-5 h-5')"></span></div>
+<span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ $t('common.label.rechargeOrder') }}</span>
 </div>
 </div>
+</kv-card>
 </template>
 <!-- 设备管理（充电桩）：模块不参与权限控制，入口常显 -->
-<div class="flex justify-between items-center mb-3 mt-5"><span class="text-[15px] font-semibold">{{ $t('merchant.home.deviceManagement') }}</span></div>
-<div class="grid grid-cols-2 gap-2.5">
-<div data-cp @click="cdOpenList" class="bg-white border border-[#E5E5E5] rounded-xl py-4 flex flex-col items-center cursor-pointer active:bg-[#F6F7F9] select-none" data-od-id="home-charge-device-entry" style="box-shadow:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06)">
-<div class="w-11 h-11 rounded-xl bg-[#EBF1FD] flex items-center justify-center mb-2"><span v-html="luci('battery-charging','w-6 h-6 text-[var(--accent)]')"></span></div>
-<span class="text-[14px] font-semibold text-[#1A1A1A] text-center">{{ $t('merchant.chargingDevice.title') }}</span>
+<div class="flex justify-between items-center mb-3 mt-5"><span class="text-[15px] font-semibold" data-od-id="home-device-manage-title">{{ $t('merchant.home.deviceManagement') }}</span></div>
+<kv-card data-od-id="home-device-manage-card">
+<div class="grid grid-cols-4 gap-x-1 gap-y-3.5">
+<div data-cp @click="cdOpenList" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" data-od-id="home-charge-device-entry">
+<div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci('battery-charging','w-5 h-5')"></span></div>
+<span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ $t('merchant.chargingDevice.title') }}</span>
 </div>
 </div>
+</kv-card>
 <template v-if="can('alarm.list')">
 <div class="flex justify-between items-center mb-3 mt-5">
 <span class="text-[15px] font-semibold">{{ $t('common.home.recentAlerts') }}</span>
@@ -5971,16 +5975,14 @@ body.host-single-m #root-user{display:none}
 </div>
   </div>
 
-<div v-for="g in menuGroups" :key="g.name" class="mb-3">
-<div class="text-[13px] font-semibold text-[#999] px-1 mb-1.5">{{ g.name }}</div>
-<div class="bg-white rounded-xl overflow-hidden" style="border:1px solid #E5E5E5">
-<div v-for="(m,i) in g.items" :key="m.id" data-cp @click="openMenu(m.id)" class="flex items-center px-4 py-3.5 cursor-pointer active:bg-[#F6F7F9] transition-colors" :style="i<g.items.length-1?{borderBottom:'1px solid #EDEDED'}:{}">
-<div class="w-7 h-7 flex items-center justify-center mr-3 text-[#666]"><span v-html="luci(m.icon,'w-5 h-5')"></span></div>
-<span class="flex-1 text-[15px] font-medium">{{ m.label }}</span>
-<div class="flex items-center gap-1"><span v-if="m.sub" class="text-[13px] text-[#666] mr-1">{{ m.sub }}</span><span v-html="luci('chevron-right','w-4 h-4 text-[#999]')"></span></div>
+<kv-card v-for="g in menuGroups" :key="g.name" :title="g.name" class="mb-3" :data-od-id="'mc-menu-group-'+g.name">
+<div class="grid grid-cols-4 gap-x-1 gap-y-3.5">
+<div v-for="m in g.items" :key="m.id" data-cp @click="openMenu(m.id)" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" :data-od-id="'mc-menu-'+m.id">
+<div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 text-[#666]" style="background:#F6F7F9"><span v-html="luci(m.icon,'w-5 h-5')"></span></div>
+<span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ m.label }}</span>
 </div>
 </div>
-</div>
+</kv-card>
 </div>
 </template>
 
@@ -6179,10 +6181,11 @@ body.host-single-m #root-user{display:none}
 <div class="flex-1 min-w-0">
 <div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
 <div class="text-[12px] text-[#999] mt-1 truncate">{{ $t('merchant.profile.modelCount',{n:m.count}) }}</div>
+<div class="text-[12px] text-[#999] mt-0.5 truncate" data-od-id="model-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
-<div v-if="can('model.price')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid var(--accent);background:#fff;color:var(--accent)" data-cp @click="openModelPrice(m)" data-od-id="model-price-btn">{{ $t('merchant.profile.pricing') }}</div>
+<div v-if="can('model.price')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openModelPrice(m)" data-od-id="model-price-btn">{{ $t('merchant.profile.pricing') }}</div>
 <div v-if="can('model.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openModelEdit(m)">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
@@ -6207,10 +6210,11 @@ body.host-single-m #root-user{display:none}
 <div class="flex-1 min-w-0">
 <div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
 <div class="text-[12px] text-[#999] mt-1 truncate">{{ $t('merchant.orders.batteryTotal',{n:m.count}) }}</div>
+<div class="text-[12px] text-[#999] mt-0.5 truncate" data-od-id="batt-model-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
-<div class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid var(--accent);background:#fff;color:var(--accent)" data-cp @click="openBattModelPrice(m)" data-od-id="batt-price-btn">{{ $t('merchant.profile.pricing') }}</div>
+<div class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openBattModelPrice(m)" data-od-id="batt-price-btn">{{ $t('merchant.profile.pricing') }}</div>
 <div class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openBattModelEdit(m)">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
@@ -6234,10 +6238,11 @@ body.host-single-m #root-user{display:none}
 <div class="w-16 h-16 rounded-xl flex items-center justify-center shrink-0 overflow-hidden" style="background:#F1F3F6" :data-od-id="'pkg-img-'+i"><span v-html="luci('image','w-7 h-7 text-[#B4BAC2]')"></span></div>
 <div class="flex-1 min-w-0">
 <div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
+<div class="text-[12px] text-[#999] mt-1 truncate" data-od-id="pkg-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
-<div v-if="can('package.price')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid var(--accent);background:#fff;color:var(--accent)" data-cp @click="openPackagePrice(m)" data-od-id="pkg-price-btn">{{ $t('merchant.profile.pricing') }}</div>
+<div v-if="can('package.price')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openPackagePrice(m)" data-od-id="pkg-price-btn">{{ $t('merchant.profile.pricing') }}</div>
 <div v-if="can('package.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openPackageEdit(m)">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
@@ -11568,22 +11573,31 @@ function goBack(){navBack()}
 const hdrTitle=computed(()=>{const m={info:t('common.profile.personalInfo'),store:t('merchant.profile.storeList'),model:t('merchant.profile.menuModel'),battModel:t('merchant.vehicles.batteryModelManage'),package:t('merchant.package.manage'),account:t('merchant.profile.menuAccount'),pos:t('merchant.profile.menuPosition'),cs:t('merchant.profile.csInfo'),config:t('merchant.profile.menuConfig'),recharge:t('merchant.wallet.rechargeConfig'),user:t('merchant.profile.userManage'),settings:t('common.profile.settings')};const s={mEdit:t('merchant.profile.modelEdit'),bmEdit:t('merchant.vehicles.batteryModelEdit'),pkgEdit:t('merchant.profile.packageEdit'),pkgAdd:t('merchant.profile.packageAdd'),aDetail:t('merchant.profile.accountDetail'),aAdd:t('merchant.profile.accountAdd'),aEdit:t('merchant.profile.accountEdit'),pDetail:t('merchant.profile.positionDetail'),pAdd:t('merchant.profile.positionAdd'),pEdit:t('merchant.profile.positionEdit'),csEdit:csIdx.value===-1?t('merchant.profile.csAdd'):t('merchant.profile.csEdit'),lang:t('common.action.switchLang'),bindPhone:t('common.profile.bindPhone'),bindEmail:t('common.profile.bindEmail'),pwdVerify:t('common.profile.changePassword'),pwdReset:t('common.profile.resetPassword'),userDetail:t('merchant.profile.userDetail')};return profileSub.value?(s[profileSub.value]||''):(m[profileOV.value]||'')});
 const hdrAction=computed(()=>{if(profileOV.value==='account'&&can('account.add'))return{label:t('common.action.add'),fn:()=>openAccAdd()};if(profileOV.value==='cs'&&can('cs_info.add'))return{label:t('common.action.add'),fn:()=>openCsEdit(-1)};if(profileOV.value==='recharge'&&can('recharge.add'))return{label:t('common.action.add'),fn:()=>openRechargeEdit(-1)};if(profileSub.value==='pDetail'&&can('position.add'))return{label:t('merchant.profile.addSubPosition'),fn:()=>openPosAdd(dp.value.name)};if(profileOV.value==='config'&&can('order_config.edit'))return{label:t('common.action.save'),fn:saveCfg};if(profileOV.value==='msg'&&can('message_config.edit'))return{label:t('common.action.save'),fn:saveMsgCfg};return null});
 const curStore=ref('');
+/* 「我的」菜单按业务域分四组：分组即卡片（每组一张白卡、组内最多 4 列）；
+   整组无权限项时该组整卡不渲染 */
 const menuGroups=computed(()=>{
   const all=[
-    {id:'store',label:t('merchant.profile.menuStore'),icon:'building-2',sub:'',code:null},
+    {id:'store',label:t('merchant.profile.menuStore'),icon:'building-2',code:null},
+    {id:'user',label:t('merchant.profile.userManage'),icon:'users',code:'user.list'},
     {id:'model',label:t('merchant.profile.menuModel'),icon:'bike',code:'model.list'},
     {id:'battModel',label:t('merchant.vehicles.batteryModelManage'),icon:'battery-charging',code:'batt_model.list'},
     {id:'package',label:t('merchant.package.manage'),icon:'package',code:'package.list'},
-    {id:'account',label:t('merchant.profile.menuAccount'),icon:'users',code:'account.list'},
-    {id:'pos',label:t('merchant.profile.menuPosition'),icon:'clock',code:'position.list'},
-    {id:'user',label:t('merchant.profile.userManage'),icon:'users',code:'user.list'},
     {id:'config',label:t('merchant.profile.menuConfig'),icon:'settings',code:'order_config.detail'},
     {id:'msg',label:t('merchant.profile.menuMessage'),icon:'bell',code:'message_config.detail'},
     {id:'cs',label:t('merchant.profile.csInfo'),icon:'headset',code:'cs_info.list'},
-    {id:'recharge',label:t('merchant.wallet.rechargeConfig'),icon:'wallet',code:'recharge.list'}
+    {id:'recharge',label:t('merchant.wallet.rechargeConfig'),icon:'wallet',code:'recharge.list'},
+    {id:'account',label:t('merchant.profile.menuAccount'),icon:'users',code:'account.list'},
+    {id:'pos',label:t('merchant.profile.menuPosition'),icon:'clock',code:'position.list'}
+  ];
+  const defs=[
+    {name:t('merchant.profile.commonFunctions'),ids:['store','user']},
+    {name:t('merchant.profile.grpPricing'),ids:['model','battModel','package']},
+    {name:t('merchant.profile.grpOperation'),ids:['config','recharge','msg','cs']},
+    {name:t('merchant.profile.grpSystem'),ids:['account','pos']}
   ];
   const items=all.filter(m=>!m.code||can(m.code));
-  return items.length?[{name:t('merchant.profile.commonFunctions'),items}]:[];
+  const pick=id=>items.filter(m=>m.id===id)[0];
+  return defs.map(d=>({name:d.name,items:d.ids.map(pick).filter(Boolean)})).filter(g=>g.items.length);
 });
 function openMenu(id){if(id==='user'&&!can('user.list')){deny();return}if(id==='recharge'&&!can('recharge.list')){deny();return}navOpen();profileOV.value=id;brandLoading.value=true;setTimeout(function(){brandLoading.value=false},600)}
 const langOptions=[{id:'en',label:'English'},{id:'zh-CN',label:'简体中文'},{id:'zh-HK',label:'繁體中文（中國香港）'},{id:'id',label:'Bahasa Indonesia'},{id:'th',label:'ไทย'}];
