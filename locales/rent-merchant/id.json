@@ -55,7 +55,11 @@
       "progress": "Disewa",
       "return": "Segera Berakhir",
       "buyout": "Sudah dibeli",
-      "completed": "Selesai"
+      "completed": "Selesai",
+      "breachLease": "Kunci lewat sewa",
+      "breachRto": "Kunci lewat RTO",
+      "overdueRto": "Lewat tempo",
+      "terminated": "Dihentikan"
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
@@ -358,7 +362,19 @@
       "bizModeLabel": "Mode bisnis",
       "periodUnit": "periode",
       "minutesAfter": "menit kemudian",
-      "daysAfter": "hari kemudian"
+      "daysAfter": "hari kemudian",
+      "finalPayment": "Pembayaran akhir",
+      "colDueDate": "Tanggal jatuh tempo",
+      "progressTitle": "Progres angsuran",
+      "progress": "Progres",
+      "receivable": "Total piutang",
+      "received": "Diterima",
+      "outstanding": "Belum diterima",
+      "overdueUnreceived": "Lewat tempo belum diterima",
+      "overduePeriods": "Periode lewat tempo",
+      "payDay": "Tanggal jatuh tempo",
+      "days": "hari",
+      "autoUnlock": "Semua periode lewat tempo lunas, pesanan dibuka otomatis"
     }
   },
   "merchant": {
@@ -829,7 +845,8 @@
       "cancelReasonMax": "Alasan pembatalan maksimal {n} karakter",
       "endReasonRequired": "Masukkan alasan berakhir",
       "endReasonMax": "Alasan berakhir maksimal {n} karakter",
-      "searchAllPlaceholder": "Cari pesanan"
+      "searchAllPlaceholder": "Cari pesanan",
+      "priceChange": "Ubah harga"
     },
     "perm": {
       "permViewOrderDetail": "Lihat Detail Pesanan",
@@ -985,7 +1002,9 @@
       "installmentFailedTitle": "Pembayaran periode gagal",
       "installmentFailedBody": "Penagihan pesanan periode {k}/{n} gagal: {failReason}. Mohon pantau pesanan ini.",
       "installmentOverdueTitle": "Periode terlambat",
-      "installmentOverdueBody": "Pesanan periode {k}/{n} terlambat {days} hari. Mohon ditindaklanjuti."
+      "installmentOverdueBody": "Pesanan periode {k}/{n} terlambat {days} hari. Mohon ditindaklanjuti.",
+      "orderRtoOverdueTitle": "Pesanan lewat tempo",
+      "orderRtoOverdueBody": "Pesanan {orderNo} lewat tempo, angsuran belum dibayar"
     },
     "rto": {
       "sectionTitle": "Sewa beli",

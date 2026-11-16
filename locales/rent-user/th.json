@@ -54,7 +54,11 @@
       "progress": "กำลังเช่า",
       "return": "ใกล้ครบกำหนด",
       "buyout": "ซื้อขาดแล้ว",
-      "completed": "เสร็จสิ้น"
+      "completed": "เสร็จสิ้น",
+      "breachLease": "ล็อกเกินกำหนด (เช่า)",
+      "breachRto": "ล็อกเกินกำหนด (RTO)",
+      "overdueRto": "เกินกำหนด",
+      "terminated": "ยุติแล้ว"
     },
     "orders": {
       "cancelOrder": "ยกเลิกคำสั่งซื้อ",
@@ -357,7 +361,19 @@
       "buyoutTime": "เวลาซื้อขาด",
       "buyout": "ซื้อขาด",
       "bizModeLabel": "รูปแบบธุรกิจ",
-      "periodUnit": "งวด"
+      "periodUnit": "งวด",
+      "finalPayment": "ยอดชำระสุดท้าย",
+      "colDueDate": "วันครบกำหนด",
+      "progressTitle": "ความคืบหน้างวด",
+      "progress": "ความคืบหน้า",
+      "receivable": "ยอดค้างรับรวม",
+      "received": "รับแล้ว",
+      "outstanding": "ยังไม่ได้รับ",
+      "overdueUnreceived": "เกินกำหนดยังไม่ได้รับ",
+      "overduePeriods": "งวดเกินกำหนด",
+      "payDay": "วันครบกำหนด",
+      "days": "วัน",
+      "autoUnlock": "งวดเกินกำหนดชำระครบแล้ว ปลดล็อกคำสั่งซื้ออัตโนมัติ"
     }
   },
   "user": {
@@ -480,7 +496,9 @@
         "installmentFailedTitle": "ชำระงวดไม่สำเร็จ",
         "installmentFailedBodyTpl": "เรียกเก็บงวดที่ {k}/{n} ไม่สำเร็จ: {failReason} กรุณาเติมเงินเพื่อไม่ให้เกินกำหนด",
         "installmentOverdueTitle": "งวดเกินกำหนด",
-        "installmentOverdueBodyTpl": "คำสั่งซื้อของคุณงวดที่ {k}/{n} เกินกำหนด {days} วัน กรุณาชำระโดยเร็ว"
+        "installmentOverdueBodyTpl": "คำสั่งซื้อของคุณงวดที่ {k}/{n} เกินกำหนด {days} วัน กรุณาชำระโดยเร็ว",
+        "orderRtoOverdueTitle": "คำสั่งซื้อเกินกำหนด",
+        "orderRtoOverdueBodyTpl": "คำสั่งซื้อ {orderNo} เกินกำหนด งวดยังไม่ชำระ"
       },
       "noBattery": "ไม่มีแบตเตอรี่"
     },

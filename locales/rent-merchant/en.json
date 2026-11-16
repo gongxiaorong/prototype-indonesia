@@ -55,7 +55,11 @@
       "progress": "Renting",
       "return": "Due Soon",
       "buyout": "Bought out",
-      "completed": "Completed"
+      "completed": "Completed",
+      "breachLease": "Lease overdue lock",
+      "breachRto": "RTO overdue lock",
+      "overdueRto": "Overdue",
+      "terminated": "Terminated"
     },
     "orders": {
       "cancelOrder": "Cancel Order",
@@ -358,7 +362,19 @@
       "bizModeLabel": "Business mode",
       "periodUnit": "periods",
       "minutesAfter": "minutes later",
-      "daysAfter": "days later"
+      "daysAfter": "days later",
+      "finalPayment": "Final payment",
+      "colDueDate": "Due date",
+      "progressTitle": "Installment progress",
+      "progress": "Progress",
+      "receivable": "Total receivable",
+      "received": "Received",
+      "outstanding": "Outstanding",
+      "overdueUnreceived": "Overdue unreceived",
+      "overduePeriods": "Overdue periods",
+      "payDay": "Due date",
+      "days": "days",
+      "autoUnlock": "All overdue periods cleared, order unlocked automatically"
     }
   },
   "merchant": {
@@ -829,7 +845,8 @@
       "cancelReasonMax": "Cancellation reason must be within {n} characters",
       "endReasonRequired": "Please enter the end reason",
       "endReasonMax": "End reason must be within {n} characters",
-      "searchAllPlaceholder": "Search orders"
+      "searchAllPlaceholder": "Search orders",
+      "priceChange": "Change price"
     },
     "perm": {
       "permViewOrderDetail": "View Order Details",
@@ -985,7 +1002,9 @@
       "installmentFailedTitle": "Period payment failed",
       "installmentFailedBody": "Order period {k}/{n} failed to charge: {failReason}. Please follow up on this order.",
       "installmentOverdueTitle": "Period overdue",
-      "installmentOverdueBody": "Order period {k}/{n} is {days} days overdue. Please follow up."
+      "installmentOverdueBody": "Order period {k}/{n} is {days} days overdue. Please follow up.",
+      "orderRtoOverdueTitle": "Order overdue",
+      "orderRtoOverdueBody": "Order {orderNo} is overdue: installment unpaid"
     },
     "rto": {
       "sectionTitle": "Rent to own",

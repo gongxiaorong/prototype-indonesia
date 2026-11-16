@@ -54,7 +54,11 @@
       "progress": "Renting",
       "return": "Due Soon",
       "buyout": "Bought out",
-      "completed": "Completed"
+      "completed": "Completed",
+      "breachLease": "Lease overdue lock",
+      "breachRto": "RTO overdue lock",
+      "overdueRto": "Overdue",
+      "terminated": "Terminated"
     },
     "orders": {
       "cancelOrder": "Cancel Order",
@@ -357,7 +361,19 @@
       "buyoutTime": "Buyout time",
       "buyout": "Buyout",
       "bizModeLabel": "Business mode",
-      "periodUnit": "periods"
+      "periodUnit": "periods",
+      "finalPayment": "Final payment",
+      "colDueDate": "Due date",
+      "progressTitle": "Installment progress",
+      "progress": "Progress",
+      "receivable": "Total receivable",
+      "received": "Received",
+      "outstanding": "Outstanding",
+      "overdueUnreceived": "Overdue unreceived",
+      "overduePeriods": "Overdue periods",
+      "payDay": "Due date",
+      "days": "days",
+      "autoUnlock": "All overdue periods cleared, order unlocked automatically"
     }
   },
   "user": {
@@ -480,7 +496,9 @@
         "installmentFailedTitle": "Period payment failed",
         "installmentFailedBodyTpl": "Charge for period {k}/{n} failed: {failReason}. Please top up to avoid overdue.",
         "installmentOverdueTitle": "Period overdue",
-        "installmentOverdueBodyTpl": "Your order period {k}/{n} is {days} days overdue. Please pay as soon as possible."
+        "installmentOverdueBodyTpl": "Your order period {k}/{n} is {days} days overdue. Please pay as soon as possible.",
+        "orderRtoOverdueTitle": "Order overdue",
+        "orderRtoOverdueBodyTpl": "Order {orderNo} is overdue: installment unpaid"
       },
       "noBattery": "No Batteries"
     },

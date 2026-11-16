@@ -55,7 +55,11 @@
       "progress": "กำลังเช่า",
       "return": "ใกล้ครบกำหนด",
       "buyout": "ซื้อขาดแล้ว",
-      "completed": "เสร็จสิ้น"
+      "completed": "เสร็จสิ้น",
+      "breachLease": "ล็อกเกินกำหนด (เช่า)",
+      "breachRto": "ล็อกเกินกำหนด (RTO)",
+      "overdueRto": "เกินกำหนด",
+      "terminated": "ยุติแล้ว"
     },
     "orders": {
       "cancelOrder": "ยกเลิกคำสั่งซื้อ",
@@ -358,7 +362,19 @@
       "bizModeLabel": "รูปแบบธุรกิจ",
       "periodUnit": "งวด",
       "minutesAfter": "นาทีถัดไป",
-      "daysAfter": "วันถัดไป"
+      "daysAfter": "วันถัดไป",
+      "finalPayment": "ยอดชำระสุดท้าย",
+      "colDueDate": "วันครบกำหนด",
+      "progressTitle": "ความคืบหน้างวด",
+      "progress": "ความคืบหน้า",
+      "receivable": "ยอดค้างรับรวม",
+      "received": "รับแล้ว",
+      "outstanding": "ยังไม่ได้รับ",
+      "overdueUnreceived": "เกินกำหนดยังไม่ได้รับ",
+      "overduePeriods": "งวดเกินกำหนด",
+      "payDay": "วันครบกำหนด",
+      "days": "วัน",
+      "autoUnlock": "งวดเกินกำหนดชำระครบแล้ว ปลดล็อกคำสั่งซื้ออัตโนมัติ"
     }
   },
   "merchant": {
@@ -829,7 +845,8 @@
       "cancelReasonMax": "เหตุผลการยกเลิกไม่เกิน {n} ตัวอักษร",
       "endReasonRequired": "กรุณากรอกเหตุผลการสิ้นสุด",
       "endReasonMax": "เหตุผลการสิ้นสุดไม่เกิน {n} ตัวอักษร",
-      "searchAllPlaceholder": "ค้นหาคำสั่งซื้อ"
+      "searchAllPlaceholder": "ค้นหาคำสั่งซื้อ",
+      "priceChange": "เปลี่ยนราคา"
     },
     "perm": {
       "permViewOrderDetail": "ดูรายละเอียดคำสั่งซื้อ",
@@ -985,7 +1002,9 @@
       "installmentFailedTitle": "ชำระงวดไม่สำเร็จ",
       "installmentFailedBody": "เรียกเก็บคำสั่งซื้องวดที่ {k}/{n} ไม่สำเร็จ: {failReason} กรุณาติดตามคำสั่งซื้อนี้",
       "installmentOverdueTitle": "งวดเกินกำหนด",
-      "installmentOverdueBody": "คำสั่งซื้องวดที่ {k}/{n} เกินกำหนด {days} วัน กรุณาติดตาม"
+      "installmentOverdueBody": "คำสั่งซื้องวดที่ {k}/{n} เกินกำหนด {days} วัน กรุณาติดตาม",
+      "orderRtoOverdueTitle": "คำสั่งซื้อเกินกำหนด",
+      "orderRtoOverdueBody": "คำสั่งซื้อ {orderNo} เกินกำหนด งวดยังไม่ชำระ"
     },
     "rto": {
       "sectionTitle": "เช่าซื้อ",

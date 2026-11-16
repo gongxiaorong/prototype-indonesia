@@ -55,7 +55,11 @@
       "progress": "租赁中",
       "return": "即将到期",
       "buyout": "已买断",
-      "completed": "已完成"
+      "completed": "已完成",
+      "breachLease": "超期锁单",
+      "breachRto": "逾期锁单",
+      "overdueRto": "已逾期",
+      "terminated": "已终止"
     },
     "orders": {
       "cancelOrder": "取消订单",
@@ -358,7 +362,19 @@
       "bizModeLabel": "业务模式",
       "periodUnit": "期",
       "minutesAfter": "分钟后",
-      "daysAfter": "天后"
+      "daysAfter": "天后",
+      "finalPayment": "尾款",
+      "colDueDate": "付款日",
+      "progressTitle": "账期进度",
+      "progress": "进度",
+      "receivable": "应收总额",
+      "received": "已收",
+      "outstanding": "待收",
+      "overdueUnreceived": "逾期未收",
+      "overduePeriods": "逾期账期",
+      "payDay": "付款日",
+      "days": "天",
+      "autoUnlock": "逾期账期已全部结清，订单已自动解锁"
     }
   },
   "merchant": {
@@ -829,7 +845,8 @@
       "cancelReasonMax": "取消原因不超过 {n} 字",
       "endReasonRequired": "请输入结束原因",
       "endReasonMax": "结束原因不超过 {n} 字",
-      "searchAllPlaceholder": "搜索订单"
+      "searchAllPlaceholder": "搜索订单",
+      "priceChange": "改价"
     },
     "perm": {
       "permViewOrderDetail": "查看订单详情",
@@ -985,7 +1002,9 @@
       "installmentFailedTitle": "账期扣款失败",
       "installmentFailedBody": "订单第{k}/{n}期扣款失败，原因为{failReason}，请关注该订单后续状态。",
       "installmentOverdueTitle": "账期已逾期",
-      "installmentOverdueBody": "订单第{k}/{n}期已逾期{days}天，请及时跟进处理。"
+      "installmentOverdueBody": "订单第{k}/{n}期已逾期{days}天，请及时跟进处理。",
+      "orderRtoOverdueTitle": "订单已逾期",
+      "orderRtoOverdueBody": "订单 {orderNo} 已逾期，账期未按时支付"
     },
     "rto": {
       "sectionTitle": "以租代购",

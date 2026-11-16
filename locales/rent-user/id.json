@@ -54,7 +54,11 @@
       "progress": "Disewa",
       "return": "Segera Berakhir",
       "buyout": "Sudah dibeli",
-      "completed": "Selesai"
+      "completed": "Selesai",
+      "breachLease": "Kunci lewat sewa",
+      "breachRto": "Kunci lewat RTO",
+      "overdueRto": "Lewat tempo",
+      "terminated": "Dihentikan"
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
@@ -357,7 +361,19 @@
       "buyoutTime": "Waktu beli putus",
       "buyout": "Beli putus",
       "bizModeLabel": "Mode bisnis",
-      "periodUnit": "periode"
+      "periodUnit": "periode",
+      "finalPayment": "Pembayaran akhir",
+      "colDueDate": "Tanggal jatuh tempo",
+      "progressTitle": "Progres angsuran",
+      "progress": "Progres",
+      "receivable": "Total piutang",
+      "received": "Diterima",
+      "outstanding": "Belum diterima",
+      "overdueUnreceived": "Lewat tempo belum diterima",
+      "overduePeriods": "Periode lewat tempo",
+      "payDay": "Tanggal jatuh tempo",
+      "days": "hari",
+      "autoUnlock": "Semua periode lewat tempo lunas, pesanan dibuka otomatis"
     }
   },
   "user": {
@@ -480,7 +496,9 @@
         "installmentFailedTitle": "Pembayaran periode gagal",
         "installmentFailedBodyTpl": "Penagihan periode {k}/{n} gagal: {failReason}. Segera isi saldo agar tidak terlambat.",
         "installmentOverdueTitle": "Periode terlambat",
-        "installmentOverdueBodyTpl": "Pesanan Anda periode {k}/{n} terlambat {days} hari. Segera lakukan pembayaran."
+        "installmentOverdueBodyTpl": "Pesanan Anda periode {k}/{n} terlambat {days} hari. Segera lakukan pembayaran.",
+        "orderRtoOverdueTitle": "Pesanan lewat tempo",
+        "orderRtoOverdueBodyTpl": "Pesanan {orderNo} lewat tempo, angsuran belum dibayar"
       },
       "noBattery": "Tidak ada baterai"
     },
