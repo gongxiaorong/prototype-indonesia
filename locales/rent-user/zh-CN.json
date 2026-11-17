@@ -58,7 +58,10 @@
       "breachLease": "超期锁单",
       "breachRto": "逾期锁单",
       "overdueRto": "已逾期",
-      "terminated": "已终止"
+      "terminated": "已终止",
+      "breachBoth": "超期锁单 / 逾期锁单",
+      "overdueBoth": "已到期 / 已逾期",
+      "completeBoth": "已完成 / 已终止"
     },
     "orders": {
       "cancelOrder": "取消订单",
@@ -353,7 +356,7 @@
       "periodRent": "每期租金",
       "rentedLabel": "已租 {k} / {n} 期",
       "nextDue": "下期应付",
-      "dueDate": "到期日",
+      "dueDate": "付款日",
       "voided": "已作废",
       "notPayable": "不可支付",
       "financeSummary": "资金汇总",
@@ -373,7 +376,10 @@
       "overduePeriods": "逾期账期",
       "payDay": "付款日",
       "days": "天",
-      "autoUnlock": "逾期账期已全部结清，订单已自动解锁"
+      "autoUnlock": "逾期账期已全部结清，订单已自动解锁",
+      "payDayOnStart": "期初当天",
+      "payDayBefore": "到期前{n}天",
+      "payDayAfter": "到期后{n}天"
     }
   },
   "user": {

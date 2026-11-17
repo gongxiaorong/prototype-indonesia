@@ -58,7 +58,10 @@
       "breachLease": "Kunci lewat sewa",
       "breachRto": "Kunci lewat RTO",
       "overdueRto": "Lewat tempo",
-      "terminated": "Dihentikan"
+      "terminated": "Dihentikan",
+      "breachBoth": "Terkunci (lewat sewa) / Terkunci (lewat RTO)",
+      "overdueBoth": "Kedaluwarsa / Lewat tempo",
+      "completeBoth": "Selesai / Dihentikan"
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
@@ -353,7 +356,7 @@
       "periodRent": "Sewa per periode",
       "rentedLabel": "Tersewa {k} / {n} periode",
       "nextDue": "Tagihan berikutnya",
-      "dueDate": "Jatuh tempo",
+      "dueDate": "Tanggal pembayaran",
       "voided": "Dibatalkan",
       "notPayable": "Tidak dapat dibayar",
       "financeSummary": "Ringkasan dana",
@@ -373,7 +376,10 @@
       "overduePeriods": "Periode lewat tempo",
       "payDay": "Tanggal jatuh tempo",
       "days": "hari",
-      "autoUnlock": "Semua periode lewat tempo lunas, pesanan dibuka otomatis"
+      "autoUnlock": "Semua periode lewat tempo lunas, pesanan dibuka otomatis",
+      "payDayOnStart": "Pada awal periode",
+      "payDayBefore": "{n} hari sebelum jatuh tempo",
+      "payDayAfter": "{n} hari setelah jatuh tempo"
     }
   },
   "user": {

@@ -58,7 +58,10 @@
       "breachLease": "Lease overdue lock",
       "breachRto": "RTO overdue lock",
       "overdueRto": "Overdue",
-      "terminated": "Terminated"
+      "terminated": "Terminated",
+      "breachBoth": "Locked (overdue lease) / Locked (overdue RTO)",
+      "overdueBoth": "Expired / Overdue",
+      "completeBoth": "Completed / Terminated"
     },
     "orders": {
       "cancelOrder": "Cancel Order",
@@ -353,7 +356,7 @@
       "periodRent": "Rent per period",
       "rentedLabel": "Rented {k} / {n} periods",
       "nextDue": "Next payment",
-      "dueDate": "Due date",
+      "dueDate": "Payment date",
       "voided": "Voided",
       "notPayable": "Not payable",
       "financeSummary": "Payment summary",
@@ -373,7 +376,10 @@
       "overduePeriods": "Overdue periods",
       "payDay": "Due date",
       "days": "days",
-      "autoUnlock": "All overdue periods cleared, order unlocked automatically"
+      "autoUnlock": "All overdue periods cleared, order unlocked automatically",
+      "payDayOnStart": "On period start",
+      "payDayBefore": "{n} days before due",
+      "payDayAfter": "{n} days after due"
     }
   },
   "user": {
