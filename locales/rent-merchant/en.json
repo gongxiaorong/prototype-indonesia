@@ -105,7 +105,12 @@
       "typeBattery": "Battery Rental",
       "typeVehicle": "Vehicle Rental",
       "typePackage": "Vehicle & Battery Package",
-      "orderNoPlaceholder": "Enter order number"
+      "orderNoPlaceholder": "Enter order number",
+      "fundsTitle": "Order funds",
+      "assetTitle": "Rental items",
+      "renewRecords": "Renewal records",
+      "periodList": "Installment details",
+      "orderInfo": "Order info"
     },
     "profile": {
       "avatar": "Avatar",
@@ -610,7 +615,41 @@
       "menuMessage": "Message Push",
       "grpPricing": "Product management",
       "grpOperation": "Operations",
-      "grpSystem": "System"
+      "grpSystem": "System",
+      "pricingForm": {
+        "bizLabel": "Business mode",
+        "bizLease": "Lease",
+        "bizRto": "Rent to own",
+        "billingMode": "Billing method",
+        "modeUnified": "Unified price",
+        "modeDetail": "Itemized fees",
+        "totalPeriods": "Total periods",
+        "totalPeriodsPlaceholder": "Enter total periods",
+        "finalPayment": "Final payment",
+        "finalPaymentHint": "Enter 0 to skip the final payment",
+        "rentSumOfItems": "Rent (= sum of items)",
+        "baseDays": "Base days",
+        "itemList": "Fee items",
+        "itemAdd": "Add item",
+        "itemName": "Item name",
+        "itemVisible": "Show in list",
+        "itemDefaultName": "Base rent",
+        "itemNameRequired": "Item name is required",
+        "itemAmountRequired": "Item amount is required",
+        "itemLimitReached": "Up to 20 items per plan",
+        "payDay": "Payment day",
+        "payDayStart": "On period start",
+        "payDayDue": "On due date",
+        "payDayBefore": "{n} days before due",
+        "payDayAfter": "{n} days after due",
+        "payDayNext": "Next period end",
+        "payDayHint": "Slide to the start for pay-before-use, or choose a later moment for use-before-pay.",
+        "syncToOthers": "Sync to other plans",
+        "noPeriodEnabled": "Enable at least one rental period",
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "detailTitle": "Pricing details"
+      }
     },
     "home": {
       "noMatchingAlertsSub": "No alerts match the current filters",
@@ -1032,6 +1071,8 @@
   "user": {
     "orders": {
       "rentedPeriods": "Rented periods",
+      "leaseOrders": "Lease orders",
+      "rtoOrders": "Rent to own",
       "periodUnit": "periods"
     }
   },

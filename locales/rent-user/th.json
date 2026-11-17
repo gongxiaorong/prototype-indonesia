@@ -107,7 +107,12 @@
       "typeBattery": "เช่าแบตเตอรี่",
       "typeVehicle": "เช่ายานพาหนะ",
       "typePackage": "แพ็กเกจยานพาหนะและแบตเตอรี่",
-      "orderNoPlaceholder": "กรุณากรอกหมายเลขคำสั่งซื้อ"
+      "orderNoPlaceholder": "กรุณากรอกหมายเลขคำสั่งซื้อ",
+      "fundsTitle": "เงินของคำสั่งซื้อ",
+      "assetTitle": "รายการเช่า",
+      "renewRecords": "ประวัติต่ออายุ",
+      "periodList": "รายละเอียดงวด",
+      "orderInfo": "ข้อมูลคำสั่งซื้อ"
     },
     "profile": {
       "avatar": "รูปโปรไฟล์",
@@ -438,6 +443,8 @@
       "tabCancel": "กฎการยกเลิก",
       "mainOrder": "คำสั่งซื้อหลัก",
       "myOrders": "คำสั่งซื้อของฉัน",
+      "leaseOrders": "รายการเช่า",
+      "rtoOrders": "รายการเช่าซื้อ",
       "docsUnit": "เอกสาร",
       "breachReminder": "เกินกำหนด 7 วัน คำสั่งซื้อถูกล็อค กรุณาติดต่อร้านทันที",
       "uploadNotSupported": "ไม่รองรับการอัปโหลดในสถานะคำสั่งซื้อปัจจุบัน",

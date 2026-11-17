@@ -107,7 +107,12 @@
       "typeBattery": "电池租赁",
       "typeVehicle": "车辆租赁",
       "typePackage": "车电套餐",
-      "orderNoPlaceholder": "请输入订单编号"
+      "orderNoPlaceholder": "请输入订单编号",
+      "fundsTitle": "订单资金",
+      "assetTitle": "租赁物",
+      "renewRecords": "续租记录",
+      "periodList": "账期明细",
+      "orderInfo": "订单信息"
     },
     "profile": {
       "avatar": "头像",
@@ -438,6 +443,8 @@
       "tabCancel": "取消规则",
       "mainOrder": "主订单",
       "myOrders": "我的订单",
+      "leaseOrders": "租赁订单",
+      "rtoOrders": "以租代购",
       "docsUnit": "份",
       "breachReminder": "已逾期 7 天，订单已锁定，请立即联系门店处理",
       "uploadNotSupported": "当前订单状态暂不支持上传",

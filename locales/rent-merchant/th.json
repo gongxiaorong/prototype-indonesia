@@ -105,7 +105,12 @@
       "typeBattery": "เช่าแบตเตอรี่",
       "typeVehicle": "เช่ายานพาหนะ",
       "typePackage": "แพ็กเกจยานพาหนะและแบตเตอรี่",
-      "orderNoPlaceholder": "กรุณากรอกหมายเลขคำสั่งซื้อ"
+      "orderNoPlaceholder": "กรุณากรอกหมายเลขคำสั่งซื้อ",
+      "fundsTitle": "เงินของคำสั่งซื้อ",
+      "assetTitle": "รายการเช่า",
+      "renewRecords": "ประวัติต่ออายุ",
+      "periodList": "รายละเอียดงวด",
+      "orderInfo": "ข้อมูลคำสั่งซื้อ"
     },
     "profile": {
       "avatar": "รูปโปรไฟล์",
@@ -606,11 +611,45 @@
       "unbindVehicleTitle": "ยกเลิกการผูกยานพาหนะ",
       "unbindBatteryTitle": "ยกเลิกการผูกแบตเตอรี่",
       "rangeInteger": "กรุณากรอกจำนวนเต็มระหว่าง {min} ถึง {max}",
-      "pricing": "กำหนดราคา",
+      "pricing": "ราคา",
       "menuMessage": "การพุชข้อความ",
       "grpPricing": "การจัดการผลิตภัณฑ์",
       "grpOperation": "การดำเนินงาน",
-      "grpSystem": "ระบบ"
+      "grpSystem": "ระบบ",
+      "pricingForm": {
+        "bizLabel": "โหมดธุรกิจ",
+        "bizLease": "เช่า",
+        "bizRto": "เช่าซื้อ",
+        "billingMode": "วิธีคิดราคา",
+        "modeUnified": "ราคารวม",
+        "modeDetail": "รายการค่าใช้จ่าย",
+        "totalPeriods": "จำนวนงวดทั้งหมด",
+        "totalPeriodsPlaceholder": "กรอกจำนวนงวดทั้งหมด",
+        "finalPayment": "ยอดชำระสุดท้าย",
+        "finalPaymentHint": "ใส่ 0 เพื่อไม่สร้างรายการชำระสุดท้าย",
+        "rentSumOfItems": "ค่าเช่า (= ผลรวมรายการ)",
+        "baseDays": "จำนวนวันพื้นฐาน",
+        "itemList": "รายการค่าใช้จ่าย",
+        "itemAdd": "เพิ่มรายการ",
+        "itemName": "ชื่อรายการ",
+        "itemVisible": "แสดงในรายการ",
+        "itemDefaultName": "ค่าเช่าพื้นฐาน",
+        "itemNameRequired": "ต้องกรอกชื่อรายการ",
+        "itemAmountRequired": "ต้องกรอกจำนวนเงิน",
+        "itemLimitReached": "สูงสุด 20 รายการต่อแผน",
+        "payDay": "วันชำระ",
+        "payDayStart": "วันเริ่มงวด",
+        "payDayDue": "วันครบกำหนด",
+        "payDayBefore": "ก่อนครบกำหนด {n} วัน",
+        "payDayAfter": "หลังครบกำหนด {n} วัน",
+        "payDayNext": "สิ้นงวดถัดไป",
+        "payDayHint": "เลื่อนไปที่ต้นงวดหากต้องการชำระก่อนใช้ หรือเลือกช่วงเวลาอื่นหากต้องการใช้ก่อนชำระ",
+        "syncToOthers": "คัดลอกไปแผนอื่น",
+        "noPeriodEnabled": "เปิดใช้งานรอบเช่าอย่างน้อย 1 รอบ",
+        "enabled": "เปิดอยู่",
+        "disabled": "ปิดอยู่",
+        "detailTitle": "รายละเอียดราคา"
+      }
     },
     "home": {
       "noMatchingAlertsSub": "ไม่มีการแจ้งเตือนที่ตรงกับตัวกรองปัจจุบัน",
@@ -1032,6 +1071,8 @@
   "user": {
     "orders": {
       "rentedPeriods": "จำนวนงวดที่เช่า",
+      "leaseOrders": "รายการเช่า",
+      "rtoOrders": "รายการเช่าซื้อ",
       "periodUnit": "งวด"
     }
   },

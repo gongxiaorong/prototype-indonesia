@@ -107,7 +107,12 @@
       "typeBattery": "Sewa Baterai",
       "typeVehicle": "Sewa Kendaraan",
       "typePackage": "Paket Kendaraan & Baterai",
-      "orderNoPlaceholder": "Masukkan nomor pesanan"
+      "orderNoPlaceholder": "Masukkan nomor pesanan",
+      "fundsTitle": "Dana pesanan",
+      "assetTitle": "Item sewaan",
+      "renewRecords": "Riwayat perpanjangan",
+      "periodList": "Rincian angsuran",
+      "orderInfo": "Info pesanan"
     },
     "profile": {
       "avatar": "Foto Profil",
@@ -438,6 +443,8 @@
       "tabCancel": "Aturan Pembatalan",
       "mainOrder": "Pesanan Utama",
       "myOrders": "Pesanan Saya",
+      "leaseOrders": "Pesanan sewa",
+      "rtoOrders": "Sewa beli",
       "docsUnit": "dokumen",
       "breachReminder": "Terlambat 7 hari, pesanan dikunci. Hubungi toko segera",
       "uploadNotSupported": "Unggahan tidak didukung pada status pesanan saat ini",

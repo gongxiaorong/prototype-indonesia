@@ -107,7 +107,12 @@
       "typeBattery": "電池租賃",
       "typeVehicle": "車輛租賃",
       "typePackage": "車電套餐",
-      "orderNoPlaceholder": "請輸入訂單編號"
+      "orderNoPlaceholder": "請輸入訂單編號",
+      "fundsTitle": "訂單資金",
+      "assetTitle": "租賃物",
+      "renewRecords": "續租記錄",
+      "periodList": "賬期明細",
+      "orderInfo": "訂單資訊"
     },
     "profile": {
       "avatar": "頭像",
@@ -438,6 +443,8 @@
       "tabCancel": "取消規則",
       "mainOrder": "主訂單",
       "myOrders": "我的訂單",
+      "leaseOrders": "租賃訂單",
+      "rtoOrders": "以租代購",
       "docsUnit": "份",
       "breachReminder": "已逾期 7 天，訂單已鎖定，請立即聯繫門店處理",
       "uploadNotSupported": "當前訂單狀態暫不支持上傳",

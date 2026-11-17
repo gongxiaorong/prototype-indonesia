@@ -105,7 +105,12 @@
       "typeBattery": "电池租赁",
       "typeVehicle": "车辆租赁",
       "typePackage": "车电套餐",
-      "orderNoPlaceholder": "请输入订单编号"
+      "orderNoPlaceholder": "请输入订单编号",
+      "fundsTitle": "订单资金",
+      "assetTitle": "租赁物",
+      "renewRecords": "续租记录",
+      "periodList": "账期明细",
+      "orderInfo": "订单信息"
     },
     "profile": {
       "avatar": "头像",
@@ -610,7 +615,41 @@
       "menuMessage": "消息推送",
       "grpPricing": "产品管理",
       "grpOperation": "运营配置",
-      "grpSystem": "系统管理"
+      "grpSystem": "系统管理",
+      "pricingForm": {
+        "bizLabel": "业务模式",
+        "bizLease": "租赁",
+        "bizRto": "以租代购",
+        "billingMode": "计费方式",
+        "modeUnified": "统一价",
+        "modeDetail": "费用明细",
+        "totalPeriods": "总期数",
+        "totalPeriodsPlaceholder": "请输入总期数",
+        "finalPayment": "尾款",
+        "finalPaymentHint": "填 0 表示不生成尾款应收项",
+        "rentSumOfItems": "租金（= 明细合计）",
+        "baseDays": "基准天数",
+        "itemList": "费用明细",
+        "itemAdd": "新增明细",
+        "itemName": "明细名称",
+        "itemVisible": "列表展示",
+        "itemDefaultName": "基础租金",
+        "itemNameRequired": "明细名称不能为空",
+        "itemAmountRequired": "明细金额不能为空",
+        "itemLimitReached": "每个方案最多 20 项明细",
+        "payDay": "付款日",
+        "payDayStart": "期初当天",
+        "payDayDue": "到期当天",
+        "payDayBefore": "到期前{n}天",
+        "payDayAfter": "到期后{n}天",
+        "payDayNext": "下一期期末",
+        "payDayHint": "希望先付款再使用请滑到期初；希望先使用再付款请选择对应时刻。",
+        "syncToOthers": "同步其它方案",
+        "noPeriodEnabled": "请至少开放一个租赁周期",
+        "enabled": "已开放",
+        "disabled": "未开放",
+        "detailTitle": "定价详情"
+      }
     },
     "home": {
       "noMatchingAlertsSub": "当前筛选下无匹配告警",
@@ -1032,6 +1071,8 @@
   "user": {
     "orders": {
       "rentedPeriods": "已租期数",
+      "leaseOrders": "租赁订单",
+      "rtoOrders": "以租代购",
       "periodUnit": "期"
     }
   },

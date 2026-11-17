@@ -107,7 +107,12 @@
       "typeBattery": "Battery Rental",
       "typeVehicle": "Vehicle Rental",
       "typePackage": "Vehicle & Battery Package",
-      "orderNoPlaceholder": "Enter order number"
+      "orderNoPlaceholder": "Enter order number",
+      "fundsTitle": "Order funds",
+      "assetTitle": "Rental items",
+      "renewRecords": "Renewal records",
+      "periodList": "Installment details",
+      "orderInfo": "Order info"
     },
     "profile": {
       "avatar": "Avatar",
@@ -438,6 +443,8 @@
       "tabCancel": "Cancellation Rules",
       "mainOrder": "Main Order",
       "myOrders": "My Orders",
+      "leaseOrders": "Lease orders",
+      "rtoOrders": "Rent to own",
       "docsUnit": "document(s)",
       "breachReminder": "Overdue by 7 days, order locked. Please contact the store immediately",
       "uploadNotSupported": "Upload not supported in the current order status",

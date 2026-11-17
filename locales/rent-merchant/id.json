@@ -105,7 +105,12 @@
       "typeBattery": "Sewa Baterai",
       "typeVehicle": "Sewa Kendaraan",
       "typePackage": "Paket Kendaraan & Baterai",
-      "orderNoPlaceholder": "Masukkan nomor pesanan"
+      "orderNoPlaceholder": "Masukkan nomor pesanan",
+      "fundsTitle": "Dana pesanan",
+      "assetTitle": "Item sewaan",
+      "renewRecords": "Riwayat perpanjangan",
+      "periodList": "Rincian angsuran",
+      "orderInfo": "Info pesanan"
     },
     "profile": {
       "avatar": "Foto Profil",
@@ -606,11 +611,45 @@
       "unbindVehicleTitle": "Lepas Kendaraan",
       "unbindBatteryTitle": "Lepas Baterai",
       "rangeInteger": "Masukkan bilangan bulat antara {min} dan {max}",
-      "pricing": "Penetapan harga",
+      "pricing": "Harga",
       "menuMessage": "Push Pesan",
       "grpPricing": "Manajemen produk",
       "grpOperation": "Operasional",
-      "grpSystem": "Sistem"
+      "grpSystem": "Sistem",
+      "pricingForm": {
+        "bizLabel": "Mode bisnis",
+        "bizLease": "Sewa",
+        "bizRto": "Sewa beli",
+        "billingMode": "Metode penagihan",
+        "modeUnified": "Harga satuan",
+        "modeDetail": "Rincian biaya",
+        "totalPeriods": "Total periode",
+        "totalPeriodsPlaceholder": "Masukkan total periode",
+        "finalPayment": "Pembayaran akhir",
+        "finalPaymentHint": "Isi 0 untuk tidak membuat tagihan akhir",
+        "rentSumOfItems": "Sewa (= jumlah rincian)",
+        "baseDays": "Hari dasar",
+        "itemList": "Rincian biaya",
+        "itemAdd": "Tambah rincian",
+        "itemName": "Nama rincian",
+        "itemVisible": "Tampilkan di daftar",
+        "itemDefaultName": "Sewa dasar",
+        "itemNameRequired": "Nama rincian wajib diisi",
+        "itemAmountRequired": "Jumlah rincian wajib diisi",
+        "itemLimitReached": "Maksimal 20 rincian per paket",
+        "payDay": "Hari pembayaran",
+        "payDayStart": "Pada awal periode",
+        "payDayDue": "Pada akhir periode",
+        "payDayBefore": "{n} hari sebelum jatuh tempo",
+        "payDayAfter": "{n} hari setelah jatuh tempo",
+        "payDayNext": "Akhir periode berikutnya",
+        "payDayHint": "Geser ke awal periode untuk bayar lebih dulu, atau pilih waktu lain untuk bayar setelah pemakaian.",
+        "syncToOthers": "Salin ke paket lain",
+        "noPeriodEnabled": "Aktifkan minimal satu periode sewa",
+        "enabled": "Aktif",
+        "disabled": "Nonaktif",
+        "detailTitle": "Detail harga"
+      }
     },
     "home": {
       "noMatchingAlertsSub": "Tidak ada peringatan yang cocok dengan filter saat ini",
@@ -1032,6 +1071,8 @@
   "user": {
     "orders": {
       "rentedPeriods": "Periode tersewa",
+      "leaseOrders": "Pesanan sewa",
+      "rtoOrders": "Sewa beli",
       "periodUnit": "periode"
     }
   },
