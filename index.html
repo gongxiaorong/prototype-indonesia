@@ -6476,7 +6476,7 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <page :open="profileSub==='mPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<nav-bar :title="$t('merchant.profile.pricing')" border-color="" @back="goBack"></nav-bar>
 <div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
 <pricing-board :form="fm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
@@ -6501,7 +6501,7 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <page :open="profileSub==='bmPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<nav-bar :title="$t('merchant.profile.pricing')" border-color="" @back="goBack"></nav-bar>
 <div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
 <pricing-board :form="fbm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
@@ -6552,7 +6552,7 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <page :open="profileSub==='pkgPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<nav-bar :title="$t('merchant.profile.pricing')" border-color="" @back="goBack"></nav-bar>
 <div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
 <pricing-board :form="fpk" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
@@ -8559,7 +8559,7 @@ function registerSheetKit(app){
     restItems:function(e){return Math.max(0,(e.items||[]).length-3)}
   },
   template:'<div class="flex flex-col">'
-    +'<div class="flex items-stretch bg-white" style="border-bottom:1px solid #F0F0F0" data-od-id="pe-tabs">'
+    +'<div class="flex items-stretch bg-white" data-od-id="pe-tabs">'
     +`<div v-for="b in ['lease','rentToOwn']" :key="b" data-cp @click="biz=b;menu=-1" class="flex-1 flex items-center justify-center pt-4 cursor-pointer select-none" :data-od-id="'pe-seg-'+b">`
     +'<span class="inline-flex flex-col items-center">'
     +`<span class="text-[15px] leading-none transition-colors" :style="biz===b?{color:'#111',fontWeight:'600'}:{color:'#999',fontWeight:'400'}">{{ $t(b==='lease'?'merchant.profile.pricingForm.bizLease':'merchant.profile.pricingForm.bizRto') }}</span>`
