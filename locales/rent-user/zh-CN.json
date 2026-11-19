@@ -351,7 +351,7 @@
       "rentToOwn": "以租代购"
     },
     "rto": {
-      "periodLabel": "第 {k}/{n} 期",
+      "periodLabel": "第{k}/{n}期",
       "colPeriod": "期次",
       "colBill": "账期",
       "colPerf": "履约状态",
@@ -471,7 +471,19 @@
       "basicInfo": "基础信息",
       "storeName": "门店名称",
       "rentedPeriods": "已租期数",
-      "periodUnit": "期"
+      "periodUnit": "期",
+      "paid": "已付",
+      "dueToPay": "待付",
+      "overdue": "逾期",
+      "overdueUnpaid": "逾期未付",
+      "currentDue": "本期应付",
+      "entryTotal": "共{n}笔",
+      "entryUnpaid": "{n}笔待付",
+      "entryOverdue": "{n}期逾期",
+      "remainHours": "剩余{hour}小时{minute}分钟",
+      "planLabel": "方案",
+      "payableTotal": "应付总额",
+      "rentPeriodLabel": "租期"
     },
     "toast": {
       "deviceBound": "设备绑定成功",

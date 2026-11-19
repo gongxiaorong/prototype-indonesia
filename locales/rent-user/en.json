@@ -471,7 +471,19 @@
       "basicInfo": "Basic info",
       "storeName": "Store name",
       "rentedPeriods": "Rented periods",
-      "periodUnit": "periods"
+      "periodUnit": "periods",
+      "paid": "Paid",
+      "dueToPay": "Due",
+      "overdue": "Overdue",
+      "overdueUnpaid": "Overdue unpaid",
+      "currentDue": "Due this period",
+      "entryTotal": "{n} records",
+      "entryUnpaid": "{n} unpaid",
+      "entryOverdue": "{n} periods overdue",
+      "remainHours": "{hour}h {minute}m left",
+      "planLabel": "Plan",
+      "payableTotal": "Total payable",
+      "rentPeriodLabel": "Rental period"
     },
     "toast": {
       "deviceBound": "Device bound successfully",

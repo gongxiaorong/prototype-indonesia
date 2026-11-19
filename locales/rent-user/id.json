@@ -471,7 +471,19 @@
       "basicInfo": "Info dasar",
       "storeName": "Nama toko",
       "rentedPeriods": "Periode tersewa",
-      "periodUnit": "periode"
+      "periodUnit": "periode",
+      "paid": "Dibayar",
+      "dueToPay": "Belum dibayar",
+      "overdue": "Lewat tempo",
+      "overdueUnpaid": "Tunggakan lewat tempo",
+      "currentDue": "Jatuh tempo periode ini",
+      "entryTotal": "{n} catatan",
+      "entryUnpaid": "{n} belum dibayar",
+      "entryOverdue": "{n} periode lewat tempo",
+      "remainHours": "Tersisa {hour} jam {minute} menit",
+      "planLabel": "Paket",
+      "payableTotal": "Total yang harus dibayar",
+      "rentPeriodLabel": "Masa sewa"
     },
     "toast": {
       "deviceBound": "Perangkat berhasil diikat",

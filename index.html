@@ -157,9 +157,38 @@ body{font-family:var(--font-body)}
 .metric-item.is-warn .metric-value{color:#FF4343}
 .rto-bar{height:4px;border-radius:9999px;background:#F0F0F0;overflow:hidden}
 .rto-bar-fill{height:100%;border-radius:9999px;transition:width .25s}
-.fund-entry-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #F2F3F5;cursor:pointer}
+.fund-entry-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;cursor:pointer}
 .fund-entry-row:active{opacity:.7}
 .overdue-callout{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:rgba(255,67,67,.06)}
+/* 二级页紧凑卡（order-detail-redesign.md 2.4） */
+.od-card{background:#fff;border:1px solid #E5E5E5;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.od-card.is-voided{opacity:.6}
+.od-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.od-card-title{font-size:15px;font-weight:600;color:#111}
+.od-tag{font-size:11px;font-weight:600;padding:2px 6px;border-radius:6px}
+.od-card-sub{font-size:12px;color:#999;margin-top:4px;line-height:1.5;word-break:break-word}
+.od-card-div{height:1px;background:#F2F3F5;margin:10px 0}
+.od-amt-row{display:flex;justify-content:space-between;font-size:13px;color:#333;padding:2px 0}
+.od-amt-row .od-amt-label{color:#999}
+.od-amt-row .od-amt-val{font-variant-numeric:tabular-nums}
+.od-card-meta{font-size:12px;color:#999;line-height:1.6;margin-top:6px}
+.od-card-acts{display:flex;gap:8px;margin-top:10px}
+.od-btn{flex:1;padding:8px 0;border-radius:10px;font-size:13px;font-weight:600;text-align:center;cursor:pointer}
+.od-btn:active{opacity:.85}
+.od-btn.ghost{border:1px solid var(--link);color:var(--link)}
+.od-btn.primary{background:var(--accent);color:#fff}
+.od-btn.danger{border:1px solid var(--accent);color:var(--accent)}
+/* C端订单详情 v4.6：2×2 指标格 / 纯文字色状态 */
+.od-seg-bar{display:flex;gap:3px;height:6px;margin:6px 0 12px}
+.od-seg-bar > i{flex:1;border-radius:3px;background:#EEF0F4}
+.od-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.od-metrics > div{background:#F7F8FA;border-radius:8px;padding:8px 10px}
+.od-metrics .od-m-label{font-size:12px;color:#999}
+.od-metrics .od-m-val{font-size:15px;font-weight:600;color:#333;font-variant-numeric:tabular-nums;margin-top:2px}
+.od-metrics .od-m-val.is-warn{color:#E03131}
+.od-pay-amount{font-size:20px;font-weight:700;color:#111;font-variant-numeric:tabular-nums;line-height:1.2}
+.od-asset-row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.od-asset-icon{width:38px;height:38px;border-radius:10px;background:#F6F7F9;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .scan-frame{width:220px;height:220px;border:2px solid rgba(255,255,255,.6);border-radius:16px;position:relative;overflow:hidden}
 .scan-line{position:absolute;left:4px;right:4px;height:2px;background:var(--accent);animation:scan-move 2s ease-in-out infinite}
 @keyframes scan-move{0%{top:4px}50%{top:212px}100%{top:4px}}
@@ -1200,16 +1229,7 @@ body.host-single-m #root-user{display:none}
         <span v-html="luci('bike','w-[100px] h-[100px] '+(vdDevice&& vdDevice.dark?'text-white':'text-[#2B3F5F]'))" data-page-node-id="VcUmLJthN7omjVbcjB9co1"></span>
       </div>
     </div>
-    <kv-card :title="$t('common.vehicles.info')" class="mb-3" data-od-id="vd-info-card" data-page-node-id="JhdqnGlxodIomEEsevoRHD">
-      <template #extra>
-        <span class="font-semibold shrink-0" :style="vdDevice&& vdDevice.locked?{color:'#DC2626'}:{color:'#17A34A'}" data-od-id="vd-motor-lock-chip" data-page-node-id="RHrgFucFYpgQWnkPboiywD">{{ vdDevice&& vdDevice.locked?$t('user.vehicles.motorLocked'):$t('user.vehicles.motorUnlocked') }}</span>
-      </template>
-      <kv-row :label="$t('common.vehicles.model')" :value="vdDevice?vdDevice.name:'-'" data-page-node-id="cMbM0DRiXtz9gW7IVfD7TE"></kv-row>
-      <kv-row :label="$t('common.label.frameNo')" :value="vdDevice?vdDevice.vin:'-'" :copyable="!!(vdDevice&&vdDevice.vin)" @copy="t=>copyText(t,$t('common.label.frameNo'))" data-page-node-id="lC6JM0OlFxs487l4AB8Q4E"></kv-row>
-      <kv-row v-if="!scanBindMode&&vdDevice&&vdDevice.status!=='租用中'" :label="$t('user.vehicles.vehicleName')" value-class="flex items-center justify-end gap-1.5" data-page-node-id="dFEjcALqZOhPyoXJ7KcvlL">
-        <template #value><span class="min-w-0 truncate">{{ vdDevice?vdDevice.displayName:'-' }}</span><span v-if="vdDevice&& vdDevice.status!=='租用中'" data-cp @click="openVNameEdit" class="w-4 h-4 rounded-full flex items-center justify-center active:bg-[#F0F0F0] shrink-0" v-html="luci('pencil','w-3.5 h-3.5 text-[#666]')" data-page-node-id="anJRkj41zbYMmLLYbQFOti"></span></template>
-      </kv-row>
-    </kv-card>
+    
     <div v-if="!scanBindMode&&vdDevice&&vdDevice.status==='占用中'" class="py-4 flex items-center justify-center" data-page-node-id="iRSwRf53A4wksMLIFGYDGu">
       <span data-cp @click="openUnbindConfirm" class="text-[14px] font-medium cursor-pointer select-none active:opacity-70" style="color:#DC2626" data-od-id="vd-unbind" data-page-node-id="dsbbq6V5VcsUegm60R87Y1">{{ $t('user.vehicles.unbind') }}</span>
     </div>
@@ -1254,22 +1274,7 @@ body.host-single-m #root-user{display:none}
         </svg>
       </div>
     </div>
-    <kv-card v-if="bdDevice" :title="$t('common.vehicles.batteryInfo')" class="mb-3" data-od-id="bd-info-card" data-page-node-id="4eTF3zxXIS3YJrgxIHkjGw">
-      <template #extra><span class="font-semibold shrink-0" :style="bdDevice&&bdDevice.discharge?{color:'#17A34A'}:{color:'#DC2626'}" data-od-id="bd-discharge-chip" data-page-node-id="BHs8DYlN88Ix0d63aBgchd">{{ bdDevice&&bdDevice.discharge?$t('common.vehicles.batteryDischargeOn'):$t('common.vehicles.batteryDischargeOff') }}</span></template>
-      <div class="flex items-center" data-page-node-id="R4r8gcNEn8QWDe4Qj5PtxK">
-        <div class="flex-1 min-w-0" data-page-node-id="3RUowYW5XFtRQaOTVTJrcR">
-          <div class="text-[16px] font-bold text-[#1A1A1A] truncate" data-page-node-id="edlQPgeltRY28I6UbpNjsi">{{ bdDevice.model }}</div>
-          <div class="text-[12px] text-[#999] mt-1.5 flex items-center gap-1.5" data-page-node-id="tl3EHcNipEeUx6nA2fEfvi"><span class="min-w-0 truncate">{{ bdDevice.id }}</span><span v-if="bdDevice.id" class="shrink-0" v-html="luci('copy','w-3.5 h-3.5 text-[#999] cursor-pointer active:text-[var(--link)]')" data-cp @click="copyText(bdDevice.id,$t('user.orders.batteryNo'))" data-page-node-id="bd-no-copy"></span></div>
-        </div>
-        <div class="relative shrink-0" style="width:76px;height:76px" data-page-node-id="w6UcDC3Xvp2gEIahrP3ACU">
-          <svg width="76" height="76" viewBox="0 0 76 76" data-page-node-id="59Uqd7gi37pQdYgLrp5B0O">
-            <circle cx="38" cy="38" r="32" fill="none" stroke="#EBF1FD" stroke-width="6" data-page-node-id="hlmUBSgP5DeB8MF4zRAeHl"></circle>
-            <circle cx="38" cy="38" r="32" fill="none" :stroke="bSocColor(bdDevice.soc)" stroke-width="6" stroke-linecap="round" :stroke-dasharray="2*Math.PI*32" :stroke-dashoffset="2*Math.PI*32*(1-bdDevice.soc/100)" transform="rotate(-90 38 38)" data-page-node-id="AfufSLwO6tpxFFzw6VXodk"></circle>
-          </svg>
-          <div class="absolute inset-0 flex items-center justify-center" data-page-node-id="dzEorl5MtaUUxqNdobe2MB"><span class="text-[14px] font-bold" :style="'color:'+bSocColor(bdDevice.soc)" data-page-node-id="nih2irdAueXHHsptlc1EVD">{{ bdDevice.soc }}%</span></div>
-        </div>
-      </div>
-    </kv-card>
+    
     <!-- 寻车/轨迹 地图卡片（与车辆页同款） -->
     <div v-if="!scanBindMode" class="grid grid-cols-2 gap-3 mb-3" data-od-id="bd-map-cards" data-page-node-id="nQEvtXzfiZAp5Wfa5iZ2Tu">
       <div data-cp @click="openFindPageBattery" class="rounded-2xl overflow-hidden cursor-pointer active:opacity-90 relative h-[120px]" style="border:1px solid #E5E5E5" data-od-id="bd-map-find" data-page-node-id="2BJBOv7OXhFioQ05Mbz7va">
@@ -2079,6 +2084,9 @@ body.host-single-m #root-user{display:none}
 <div v-if="orderInfo.status==='created'" class="px-4 py-2.5 bg-[#FEF2F2] flex items-center shrink-0" data-page-node-id="q0ftuL2RCFjWyuSdkiyOMD">
   <span class="text-[13px] text-[#DC2626] font-medium" data-page-node-id="JkEb4I5sdBRCFHYBM9IGjG">{{ $t('user.orders.countdownCancel',{time:orderCountdownText}) }}</span>
 </div>
+<div v-if="orderInfo.status==='progress'&&odRemainText" class="px-4 py-2.5 bg-[#FEF2F2] flex items-center shrink-0" data-od-id="od-banner-remain">
+<span class="text-[13px] font-medium" style="color:#E03131">{{ odRemainText }}</span>
+</div>
 <div v-if="orderInfo.status==='return'" class="px-4 py-2.5 bg-[#FFF7ED] flex items-center shrink-0" data-page-node-id="hbheEzqDUK3plPBLocFcTO">
   <span class="text-[13px] text-[#EA580C] font-medium" data-page-node-id="uOx1ctx6qIMkusxgRPcBWc">{{ $t('user.orders.returnReminder') }}</span>
 </div>
@@ -2089,51 +2097,59 @@ body.host-single-m #root-user{display:none}
   <span class="text-[13px] text-[#DC2626] font-medium" data-page-node-id="OKCnkbm4D9dNOrRE9wtCRD">{{ $t('user.orders.breachReminder') }}</span>
 </div>
 <div class="flex-1 overflow-y-auto min-h-0 conf-scroll-hide px-4 pt-3 pb-[112px]" style="touch-action:pan-y;-webkit-overflow-scrolling:touch" data-page-node-id="f6LZUMyfiPLxSFBDY50FyT">
-<kv-card :title="$t('user.orders.basicInfo')" class="mb-3" data-od-id="od-goods" data-page-node-id="ekHCIjyKOCaISDai62F3QZ">
-<template #extra><span class="flex items-center gap-1.5"><span v-if="isRto(orderInfo)" class="px-1.5 py-0.5 rounded text-[11px] font-semibold shrink-0" style="background:#FFF7E6;color:#B8860B;border:1px solid #F0D9A8" data-od-id="user-detail-rto-tag">{{ $t('common.businessMode.rentToOwn') }}</span><span class="text-[13px] font-semibold" :style="'color:'+(orderInfo.statusColor||'#999')" data-page-node-id="7uhuMZygbiSpWUCcnfVsir">{{ orderStatusText(orderInfo) }}</span></span></template>
-<div class="flex items-start gap-3" data-page-node-id="AcaR79A4KbuGey9NjVh0h1">
-<div class="flex-1 min-w-0" data-page-node-id="hl0PL2pBw5QAyiZ24AKhor">
-<div class="text-[15px] font-bold text-[#111]" data-page-node-id="wXXVyuhzMiNWdwp1kLeOXy">{{ orderInfo.item || orderInfo.model || (selectedVehicle?selectedVehicle.name:'') }}</div>
-<div class="text-[12px] text-[#999] line-clamp-2 mt-0.5" data-page-node-id="OEfsYWDEvQC5LGbBQJEAk1">{{ orderInfo.desc || (selectedVehicle?selectedVehicle.desc:'') }}</div>
+<kv-card class="mb-3" data-od-id="od-hero">
+<div class="flex items-start justify-between gap-2">
+<span class="text-[13px] text-[#999] min-w-0 break-words" data-od-id="od-hero-store">{{ orderInfo.storeName }}</span>
+<span class="text-[13px] font-semibold shrink-0" :style="{color:odStatusColor(orderInfo)}" data-od-id="od-hero-status">{{ orderStatusText(orderInfo) }}</span>
 </div>
-<div class="store-thumb flex-shrink-0" :style="{background:((orderInfo&&orderInfo.img||(selectedVehicle&&selectedVehicle.img)||'#2B3F5F')+'10')}" data-page-node-id="R0xKS0500W2K4Ia7X0PA3E"><span v-html="luci('package','w-6 h-6')" :style="{color:(orderInfo&&orderInfo.img||(selectedVehicle&&selectedVehicle.img)||'#2B3F5F')}" data-page-node-id="XzzPevqN4Fq89rjqgqbF0b"></span></div>
+<div class="text-[12px] text-[#99A0AE] mt-1 tabular-nums flex items-center gap-1" data-cp @click="copyText(orderInfo.orderId,$t('common.orders.orderId'))" data-od-id="od-hero-no"><span>No. {{ orderInfo.orderId }}</span><span v-html="luci('copy','w-3.5 h-3.5 text-[#B8BECA]')"></span></div>
+<div class="flex items-center gap-3 mt-2.5">
+<div class="store-thumb flex-shrink-0" :style="{background:((orderInfo.img||'#2B3F5F')+'10')}"><span v-html="luci('package','w-6 h-6')" :style="{color:(orderInfo.img||'#2B3F5F')}"></span></div>
+<div class="flex-1 min-w-0 text-[15px] font-semibold text-[#111] break-words" data-od-id="od-hero-item">{{ orderInfo.item || orderInfo.model || (selectedVehicle?selectedVehicle.name:'') }}</div>
 </div>
-<div class="pt-3 text-[13px] space-y-2.5" data-page-node-id="uThFvxsxjBabrSOKe50YIb">
-<div class="flex items-center gap-2" data-page-node-id="bamOZXWn97mFD7KKOjpxPx"><span class="text-[#999] w-16 flex-shrink-0" data-page-node-id="CHaof6eqiy4Fgx3n6gvTU4">{{ $t('user.orders.storeName') }}</span><div class="flex-1 min-w-0 flex items-center justify-end gap-2">
-<span class="min-w-0 text-right text-[#333] truncate" data-page-node-id="mpFgSju4Gsov1w6spd8r9W">{{ orderInfo.storeName }}</span>
-<span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform" style="background:rgba(43,63,95,.08)" v-if="csReceptionFlag" data-cp @click.stop="openStorePhone()" data-page-node-id="AVjKWkmJlP3iJaEgfM0IXu"><span v-html="luci('phone','w-3.5 h-3.5')" style="color:#2B3F5F"></span></span>
-<span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform" style="background:rgba(255,106,0,.1)" data-cp @click.stop="openStoreNav()" data-page-node-id="iQQavabWTmO0M4KRyRvhWS"><span v-html="luci('navigation','w-3 h-3')" style="color:#FF6A00"></span></span>
-</div></div>
-<div class="flex items-start gap-2" data-page-node-id="8CVzDTxZpOfuwmpRCuHCst"><span class="text-[#999] w-16 flex-shrink-0 leading-[1.5]" data-page-node-id="ZaipQ2mS8dRkP3xWnV7cLb">{{ $t('common.profile.rentTime') }}</span><span class="flex-1 min-w-0 text-right text-[#333] leading-[1.5]" data-page-node-id="wBsmqsnjII2hD5tDNQMrmh">{{ feeCardRow?feeCardRow.periodStart:'-' }}<br data-page-node-id="1ZDkUoVFoFKQAVPjEjIrNB">{{ feeCardRow?feeCardRow.periodEnd:'-' }}</span></div>
-<div class="flex items-center gap-2" data-od-id="od-rented-periods"><span class="text-[#999] w-16 flex-shrink-0">{{ isRto(orderInfo) ? $t('common.rto.colPeriod') : $t('user.orders.rentedPeriods') }}</span><span class="flex-1 text-right text-[#333] tabular-nums">{{ isRto(orderInfo) ? (rtoPaidPeriods(orderInfo)+' / '+(orderInfo.totalPeriods||0)+' '+$t('common.rto.periodUnit')) : (rentedPeriodsOf(orderInfo)+' / 920 '+$t('user.orders.periodUnit')) }}</span></div>
-<div class="flex items-center gap-2" data-page-node-id="Nmw3Kh7NjpEGnqnguh2il2"><span class="text-[#999] w-16 flex-shrink-0" data-page-node-id="A9GhIJZ022sULiiRudAX85">{{ $t('common.orders.orderId') }}</span><span class="flex-1 text-right text-[#333]" data-page-node-id="IuTfQ9ZlBNEE8kEijDmTtO">{{ orderInfo.orderId }}</span></div>
-<div class="flex items-center gap-2" data-page-node-id="7Qt6PFHjqHgfOaKhzcsqO0"><span class="text-[#999] w-16 flex-shrink-0" data-page-node-id="KEMprUjmddNASK9QyEpIIa">{{ $t('common.createTime') }}</span><span class="flex-1 text-right text-[#333]" data-page-node-id="Kg0USBhSMUlDNnyBShEbK6">{{ orderInfo.createTime }}</span></div>
-<div v-if="(orderInfo.status==='complete'||orderInfo.status==='buyout') && (orderInfo.finishTime||orderInfo.buyoutTime)" class="flex items-center gap-2" data-page-node-id="A2nJwlCPteDTvMUiO3GzLy"><span class="text-[#999] w-16 flex-shrink-0" data-page-node-id="PjeEKICRQKkyeLD26cfpKQ">{{ isRto(orderInfo) ? $t('common.rto.buyoutTime') : $t('common.orders.finishTime') }}</span><span class="flex-1 text-right text-[#333]" data-page-node-id="DIh7oSXG0eJCgXHB5owj9T">{{ isRto(orderInfo) ? (orderInfo.buyoutTime||orderInfo.finishTime) : orderInfo.finishTime }}</span></div>
-<div v-if="orderInfo.status==='cancelled' && orderInfo.cancelTime" class="flex items-center gap-2" data-page-node-id="DFmxnfmKydTTMxHarzLVEO"><span class="text-[#999] w-16 flex-shrink-0" data-page-node-id="j420u8tZ3Cj5Sa5LmEtv1Z">{{ $t('common.orders.cancelTime') }}</span><span class="flex-1 text-right text-[#333]" data-page-node-id="hiuHxpYpAp6bClrYstwGw2">{{ orderInfo.cancelTime }}</span></div>
+<div class="h-px bg-[#F0F1F4] my-3"></div>
+<div class="flex items-start gap-2 py-1.5" data-od-id="od-hero-range">
+<span class="text-[13px] text-[#999] w-16 flex-shrink-0 leading-[1.5]">{{ $t('user.orders.rentPeriodLabel') }}</span>
+<span class="flex-1 min-w-0 text-right text-[13px] text-[#333] leading-[1.5] tabular-nums">{{ feeCardRow?feeCardRow.periodStart:'-' }}<br>{{ feeCardRow?feeCardRow.periodEnd:'-' }}</span>
+</div>
+<kv-row :label="$t('user.orders.planLabel')" :value="odPlanLabel" data-od-id="od-hero-plan"></kv-row>
+<kv-row v-if="isRto(orderInfo)" :label="$t('user.orders.payableTotal')" :value="fmtRp((rtoProg&&rtoProg.receivable)||0)" data-od-id="od-hero-receivable"></kv-row>
+<kv-row :label="$t('common.createTime')" :value="orderInfo.createTime||'-'" data-od-id="od-hero-created"></kv-row>
+
+<div v-if="(orderInfo.status==='complete'||orderInfo.status==='buyout') && (orderInfo.finishTime||orderInfo.buyoutTime)" data-od-id="od-hero-finish">
+<kv-row :label="isRto(orderInfo) ? $t('common.rto.buyoutTime') : $t('common.orders.finishTime')" :value="isRto(orderInfo) ? (orderInfo.buyoutTime||orderInfo.finishTime) : orderInfo.finishTime"></kv-row>
+</div>
+<div v-if="orderInfo.status==='cancelled' && orderInfo.cancelTime" data-od-id="od-hero-cancel">
+<kv-row :label="$t('common.orders.cancelTime')" :value="orderInfo.cancelTime"></kv-row>
+</div>
+<div v-if="['complete','buyout','cancelled'].indexOf(orderInfo.status)===-1" class="mt-3 flex gap-2" data-od-id="od-hero-actions">
+<div class="flex-1 h-9 rounded-lg text-[13px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;color:#333;background:#fff" data-cp @click="openStorePhone()" data-od-id="od-hero-phone">{{ $t('user.orders.contactStore') }}</div>
+<div class="flex-1 h-9 rounded-lg text-[13px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;color:#333;background:#fff" data-cp @click="openStoreNav()" data-od-id="od-hero-nav">{{ $t('user.store.navToStore') }}</div>
 </div>
 </kv-card>
 
 <kv-card :title="$t('common.orders.fundsTitle')" class="mb-3" data-od-id="od-funds">
-<div v-if="orderInfo.status==='overdue'||orderInfo.status==='breach'" class="overdue-callout mb-3" data-od-id="od-overdue-callout">
-<span class="text-[13px] font-medium" style="color:#FF4343">{{ isRto(orderInfo) ? $t('common.orderStatus.overdueRto') : $t('common.orderStatus.overdue') }}</span>
-<span class="text-[15px] font-bold tabular-nums" style="color:#FF4343">{{ fmtRp((rtoProg&&rtoProg.overdueAmount)||0) }}</span>
-</div>
 <template v-if="isRto(orderInfo)">
-<div class="rto-bar mb-3"><div class="rto-bar-fill" :style="{width:rtoProgressPct+'%',background:(orderInfo.statusColor||'#333')}"></div></div>
-<div class="funds-grid" data-od-id="od-funds-grid">
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.progress') }}</span><span class="metric-value">{{ rtoProg?rtoProg.progress:'-' }}</span></div>
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.receivable') }}</span><span class="metric-value">{{ fmtRp((rtoProg&&rtoProg.receivable)||0) }}</span></div>
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.received') }}</span><span class="metric-value">{{ fmtRp((rtoProg&&rtoProg.received)||0) }}</span></div>
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.outstanding') }}</span><span class="metric-value">{{ fmtRp((rtoProg&&rtoProg.outstanding)||0) }}</span></div>
-<div :class="'metric-item'+((rtoProg&&rtoProg.overdueAmount>0)?' is-warn':'')"><span class="metric-label">{{ $t('common.rto.overdueUnreceived') }}</span><span class="metric-value">{{ fmtRp((rtoProg&&rtoProg.overdueAmount)||0) }}</span></div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-[12px] text-[#999] shrink-0">{{ $t('user.orders.currentDue') }}</span>
+<span v-if="rtoProg&&rtoProg.payDay" class="text-[12px] tabular-nums shrink-0" style="color:#FF6A00" data-od-id="od-funds-payday">{{ $t('common.rto.payDay') }} {{ rtoProg.payDay }}</span>
 </div>
-<div class="fund-entry-row" data-cp @click="showFeeDetail=true" data-od-id="od-entry-periods">
+<div class="od-pay-amount mt-1" data-od-id="od-funds-due">{{ fmtRp(rtoDueAmount) }}</div>
+<div v-if="rtoSegments.length" class="od-seg-bar" style="margin:14px 0 6px" data-od-id="od-rto-seg"><i v-for="sg in rtoSegments" :key="sg.i" :style="{background:sg.bg}"></i></div>
+<div class="text-[12px] text-[#999] tabular-nums text-right" data-od-id="od-funds-progress">{{ rtoProg?rtoProg.progress:'-' }}</div>
+<div class="od-metrics" data-od-id="od-funds-metrics">
+<div><div class="od-m-label">{{ $t('user.orders.paid') }}</div><div class="od-m-val">{{ fmtRp((rtoProg&&rtoProg.received)||0) }}</div></div>
+<div><div class="od-m-label">{{ $t('user.orders.dueToPay') }}</div><div class="od-m-val">{{ fmtRp((rtoProg&&rtoProg.outstanding)||0) }}</div></div>
+<div><div class="od-m-label">{{ $t('user.orders.overdue') }}</div><div :class="'od-m-val'+((rtoProg&&rtoProg.overdueCount>0)?' is-warn':'')">{{ (rtoProg&&rtoProg.overdueCount)||0 }} {{ $t('common.rto.periodUnit') }}<template v-if="rtoProg&&rtoProg.overdueDays"> / {{ rtoProg.overdueDays }} {{ $t('common.rto.days') }}</template></div></div>
+<div><div class="od-m-label">{{ $t('user.orders.overdueUnpaid') }}</div><div :class="'od-m-val'+((rtoProg&&rtoProg.overdueAmount>0)?' is-warn':'')">{{ fmtRp((rtoProg&&rtoProg.overdueAmount)||0) }}</div></div>
+</div>
+<div class="fund-entry-row" style="margin-top:12px" data-cp @click="showFeeDetail=true" data-od-id="od-entry-periods">
 <span class="flex items-center gap-2 min-w-0">
 <span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('file-text','w-4 h-4 text-[#666]')"></span>
-<span class="text-[13px] text-[#333] truncate">{{ $t('common.orders.periodList') }}</span>
+<span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.periodList') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
-
+<span class="text-[12px] tabular-nums" :style="{color:odPeriodSummary.overdue>0?'#E03131':'#999'}" data-od-id="od-entry-periods-sum">{{ odPeriodSummary.overdue>0 ? $t('user.orders.entryOverdue',{n:odPeriodSummary.overdue}) : $t('user.orders.entryTotal',{n:odPeriodSummary.total}) }}</span>
 <span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
 </span>
 </div>
@@ -2144,35 +2160,33 @@ body.host-single-m #root-user{display:none}
 <span class="text-[#999] w-16 flex-shrink-0">{{ $t('common.orders.rent') }}</span>
 <div class="flex items-center gap-1.5 justify-end flex-1"><span class="text-[#333] tabular-nums">{{ fmtRp(feeStatAgg.rent,2) }}</span><span v-html="luci('chevron-down','w-4 h-4 text-[#999] '+(rentOpen?'rotate-180 transition-transform':'transition-transform'))"></span></div>
 </div>
-<div v-if="rentOpen" class="space-y-1 pb-1 pl-1">
-<div v-for="c in feeStatChannels.rent" :key="c.channel" class="flex items-center justify-between text-[12px]"><span class="text-[#999]">{{ rechargeChannelText(c.channel) }}</span><span class="text-[#666]">{{ fmtRp(c.amount,2) }}</span></div>
+<div v-if="rentOpen" class="space-y-1 pb-1 pl-1" data-od-id="od-funds-rent-items">
+<div v-for="(it,ii) in odRentItemsAgg" :key="'ri'+ii" class="flex items-center justify-between text-[12px]"><span class="text-[#999] min-w-0 truncate">{{ it.name }}</span><span class="text-[#666] shrink-0 pl-2 tabular-nums">{{ fmtRp(it.amount,2) }}</span></div>
 </div>
 <div class="flex items-center justify-between gap-2 cursor-pointer active:opacity-60" data-cp @click.stop="depositOpen=!depositOpen">
 <span class="text-[#999] w-16 flex-shrink-0">{{ $t('common.orders.deposit') }}</span>
 <div class="flex items-center gap-1.5 justify-end flex-1"><span class="text-[#333] tabular-nums">{{ fmtRp(feeStatAgg.deposit,2) }}</span><span v-html="luci('chevron-down','w-4 h-4 text-[#999] '+(depositOpen?'rotate-180 transition-transform':'transition-transform'))"></span></div>
 </div>
-<div v-if="depositOpen" class="space-y-1 pb-1 pl-1">
-<div v-for="c in feeStatChannels.deposit" :key="c.channel" class="flex items-center justify-between text-[12px]"><span class="text-[#999]">{{ rechargeChannelText(c.channel) }}</span><span class="text-[#666]">{{ fmtRp(c.amount,2) }}</span></div>
+<div v-if="depositOpen" class="space-y-1 pb-1 pl-1" data-od-id="od-funds-deposit-items">
+<div v-for="(it,ii) in odDepositItemsAgg" :key="'di'+ii" class="flex items-center justify-between text-[12px]"><span class="text-[#999] min-w-0 truncate">{{ it.name }}</span><span class="text-[#666] shrink-0 pl-2 tabular-nums">{{ fmtRp(it.amount,2) }}</span></div>
 </div>
-<div class="flex items-center justify-between gap-2 cursor-pointer active:opacity-60" data-cp @click.stop="totalOpen=!totalOpen">
+<div class="flex items-center justify-between gap-2">
 <span class="text-[#999] w-16 flex-shrink-0">{{ $t('common.profile.total') }}</span>
-<div class="flex items-center gap-1.5 justify-end flex-1"><span class="tabular-nums" style="color:var(--accent)">{{ fmtRp(feeStatAgg.total,2) }}</span><span v-html="luci('chevron-down','w-4 h-4 text-[#999] '+(totalOpen?'rotate-180 transition-transform':'transition-transform'))"></span></div>
-</div>
-<div v-if="totalOpen" class="space-y-1 pb-1 pl-1">
-<div v-for="c in feeStatChannels.total" :key="c.channel" class="flex items-center justify-between text-[12px]"><span class="text-[#999]">{{ rechargeChannelText(c.channel) }}</span><span class="text-[#666]">{{ fmtRp(c.amount,2) }}</span></div>
+<span class="flex-1 text-right font-semibold tabular-nums" style="color:var(--accent)">{{ fmtRp(feeStatAgg.total,2) }}</span>
 </div>
 </div>
-<div v-if="feeCardRow&&feeCardRow.no&&feeCardRow.payCode!=='paid'" class="mt-2 flex gap-2">
+<div v-if="feeCardRow&&feeCardRow.no&&feeCardRow.payCode!=='paid'" class="mt-2 flex gap-2" data-od-id="od-funds-renew-quick">
 <div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="requestCancelRenew(feeCardRow.no)">{{ $t('user.orders.cancelRenew') }}</div>
 <div v-if="feeCardRow.payCode==='pending'&&feeCardRow.payMethod!=='线下支付'" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRenewDirect(feeCardRow.no)">{{ $t('user.orders.payNow') }}</div>
 </div>
+<div class="h-px bg-[#F0F1F4] my-3"></div>
 <div class="fund-entry-row" data-cp @click="showRenewRecords=true" data-od-id="od-entry-renew">
 <span class="flex items-center gap-2 min-w-0">
 <span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('repeat','w-4 h-4 text-[#666]')"></span>
-<span class="text-[13px] text-[#333] truncate">{{ $t('common.orders.renewRecords') }}</span>
+<span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.rto.financeDetail') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
-
+<span class="text-[12px] tabular-nums" style="color:#999" data-od-id="od-entry-renew-sum">{{ $t('user.orders.entryTotal',{n:odRenewSummary.total}) }}<template v-if="odRenewSummary.unpaid"> · <span style="color:#E03131">{{ $t('user.orders.entryUnpaid',{n:odRenewSummary.unpaid}) }}</span></template></span>
 <span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
 </span>
 </div>
@@ -2180,16 +2194,63 @@ body.host-single-m #root-user{display:none}
 <div class="fund-entry-row" data-cp @click="openRefundList" data-od-id="od-refund-entry">
 <span class="flex items-center gap-2 min-w-0">
 <span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('rotate-ccw','w-4 h-4 text-[#666]')"></span>
-<span class="text-[13px] text-[#333] truncate">{{ $t('common.orders.refundDetail') }}</span>
+<span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.refundRecords') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
-<span class="text-[13px] text-[#333] tabular-nums">{{ fmtRp(feeSummary.total,2) }}</span>
+<span class="text-[12px] text-[#999] tabular-nums" data-od-id="od-refund-entry-sum">{{ fmtRp(feeSummary.total,2) }}</span>
 <span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
 </span>
 </div>
 </kv-card>
 
 
+
+
+
+<div v-if="canSelfBuyout" class="bg-white rounded-2xl p-4 mb-3 flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-od-id="od-buyout-entry" data-cp @click="openBuyout">
+<div class="flex-1 min-w-0 pr-3">
+<div class="text-[14px] font-semibold" style="color:#B8860B">{{ $t('user.rto.selfBuyout') }}</div>
+<div class="text-[12px] text-[#999] mt-0.5">{{ $t('user.rto.buyoutPrice') }} {{ fmtRp(rtoBuyoutInfoCur.price,2) }}</div>
+</div>
+<span v-html="luci('chevron-right','w-4 h-4 text-[#999]')"></span>
+</div>
+
+
+
+<kv-card v-if="['progress','pickup','return','overdue','breach','complete','cancelled'].indexOf(orderInfo.status)!==-1&&(orderInfo.category==='车辆租赁'||orderInfo.category==='电池租赁'||orderInfo.category==='车电套餐')" :title="$t('common.orders.assetTitle')" class="mb-3" data-od-id="od-asset">
+<div class="od-asset-row" v-if="(orderInfo.category==='车辆租赁'||orderInfo.category==='车电套餐')" data-od-id="od-asset-vehicle">
+<span class="od-asset-icon" v-html="luci('bike','w-5 h-5 text-[#666]')"></span>
+<div class="flex-1 min-w-0">
+<div class="text-[13px] font-semibold text-[#333] truncate">{{ $t('common.vehicles.info') }} · {{ orderScopeText(orderInfo,'vehicle') || (orderInfo.vModel || orderInfo.model) }}</div>
+<div class="text-[12px] text-[#999] mt-0.5 truncate tabular-nums" :class="orderInfo.frame?'cursor-pointer active:opacity-70':''" :data-cp="orderInfo.frame?true:null" @click="orderInfo.frame&&copyText(orderInfo.frame,$t('common.vehicles.frameNo'))" data-od-id="od-asset-vehicle-no">{{ orderInfo.frame || '-' }}</div>
+</div>
+<span v-if="orderInfo.status==='pickup'" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center shrink-0 cursor-pointer active:opacity-80" style="border:1px solid var(--link);color:var(--link)" data-cp @click="scanCtx='vehicle';navOpen('scan')" data-od-id="od-asset-bind-vehicle">{{ $t('common.action.bind') }}</span>
+</div>
+<div v-if="(orderInfo.category==='车电套餐')" class="h-px bg-[#F0F1F4] my-2" data-od-id="od-asset-div"></div>
+<div class="od-asset-row" v-if="(orderInfo.category==='电池租赁'||orderInfo.category==='车电套餐')" data-od-id="od-asset-battery">
+<span class="od-asset-icon" v-html="luci('battery-charging','w-5 h-5 text-[#666]')"></span>
+<div class="flex-1 min-w-0">
+<div class="text-[13px] font-semibold text-[#333] truncate">{{ $t('common.vehicles.batteryInfo') }} · {{ orderScopeText(orderInfo,'battery') || (orderInfo.bModel || orderInfo.model) }}</div>
+<div class="text-[12px] text-[#999] mt-0.5 truncate tabular-nums" :class="orderInfo.battNo?'cursor-pointer active:opacity-70':''" :data-cp="orderInfo.battNo?true:null" @click="orderInfo.battNo&&copyText(orderInfo.battNo,$t('user.orders.batteryNo'))" data-od-id="od-asset-battery-no">{{ orderInfo.battNo || '-' }}</div>
+</div>
+<span v-if="orderInfo.status==='pickup'" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center shrink-0 cursor-pointer active:opacity-80" style="border:1px solid var(--link);color:var(--link)" data-cp @click="scanCtx='battery';scanFromOrder=true;navOpen('scan')" data-od-id="od-asset-bind-battery">{{ $t('common.action.bind') }}</span>
+</div>
+</kv-card>
+<div v-if="!isRto(orderInfo)" class="bg-white rounded-2xl p-4 mb-3" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-od-id="od-autorenew" data-page-node-id="AJDuQkvXIT8uT3grsCj7HG">
+<div class="flex items-center justify-between" data-page-node-id="3TD7rN5L95wZUF1pU35p0e">
+<div class="flex-1 min-w-0 pr-3">
+<div class="text-[14px] font-semibold text-[#111]" data-page-node-id="UqfzoARNNi6L3FYGvGPzct">{{ $t('common.orders.autoRenew') }}</div>
+<div class="text-[12px] text-[#999] mt-0.5" data-page-node-id="ZYTogHW4Lmq4GmnYLgBOHd">{{ $t('user.renew.walletAutoDeduct') }}</div>
+</div>
+<div class="relative w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer shrink-0" :class="autoRenew?'bg-[#2B3F5F]':'bg-[#E5E5E5]'" data-cp @click="toggleAutoRenew" data-od-id="autorenew-switch" data-page-node-id="m0XuIkEp1KtosnK9kX7He3">
+<div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200" :class="autoRenew?'translate-x-5':''" data-page-node-id="2Rtwj9R6ulHSdIjs3NPmPR"></div>
+</div>
+</div>
+<div v-if="renewEntryVisible && !isRto(orderInfo)" class="flex items-center justify-between mt-3 pt-3 cursor-pointer active:opacity-70" style="border-top:1px solid #F0F0F0" data-od-id="od-renew-entry" data-cp @click="openRenew" data-page-node-id="0xhYT3hAaGJW6I8QX2wOYK">
+<div class="flex-1 min-w-0 pr-3" data-page-node-id="wCYrckkaEB25Wfe3VvugNz"><div class="text-[14px] font-semibold text-[#111]" data-page-node-id="u5e5Mi4G0hWythdFrvVKpc">{{ $t('common.label.renewal') }}</div><div class="text-[12px] text-[#999] mt-0.5" data-page-node-id="VnDjRmykYWvaa8ekEmIzNZ">{{ $t('user.orders.selectPlanAndPay') }}</div></div>
+<span v-html="luci('chevron-right','w-4 h-4 text-[#999]')" data-page-node-id="ZKDKx0r4nCfxHtO1FEPG89"></span>
+</div>
+</div>
 
 
 
@@ -2212,48 +2273,6 @@ body.host-single-m #root-user{display:none}
 <span v-html="luci('chevron-right','w-4 h-4 text-[#999] shrink-0')" data-page-node-id="qKnacL32MoRybPmmNOFMtN"></span>
 </div>
 </kv-card>
-
-
-
-<kv-card v-if="(orderInfo.status==='created'||orderInfo.status==='progress'||orderInfo.status==='pickup'||orderInfo.status==='return'||orderInfo.status==='overdue'||orderInfo.status==='breach'||orderInfo.status==='complete'||orderInfo.status==='cancelled')&&(orderInfo.category==='车辆租赁'||orderInfo.category==='车电套餐')" :title="$t('common.vehicles.info')" class="mb-3" data-od-id="od-vehicle" data-page-node-id="NFFZpcuPif0tS5dinei8Jt">
-<template #extra><span v-if="orderInfo.status==='pickup'" data-cp @click="scanCtx='vehicle';navOpen('scan')" class="cursor-pointer text-[var(--link)] active:opacity-70 select-none" v-html="luci('link','w-4 h-4')" data-page-node-id="4RGnRyBK3GW3TTHz3ltaUg"></span></template>
-<kv-row :label="$t('common.vehicles.model')" :value="orderScopeText(orderInfo,'vehicle') || (orderInfo.vModel || orderInfo.model)" data-page-node-id="bSAvBPhmA0c8EvrH5tDXCx"></kv-row>
-<kv-row v-if="orderInfo.frame" :label="$t('common.vehicles.frameNo')" :value="orderInfo.frame || '-'" :copyable="!!orderInfo.frame" @copy="t=>copyText(t,$t('common.vehicles.frameNo'))" data-page-node-id="NCtH52PVCGtnPvE3CgsCYD"></kv-row>
-<kv-row v-if="orderInfo.status==='progress'||orderInfo.status==='return'||orderInfo.status==='overdue'||orderInfo.status==='breach'||orderInfo.status==='complete'||orderInfo.status==='cancelled'" :label="$t('common.orders.pickupTime')" :value="orderInfo.pickupTime || '-'" data-page-node-id="HF6EiQvqz0lb63pfkyYkSM"></kv-row>
-</kv-card>
-
-<kv-card v-if="(orderInfo.status==='created'||orderInfo.status==='progress'||orderInfo.status==='pickup'||orderInfo.status==='return'||orderInfo.status==='overdue'||orderInfo.status==='breach'||orderInfo.status==='complete'||orderInfo.status==='cancelled')&&(orderInfo.category==='电池租赁'||orderInfo.category==='车电套餐')" :title="$t('common.vehicles.batteryInfo')" class="mb-3" data-od-id="od-battery" data-page-node-id="0iiObVS6ioYKU18dcI5Atp">
-<template #extra><span v-if="orderInfo.status==='pickup'" data-cp @click="scanCtx='battery';scanFromOrder=true;navOpen('scan')" class="cursor-pointer text-[var(--link)] active:opacity-70 select-none" v-html="luci('link','w-4 h-4')" data-page-node-id="4R8yK2M2kPGVUonQ6D3H2p"></span></template>
-<kv-row :label="$t('common.label.model')" :value="orderScopeText(orderInfo,'battery') || (orderInfo.bModel || orderInfo.model)" data-page-node-id="hvqebkMMqYvaSEGYbQu1i5"></kv-row>
-<kv-row v-if="orderInfo.battNo" :label="$t('user.orders.batteryNo')" :value="orderInfo.battNo || '-'" :copyable="!!orderInfo.battNo" @copy="t=>copyText(t,$t('user.orders.batteryNo'))" data-page-node-id="2LViv8K4fPbmGKzoA3JMbS"></kv-row>
-<kv-row v-if="orderInfo.status==='progress'||orderInfo.status==='return'||orderInfo.status==='overdue'||orderInfo.status==='breach'||orderInfo.status==='complete'||orderInfo.status==='cancelled'" :label="$t('common.orders.pickupTime')" :value="orderInfo.pickupTime || '-'" data-page-node-id="t0BY8IT0goplR50sT15sJ2"></kv-row>
-</kv-card>
-
-<!-- 以租代购：自助买断入口（按门店「允许用户自助买断」控制显隐；后台无买断入口） -->
-<div v-if="canSelfBuyout" class="bg-white rounded-2xl p-4 mb-3 flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-od-id="od-buyout-entry" data-cp @click="openBuyout">
-<div class="flex-1 min-w-0 pr-3">
-<div class="text-[14px] font-semibold" style="color:#B8860B">{{ $t('user.rto.selfBuyout') }}</div>
-<div class="text-[12px] text-[#999] mt-0.5">{{ $t('user.rto.buyoutPrice') }} {{ fmtRp(rtoBuyoutInfoCur.price,2) }}</div>
-</div>
-<span v-html="luci('chevron-right','w-4 h-4 text-[#999]')"></span>
-</div>
-<div v-if="!isRto(orderInfo)" class="bg-white rounded-2xl p-4 mb-3" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-od-id="od-autorenew" data-page-node-id="AJDuQkvXIT8uT3grsCj7HG">
-<div class="flex items-center justify-between" data-page-node-id="3TD7rN5L95wZUF1pU35p0e">
-<div class="flex-1 min-w-0 pr-3">
-<div class="text-[14px] font-semibold text-[#111]" data-page-node-id="UqfzoARNNi6L3FYGvGPzct">{{ $t('common.orders.autoRenew') }}</div>
-<div class="text-[12px] text-[#999] mt-0.5" data-page-node-id="ZYTogHW4Lmq4GmnYLgBOHd">{{ $t('user.renew.walletAutoDeduct') }}</div>
-</div>
-<div class="relative w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer shrink-0" :class="autoRenew?'bg-[#2B3F5F]':'bg-[#E5E5E5]'" data-cp @click="toggleAutoRenew" data-od-id="autorenew-switch" data-page-node-id="m0XuIkEp1KtosnK9kX7He3">
-<div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200" :class="autoRenew?'translate-x-5':''" data-page-node-id="2Rtwj9R6ulHSdIjs3NPmPR"></div>
-</div>
-</div>
-<div v-if="renewEntryVisible && !isRto(orderInfo)" class="flex items-center justify-between mt-3 pt-3 cursor-pointer active:opacity-70" style="border-top:1px solid #F0F0F0" data-od-id="od-renew-entry" data-cp @click="openRenew" data-page-node-id="0xhYT3hAaGJW6I8QX2wOYK">
-<div class="flex-1 min-w-0 pr-3" data-page-node-id="wCYrckkaEB25Wfe3VvugNz"><div class="text-[14px] font-semibold text-[#111]" data-page-node-id="u5e5Mi4G0hWythdFrvVKpc">{{ $t('common.label.renewal') }}</div><div class="text-[12px] text-[#999] mt-0.5" data-page-node-id="VnDjRmykYWvaa8ekEmIzNZ">{{ $t('user.orders.selectPlanAndPay') }}</div></div>
-<span v-html="luci('chevron-right','w-4 h-4 text-[#999]')" data-page-node-id="ZKDKx0r4nCfxHtO1FEPG89"></span>
-</div>
-</div>
-
-
 
 <div class="bg-white rounded-2xl mb-6" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-od-id="od-rules" data-page-node-id="5EWhq9gYzoIE8F0i948mPp">
 <div class="conf-tabs border-b" style="border-color:#F0F0F0" v-long-pan="{hold:0,mouseOnly:true}" data-page-node-id="Lvnkx6Sa58CGX4C5kWJQTo">
@@ -2315,98 +2334,46 @@ body.host-single-m #root-user{display:none}
 
 <!-- ═══ 费用明细列表页（参考商户端 feedetail 子页） ═══ -->
 <page :open="showFeeDetail" :z="2005" oid="fee-detail-page" data-page-node-id="g2b6HBFcENuSux4yB8WPSn">
-<nav-bar :title="$t('common.orders.periodList')" data-page-node-id="mCzxMhOsuAVe5xV4fVd6Gm" @back="showFeeDetail=false"></nav-bar>
+<nav-bar :title="isRto(orderInfo) ? $t('common.orders.periodList') : $t('common.rto.financeDetail')" data-page-node-id="mCzxMhOsuAVe5xV4fVd6Gm" @back="showFeeDetail=false"></nav-bar>
 <div class="flex-1 overflow-y-auto px-5 pt-4 pb-10 hid" style="touch-action:pan-y" data-page-node-id="GyXmMKKdCA3UlEjLFdHpRB">
 <div v-if="feeRows.length===0" class="flex flex-col items-center justify-center pt-24" data-page-node-id="mKFHGZC81KFCk0FrMbNY9Z">
 <span v-html="luci('file-text','w-12 h-12 text-[#CCC]')" class="mb-4" data-page-node-id="7pkXNCeE02YTUmIbrKS8jd"></span>
 <span class="text-[14px] text-[#999]" data-page-node-id="WMaNceD6uJHXIUf6eFsqJD">{{ $t('common.label.emptyFeeDetail') }}</span>
 </div>
 <div v-else class="flex flex-col gap-3" data-page-node-id="OQycqY4MnWQbueCxJr8yM5">
-<!-- 资金汇总：租金 / 押金 / 合计（作废账期不计费） -->
-<kv-card data-od-id="fee-summary-card">
-<template #title><span>{{ $t('common.rto.financeSummary') }}</span></template>
-<kv-row :label="$t('common.orders.rent')" :value="fmtRp(feeStatAgg.rent,2)"></kv-row>
-<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(feeStatAgg.deposit,2)"></kv-row>
-<kv-row v-if="feeStatAgg.final" :label="$t('common.rto.finalPayment')" :value="fmtRp(feeStatAgg.final,2)"></kv-row>
-<kv-row :label="$t('common.profile.total')" :value="fmtRp(feeStatAgg.total,2)" :value-style="{color:'var(--accent)'}"></kv-row>
-</kv-card>
-<kv-card v-if="isRto(orderInfo)&&rtoProg" data-od-id="fee-progress-card">
-<template #title><span>{{ $t('common.rto.progressTitle') }}</span></template>
-<kv-row :label="$t('common.rto.progress')" :value="rtoProg.progress" data-od-id="fee-progress-val"></kv-row>
-<kv-row :label="$t('common.rto.receivable')" :value="fmtRp(rtoProg.receivable,2)"></kv-row>
-<kv-row :label="$t('common.rto.received')" :value="fmtRp(rtoProg.received,2)"></kv-row>
-<kv-row :label="$t('common.rto.outstanding')" :value="fmtRp(rtoProg.outstanding,2)"></kv-row>
-<kv-row :label="$t('common.rto.finalPayment')" :value="fmtRp(rtoProg.finalPayment,2)" data-od-id="fee-progress-final"></kv-row>
-<kv-row :label="$t('common.rto.payDay')" :value="(rtoProg.payDayLabel||'')+(rtoProg.payDay?(' · '+rtoProg.payDay):'')"></kv-row>
-<kv-row :label="$t('common.rto.overdueUnreceived')" :value="fmtRp(rtoProg.overdueAmount,2)" :value-style="{color:rtoProg.overdueAmount>0?'#FF4343':'#333333'}"></kv-row>
-<kv-row :label="$t('common.rto.overduePeriods')" :value="rtoProg.overdueCount+' '+$t('common.rto.periodUnit')+(rtoProg.overdueDays?' / '+rtoProg.overdueDays+' '+$t('common.rto.days'):'')"></kv-row>
-</kv-card>
 
-<kv-card v-for="(r,i) in feeRows.slice().reverse()" :key="i" :class="r.voided?'opacity-60':''" data-page-node-id="hGBbSsF53LHBlvGpue64q9">
-<template #title><span data-page-node-id="ntxkGA16k1if0QTZfckDrd">{{ r.kindLabel||r.kind }}</span></template>
+
+
+
+
+
+
+
+
+
+
+
+<kv-card v-for="(r,i) in feeRows.slice().reverse()" :key="i" :class="r.voided?'opacity-60':''" :data-od-id="'fee-card-'+i">
+<template #title><span data-od-id="fee-rto-period">{{ r.kindLabel||r.kind }}</span></template>
+<template #extra><span v-if="r.isRtoRow?r.perfStatus:r.payStatus" class="text-[12px] font-semibold" :style="{color:(r.isRtoRow?(r.voided?'#8A94A6':(r.perfColor==='#FF4343'?'#E03131':'#0FA97E')):(r.payCode==='paid'?'#0FA97E':(r.payCode==='pending'?'#D96C0A':'#8A94A6')))}" :data-od-id="'fee-status-'+i">{{ r.isRtoRow?r.perfStatus:r.payStatus }}</span></template>
 <template v-if="r.isRtoRow">
-<kv-row :label="$t('common.rto.colPeriod')" :value="r.isFinalRow ? $t('common.rto.finalPayment') : (r.periodNo+' / '+r.periodCount)" data-od-id="fee-rto-period"></kv-row>
-<template v-if="!r.isFinalRow">
-<kv-row :label="$t('common.rto.colBill')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
-</template>
+<kv-row v-if="!r.isFinalRow" :label="$t('common.rto.colBill')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
 <kv-row :label="$t('common.rto.colDueDate')" :value="r.dueDate||'-'" data-od-id="fee-rto-due"></kv-row>
 <kv-row :label="$t('common.orders.rent')" :value="fmtRp(r.rent,2)"></kv-row>
-<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit,2)"></kv-row>
+<kv-row v-if="r.periodNo===1&&!r.isFinalRow" :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit,2)"></kv-row>
 <kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total,2)"></kv-row>
 <kv-row :label="$t('user.charge.payChannel')" :value="rechargeChannelText(r.payMethod)"></kv-row>
 <kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus"></kv-row>
-<kv-row :label="$t('common.rto.colPerf')" :value="r.perfStatus" :value-style="{color:r.perfColor}"></kv-row>
-<kv-row v-if="r.payTime" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
-<div v-if="r.voided" class="pt-2 text-[12px]" style="color:#999" data-od-id="fee-rto-voided">{{ $t('common.rto.voided') }} · {{ $t('common.rto.notPayable') }}</div>
+<kv-row v-if="r.payTime&&r.payTime!=='-'" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
+<div v-if="r.voided" class="mt-2 text-[12px]" style="color:#999" data-od-id="fee-rto-voided">{{ $t('common.rto.voided') }} · {{ $t('common.rto.notPayable') }}</div>
 <div v-else-if="r.payCode==='pending'" class="mt-2 flex gap-2">
 <div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRtoPeriod(r)" :data-od-id="'fee-rto-pay-'+r.periodNo">{{ $t('user.orders.payNow') }}</div>
-</div>
-<div class="mt-2 flex gap-2">
-<div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--link);color:var(--link)" data-cp @click="openRtoRefund(r)" :data-od-id="'fee-rto-refund-'+r.periodNo">{{ $t('common.orders.refundRecords') }}</div>
 </div>
 </template>
 <template v-else>
 <kv-row :label="$t('common.orders.plan')" :value="planText(r)"></kv-row>
-<kv-row :label="$t('common.profile.rentTime')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
+<kv-row :label="$t('user.orders.rentPeriodLabel')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
 <kv-row :label="$t('common.createTime')" :value="r.createTime||'-'"></kv-row>
-<div class="flex py-2 items-center" :class="feeRowRentItems(r).length?'cursor-pointer active:opacity-60':''" :data-cp="feeRowRentItems(r).length?true:null" @click.stop="feeRowRentItems(r).length&&toggleFeeRent(r)" data-od-id="fee-detail-rent-row">
-<span class="shrink-0 text-[13px] break-words" style="color:#999;min-width:4rem;max-width:60%">{{ $t('common.orders.rent') }}</span>
-<div class="flex-1 min-w-0 text-right pl-3 flex items-center justify-end gap-1.5">
-<span class="text-[13px] truncate" style="color:#333333">{{ fmtRp(feeRowRentItems(r).length?feeRowRentSum(r):r.rent,2) }}</span>
-<span class="shrink-0" v-if="feeRowRentItems(r).length" v-html="luci('chevron-down','w-4 h-4 text-[#999] '+(feeRentOpenMap[feeRentKey(r)]?'rotate-180 transition-transform':'transition-transform'))"></span>
-</div>
-</div>
-<div v-if="feeRowRentItems(r).length&&feeRentOpenMap[feeRentKey(r)]" class="space-y-1 pb-1 pl-1" data-od-id="fee-detail-rent-items">
-<div v-for="(it,ii) in feeRowRentItems(r)" :key="'frr'+ii" class="flex items-center justify-between text-[12px]"><span class="text-[#999] min-w-0 truncate">{{ it.name }}</span><span class="text-[#666] shrink-0 pl-2">{{ fmtRp(it.amount,2) }}</span></div>
-</div>
-<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit,2)"></kv-row>
-<kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total,2)"></kv-row>
-<kv-row :label="$t('user.charge.payChannel')" :value="rechargeChannelText(r.payMethod)"></kv-row>
-<kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus"></kv-row>
-<kv-row v-if="r.payTime&&!r.canceled" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
-<div v-if="r.no&&r.payCode!=='paid'&&!r.canceled" class="mt-2 flex gap-2" data-page-node-id="QZlErNijw4n04lKL6yH8g6"><div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="requestCancelRenew(r.no)" data-page-node-id="1spqj2CPWy9cbpe8KC57g0">{{ $t('user.orders.cancelRenew') }}</div><div v-if="r.payCode==='pending'&&r.payMethod!=='线下支付'" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRenewDirect(r.no)" data-page-node-id="7ASzCfY2bxujqQL2dYWybL">{{ $t('user.orders.payNow') }}</div></div>
-</template>
-</kv-card>
-</div>
-</div>
-
-</page>
-
-<page :open="showRenewRecords" :z="2005" oid="renew-records-page">
-<nav-bar :title="$t('common.orders.renewRecords')" @back="showRenewRecords=false"></nav-bar>
-<div class="flex-1 overflow-y-auto px-5 pt-4 pb-24 hid" style="touch-action:pan-y">
-<div class="flex flex-col gap-3">
-<kv-card data-od-id="renew-summary-card">
-<template #title><span>{{ $t('common.rto.financeSummary') }}</span></template>
-<kv-row :label="$t('common.orders.rent')" :value="fmtRp(feeStatAgg.rent,2)"></kv-row>
-<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(feeStatAgg.deposit,2)"></kv-row>
-<kv-row :label="$t('common.profile.total')" :value="fmtRp(feeStatAgg.total,2)" :value-style="{color:'var(--accent)'}"></kv-row>
-</kv-card>
-<kv-card v-for="(r,i) in renewRecordRows" :key="'rr'+i" data-od-id="renew-record-card">
-<template #title><span>{{ r.kindLabel||r.kind }}</span></template>
-<template #extra><span class="text-[12px] font-medium" :style="{color:r.payCode==='paid'?'#22D098':(r.payCode==='voided'?'#999':'#FF8C1B')}">{{ r.payStatus }}</span></template>
-<kv-row :label="$t('common.orders.plan')" :value="planText(r)"></kv-row>
-<kv-row :label="$t('common.profile.rentTime')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
 <div class="flex py-2 items-center" :class="feeRowRentItems(r).length?'cursor-pointer active:opacity-60':''" :data-cp="feeRowRentItems(r).length?true:null" @click.stop="feeRowRentItems(r).length&&toggleFeeRent(r)">
 <span class="shrink-0 text-[13px] break-words" style="color:#999;min-width:4rem;max-width:60%">{{ $t('common.orders.rent') }}</span>
 <div class="flex-1 min-w-0 text-right pl-3 flex items-center justify-end gap-1.5">
@@ -2420,7 +2387,41 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit,2)"></kv-row>
 <kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total,2)"></kv-row>
 <kv-row :label="$t('user.charge.payChannel')" :value="rechargeChannelText(r.payMethod)"></kv-row>
-<kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus"></kv-row>
+<kv-row v-if="r.payTime&&!r.canceled" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
+<div v-if="r.no&&r.payCode!=='paid'&&!r.canceled" class="mt-2 flex gap-2">
+<div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="requestCancelRenew(r.no)">{{ $t('user.orders.cancelRenew') }}</div>
+<div v-if="r.payCode==='pending'&&r.payMethod!=='线下支付'" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRenewDirect(r.no)">{{ $t('user.orders.payNow') }}</div>
+</div>
+</template>
+</kv-card>
+</div>
+</div>
+
+</page>
+
+<page :open="showRenewRecords" :z="2005" oid="renew-records-page">
+<nav-bar :title="$t('common.rto.financeDetail')" @back="showRenewRecords=false"></nav-bar>
+<div class="flex-1 overflow-y-auto px-5 pt-4 pb-10 hid" style="touch-action:pan-y">
+<div class="flex flex-col gap-3">
+<kv-card v-for="(r,i) in renewRecordRows" :key="'rr'+i" data-od-id="renew-record-card">
+<template #title><span>{{ r.kindLabel||r.kind }}</span></template>
+<kv-row :label="$t('common.orders.plan')" :value="planText(r)"></kv-row>
+<kv-row :label="$t('user.orders.rentPeriodLabel')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
+<kv-row :label="$t('common.createTime')" :value="r.createTime||'-'"></kv-row>
+<div class="flex py-2 items-center" :class="feeRowRentItems(r).length?'cursor-pointer active:opacity-60':''" :data-cp="feeRowRentItems(r).length?true:null" @click.stop="feeRowRentItems(r).length&&toggleFeeRent(r)">
+<span class="shrink-0 text-[13px] break-words" style="color:#999;min-width:4rem;max-width:60%">{{ $t('common.orders.rent') }}</span>
+<div class="flex-1 min-w-0 text-right pl-3 flex items-center justify-end gap-1.5">
+<span class="text-[13px] truncate" style="color:#333333">{{ fmtRp(feeRowRentItems(r).length?feeRowRentSum(r):r.rent,2) }}</span>
+<span class="shrink-0" v-if="feeRowRentItems(r).length" v-html="luci('chevron-down','w-4 h-4 text-[#999] '+(feeRentOpenMap[feeRentKey(r)]?'rotate-180 transition-transform':'transition-transform'))"></span>
+</div>
+</div>
+<div v-if="feeRowRentItems(r).length&&feeRentOpenMap[feeRentKey(r)]" class="space-y-1 pb-1 pl-1">
+<div v-for="(it,ii) in feeRowRentItems(r)" :key="'frr'+ii" class="flex items-center justify-between text-[12px]"><span class="text-[#999] min-w-0 truncate">{{ it.name }}</span><span class="text-[#666] shrink-0 pl-2">{{ fmtRp(it.amount,2) }}</span></div>
+</div>
+<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit,2)"></kv-row>
+<kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total,2)"></kv-row>
+<kv-row :label="$t('user.charge.payChannel')" :value="rechargeChannelText(r.payMethod)"></kv-row>
+<kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus" :data-od-id="'renew-status-'+i"></kv-row>
 <kv-row v-if="r.payTime&&!r.canceled" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
 <div v-if="r.no&&r.payCode!=='paid'&&!r.canceled" class="mt-2 flex gap-2">
 <div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="requestCancelRenew(r.no)">{{ $t('user.orders.cancelRenew') }}</div>
@@ -2429,9 +2430,7 @@ body.host-single-m #root-user{display:none}
 </kv-card>
 </div>
 </div>
-<div v-if="renewEntryVisible" class="shrink-0 bg-white px-4 pt-3.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]" style="border-top:1px solid #E5E5E5;box-shadow:0 -4px 16px rgba(0,0,0,.08)" data-od-id="renew-records-bar">
-<button data-cp @click="openRenew" class="w-full h-12 rounded-xl text-[15px] font-semibold text-white flex items-center justify-center active:opacity-90" style="background:var(--accent)">{{ $t('common.label.renewal') }}</button>
-</div>
+
 </page>
 
 <!-- ═══ 通用支付弹层（单渠道） ═══ -->
@@ -4945,18 +4944,30 @@ body.host-single-m #root-user{display:none}
 <page :open="ordersOV==='detail' && vehOV!=='detail'" :z="500" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('common.orders.detail')" border-color="#E5E5E5" @back="goBack"></nav-bar>
 <div class="flex-1 overflow-y-auto px-5 pt-4 pb-32 hid" style="touch-action:pan-y">
-<kv-card :title="$t('merchant.chargingOrder.basicInfo')" class="mb-3">
-<template #extra><span class="flex items-center gap-1.5"><span v-if="isRto(do_)" class="px-1.5 py-0.5 rounded text-[11px] font-semibold shrink-0" style="background:#FFF7E6;color:#B8860B;border:1px solid #F0D9A8" data-od-id="mc-detail-rto-tag">{{ $t('common.businessMode.rentToOwn') }}</span><span class="font-medium shrink-0" :style="stg(dSt)">{{ sl(dSt, do_ && do_.businessMode) }}</span></span></template>
-<kv-row :label="$t('common.orders.orderId')" :value="do_.id" copyable @copy="()=>copyId()"></kv-row>
-<kv-row :label="$t('merchant.chargingDevice.shop')" :value="orderStoreNameOf(do_)"></kv-row>
-<kv-row :label="$t('merchant.rto.userInfo')" value-class="font-semibold"><template #value><span :class="(do_.account||do_.customer)?'text-[var(--link)] cursor-pointer active:opacity-70':'text-[#333]'" data-cp @click="(do_.account||do_.customer)&&goUserDetail(do_.account||do_.customer)">{{ orderCustomerText(do_) }}</span><span v-if="do_.phone" class="ml-1.5" v-html="luci('phone','w-3.5 h-3.5 text-[var(--accent)]')"></span></template></kv-row>
-<kv-row :label="$t('common.profile.rentTime')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5]"><template #value><span v-html="((do_.rentStart||'-')+' ~ '+rentEndOf(do_)).replace(' ~ ','<br>')"></span></template></kv-row>
-<kv-row :label="isRto(do_) ? $t('common.rto.colPeriod') : $t('user.orders.rentedPeriods')" :value="isRto(do_) ? (rtoPaidPeriods(do_) + ' / ' + (do_.totalPeriods||0) + ' ' + $t('common.rto.periodUnit')) : (mcRentedPeriods(do_) + ' / 920 ' + $t('user.orders.periodUnit'))" data-od-id="mc-rented-periods"></kv-row>
-<kv-row :label="$t('common.createTime')" :value="do_.created"></kv-row>
-
-<kv-row v-if="dSt==='buyout'" :label="$t('common.rto.buyoutTime')" :value="do_.buyoutTime||'-'" data-od-id="mc-buyout-time"></kv-row>
-<kv-row v-if="dSt==='complete'" :label="$t('common.orders.finishTime')" value="2025-01-20 14:30:00"></kv-row>
-<kv-row v-if="dSt==='cancelled'" :label="$t('common.orders.cancelTime')" value="2025-01-18 10:15:00"></kv-row>
+<kv-card class="mb-3" data-od-id="mc-od-hero">
+<div class="flex items-start justify-between gap-2">
+<span class="order-hero-store min-w-0 break-words" data-od-id="mc-od-hero-store">{{ orderStoreNameOf(do_) }}</span>
+<span class="flex items-center gap-1.5 shrink-0">
+<span v-if="isRto(do_)" class="px-1.5 py-0.5 rounded text-[11px] font-semibold" style="background:#FFF7E6;color:#B8860B;border:1px solid #F0D9A8" data-od-id="mc-detail-rto-tag">{{ $t('common.businessMode.rentToOwn') }}</span>
+<span class="order-hero-status" :style="stg(dSt)" data-od-id="mc-od-hero-status">{{ sl(dSt, do_ && do_.businessMode) }}</span>
+</span>
+</div>
+<div class="order-hero-no mt-1" data-cp @click="copyId()" data-od-id="mc-od-hero-no">No. {{ do_.id }}</div>
+<div class="flex items-start gap-3 mt-2.5">
+<div class="store-thumb flex-shrink-0" style="background:#2B3F5F10"><span v-html="luci('package','w-6 h-6')" style="color:#2B3F5F"></span></div>
+<div class="flex-1 min-w-0">
+<div class="text-[15px] font-semibold text-[#111] break-words" data-od-id="mc-od-hero-item">{{ do_.item || do_.model || '-' }}</div>
+<div class="order-hero-sub mt-0.5 break-words leading-[1.4]" data-od-id="mc-od-hero-range">{{ (do_.rentStart||'-') }} ~ {{ rentEndOf(do_) }}</div>
+<div v-if="isRto(do_)&&mcRtoProg" class="order-hero-sub mt-0.5" data-od-id="mc-od-hero-progress">{{ mcRtoProg.progress }}</div>
+</div>
+</div>
+<div class="hero-amount-row flex items-center justify-between gap-2 mt-2">
+<span class="text-[13px] text-[#666]">{{ isRto(do_) ? ($t('common.label.planMonth')+' × '+rtoPaidPeriods(do_)+'/'+(do_.totalPeriods||0)+' '+$t('common.rto.periodUnit')) : mcRentedPeriods(do_)+' / 920 '+$t('user.orders.periodUnit') }}</span>
+<span class="text-[15px] font-bold text-[#111] tabular-nums" data-od-id="mc-od-hero-amount">{{ fmtRp(feeStatAgg.total||0) }}</span>
+</div>
+<div v-if="dSt==='buyout'" class="order-hero-sub mt-1" data-od-id="mc-od-hero-buyout">{{ $t('common.rto.buyoutTime') }} {{ do_.buyoutTime||'-' }}</div>
+<div v-if="dSt==='complete'" class="order-hero-sub mt-1" data-od-id="mc-od-hero-finish">{{ $t('common.orders.finishTime') }} {{ do_.finishTime||'-' }}</div>
+<div v-if="dSt==='cancelled'" class="order-hero-sub mt-1" data-od-id="mc-od-hero-cancel">{{ $t('common.orders.cancelTime') }} {{ do_.cancelTime||'-' }}</div>
 </kv-card>
 <kv-card :title="$t('common.orders.fundsTitle')" class="mb-3" data-od-id="mc-od-funds">
 <div v-if="dSt==='overdue'||dSt==='breach'" class="overdue-callout mb-3" data-od-id="mc-od-overdue-callout">
@@ -5051,6 +5062,28 @@ body.host-single-m #root-user{display:none}
     </div>
     <span class="shrink-0" v-html="luci('chevron-right','w-4 h-4 text-[#999]')"></span>
   </div>
+</kv-card>
+
+<kv-card v-if="do_" :title="$t('common.orders.assetTitle')" class="mb-3" data-od-id="mc-od-asset">
+<div v-if="do_.type!=='battery'" data-od-id="mc-od-asset-vehicle">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-[13px] font-semibold" style="color:#666">{{ $t('common.vehicles.info') }}</span>
+<span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('operate.change_vehicle')" data-cp @click="openOrderPick('changeVehicle')" class="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('operate.assign_vehicle')" data-cp @click="openOrderPick('assignVehicle')" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)">{{ $t('common.action.bind') }}</span>
+</div>
+<kv-row :label="$t('common.vehicles.model')" :value="do_.type==='package'?(pkgScopeText(do_,'vehicle')||do_.item.split('+')[0]):do_.item"></kv-row>
+<kv-row v-if="do_.vin" :label="$t('common.vehicles.frameNo')" :copyable="!!do_.vin" @copy="t=>copyText(t,$t('common.vehicles.frameNo'))"><template #value><span v-if="do_.vin" class="text-[var(--link)] cursor-pointer active:opacity-70" data-cp @click="goVehicleDetail(do_.vin)">{{ do_.vin }}</span><span v-else>-</span></template></kv-row>
+<kv-row v-if="dSt!=='created'&&dSt!=='pickup'" :label="$t('common.orders.pickupTime')" :value="do_.rentStart"></kv-row>
+</div>
+<div v-if="do_.type==='package'" class="h-px bg-[#F0F0F0] my-3"></div>
+<div v-if="do_.type!=='vehicle'" data-od-id="mc-od-asset-battery">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-[13px] font-semibold" style="color:#666">{{ $t('common.vehicles.batteryInfo') }}</span>
+<span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('operate.change_battery')" data-cp @click="openOrderPick('changeBattery')" class="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('operate.assign_battery')" data-cp @click="openOrderPick('assignBattery')" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)">{{ $t('common.action.bind') }}</span>
+</div>
+<kv-row :label="$t('common.label.model')" :value="do_.type==='package'?(pkgScopeText(do_,'battery')||do_.item.split('+')[1]):do_.item"></kv-row>
+<kv-row v-if="do_.battNo" :label="$t('merchant.orders.batteryNo')" :copyable="!!do_.battNo" @copy="t=>copyText(t,$t('merchant.orders.batteryNo'))"><template #value><span v-if="do_.battNo" class="text-[var(--link)] cursor-pointer active:opacity-70" data-cp @click="goBatteryDetail(do_.battNo)">{{ do_.battNo }}</span><span v-else>-</span></template></kv-row>
+<kv-row v-if="dSt!=='created'&&dSt!=='pickup'" :label="$t('common.orders.pickupTime')" :value="do_.rentStart"></kv-row>
+</div>
 </kv-card>
 
 <!-- ═══ 车辆信息 · 卡片（用车人下方） ═══ -->
@@ -5328,7 +5361,7 @@ body.host-single-m #root-user{display:none}
 
  <!-- ═══ ORDER FEE DETAIL SUB-PAGE ═══ -->
  <page :open="ordersOV==='feedetail'" :z="510" :swipe-close="()=>goBack()" oid="order-fee-detail">
-   <nav-bar :title="$t('common.profile.feeDetail')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+   <nav-bar :title="$t('common.orders.periodList')" border-color="#E5E5E5" @back="goBack"></nav-bar>
    <div class="flex-1 overflow-y-auto px-5 pt-4 pb-10 hid" style="touch-action:pan-y">
      <div class="flex flex-col gap-3">
        <!-- 资金汇总：租金 / 押金 / 合计（作废账期不计费） -->
@@ -5352,54 +5385,40 @@ body.host-single-m #root-user{display:none}
          <kv-row :label="$t('common.rto.overduePeriods')" :value="mcRtoProg.overdueCount+' '+$t('common.rto.periodUnit')+(mcRtoProg.overdueDays?' / '+mcRtoProg.overdueDays+' '+$t('common.rto.days'):'')"></kv-row>
        </kv-card>
        <div v-if="!isRto(do_)" class="text-[13px] font-semibold px-1" style="color:#999" data-od-id="mc-fee-detail-head">{{ $t('common.rto.financeDetail') }}</div>
-       <kv-card v-for="(r,i) in feeRows.slice().reverse()" :key="i" :class="r.voided?'opacity-60':''">
-         <template #title><span>{{ r.kindLabel||r.kind }}</span></template>
-         <template #extra><span data-cp @click="openRowMore(r)" class="w-4 h-4 rounded-full flex items-center justify-center cursor-pointer active:bg-[#F0F0F0] shrink-0" :title="$t('merchant.common.moreOps')"><svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-[#666]"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span></template>
-       <template v-if="r.isRtoRow">
-         <kv-row :label="$t('common.rto.colPeriod')" :value="r.isFinalRow ? $t('common.rto.finalPayment') : (r.periodNo+' / '+r.periodCount)" data-od-id="mc-fee-rto-period"></kv-row>
-         <kv-row v-if="!r.isFinalRow" :label="$t('common.rto.colBill')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span v-html="(r.period||'-').replace(' ~ ','<br>')"></span></template></kv-row>
-         <kv-row :label="$t('common.rto.colDueDate')" :value="r.dueDate||'-'" data-od-id="mc-fee-rto-due"></kv-row>
-         <kv-row :label="$t('common.orders.rent')" :value="fmtRp(r.rent)"></kv-row>
-        <kv-row :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit)"></kv-row>
-        <kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total)" :value-style="{color:'var(--accent)'}"></kv-row>
-        <kv-row :label="$t('merchant.chargingOrder.payChannel')" :value="feeRowChannel(r)"></kv-row>
-        <kv-row :label="$t('merchant.chargingOrder.payStatus')" :value="r.payStatusLabel||r.payStatus"></kv-row>
-        <kv-row :label="$t('common.rto.colPerf')" :value="r.perfStatus" :value-style="{color:r.perfColor}" data-od-id="mc-fee-rto-perf"></kv-row>
-        <kv-row v-if="r.payCode!=='pending'&&r.payTime&&r.payTime!=='-'" :label="$t('common.orders.payTime')" :value="r.payTime"></kv-row>
-        <div v-if="r.voided" class="pt-1 text-[12px]" style="color:#999" data-od-id="mc-fee-rto-voided">{{ $t('common.rto.voided') }} · {{ $t('common.rto.notPayable') }}</div>
-        <div v-else-if="r.payCode==='pending'" class="flex gap-2 pt-1">
-          <div v-if="can('order.detail.operate.price_change')" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="openRowMore(r)" data-od-id="mc-fee-rto-price">{{ $t('merchant.orders.priceChange') }}</div>
-          <div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="mcFeePayPeriod(r)" data-od-id="mc-fee-rto-pay">{{ $t('merchant.order.operate.confirm_payment') }}</div>
-        </div>
-        <div class="flex gap-2 pt-1">
-          <div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid #B5BFC8;color:#1A1A1A" data-cp @click="mcFeeRefundPeriod(r)" :data-od-id="'mc-fee-rto-refund-'+r.periodNo">{{ $t('common.orders.refundRecords') }}</div>
-        </div>
-        </template>
-        <template v-else>
-        <kv-row :label="$t('common.orders.plan')" :value="planText(r)"></kv-row>
-         <kv-row :label="$t('common.profile.rentTime')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span v-html="(r.period||'-').replace(' ~ ','<br>')"></span></template></kv-row>
-         <kv-row :label="$t('common.createTime')" :value="r.createTime||'-'"></kv-row>
-         <div class="flex py-2 items-center" :class="mcRowRentItems(r).length?'cursor-pointer active:opacity-60':''" :data-cp="mcRowRentItems(r).length?true:null" @click.stop="mcRowRentItems(r).length&&toggleMcFeeRent(r)" data-od-id="mc-fee-detail-rent-row">
-         <span class="shrink-0 text-[13px] break-words" style="color:#999;min-width:4rem;max-width:60%">{{ $t('common.orders.rent') }}</span>
-         <div class="flex-1 min-w-0 text-right pl-3 flex items-center justify-end gap-1.5">
-         <span class="text-[13px] truncate" style="color:#333333">{{ fmtRp(mcRowRentItems(r).length?mcRowRentSum(r):r.rent) }}</span>
-         <span class="shrink-0" v-if="mcRowRentItems(r).length" v-html="luci('chevron-down','w-4 h-4 text-[#999] '+(mcFeeRentOpen[mcFeeRentKey(r)]?'rotate-180 transition-transform':'transition-transform'))"></span>
-         </div>
-         </div>
-         <div v-if="mcRowRentItems(r).length&&mcFeeRentOpen[mcFeeRentKey(r)]" class="space-y-1 pb-1 pl-1" data-od-id="mc-fee-detail-rent-items">
-         <div v-for="(it,ii) in mcRowRentItems(r)" :key="'mfrr'+ii" class="flex items-center justify-between text-[12px]"><span class="text-[#999] min-w-0 truncate">{{ it.name }}</span><span class="text-[#666] shrink-0 pl-2">{{ fmtRp(it.amount,2) }}</span></div>
-         </div>
-         <kv-row :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit)"></kv-row>
-         <kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total)" :value-style="{color:'var(--accent)'}"></kv-row>
-         <kv-row :label="$t('merchant.chargingOrder.payChannel')" :value="feeRowChannel(r)"></kv-row>
-         <kv-row :label="$t('merchant.chargingOrder.payStatus')" :value="r.payStatusLabel||r.payStatus"></kv-row>
-         <kv-row v-if="r.payCode!=='pending'" :label="$t('common.orders.payTime')" :value="r.payTime"></kv-row>
-         <div v-if="r.isRenew&&r.payCode==='pending'" class="flex gap-2 pt-1">
-           <div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="feeAskAction('feeCancelRenew',r)">{{ $t('merchant.renewal.cancel') }}</div>
-           <div v-if="feeRowOnlyOffline(r)" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="feeAskAction('feePayRenew',r)">{{ $t('merchant.order.operate.confirm_payment') }}</div>
-         </div>
-         </template>
-       </kv-card>
+       <div v-for="(r,i) in feeRows.slice().reverse()" :key="i" class="od-card mb-3" :class="r.voided?'is-voided':''" :data-od-id="'mc-fee-card-'+i">
+<template v-if="r.isRtoRow">
+<div class="od-card-head">
+<span class="od-card-title" data-od-id="mc-fee-rto-period">{{ r.isFinalRow ? $t('common.rto.finalPayment') : (r.periodNo+' / '+r.periodCount) }}</span>
+<span class="od-tag" :style="{background:r.perfColor+'1A',color:r.perfColor}" data-od-id="mc-fee-rto-perf">{{ r.perfStatus }}</span>
+</div>
+<div class="od-card-sub" data-od-id="mc-fee-rto-due">
+<span v-if="!r.isFinalRow&&r.periodStart">{{ r.periodStart }} ~ {{ r.periodEnd }} · </span>
+{{ $t('common.rto.colDueDate') }} {{ r.dueDate||'-' }}
+</div>
+<div class="od-card-div"></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.orders.rent') }}</span><span class="od-amt-val">{{ fmtRp(r.rent,2) }}</span></div>
+<div v-if="r.periodNo===1&&!r.isFinalRow" class="od-amt-row"><span class="od-amt-label">{{ $t('common.orders.deposit') }}</span><span class="od-amt-val">{{ fmtRp(r.deposit,2) }}</span></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.profile.total') }}</span><span class="od-amt-val">{{ fmtRp(r.total,2) }}</span></div>
+<div class="od-card-meta"><template v-if="r.payMethod">{{ r.payMethod }} · </template>{{ r.payStatus }}<span v-if="r.payTime&&r.payTime!=='-'"> · {{ r.payTime }}</span></div>
+<div v-if="r.voided" class="mt-2 text-[12px]" style="color:#999" data-od-id="mc-fee-rto-voided">{{ $t('common.rto.voided') }} · {{ $t('common.rto.notPayable') }}</div>
+<div v-else class="od-card-acts">
+<div v-if="r.payCode==='pending'&&orderPerm('order.pay')" class="od-btn primary" data-cp @click="mcFeePayPeriod(r)" :data-od-id="'mc-fee-rto-pay-'+r.periodNo">{{ $t('merchant.order.operate.confirm_payment') }}</div>
+<div class="od-btn ghost" data-cp @click="mcFeeRefundPeriod(r)" :data-od-id="'mc-fee-rto-refund-'+r.periodNo">{{ $t('common.orders.refundRecords') }}</div>
+</div>
+</template>
+<template v-else>
+<div class="od-card-head">
+<span class="od-card-title">{{ r.kindLabel||r.kind }}</span>
+<span class="od-tag" :style="{background:(r.payCode==='paid'?'#22D098':(r.payCode==='voided'?'#999999':'#FF8C1B'))+'1A',color:(r.payCode==='paid'?'#22D098':(r.payCode==='voided'?'#999999':'#FF8C1B'))}">{{ r.payStatus }}</span>
+</div>
+<div class="od-card-sub">{{ r.plan }} · {{ r.periodStart }} ~ {{ r.periodEnd }}</div>
+<div class="od-card-div"></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.orders.rent') }}</span><span class="od-amt-val">{{ fmtRp(r.rent,2) }}</span></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.orders.deposit') }}</span><span class="od-amt-val">{{ fmtRp(r.deposit,2) }}</span></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.profile.total') }}</span><span class="od-amt-val">{{ fmtRp(r.total,2) }}</span></div>
+<div class="od-card-meta">{{ r.payMethod }} · {{ r.payStatus }}<span v-if="r.payTime&&!r.canceled"> · {{ r.payTime }}</span></div>
+</template>
+</div>
      </div>
    </div>
  </page>
@@ -5414,21 +5433,21 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.orders.deposit')" :value="mcFeeStat.deposit"></kv-row>
 <kv-row :label="$t('common.profile.total')" :value="mcFeeStat.total" :value-style="{color:'var(--accent)'}"></kv-row>
 </kv-card>
-<kv-card v-for="(r,i) in mcRenewRows" :key="'mc-rr'+i" data-od-id="mc-renew-record">
-<template #title><span>{{ r.kindLabel||r.kind }}</span></template>
-<template #extra><span class="text-[12px] font-medium" :style="{color:r.payCode==='paid'?'#22D098':(r.payCode==='voided'?'#999':'#FF8C1B')}">{{ r.payStatus }}</span></template>
-<kv-row :label="$t('common.orders.plan')" :value="r.plan"></kv-row>
-<kv-row :label="$t('common.profile.rentTime')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
-<kv-row :label="$t('common.orders.rent')" :value="fmtRp(r.rent,2)"></kv-row>
-<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit,2)"></kv-row>
-<kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total,2)"></kv-row>
-<kv-row :label="$t('user.charge.payChannel')" :value="r.payMethod"></kv-row>
-<kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus"></kv-row>
-<kv-row v-if="r.payTime&&!r.canceled" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
-<div v-if="r.payCode==='pending'&&r.payMethod!=='线下支付'&&orderPerm('order.pay')" class="mt-2 flex gap-2">
-<div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="mcFeePayPeriod(r)">{{ $t('merchant.orders.confirmPay') }}</div>
+<div v-for="(r,i) in mcRenewRows" :key="'mc-rr'+i" class="od-card mb-3" data-od-id="mc-renew-record">
+<div class="od-card-head">
+<span class="od-card-title">{{ r.kindLabel||r.kind }}</span>
+<span class="od-tag" :style="{background:(r.payCode==='paid'?'#22D098':(r.payCode==='voided'?'#999999':'#FF8C1B'))+'1A',color:(r.payCode==='paid'?'#22D098':(r.payCode==='voided'?'#999999':'#FF8C1B'))}">{{ r.payStatus }}</span>
 </div>
-</kv-card>
+<div class="od-card-sub">{{ r.plan }} · {{ r.periodStart }} ~ {{ r.periodEnd }}</div>
+<div class="od-card-div"></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.orders.rent') }}</span><span class="od-amt-val">{{ fmtRp(r.rent,2) }}</span></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.orders.deposit') }}</span><span class="od-amt-val">{{ fmtRp(r.deposit,2) }}</span></div>
+<div class="od-amt-row"><span class="od-amt-label">{{ $t('common.profile.total') }}</span><span class="od-amt-val">{{ fmtRp(r.total,2) }}</span></div>
+<div class="od-card-meta">{{ r.payMethod }} · {{ r.payStatus }}<span v-if="r.payTime&&!r.canceled"> · {{ r.payTime }}</span></div>
+<div v-if="r.payCode==='pending'&&r.payMethod!=='线下支付'&&orderPerm('order.pay')" class="od-card-acts">
+<div class="od-btn primary" data-cp @click="mcFeePayPeriod(r)">{{ $t('merchant.order.operate.confirm_payment') }}</div>
+</div>
+</div>
 </div>
 </div>
 </page>
@@ -6326,8 +6345,6 @@ body.host-single-m #root-user{display:none}
 <div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
 <div class="text-[12px] text-[#999] mt-1 truncate">{{ $t('merchant.profile.modelCount',{n:m.count}) }}</div>
 <div class="text-[12px] text-[#999] mt-0.5 truncate" data-od-id="model-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
-<div class="text-[12px] text-[#666] mt-0.5 truncate" data-od-id="price-summary-lease">{{ priceOf(m).lease }}</div>
-<div v-if="priceOf(m).rto" class="text-[12px] text-[#666] mt-0.5 truncate" data-od-id="price-summary-rto">{{ priceOf(m).rto }}</div>
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
@@ -6357,8 +6374,6 @@ body.host-single-m #root-user{display:none}
 <div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
 <div class="text-[12px] text-[#999] mt-1 truncate">{{ $t('merchant.orders.batteryTotal',{n:m.count}) }}</div>
 <div class="text-[12px] text-[#999] mt-0.5 truncate" data-od-id="batt-model-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
-<div class="text-[12px] text-[#666] mt-0.5 truncate" data-od-id="price-summary-lease">{{ priceOf(m).lease }}</div>
-<div v-if="priceOf(m).rto" class="text-[12px] text-[#666] mt-0.5 truncate" data-od-id="price-summary-rto">{{ priceOf(m).rto }}</div>
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
@@ -6387,8 +6402,6 @@ body.host-single-m #root-user{display:none}
 <div class="flex-1 min-w-0">
 <div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
 <div class="text-[12px] text-[#999] mt-1 truncate" data-od-id="pkg-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
-<div class="text-[12px] text-[#666] mt-0.5 truncate" data-od-id="price-summary-lease">{{ priceOf(m).lease }}</div>
-<div v-if="priceOf(m).rto" class="text-[12px] text-[#666] mt-0.5 truncate" data-od-id="price-summary-rto">{{ priceOf(m).rto }}</div>
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
@@ -6415,13 +6428,13 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <page :open="profileSub==='mPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"><template #right><span data-cp @click="profileSub='priceDetail'" class="text-[13px] text-[var(--link)] cursor-pointer">{{ $t('merchant.profile.pricingForm.detailTitle') }}</span></template></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-32 hid">
-<div class="form-plain">
-<price-editor :form="fm" :errors="fE"></price-editor>
+<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid" style="touch-action:pan-y">
+<pricing-board :form="fm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
+<div class="absolute bottom-7 left-5 right-5">
+<button data-cp @click="openPriceAdd" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
 </div>
-<div class="absolute bottom-7 left-5 right-5"><button data-cp @click="saveModelPrice" :disabled="modelSaving" class="w-full h-[50px] flex items-center justify-center rounded-xl text-lg font-bold text-white border-none cursor-pointer disabled:opacity-50 transition-colors" style="background:var(--accent)">{{ $t('common.action.save') }}</button></div>
 </page>
 
 
@@ -6440,13 +6453,13 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <page :open="profileSub==='bmPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"><template #right><span data-cp @click="profileSub='priceDetail'" class="text-[13px] text-[var(--link)] cursor-pointer">{{ $t('merchant.profile.pricingForm.detailTitle') }}</span></template></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-32 hid">
-<div class="form-plain">
-<price-editor :form="fbm" :errors="fE"></price-editor>
+<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid" style="touch-action:pan-y">
+<pricing-board :form="fbm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
+<div class="absolute bottom-7 left-5 right-5">
+<button data-cp @click="openPriceAdd" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
 </div>
-<div class="absolute bottom-7 left-5 right-5"><button data-cp @click="saveBattModelPrice" :disabled="battModelSaving" class="w-full h-[50px] flex items-center justify-center rounded-xl text-lg font-bold text-white border-none cursor-pointer disabled:opacity-50 transition-colors" style="background:var(--accent)">{{ $t('common.action.save') }}</button></div>
 </page>
 
 
@@ -6491,37 +6504,97 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <page :open="profileSub==='pkgPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"><template #right><span data-cp @click="profileSub='priceDetail'" class="text-[13px] text-[var(--link)] cursor-pointer">{{ $t('merchant.profile.pricingForm.detailTitle') }}</span></template></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-32 hid">
-<div class="form-plain">
-<price-editor :form="fpk" :errors="fE"></price-editor>
+<nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid" style="touch-action:pan-y">
+<pricing-board :form="fpk" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
+<div class="absolute bottom-7 left-5 right-5">
+<button data-cp @click="openPriceAdd" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
 </div>
-<div class="absolute bottom-7 left-5 right-5"><button data-cp @click="savePackagePrice" :disabled="packageSaving" class="w-full h-[50px] flex items-center justify-center rounded-xl text-lg font-bold text-white border-none cursor-pointer disabled:opacity-50 transition-colors" style="background:var(--accent)">{{ $t('common.action.save') }}</button></div>
 </page>
 
 <page :open="profileSub==='priceDetail'" :z="520" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricingForm.detailTitle')" border-color="#E5E5E5" @back="goBack"></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid">
-<div class="bg-white rounded-xl p-3 mb-3" style="border:1px solid #E5E5E5"><div class="text-[15px] font-semibold text-[#111]">{{ priceDetailTarget?priceDetailTarget.name:'' }}</div></div>
-<div class="text-[13px] font-semibold text-[#666] mb-2">{{ $t('merchant.profile.pricingForm.bizLease') }}</div>
-<div v-if="priceDetailRows(priceDetailTarget).lease.length" class="bg-white rounded-xl mb-4 overflow-hidden" style="border:1px solid #E5E5E5">
-<div v-for="(r,i) in priceDetailRows(priceDetailTarget).lease" :key="'l'+i" class="px-3 py-2.5" :style="i?{borderTop:'1px solid #F3F4F6'}:{}">
-<div class="text-[13px] font-semibold text-[#333]">{{ r.period }} · {{ r.mode }} · {{ r.enabled }}</div>
-<div class="text-[12px] text-[#666] mt-1">{{ $t('common.orders.rent') }} {{ r.rent }} · {{ $t('common.orders.deposit') }} {{ r.deposit }} · {{ $t('merchant.profile.pricingForm.baseDays') }} {{ r.days }}</div>
-<div v-if="r.items.length" class="text-[11px] text-[#999] mt-1">{{ r.items.map(function(x){return x.name+' '+fmtRp(x.amount)}).join(' / ') }}</div>
-</div></div>
-<div v-else class="text-[12px] text-[#999] mb-4">-</div>
-<div class="text-[13px] font-semibold text-[#666] mb-2">{{ $t('merchant.profile.pricingForm.bizRto') }}</div>
-<div v-if="priceDetailRows(priceDetailTarget).rto.length" class="bg-white rounded-xl overflow-hidden" style="border:1px solid #E5E5E5">
-<div v-for="(r,i) in priceDetailRows(priceDetailTarget).rto" :key="'r'+i" class="px-3 py-2.5" :style="i?{borderTop:'1px solid #F3F4F6'}:{}">
-<div class="text-[13px] font-semibold text-[#333]">{{ r.period }} · {{ r.mode }} · {{ r.enabled }}</div>
-<div class="text-[12px] text-[#666] mt-1">{{ $t('common.orders.rent') }} {{ r.rent }} · {{ $t('common.orders.deposit') }} {{ r.deposit }} · {{ $t('merchant.profile.pricingForm.finalPayment') }} {{ r.final }} · {{ r.periods }} {{ $t('common.rto.periodUnit') }}</div>
-<div class="text-[12px] text-[#666] mt-1">{{ $t('merchant.profile.pricingForm.baseDays') }} {{ r.days }} · {{ $t('merchant.profile.pricingForm.payDay') }} {{ r.payDay }}</div>
-<div v-if="r.items.length" class="text-[11px] text-[#999] mt-1">{{ r.items.map(function(x){return x.name+' '+fmtRp(x.amount)}).join(' / ') }}</div>
-</div></div>
-<div v-else class="text-[12px] text-[#999]">-</div>
+<nav-bar :title="$t('merchant.pricingEntry.detailTitle')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid">
+<div class="bg-white rounded-xl p-3.5 mb-3" style="border:1px solid #E5E5E5">
+<div class="text-[15px] font-semibold" style="color:#111" data-od-id="pd-name">{{ priceTarget?entryName(priceTarget,$t):'' }}</div>
+<div class="text-[12px] mt-1" style="color:#666" data-od-id="pd-base">{{ priceTarget?($t(PRICE_LABEL_KEY[priceTarget.basePeriod])+' · '+priceTarget.duration):'' }}</div>
 </div>
+<div class="bg-white rounded-xl p-3.5 mb-3" style="border:1px solid #E5E5E5">
+<div class="text-[13px] font-semibold mb-2" style="color:#333">{{ $t('merchant.pricingEntry.sectionBasic') }}</div>
+<kv-row :label="$t('merchant.pricingEntry.compositionLabel')" :value="$t(priceTarget&&priceTarget.composition==='itemized'?'merchant.pricingEntry.itemized':'merchant.pricingEntry.fixed')"></kv-row>
+<kv-row :label="$t('common.orders.deposit')" :value="'Rp '+Number((priceTarget&&priceTarget.deposit)||0).toFixed(2)"></kv-row>
+<kv-row v-if="priceBiz==='rentToOwn'" :label="$t('common.rto.totalPeriods')" :value="(priceTarget&&priceTarget.totalPeriods)||0"></kv-row>
+<kv-row v-if="priceBiz==='rentToOwn'" :label="$t('common.rto.finalPayment')" :value="'Rp '+Number((priceTarget&&priceTarget.finalPayment)||0).toFixed(2)"></kv-row>
+<kv-row v-if="priceBiz==='rentToOwn'" :label="$t('common.rto.payDay')" :value="priceTarget?pricePayDayText(priceTarget.payDayOffset,priceTarget.duration,$t):''"></kv-row>
+<kv-row :label="$t('merchant.pricingEntry.statusLabel')" :value="$t(priceTarget&&priceTarget.enabled===false?'merchant.pricingEntry.disabled':'merchant.pricingEntry.enabled')"></kv-row>
+</div>
+<div class="bg-white rounded-xl p-3.5 mb-3" style="border:1px solid #E5E5E5">
+<div class="text-[13px] font-semibold mb-2" style="color:#333">{{ $t('merchant.pricingEntry.sectionPrice') }}</div>
+<kv-row :label="$t('common.orders.rent')" :value="'Rp '+Number(priceTarget?entryAmount(priceTarget):0).toFixed(2)"></kv-row>
+<kv-row :label="$t('common.orders.deposit')" :value="'Rp '+Number((priceTarget&&priceTarget.deposit)||0).toFixed(2)"></kv-row>
+</div>
+<div v-if="priceTarget&&priceTarget.composition==='itemized'" class="bg-white rounded-xl p-3.5" style="border:1px solid #E5E5E5">
+<div class="text-[13px] font-semibold mb-2" style="color:#333">{{ $t('merchant.pricingEntry.sectionItems') }}</div>
+<div v-for="(it,ii) in priceTarget.items" :key="'pi'+ii" class="flex justify-between text-[12px] py-1" style="color:#666"><span>{{ it.name }}<span v-if="it.visible===false"> · {{ $t('merchant.pricingEntry.hidden') }}</span></span><span class="tabular-nums">Rp {{ Number(it.amount||0).toFixed(2) }}</span></div>
+</div>
+</div>
+<div class="absolute bottom-7 left-5 right-5 flex gap-2">
+<div class="flex-1 h-11 rounded-[10px] text-[14px] font-semibold flex items-center justify-center cursor-pointer" style="border:1px solid #E5E5E5;color:#333;background:#fff" data-cp @click="openPriceEdit(priceTarget)" data-od-id="pd-edit">{{ $t('merchant.pricingEntry.edit') }}</div>
+<div class="flex-1 h-11 rounded-[10px] text-[14px] font-semibold flex items-center justify-center cursor-pointer" style="border:1px solid #DC2626;color:#DC2626;background:#fff" data-cp @click="deletePriceEntry" data-od-id="pd-delete">{{ $t('merchant.pricingEntry.delete') }}</div>
+</div>
+</page>
+
+<page :open="profileSub==='priceEntry'" :z="530" :swipe-close="()=>goBack()">
+<nav-bar :title="$t(priceMode==='add'?'merchant.pricingEntry.add':'merchant.pricingEntry.edit')" border-color="#E5E5E5" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid">
+<div class="text-[13px] mb-2" style="color:#666">{{ $t('merchant.pricingEntry.periodLabel') }}</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span v-for="k in (priceBiz==='rentToOwn'?PRICE_RTO_KEYS:PRICE_KEYS)" :key="k" data-cp @click="priceDraftPeriod(k)" class="px-3 py-2 rounded-lg text-[13px] cursor-pointer" :style="priceDraft&&priceDraft.basePeriod===k?{background:'#2B3F5F',color:'#fff'}:{background:'#F2F4F7',color:'#666'}" :data-od-id="'pe-period-'+k">{{ $t(PRICE_LABEL_KEY[k]) }}</span>
+</div>
+<div v-if="priceDraft&&(priceDraft.basePeriod==='week'||priceDraft.basePeriod==='month')" class="mb-4">
+<div class="text-[13px] mb-2" style="color:#666">{{ $t('merchant.pricingEntry.durationLabel') }}</div>
+<input v-model.number="priceDraft.duration" type="number" min="1" max="365" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-duration">
+<div v-if="priceEntryErrors.duration" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.duration }}</div>
+</div>
+<div class="text-[13px] mb-2" style="color:#666">{{ $t('merchant.pricingEntry.compositionLabel') }}</div>
+<div class="flex gap-2 mb-4">
+<span data-cp @click="priceDraft.composition='fixed'" class="px-3 py-2 rounded-lg text-[13px] cursor-pointer" :style="priceDraft&&priceDraft.composition==='fixed'?{background:'#EAF1FE',color:'#2F6FEB'}:{background:'#F2F4F7',color:'#666'}">{{ $t('merchant.pricingEntry.fixed') }}</span>
+<span data-cp @click="priceDraft.composition='itemized'" class="px-3 py-2 rounded-lg text-[13px] cursor-pointer" :style="priceDraft&&priceDraft.composition==='itemized'?{background:'#E9F7EF',color:'#17A34A'}:{background:'#F2F4F7',color:'#666'}">{{ $t('merchant.pricingEntry.itemized') }}</span>
+</div>
+<div class="mb-4">
+<div class="text-[13px] mb-2" style="color:#666">{{ $t('common.orders.rent') }}</div>
+<div v-if="priceDraft&&priceDraft.composition==='itemized'" class="h-11 px-3 rounded-[9px] flex items-center text-[14px]" style="background:#F9FAFB;color:#666" data-od-id="pe-rent-readonly">Rp {{ Number(priceDraftAmount()).toFixed(2) }}</div>
+<input v-else v-model.number="priceDraft.price" type="number" min="0" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-price">
+<div v-if="priceEntryErrors.price" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.price }}</div>
+</div>
+<div v-if="priceDraft&&priceDraft.composition==='itemized'" class="mb-4">
+<div class="flex items-center justify-between mb-2"><span class="text-[13px]" style="color:#666">{{ $t('merchant.pricingEntry.sectionItems') }}</span><span data-cp @click="priceDraftAddItem" class="text-[12px] cursor-pointer" style="color:#2F6FEB">{{ $t('merchant.pricingEntry.addItem') }}</span></div>
+<div v-for="(it,ii) in priceDraftItems()" :key="it.id" class="rounded-[10px] p-2.5 mb-2" style="background:#F9FAFB">
+<div class="flex items-center gap-2"><span class="text-[12px]" style="color:#999">⠿</span><input v-model="it.name" type="text" maxlength="64" class="flex-1 h-9 px-2 rounded-lg border text-[13px] min-w-0" style="border-color:#E5E5E5" :placeholder="$t('merchant.pricingEntry.itemName')"><input v-model.number="it.amount" type="number" min="0" class="w-24 h-9 px-2 rounded-lg border text-[13px] text-right" style="border-color:#E5E5E5"><span data-cp @click="priceDraftDelItem(ii)" class="w-8 h-9 flex items-center justify-center cursor-pointer" style="color:#DC2626">×</span></div>
+<div class="flex items-center gap-2 mt-1.5 text-[11px]" style="color:#666"><span>{{ $t('merchant.pricingEntry.visible') }}</span><span data-cp @click="it.visible=it.visible===false" class="w-8 h-4 rounded-full flex items-center px-0.5 cursor-pointer" :style="{background:it.visible===false?'#D1D5DB':'#2B3F5F'}"><span class="w-3 h-3 rounded-full bg-white" :style="{transform:it.visible===false?'translateX(0)':'translateX(16px)'}"></span></span></div>
+<div v-if="priceEntryErrors['item'+ii+'name']||priceEntryErrors['item'+ii+'amount']" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors['item'+ii+'name']||priceEntryErrors['item'+ii+'amount'] }}</div>
+</div>
+</div>
+<div class="mb-4">
+<div class="text-[13px] mb-2" style="color:#666">{{ $t('common.orders.deposit') }}</div>
+<input v-model.number="priceDraft.deposit" type="number" min="0" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-deposit-input">
+<div v-if="priceEntryErrors.deposit" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.deposit }}</div>
+</div>
+<template v-if="priceBiz==='rentToOwn'">
+<div class="mb-4"><div class="text-[13px] mb-2" style="color:#666">{{ $t('common.rto.totalPeriods') }}</div><input v-model.number="priceDraft.totalPeriods" type="number" min="1" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-periods"><div v-if="priceEntryErrors.totalPeriods" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.totalPeriods }}</div></div>
+<div class="mb-4"><div class="text-[13px] mb-2" style="color:#666">{{ $t('common.rto.finalPayment') }}</div><input v-model.number="priceDraft.finalPayment" type="number" min="0" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-final"></div>
+<div class="rounded-[10px] p-3.5 mb-4" style="background:#F2F4F7">
+<div class="flex justify-between text-[11px] mb-2" style="color:#999"><span>{{ $t('merchant.pricingEntry.payDayStart') }}</span><span>{{ $t('merchant.pricingEntry.dayN',{n:(priceDraft&&priceDraft.duration)||1}) }}</span></div>
+<input v-model.number="priceDraft.payDayOffset" type="range" min="0" :max="((priceDraft&&priceDraft.duration)||1)*2" class="w-full" data-od-id="pe-payday">
+<div class="text-[12px] mt-2" style="color:#333">{{ priceDraft?pricePayDayText(priceDraft.payDayOffset,priceDraft.duration,$t):'' }}</div>
+<div class="text-[11px] mt-2 leading-[1.7]" style="color:#999">{{ $t('merchant.pricingEntry.payDayHint') }}</div>
+</div>
+</template>
+<div v-if="priceEntryErrors.duplicate" class="rounded-lg p-2.5 mb-3 text-[12px]" style="background:#FEF2F2;color:#DC2626">{{ priceEntryErrors.duplicate }}</div>
+<div class="flex items-center justify-between"><span class="text-[13px]" style="color:#666">{{ $t('merchant.pricingEntry.statusLabel') }}</span><span data-cp @click="priceDraft.enabled=priceDraft.enabled===false" class="w-11 h-11 flex items-center justify-center cursor-pointer"><span class="w-[44px] h-[26px] rounded-full flex items-center px-[3px]" :style="{background:priceDraft&&priceDraft.enabled===false?'#D1D5DB':'#2B3F5F'}"><span class="w-5 h-5 rounded-full bg-white transition-transform" :style="{transform:priceDraft&&priceDraft.enabled===false?'translateX(0)':'translateX(18px)'}"></span></span></span></div>
+</div>
+<div class="absolute bottom-7 left-5 right-5"><button data-cp @click="savePriceEntry" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer" style="background:var(--accent)" data-od-id="pe-save">{{ $t('common.action.save') }}</button></div>
 </page>
 
 
@@ -8165,50 +8238,45 @@ function SYS_recent(n,ords,czs,cos){try{var N=Date.now(),D=(n||15)*24*3600*1000;
 /* ══ 底部弹窗共享套件（见 AGENTS.md「底部弹窗规范」） ══
    纯新增件：BottomSheet 壳 / OptionSheet 单选列表 / v-sheet-drag 下滑关闭 + .sheet-* 样式 token。
    双端 mount 前各调用一次 registerSheetKit(app)，实现一套组件双端可用。 */
-/* ══ 定价新结构（b-price-sync-spec）：业务模式 → 周期 → 计费配置 ══ */
+/* ══ 定价模型 v1.1（b-app-pricing-spec）：业务模式 → 定价卡片列表 ══ */
 var PRICE_KEYS=['hour','day','week','month'],PRICE_RTO_KEYS=['day','week','month'];
 var PRICE_LABEL_KEY={hour:'common.profile.planHour',day:'common.profile.planDay',week:'common.label.periodWeek',month:'common.label.planMonth'};
-function priceBlankPlan(key,biz,tr){
+var PRICE_DEFAULT_DURATION={hour:1,day:1,week:7,month:30};
+function priceBlankEntry(biz,tr,basePeriod){
+  var T=tr||function(k,p){return k},k=basePeriod||'day';
+  var e={id:'pe'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),basePeriod:k,
+    duration:PRICE_DEFAULT_DURATION[k]||1,composition:'fixed',price:null,items:[],
+    deposit:null,enabled:true,sort:0,deletedAt:null};
+  if(biz==='rentToOwn'){e.totalPeriods=null;e.finalPayment=0;e.payDayOffset=0}
+  return e;
+}
+/* 金额：固定租金取 price；按项累加取全部明细（visible 不影响金额） */
+function entryAmount(e){
+  if(!e)return 0;
+  if(e.composition==='itemized')return (e.items||[]).reduce(function(s,x){return s+(Number(x.amount)||0)},0);
+  return Number(e.price)||0;
+}
+function moneyText(n){
+  var v=Number(n)||0,parts=v.toFixed(2).split('.');
+  return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+parts[1];
+}
+/* 自动名称：Rp {金额}/{时长}{小时|天}，不含期数 */
+function entryName(e,tr){
   var T=tr||function(k,p){return k};
-  var o={mode:'detail',deposit:null,price:null,days:(key==='week'?7:(key==='month'?30:0)),items:[],itemSeq:0};
+  var unit=e.basePeriod==='hour'?T('merchant.pricingEntry.hourUnit'):T('merchant.pricingEntry.dayUnit');
+  return 'Rp '+moneyText(entryAmount(e))+'/'+(Number(e.duration)||1)+unit;
+}
+/* 兼容旧定价表单/C端报价的工具函数 */
+function priceBlankPlan(key,biz,tr){
+  var o={mode:'detail',deposit:null,price:null,days:PRICE_DEFAULT_DURATION[key]||0,items:[],itemSeq:0};
   if(biz==='rentToOwn'){o.totalPeriods=null;o.finalPayment=0;o.payDayOffset=0}
   return o;
 }
-/* 旧结构 → 新结构（内存中转换；写回时两套都写，读取以新结构为准） */
-function normalizePricing(m,tr){
-  var src=(m&&m.pricing)||{},plans=(m&&m.plans)||{};
-  var out={lease:{periods:{},rentalPeriod:[]},rentToOwn:{periods:{},rentalPeriod:[]}};
-  PRICE_KEYS.forEach(function(k){
-    if(!plans[k])return;
-    var old=(src.lease&&src.lease.periods&&src.lease.periods[k])||null;
-    if(!old){
-      var K=k.charAt(0).toUpperCase()+k.slice(1);
-      old={mode:'unified',deposit:(m['deposit'+K]!=null?m['deposit'+K]:(m.deposit||0)),price:(m['price'+K]||0),days:(k==='week'?(m.baseWeekDays==null?7:m.baseWeekDays):(k==='month'?(m.baseMonthDays==null?30:m.baseMonthDays):0)),items:[]};
-    }
-    out.lease.periods[k]=Object.assign(priceBlankPlan(k,'lease',tr),old);
-    out.lease.rentalPeriod.push(k);
-  });
-  /* 以租代购开放周期独立持久化（不再依赖租赁侧列表）；
-     老数据没有 rto.rentalPeriod 时，才从租赁侧同名周期派生一次 */
-  var rtoSrc=(src.rentToOwn&&src.rentToOwn.periods)||{};
-  var rtoPersist=(src.rentToOwn&&src.rentToOwn.rentalPeriod)||null;
-  PRICE_RTO_KEYS.forEach(function(k){
-    var open=rtoPersist?(rtoPersist.indexOf(k)>-1):(out.lease.rentalPeriod.indexOf(k)>-1);
-    if(!open)return;
-    var base=out.lease.periods[k]||null;
-    var old=rtoSrc[k]||(base?Object.assign({},base,{mode:'unified',totalPeriods:12,finalPayment:0,payDayOffset:0}):priceBlankPlan(k,'rentToOwn',tr));
-    out.rentToOwn.periods[k]=Object.assign(priceBlankPlan(k,'rentToOwn',tr),old);
-    out.rentToOwn.rentalPeriod.push(k);
-  });
-  return out;
-}
-/* 周期金额：统一价取 price；费用明细取明细之和（visibleOnly=true 时排除不展示项） */
 function priceSum(cfg,visibleOnly){
   if(!cfg)return 0;
-  if(cfg.mode==='detail')return (cfg.items||[]).filter(function(x){return !visibleOnly||x.visible!==false}).reduce(function(s,x){return s+(Number(x.amount)||0)},0);
+  if(cfg.items&&cfg.items.length)return cfg.items.filter(function(x){return !visibleOnly||x.visible!==false}).reduce(function(s,x){return s+(Number(x.amount)||0)},0);
   return Number(cfg.price)||0;
 }
-/* 付款日文案：期初当天 / 到期前X天 / 到期当天 / 到期后X天 */
 function pricePayDayText(off,days,tr){
   var T=tr||function(k,p){return k},n=Number(off)||0,d=Math.max(1,Number(days)||1);
   if(n===0)return T('merchant.profile.pricingForm.payDayStart');
@@ -8216,19 +8284,90 @@ function pricePayDayText(off,days,tr){
   if(n===d)return T('merchant.profile.pricingForm.payDayDue');
   return T('merchant.profile.pricingForm.payDayAfter',{n:n-d});
 }
-/* 新结构 → 旧字段（兼容一个版本） */
+/* 唯一键：同 basePeriod 下 (duration,composition[,totalPeriods])；停用占键、软删不占 */
+function entryKey(e,biz){
+  var k=e.basePeriod+'|'+e.duration+'|'+e.composition;
+  if(biz==='rentToOwn')k+='|'+(Number(e.totalPeriods)||0);
+  return k;
+}
+function entryDuplicate(entries,e,biz,exceptId){
+  var key=entryKey(e,biz);
+  return (entries||[]).filter(function(x){return x&&!x.deletedAt&&x.id!==exceptId&&entryKey(x,biz)===key})[0]||null;
+}
+/* 旧 periods 结构 → entries；已有 entries 优先 */
+function normalizePricing(m,tr){
+  var src=(m&&m.pricing)||{},plans=(m&&m.plans)||{};
+  var out={lease:{entries:[]},rentToOwn:{entries:[]},updatedAt:src.updatedAt||''};
+  ['lease','rentToOwn'].forEach(function(biz){
+    var data=src[biz]||{};
+    if((data.entries||[]).length){
+      out[biz].entries=(data.entries||[]).filter(function(x){return x&&!x.deletedAt}).map(function(x){return Object.assign({},x,{items:(x.items||[]).slice()})});
+      out[biz].entries.sort(function(a,b){return (Number(a.sort)||0)-(Number(b.sort)||0)});
+      return;
+    }
+    var periods=data.periods||{},keys=biz==='lease'?PRICE_KEYS:PRICE_RTO_KEYS;
+    /* 老数据只有 4 周期字段：先构造 periods，再统一转 entries */
+    if(!Object.keys(periods).length){
+      keys.forEach(function(k){
+        var p=(m&&m.plans)||{};
+        if(!p[k])return;
+        var K=k.charAt(0).toUpperCase()+k.slice(1);
+        periods[k]={mode:'unified',
+          price:(m['price'+K]||0),
+          deposit:(m['deposit'+K]!=null?m['deposit'+K]:(m.deposit||0)),
+          days:(k==='week'?(m.baseWeekDays==null?7:m.baseWeekDays):(k==='month'?(m.baseMonthDays==null?30:m.baseMonthDays):0)),
+          items:[]};
+      });
+    }
+    keys.forEach(function(k){
+      var c=periods[k];if(!c)return;
+      var e=priceBlankEntry(biz,tr,k);
+      e.composition=(c.mode==='detail')?'itemized':'fixed';
+      e.price=(c.mode==='detail')?null:(c.price!=null?c.price:0);
+      e.items=(c.mode==='detail')?(c.items||[]).map(function(it,i){return {id:it.id||('it'+(i+1)),name:it.name||'',amount:Number(it.amount)||0,visible:it.visible!==false}}):[];
+      e.deposit=(c.deposit!=null?c.deposit:0);
+      e.duration=(k==='week'||k==='month')?(c.days!=null?c.days:PRICE_DEFAULT_DURATION[k]):PRICE_DEFAULT_DURATION[k];
+      e.enabled=true;
+      if(biz==='rentToOwn'){e.totalPeriods=c.totalPeriods||12;e.finalPayment=Number(c.finalPayment)||0;e.payDayOffset=Number(c.payDayOffset)||0}
+      out[biz].entries.push(e);
+    });
+    out[biz].entries.forEach(function(e,i){e.sort=i});
+  });
+  return out;
+}
+/* entries → 旧字段 + 旧 periods（C 端报价继续读 periods，兼容一个版本） */
 function pricingToLegacy(o,p){
-  var L=p.lease&&p.lease.periods||{},R=p.rentToOwn&&p.rentToOwn.periods||{};
-  ['hour','day','week','month'].forEach(function(k){var c=L[k];var K=k.charAt(0).toUpperCase()+k.slice(1);o['plans'][k]=!!c;o['price'+K]=c?(priceSum(c)||0):0;o['deposit'+K]=c?(Number(c.deposit)||0):0});
-  o.baseWeekDays=(L.week&&L.week.days!=null)?L.week.days:7;
-  o.baseMonthDays=(L.month&&L.month.days!=null)?L.month.days:30;
-  o.deposit=(function(){for(var i=PRICE_KEYS.length-1;i>=0;i--){if(L[PRICE_KEYS[i]])return Number(L[PRICE_KEYS[i]].deposit)||0}return 0})();
-  o.pricing={lease:{periods:L,rentalPeriod:(p.lease&&p.lease.rentalPeriod)||[]},rentToOwn:{periods:R,rentalPeriod:(p.rentToOwn&&p.rentToOwn.rentalPeriod)||[]}};
-  /* 共享层没有 now()：本地生成同格式时间串 */
+  var L=(p.lease&&p.lease.entries)||[],R=(p.rentToOwn&&p.rentToOwn.entries)||[];
+  var active=function(list){return list.filter(function(e){return e&&!e.deletedAt&&e.enabled})};
+  var byPeriod={};
+  active(L).forEach(function(e){byPeriod[e.basePeriod]=e});
+  ['hour','day','week','month'].forEach(function(k){
+    var e=byPeriod[k],K=k.charAt(0).toUpperCase()+k.slice(1);
+    o['plans'][k]=!!e;
+    o['price'+K]=e?entryAmount(e):0;
+    o['deposit'+K]=e?(Number(e.deposit)||0):0;
+  });
+  var last=active(L)[active(L).length-1]||null;
+  o.deposit=last?(Number(last.deposit)||0):0;
+  o.baseWeekDays=(byPeriod.week&&Number(byPeriod.week.duration))||7;
+  o.baseMonthDays=(byPeriod.month&&Number(byPeriod.month.duration))||30;
+  var periods={lease:{},rentToOwn:{}},leaseRP=[],rtoRP=[];
+  function toCfg(e){
+    return {mode:(e.composition==='itemized')?'detail':'unified',
+      price:(e.composition==='itemized')?null:(Number(e.price)||0),
+      deposit:(Number(e.deposit)||0),
+      days:(e.basePeriod==='week'||e.basePeriod==='month')?(Number(e.duration)||1):0,
+      items:(e.items||[]).map(function(x){return {id:x.id,name:x.name,amount:Number(x.amount)||0,visible:x.visible!==false}}),
+      totalPeriods:(e.totalPeriods||0),finalPayment:(Number(e.finalPayment)||0),payDayOffset:(Number(e.payDayOffset)||0)};
+  }
+  active(L).forEach(function(e){periods.lease[e.basePeriod]=toCfg(e);if(leaseRP.indexOf(e.basePeriod)<0)leaseRP.push(e.basePeriod)});
+  active(R).forEach(function(e){periods.rentToOwn[e.basePeriod]=toCfg(e);if(rtoRP.indexOf(e.basePeriod)<0)rtoRP.push(e.basePeriod)});
+  o.pricing={lease:{entries:L,periods:periods.lease,rentalPeriod:leaseRP},
+    rentToOwn:{entries:R,periods:periods.rentToOwn,rentalPeriod:rtoRP},
+    updatedAt:(function(){var d=new Date(),z=function(x){return (x<10?'0':'')+x};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())})()};
   (function(){var d=new Date(),z=function(x){return (x<10?'0':'')+x};o.time=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())})();
   return o;
 }
-
 const profileModels=Vue.ref([]);
 const profileBattModels=Vue.ref([]);
 const profilePackages=Vue.ref([]);
@@ -8343,7 +8482,64 @@ function registerSheetKit(app){
    });
   /* PriceEditor：定价双区编辑器（b-price-sync-spec §2）。props.form 为商户端表单对象（含 pricing 新结构），
      组件直接修改 form.pricing（reactive），校验错误由 props.errors 传入（键：biz.period.field）。 */
-  app.component('price-editor',{
+  app.component('pricing-board',{
+  name:'pricing-board',
+  props:{form:{type:Object,required:true}},
+  emits:['save','detail','edit','add'],
+  data:function(){return {biz:'lease',menu:-1}},
+  computed:{
+    entries:function(){
+      var p=(this.form&&this.form.pricing)||{},list=(p[this.biz]&&p[this.biz].entries)||[];
+      return list.filter(function(e){return e&&!e.deletedAt}).slice().sort(function(a,b){return (Number(a.sort)||0)-(Number(b.sort)||0)});
+    }
+  },
+  methods:{
+    enabledCount:function(){return this.entries.filter(function(e){return e.enabled!==false}).length},
+    nameOf:function(e){return entryName(e,this.$t.bind(this))},
+    planLabel:function(k){return this.$t(PRICE_LABEL_KEY[k]||'common.profile.planDay')},
+    payDay:function(e){return pricePayDayText(e.payDayOffset,(e.basePeriod==='week'||e.basePeriod==='month')?e.duration:1,this.$t.bind(this))},
+    toggle:function(e){e.enabled=e.enabled===false;var on=e.enabled;this.menu=-1;this.$emit('save');this.$emit('toast',on?'merchant.pricingEntry.enabled':'merchant.pricingEntry.disabled')},
+    move:function(i,dir){
+      var list=this.entries,j=i+dir;
+      if(j<0||j>=list.length)return;
+      var a=list[i],b=list[j],s=a.sort;a.sort=b.sort;b.sort=s;
+      this.menu=-1;this.$emit('save');
+    },
+    remove:function(i){var e=this.entries[i];if(!e)return;e.deletedAt=Date.now();this.menu=-1;this.$emit('save');this.$emit('toast','merchant.pricingEntry.deleted')},
+    previewItems:function(e){return (e.items||[]).slice(0,3)},
+    restItems:function(e){return Math.max(0,(e.items||[]).length-3)}
+  },
+  template:'<div class="flex flex-col gap-3">'
+    +'<div class="flex" style="border-bottom:1px solid #E5E5E5">'
+    +`'<div v-for="b in ['lease','rentToOwn']" :key="b" data-cp @click="biz=b;menu=-1" class="flex-1 text-center py-2.5 text-[14px] cursor-pointer" :class="biz===b?'font-semibold':''" :style="biz===b?{color:'#111',borderBottom:'2px solid #2B3F5F',marginBottom:'-1px'}:{color:'#999'}" :data-od-id="'pe-seg-'+b">{{ $t(b==='lease'?'merchant.profile.pricingForm.bizLease':'merchant.profile.pricingForm.bizRto') }}</div>`
+    +'</div>'
+    +'<div class="text-[12px]" style="color:#999" data-od-id="pe-stat">{{ $t(\'merchant.pricingEntry.stat\',{n:entries.length,m:enabledCount()}) }}</div>'
+    +'<div v-if="!entries.length" class="flex flex-col items-center py-16" data-od-id="pe-empty"><span v-html="luci(\'file-text\',\'w-12 h-12 text-[#CCC]\')" class="mb-3"></span><span class="text-[13px]" style="color:#999">{{ $t(\'merchant.pricingEntry.empty\') }}</span></div>'
+    +'<div v-for="(e,i) in entries" :key="e.id" class="rounded-xl p-3.5 cursor-pointer active:opacity-80" :class="e.enabled===false?\'pe-card-off\':\'\'" style="background:#fff;border:1px solid #E5E5E5" @click="$emit(\'detail\',e)" :data-od-id="\'pe-card-\'+i">'
+    +'<div class="flex items-start justify-between gap-2">'
+    +'<div class="flex-1 min-w-0"><div class="text-[15px] font-semibold truncate" style="color:#111;line-height:1.3">{{ nameOf(e) }}</div>'
+    +'<div class="mt-1.5 flex items-center gap-1.5"><span class="px-1.5 rounded-full text-[11px]" :style="e.composition===\'fixed\'?{background:\'#EAF1FE\',color:\'#2F6FEB\'}:{background:\'#E9F7EF\',color:\'#17A34A\'}" data-od-id="pe-composition">{{ $t(e.composition===\'fixed\'?\'merchant.pricingEntry.fixed\':\'merchant.pricingEntry.itemized\') }}</span><span class="text-[11px]" style="color:#999">{{ planLabel(e.basePeriod) }} · {{ e.duration }}</span></div></div>'
+    +'<div class="flex items-center gap-1 shrink-0" style="height:44px" @click.stop>'
+    +'<span class="w-11 h-11 flex items-center justify-center cursor-pointer" data-cp @click="toggle(e)" :data-od-id="\'pe-toggle-\'+i"><span class="w-[44px] h-[26px] rounded-full flex items-center px-[3px]" :style="{background:e.enabled===false?\'#D1D5DB\':\'#2B3F5F\'}"><span class="w-5 h-5 rounded-full bg-white transition-transform" :style="{transform:e.enabled===false?\'translateX(0)\':\'translateX(18px)\'}"></span></span></span>'
+    +'<span class="w-11 h-11 flex items-center justify-center cursor-pointer text-[18px]" style="color:#666" data-cp @click="menu=menu===i?-1:i" :data-od-id="\'pe-menu-\'+i">⋮</span>'
+    +'</div></div>'
+    +'<div v-if="menu===i" class="mt-2 flex gap-1" style="border-top:1px solid #F0F1F3;padding-top:8px" @click.stop data-od-id="pe-menu-box">'
+    +'<span class="flex-1 text-center text-[12px] py-2 cursor-pointer active:opacity-70" style="color:#2F6FEB" data-cp @click="$emit(\'edit\',e)">{{ $t(\'merchant.pricingEntry.edit\') }}</span>'
+    +'<span class="flex-1 text-center text-[12px] py-2 cursor-pointer" :style="i===0?{color:\'#CCC\',pointerEvents:\'none\'}:{color:\'#666\'}" data-cp @click="move(i,-1)">{{ $t(\'merchant.pricingEntry.moveUp\') }}</span>'
+    +'<span class="flex-1 text-center text-[12px] py-2 cursor-pointer" :style="i===entries.length-1?{color:\'#CCC\',pointerEvents:\'none\'}:{color:\'#666\'}" data-cp @click="move(i,1)">{{ $t(\'merchant.pricingEntry.moveDown\') }}</span>'
+    +'<span class="flex-1 text-center text-[12px] py-2 cursor-pointer" style="color:#DC2626" data-cp @click="remove(i)">{{ $t(\'merchant.pricingEntry.delete\') }}</span>'
+    +'</div>'
+    +'<div class="mt-2 text-[12px]" style="color:#333" data-od-id="pe-deposit">{{ $t(\'common.orders.deposit\') }} Rp {{ e.deposit!=null?Number(e.deposit).toFixed(2):\'0.00\' }}</div>'
+    +'<div v-if="biz===\'rentToOwn\'" class="mt-1 text-[12px]" style="color:#666" data-od-id="pe-rto-sum">{{ e.totalPeriods||0 }} {{ $t(\'common.rto.periodUnit\') }} · {{ $t(\'common.rto.finalPayment\') }} Rp {{ Number(e.finalPayment||0).toFixed(2) }} · {{ $t(\'common.rto.payDay\') }} {{ payDay(e) }}</div>'
+    +'<div v-if="e.composition===\'itemized\'&&e.items&&e.items.length" class="mt-2 pt-2" style="border-top:1px dashed #E5E5E5">'
+    +'<div v-for="(it,ii) in previewItems(e)" :key="ii" class="flex justify-between text-[11px] py-0.5" style="color:#666"><span class="truncate">{{ it.name }}<span v-if="it.visible===false"> · {{ $t(\'merchant.pricingEntry.hidden\') }}</span></span><span>Rp {{ Number(it.amount||0).toFixed(2) }}</span></div>'
+    +'<div v-if="restItems(e)>0" class="text-[11px]" style="color:#999">{{ $t(\'merchant.pricingEntry.moreItems\',{n:restItems(e)}) }}</div>'
+    +'</div>'
+    +'</div>'
+    +'</div>'
+});
+
+app.component('price-editor',{
     name:'price-editor',
     props:{form:{type:Object,required:true},errors:{type:Object,default:function(){return {}}}},
     data:function(){return {biz:'lease',period:'day',drag:null,tip:''}},
@@ -10016,7 +10212,13 @@ function rtoFeeRowsOf(o){
   return rows;
 }
 /* 续租记录页数据：仅续租单（不含主订单），保持原展示顺序 */
-const renewRecordRows=computed(()=>feeRows.value.filter(r=>r&&!r.isRtoRow&&r.kind!=='主订单').slice().reverse());
+/* 资金明细页单据：主单首位 + 续租单倒序（与入口摘要「共N笔」同口径） */
+const renewRecordRows=computed(()=>{
+  const rows=feeRows.value.filter(r=>r&&!r.isRtoRow);
+  const main=rows.filter(r=>r.kind===t('user.orders.mainOrder'));
+  const subs=rows.filter(r=>r.kind!==t('user.orders.mainOrder')).slice().reverse();
+  return main.concat(subs);
+});
 const feeRows=computed(()=>{if(demoListEmpty.value)return[];const o=orderInfo.value;if(!o)return[];if(isRto(o))return rtoFeeRowsOf(o);const _started=o.status!=='created'&&o.status!=='pickup'&&o.status!=='cancelled';const _ps=_started?(o.rentStart||o.pickupTime||''):'';const _pe=_started?(o.rentEnd||planEndOfOrder(o,_ps)):'';const rows=[{kind:'主订单',kindLabel:t('user.orders.mainOrder'),plan:planText(o),periodStart:_ps||confPickupISO.value,periodEnd:_pe||confReturnISO.value,rent:(o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount))||0,deposit:(o.depositRaw!=null?Number(o.depositRaw):parseRp(o.deposit))||0,total:((o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount))||0)+((o.depositRaw!=null?Number(o.depositRaw):parseRp(o.deposit))||0),payStatus:(o.status==='created')?t('common.orders.payPending'):(o.payStatus==='PAID'?t('common.orders.payPaid'):t('common.orders.payPending')),payCode:(o.status==='created')?'pending':(o.payStatus==='PAID'?'paid':'pending'),payMethod:o.payee||'-',payTime:(o.status==='created')?'':(o.payStatus==='PAID'?o.payTime:''),createTime:(o.createTime||'-')}];(o.renewOrders||[]).forEach(r=>{const cancelled=!!r.canceled;rows.push({kind:(r.renewType==='auto'?'自动续租':'手动续租'),kindLabel:(r.renewType==='auto'?t('common.orders.autoRenew'):t('common.orders.manualRenew')),plan:planText(r),periodStart:r.newRentStart,periodEnd:r.newRentEnd,rent:r.renewRentFee,deposit:0,total:r.renewRentFee,payStatus:cancelled?t('common.orderStatus.cancelled'):(r.payStatus==='PAID'?t('common.orders.payPaid'):t('common.orders.payPending')),payCode:cancelled?'cancelled':(r.payStatus==='PAID'?'paid':'pending'),payMethod:r.payMethod||({OFFLINE:'线下支付',WALLET:'钱包','2C2P':'2C2P'}[r.payChannel]||'-'),payTime:r.payStatus==='PAID'?r.payTime:'',createTime:(r.createTime||'-'),canceled:cancelled,no:r.renewNo})});return rows});
 /* ══ 以租代购账期操作：单期支付（模拟扣款成功）与单期退款记录入口 ══ */
 function payRtoPeriod(r){
@@ -10069,8 +10271,100 @@ const feeStatAgg=computed(()=>{
 });
 /* 以租代购账期进度（第 2.2 节）：进度 / 应收总额 / 已收 / 待收 / 尾款 / 付款日 / 逾期未收 / 逾期账期 */
 const rtoProg=computed(()=>{const p=rtoProgressOf(orderInfo.value);return p?Object.assign({},p,{payDayLabel:rtoPayDayLabel(orderInfo.value,t)}):p});
-/* 账期进度条百分比（0~100，颜色取当前状态色） */
-const rtoProgressPct=computed(()=>{const p=rtoProg.value;if(!p||!p.N)return 0;return Math.min(100,Math.max(0,Math.round((Number(p.paidPeriods)||0)/Number(p.N)*100)))});
+/* ══ C端详情 v4.6：状态色映射（纯文字色，无底色无圆点） ══ */
+var OD_ST_COLOR={created:'#D96C0A',pickup:'#D96C0A',progress:'#0FA97E',return:'#1A82F4',overdue:'#E03131',breach:'#E03131',complete:'#333333',buyout:'#9C7112',cancelled:'#666666'};
+function odStatusColor(o){return OD_ST_COLOR[(o&&o.status)||'']||'#333333'}
+/* 头卡方案行：租赁「月租×1月」；RTO「月租×12期」（周期类型 + 数量，禁「月租方案」） */
+const odPlanLabel=computed(()=>{
+  const o=orderInfo.value;if(!o)return '';
+  if(isRto(o))return t('common.label.planMonth')+'×'+(Number(o.totalPeriods)||0)+t('common.rto.periodUnit');
+  return planText(o);
+});
+/* 租赁资金卡展开内容：所有未作废单据的费用明细项按名称汇总（不再显示支付渠道） */
+const odRentItemsAgg=computed(()=>{
+  const out=[],map={};
+  feeRows.value.forEach(r=>{
+    if(!r||r.voided)return;
+    let items=(r.rentItems||[]).slice();
+    if(!items.length&&Number(r.rent))items=[{name:t('common.orders.rent'),amount:Number(r.rent)||0}];
+    items.forEach(it=>{
+      const k=String(it.name||'').trim()||t('common.orders.rent');
+      const amt=Number(it.amount)||0;
+      if(!map[k]){map[k]={name:k,amount:0};out.push(map[k])}
+      map[k].amount+=amt;
+    });
+  });
+  return out;
+});
+const odDepositItemsAgg=computed(()=>{
+  const out=[];
+  feeRows.value.forEach(r=>{if(!r||r.voided)return;const amt=Number(r.deposit)||0;if(amt>0)out.push({name:r.kindLabel||r.kind,amount:amt})});
+  return out;
+});
+/* RTO 当前待付期（本期应付 / 立即支付 / 进度条橙色段） */
+const rtoCurrentBill=computed(()=>{
+  const rows=feeRows.value.filter(r=>r&&r.isRtoRow&&Number(r.periodNo)>0&&!r.voided&&r.payCode==='pending');
+  return rows.length?rows[0]:null;
+});
+const rtoFinalBill=computed(()=>feeRows.value.filter(r=>r&&r.isRtoRow&&!(Number(r.periodNo)>0)&&!r.voided&&r.payCode==='pending')[0]||null);
+/* 本期应付金额：优先当前待付期，其次待付尾款，否则 0 */
+const rtoDueAmount=computed(()=>{
+  const b=rtoCurrentBill.value;if(b)return Number(b.total)||0;
+  const f=rtoFinalBill.value;return f?(Number(f.total)||0):0;
+});
+/* 分段进度条：≤24 段渲染分段，>24 或缺失时返回空（降级连续条） */
+const rtoPeriodRows=computed(()=>{
+  const seen={},out=[];
+  feeRows.value.forEach(r=>{
+    if(!r||!r.isRtoRow||r.isFinalRow)return;
+    const no=Number(r.periodNo)||0;
+    if(no<=0||seen[no])return;
+    seen[no]=1;out.push(r);
+  });
+  return out.sort((a,b)=>(Number(a.periodNo)||0)-(Number(b.periodNo)||0));
+});
+/* 入口行摘要：租赁 共N笔 · N笔待付；RTO 共N笔 / N期逾期 */
+const odRenewSummary=computed(()=>{
+  /* 定稿口径：主单计入笔数（主单是单据列表第一项），统计全部非 RTO 行 */
+  const rows=feeRows.value.filter(r=>r&&!r.isRtoRow);
+  return {total:rows.length,unpaid:rows.filter(r=>r.payCode==='pending').length};
+});
+const odPeriodSummary=computed(()=>{
+  return {total:rtoPeriodRows.value.length,overdue:(rtoProg.value&&Number(rtoProg.value.overdueCount))||0};
+});
+/* 账期进度条：固定 12 格（格数≠期数），按百分比渲染——已付绿 / 逾期红 / 未付灰，格内支持部分填充 */
+const RTO_SEG_MAX=12;
+const rtoSegments=computed(()=>{
+  const p=rtoProg.value;const N=Number(p&&p.N)||0;
+  if(!N)return [];
+  const paid=Math.max(0,Math.min(N,Number(p.paidPeriods)||0));
+  const od=Math.max(0,Math.min(N-paid,Number(p.overdueCount)||0));
+  const pEnd=paid/N,oEnd=(paid+od)/N,step=1/RTO_SEG_MAX,out=[];
+  for(let i=0;i<RTO_SEG_MAX;i++){
+    const s=i*step,e=s+step;
+    const g=Math.max(0,Math.min(e,pEnd)-s)/step;
+    const r=Math.max(0,Math.min(e,oEnd)-Math.max(s,pEnd))/step;
+    const gp=(g*100).toFixed(1),rp=((g+r)*100).toFixed(1);
+    let bg='#EEF0F4';
+    if(g>=0.999)bg='#0FA97E';
+    else if(g>0.001&&r>0.001)bg='linear-gradient(to right,#0FA97E 0%,#0FA97E '+gp+'%,#E03131 '+gp+'%,#E03131 '+rp+'%,#EEF0F4 '+rp+'%)';
+    else if(g>0.001)bg='linear-gradient(to right,#0FA97E '+gp+'%,#EEF0F4 '+gp+'%)';
+    else if(r>=0.999)bg='#E03131';
+    else if(r>0.001)bg='linear-gradient(to right,#E03131 '+rp+'%,#EEF0F4 '+rp+'%)';
+    out.push({i:i,bg:bg});
+  }
+  return out;
+});
+/* 顶部横幅剩余时间：<1天显示「剩余X小时X分钟」（分钟取整），≥1天不显示 */
+const odRemainText=computed(()=>{
+  const o=orderInfo.value;if(!o)return '';
+  const end=o.rentEnd||(feeCardRow.value&&feeCardRow.value.periodEnd)||'';
+  if(!end)return '';
+  const ms=new Date(String(end).replace(/-/g,'/')).getTime()-Date.now();
+  if(!(ms>0)||ms>=86400000)return '';
+  const mins=Math.round(ms/60000);
+  return t('user.orders.remainHours',{hour:Math.floor(mins/60),minute:mins%60});
+});
 /* 租金明细（后台按档位下发的费用项）：有明细才可展开，统一价则不可展开 */
 const orderRentItems=computed(()=>{const o=orderInfo.value;const arr=(o&&o.feeItems)||[];return Array.isArray(arr)?arr.filter(it=>(Number(it.amount)||0)>0):[]});
 /* 租金金额：有明细取明细之和，统一价取订单原值（feeStatAgg.rent） */
@@ -10210,7 +10504,7 @@ if(showChargeList.value)return 'chargeList';
 
 onMounted(()=>{initPullToRefresh('sc-home','ptr-home',refreshHome);buildChargeDevices();setInterval(function(){goHomeBanner((homeBannerIdx.value+1)%homeBanners.length)},4000);if(!fbHistory.value.length)fbHistory.value.push({id:'fb-mock-1',tag:'issue',content:t('user.feedback.mockContent'),photos:[{id:'fb-mock-p1',time:'2026-10-20 09:12:35'},{id:'fb-mock-p2',time:'2026-10-20 09:12:36'}],status:'handled',handleTime:'2026-10-21 10:26:40',reply:t('user.feedback.mockHandledReply'),time:'2026-10-20 09:12:30'})});
 function setLoggedIn(v){loggedIn.value=v}
-return{fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,toggleLock,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,showDatePicker,rentTypeIdx,rentBizMode,rentTypeOptions,catOptLabels,dateOptions,rentDateLabel,datePickerTitle,rentDateSel,closeDatePicker,selectDate,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,rentNow,showConfirm,selectedVehicle,confRentDays,confTotal,confTotalDays,confDurationLabel,confFeeDetail,confFeePlans,confFeeUnit,confCycleUnit,confTab,confPayType,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confAddDays,confSubDays,confirmOrder,confTotal,confRtoPeriods,confRtoTotal,confDeposit,confGrandTotal,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,ocUserCancel,ocUserPickup,ocUserReturn,ocUserPay,ocUserBuyout,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressPct,rtoProgressOf,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
+return{fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,toggleLock,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,showDatePicker,rentTypeIdx,rentBizMode,rentTypeOptions,catOptLabels,dateOptions,rentDateLabel,datePickerTitle,rentDateSel,closeDatePicker,selectDate,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,rentNow,showConfirm,selectedVehicle,confRentDays,confTotal,confTotalDays,confDurationLabel,confFeeDetail,confFeePlans,confFeeUnit,confCycleUnit,confTab,confPayType,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confAddDays,confSubDays,confirmOrder,confTotal,confRtoPeriods,confRtoTotal,confDeposit,confGrandTotal,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,ocUserCancel,ocUserPickup,ocUserReturn,ocUserPay,ocUserBuyout,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressOf,odStatusColor,odPlanLabel,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
 });
 
 app.directive('swipe-close',{mounted(el,b){var sx=0,sy=0;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(sx<40&&dx>60&&Math.abs(dy)<Math.abs(dx)*0.5)b.value()},{passive:true})}});
@@ -12334,26 +12628,88 @@ const modelPriceKey={hour:'priceHour',day:'priceDay',week:'priceWeek',month:'pri
 const modelDepositKey={hour:'depositHour',day:'depositDay',week:'depositWeek',month:'depositMonth'};
 function fmOf(m){return {name:m.name,plans:Object.assign({hour:false,day:false,week:false,month:false},m.plans||{}),priceHour:m.priceHour||0,priceDay:m.priceDay||0,priceWeek:m.priceWeek||0,priceMonth:m.priceMonth||0,depositHour:m.depositHour==null?(m.deposit||0):m.depositHour,depositDay:m.depositDay==null?(m.deposit||0):m.depositDay,depositWeek:m.depositWeek==null?(m.deposit||0):m.depositWeek,depositMonth:m.depositMonth==null?(m.deposit||0):m.depositMonth,baseWeekDays:m.baseWeekDays==null?7:m.baseWeekDays,baseMonthDays:m.baseMonthDays==null?30:m.baseMonthDays,deposit:m.deposit||0,sort:m.sort||0,pricing:normalizePricing(m,t)}}
 var priceDetailTarget=ref(null);
-function openPriceDetail(m){priceDetailTarget.value=m;navOpen();profileSub.value='priceDetail'}
-function priceDetailRows(m){
-  if(!m)return{lease:[],rto:[]};
-  var P=normalizePricing(m,t),LABEL={hour:t('common.profile.planHour'),day:t('common.profile.planDay'),week:t('common.label.periodWeek'),month:t('common.label.planMonth')};
-  /* 列出该模式全部周期（含未开放），未开放不展示价格与明细 */
-  var map=function(data,keys,biz){
-    var open=data.rentalPeriod||[];
-    return keys.map(function(k){
-      var isOpen=open.indexOf(k)>-1,c=isOpen?((data.periods||{})[k]||{}):{};
-      var row={period:LABEL[k],enabled:isOpen?t('merchant.profile.pricingForm.enabled'):t('merchant.profile.pricingForm.disabled'),open:isOpen,
-        mode:isOpen?(c.mode==='detail'?t('merchant.profile.pricingForm.modeDetail'):t('merchant.profile.pricingForm.modeUnified')):'-',
-        rent:isOpen?('Rp '+fmtRp(priceSum(c,true))):'-',deposit:isOpen?('Rp '+fmtRp(Number(c.deposit)||0)):'-',
-        days:isOpen?(c.days!=null?c.days:0):'-',items:isOpen?(c.items||[]):[]};
-      if(biz==='rentToOwn'){row.periods=isOpen?(Number(c.totalPeriods)||0):'-';row.final=isOpen?('Rp '+fmtRp(Number(c.finalPayment)||0,2)):'-';row.payDay=isOpen?pricePayDayText(c.payDayOffset,c.days||1,t):'-'}
-      return row;
-    });
-  };
-  return{lease:map(P.lease,PRICE_KEYS,'lease'),rto:map(P.rentToOwn,PRICE_RTO_KEYS,'rentToOwn')};
+function openPriceDetail(e){
+  priceTarget.value=e||null;
+  priceBiz.value=(e&&activeEntries('rentToOwn').indexOf(e)>=0)?'rentToOwn':'lease';
+  navOpen();profileSub.value='priceDetail';
 }
 function openModelEdit(m){navOpen();if(!can('model.edit')){deny();return}fm.value=fmOf(m);profileSub.value='mEdit'}
+/* ══ 定价卡片页（b-app-pricing-spec）状态与动作 ══ */
+var priceTarget=ref(null),priceDraft=ref(null),priceMode=ref('add'),priceBiz=ref('lease');
+function activePricingForm(){return profileSub.value==='bmPrice'?fbm.value:(profileSub.value==='pkgPrice'?fpk.value:fm.value)}
+function activeEntries(biz){var f=activePricingForm();return ((f&&f.pricing&&f.pricing[biz]&&f.pricing[biz].entries)||[])}
+function saveActivePricing(){
+  if(profileSub.value==='bmPrice')saveBattModelPrice();
+  else if(profileSub.value==='pkgPrice')savePackagePrice();
+  else saveModelPrice();
+}
+function priceToast(key){toast(t(key),'success')}
+function openPriceEdit(e){priceTarget.value=e;priceDraft.value=JSON.parse(JSON.stringify(e));priceMode.value='edit';priceBiz.value=(activeEntries('rentToOwn').indexOf(e)>=0)?'rentToOwn':'lease';navOpen();profileSub.value='priceEntry'}
+function openPriceAdd(biz){
+  priceBiz.value=biz||'lease';priceTarget.value=null;
+  var e=priceBlankEntry(priceBiz.value,t);
+  e.sort=activeEntries(priceBiz.value).length;
+  priceDraft.value=e;priceMode.value='add';navOpen();profileSub.value='priceEntry';
+}
+function priceDraftPeriod(k){
+  var d=priceDraft.value;if(!d)return;
+  d.basePeriod=k;d.duration=PRICE_DEFAULT_DURATION[k]||1;
+}
+function priceDraftItems(){return (priceDraft.value&&priceDraft.value.items)||[]}
+function priceDraftAddItem(){
+  var d=priceDraft.value;if(!d)return;d.items=d.items||[];
+  if(d.items.length>=20)return;
+  d.items.push({id:'it'+Date.now().toString(36),name:t('merchant.pricingEntry.baseRent'),amount:0,visible:true});
+}
+function priceDraftDelItem(i){var d=priceDraft.value;if(d&&d.items)d.items.splice(i,1)}
+function priceDraftAmount(){return entryAmount(priceDraft.value)}
+function validatePriceDraft(){
+  var d=priceDraft.value,e={};
+  if(!d)return e;
+  if(d.basePeriod==='week'||d.basePeriod==='month'){
+    var n=Number(d.duration);
+    if(!Number.isInteger(n)||n<1||n>365)e.duration=t('merchant.pricingEntry.durationError');
+  }
+  if(d.composition==='fixed'){
+    if(d.price===''||d.price==null)e.price=t('merchant.pricingEntry.priceRequired');
+    else if(!isAmt(d.price))e.price=t('merchant.profile.priceNotNegative');
+  }else{
+    if(!(d.items||[]).length)e.items=t('merchant.pricingEntry.itemRequired');
+    (d.items||[]).forEach(function(it,idx){
+      if(!String(it.name||'').trim())e['item'+idx+'name']=t('merchant.pricingEntry.itemNameRequired');
+      if(it.amount===''||it.amount==null)e['item'+idx+'amount']=t('merchant.pricingEntry.itemAmountRequired');
+      else if(!isAmt(it.amount))e['item'+idx+'amount']=t('merchant.profile.priceNotNegative');
+    });
+  }
+  if(d.deposit===''||d.deposit==null)e.deposit=t('merchant.pricingEntry.depositRequired');
+  else if(!isAmt(d.deposit))e.deposit=t('merchant.profile.priceNotNegative');
+  if(priceBiz.value==='rentToOwn'){
+    var n2=Number(d.totalPeriods);
+    if(!Number.isInteger(n2)||n2<1)e.totalPeriods=t('merchant.pricingEntry.periodsRequired');
+    if(d.finalPayment!==''&&d.finalPayment!=null&&!isAmt(d.finalPayment))e.finalPayment=t('merchant.profile.priceNotNegative');
+    if(d.finalPayment===''||d.finalPayment==null)d.finalPayment=0;
+  }
+  var dup=entryDuplicate(activeEntries(priceBiz.value),d,priceBiz.value,d.id);
+  if(dup)e.duplicate=t('merchant.pricingEntry.duplicate',{name:entryName(d,t)});
+  return e;
+}
+function savePriceEntry(){
+  var e=validatePriceDraft();priceEntryErrors.value=e;
+  if(Object.keys(e).length)return;
+  var d=JSON.parse(JSON.stringify(priceDraft.value));
+  var f=activePricingForm();
+  f.pricing[priceBiz.value].entries=f.pricing[priceBiz.value].entries.filter(function(x){return x.id!==d.id});
+  f.pricing[priceBiz.value].entries.push(d);
+  saveActivePricing();
+  toast(t(priceMode.value==='add'?'merchant.pricingEntry.added':'merchant.pricingEntry.updated'),'success');
+  navBack();profileSub.value=priceMode.value==='add'?'mPrice':'mPrice';
+}
+var priceEntryErrors=ref({});
+function deletePriceEntry(){
+  var d=priceTarget.value;if(!d)return;
+  d.deletedAt=Date.now();saveActivePricing();
+  toast(t('merchant.pricingEntry.deleted'),'success');navBack();
+}
 function openModelPrice(m){navOpen();if(!can('model.price')){deny();return}fm.value=fmOf(m);fE.value={};priceDetailTarget.value=m;profileSub.value='mPrice'}
 var modelSaving=ref(false);
 /* 定价校验：新结构为准，覆盖 P0 校验表 */
@@ -13466,7 +13822,7 @@ sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,ocMcCall,ocMcCancel,ocMcEnd,
   profileOV,profileSub,profileMod,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,homeVersionBanner,protoForceUpdate,appExited,brandLoading,checkVersion,goUpdate,exitApp,relaunchApp,goBack,navOpen,hdrTitle,hdrAction,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,pwdErr,
   curStore,menuGroups,openMenu,stores,doSwitch,orderStoreNameOf,orderPaidAmountOf,orderUnpaidAmountOf,shopPickTarget,shopPickQ,shopPickList,shopPickCurId,shopPickSelId,openShopPick,closeShopPick,pickShop,confirmShopPick,
 appLang,appLangLabel,intlLocale,langOptions,selectLang,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,closeLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,loginErr,doLogout,demoLogin,demoLogout,
-mQ,profileModels,mFilter,fm,modelPlanOpts,modelPriceKey,modelDepositKey,openModelEdit,openModelPrice,saveModelPrice,saveModelSort,mPlanText,priceOf,priceDetailTarget,openPriceDetail,priceDetailRows,modelSaving,bmQ,profileBattModels,bmFilter,fbm,openBattModelEdit,openBattModelPrice,saveBattModelPrice,saveBattModelSort,battModelSaving,pkgQ,profilePackages,pkgFilter,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerConfirm,closePkgPicker,
+mQ,profileModels,mFilter,fm,modelPlanOpts,modelPriceKey,modelDepositKey,openModelEdit,openModelPrice,saveModelPrice,priceTarget,priceDraft,priceMode,priceBiz,priceEntryErrors,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceEdit,openPriceAdd,priceDraftPeriod,priceDraftItems,priceDraftAddItem,priceDraftDelItem,priceDraftAmount,savePriceEntry,deletePriceEntry,saveModelSort,mPlanText,priceOf,modelSaving,bmQ,profileBattModels,bmFilter,fbm,openBattModelEdit,openBattModelPrice,saveBattModelPrice,saveBattModelSort,battModelSaving,pkgQ,profilePackages,pkgFilter,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerConfirm,closePkgPicker,
 aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,uWallet,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletOps,openUWalletOps,opsPick,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
 pQ,positions,pFilter,dp,pdRows,fp,pTreeP,pTreeM,gCb,togG,selAll,openPosDetail,openPosEdit,openPosAdd,savePos,posSaving,delPos,
 csList,csIdx,fc,openCsEdit,saveCs,csSaving,delCs,csReceptionEnabled,cfg,saveCfg,msgCfg,msgCatOpts,msgEventOpts,msgChannelOpts,msgSaving,saveMsgCfg,toggleMsgChannel,mcNotifyMsgs,mcNotifyMsgsShow,mcNotifyUnread,mcReadOne,markAllMcRead,openMsgSettings,mcNotifyPrefs,mcSwCls,mcOsSwEnabled,mcEmailSwEnabled,mcCenterSwEnabled,toggleMcOsPerm,toggleMcEmail,toggleMcMaster,toggleMcOs,toggleMcEmailCat,toggleMcCenterCat,openMcNotifyOs,openMcNotifyEmail,openMcNotifyCenter,notifyBodySample,cfgSaving,cfgErr,renewTypeOpts,renewStatusOpts,toggleCfgArr,rechargeEnabled,rechargeCustom,rechargeList,rechargeIdx,rfc,openRechargeEdit,saveRecharge,rechargeSaving,rfcErr,delRecharge,p2,

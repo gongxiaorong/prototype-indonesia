@@ -471,7 +471,19 @@
       "basicInfo": "ข้อมูลพื้นฐาน",
       "storeName": "ชื่อร้าน",
       "rentedPeriods": "จำนวนงวดที่เช่า",
-      "periodUnit": "งวด"
+      "periodUnit": "งวด",
+      "paid": "ชำระแล้ว",
+      "dueToPay": "ค้างชำระ",
+      "overdue": "เกินกำหนด",
+      "overdueUnpaid": "ค้างชำระเกินกำหนด",
+      "currentDue": "ครบกำหนดงวดนี้",
+      "entryTotal": "{n} รายการ",
+      "entryUnpaid": "ค้างชำระ {n} รายการ",
+      "entryOverdue": "เกินกำหนด {n} งวด",
+      "remainHours": "เหลือ {hour} ชั่วโมง {minute} นาที",
+      "planLabel": "แผน",
+      "payableTotal": "ยอดที่ต้องชำระรวม",
+      "rentPeriodLabel": "ระยะเวลาเช่า"
     },
     "toast": {
       "deviceBound": "ผูกอุปกรณ์สำเร็จ",
