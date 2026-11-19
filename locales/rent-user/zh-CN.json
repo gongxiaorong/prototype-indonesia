@@ -640,7 +640,16 @@
       "lockClosed": "已关锁",
       "lockOpened": "已开锁",
       "current": "当前",
-      "packageName": "套餐名称"
+      "packageName": "套餐名称",
+      "armStatus": "设防状态",
+      "armOn": "已设防",
+      "armOff": "未设防",
+      "motorStatus": "电机状态",
+      "motorOn": "已锁",
+      "motorOff": "未锁",
+      "batteryLevel": "电量",
+      "operatingStatus": "运营状态",
+      "lastSignalTime": "最后信号时间"
     },
     "battery": {
       "unbind": "解绑电池",
@@ -828,5 +837,27 @@
     "btnReturn": "归还车辆",
     "btnPay": "去支付",
     "btnBuyout": "申请买断"
+  },
+  "merchant": {
+    "vehicles": {
+      "pressToUnlock": "长按开锁",
+      "pressToLock": "长按关锁",
+      "findVehicle": "寻车",
+      "actionArm": "设防",
+      "actionDisarm": "解除设防",
+      "batteryLockMotor": "锁电机",
+      "batteryUnlockMotor": "解锁电机",
+      "armSuccess": "设防成功",
+      "disarmSuccess": "解除设防成功",
+      "motorLockedToast": "锁电机成功",
+      "motorUnlockedToast": "解锁电机成功",
+      "lockToastOpen": "已开锁",
+      "lockToastClose": "已关锁",
+      "confirmArm": "车辆设防",
+      "confirmArmDesc": "确定对车辆设防？",
+      "confirmDisarmDesc": "确定对车辆解除设防？",
+      "motorLockHint": "电机锁定后车辆将无法骑行",
+      "motorUnlockHint": "电机解锁后车辆将恢复骑行"
+    }
   }
 }

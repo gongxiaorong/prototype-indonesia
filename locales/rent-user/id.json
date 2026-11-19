@@ -640,7 +640,16 @@
       "lockClosed": "Terkunci",
       "lockOpened": "Kunci Terbuka",
       "current": "Saat Ini",
-      "packageName": "Nama Paket"
+      "packageName": "Nama Paket",
+      "armStatus": "Status pengaman",
+      "armOn": "Aktif",
+      "armOff": "Nonaktif",
+      "motorStatus": "Status motor",
+      "motorOn": "Terkunci",
+      "motorOff": "Tidak terkunci",
+      "batteryLevel": "Baterai",
+      "operatingStatus": "Status operasional",
+      "lastSignalTime": "Sinyal terakhir"
     },
     "battery": {
       "unbind": "Lepas Baterai",
@@ -828,5 +837,27 @@
     "btnReturn": "Kembalikan kendaraan",
     "btnPay": "Bayar sekarang",
     "btnBuyout": "Ajukan buyout"
+  },
+  "merchant": {
+    "vehicles": {
+      "pressToUnlock": "Tahan untuk buka",
+      "pressToLock": "Tahan untuk kunci",
+      "findVehicle": "Cari kendaraan",
+      "actionArm": "Aktifkan pengaman",
+      "actionDisarm": "Nonaktifkan pengaman",
+      "batteryLockMotor": "Kunci motor",
+      "batteryUnlockMotor": "Buka kunci motor",
+      "armSuccess": "Pengaman aktif",
+      "disarmSuccess": "Pengaman nonaktif",
+      "motorLockedToast": "Motor terkunci",
+      "motorUnlockedToast": "Motor tidak terkunci",
+      "lockToastOpen": "Terbuka",
+      "lockToastClose": "Terkunci",
+      "confirmArm": "Aktifkan pengaman",
+      "confirmArmDesc": "Aktifkan pengaman kendaraan?",
+      "confirmDisarmDesc": "Nonaktifkan pengaman kendaraan?",
+      "motorLockHint": "Kendaraan tidak dapat dikendarai setelah motor dikunci",
+      "motorUnlockHint": "Kendaraan dapat dikendarai kembali setelah motor dibuka"
+    }
   }
 }

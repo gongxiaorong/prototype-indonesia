@@ -739,7 +739,13 @@
       "batteryNoData": "Tidak ada baterai",
       "batteryNoPosition": "Belum ada lokasi baterai",
       "unbindSuccess": "Berhasil dilepas",
-      "confirmUnbindVehicle": "Lepas ikatan kendaraan ini dari pengguna? Kendaraan akan menjadi idle dan dapat diikat ke pengguna lagi."
+      "confirmUnbindVehicle": "Lepas ikatan kendaraan ini dari pengguna? Kendaraan akan menjadi idle dan dapat diikat ke pengguna lagi.",
+      "armStatus": "Status pengaman",
+      "armOn": "Aktif",
+      "armOff": "Nonaktif",
+      "motorStatus": "Status motor",
+      "motorOn": "Terkunci",
+      "motorOff": "Tidak terkunci"
     },
     "alert": {
       "timelineReopened": "Dibuka kembali ke menunggu",

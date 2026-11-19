@@ -1128,20 +1128,36 @@ body.host-single-m #root-user{display:none}
 <div id="sc-mycar" class="flex-1 overflow-y-auto hide-scroll px-4 pt-2 pb-4" style="touch-action:pan-y;-webkit-overflow-scrolling:touch" data-page-node-id="DX3vMOynufr7g0XAhDT0y7">
 
   <!-- 快捷功能区 -->
-  <div class="grid gap-3 mb-3" :class="(currentVehicle && currentVehicle.status === '租用中') ? 'grid-cols-2' : 'grid-cols-3'" data-od-id="mv-quick-actions" data-page-node-id="kgwdxzB0DYzvbKW1ICv6CK">
-    <div v-show="opLock" class="bg-white rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[90px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" :class="lockLoading?'opacity-70 pointer-events-none':''" data-cp @click="toggleLock" data-od-id="mv-quick-lock" data-page-node-id="wWsktb7PV1ZSUgyTXglytq">
-      <span v-html="luci(lockLoading?'loader':(locked?'lock':'unlock'),'w-6 h-6 transition-all '+(lockLoading?'anim-spin':''))" :style="locked?{color:'#DC2626'}:{color:'#2F6FEB'}" data-page-node-id="JsB52O9r8f6rDS5spEBLbP"></span>
-      <span class="text-[12px] font-medium text-center" :style="locked?{color:'#DC2626'}:{color:'#333'}" data-page-node-id="bGjyUW5X6Qge3CpEsusS8h">{{ lockLoading?$t('user.vehicles.cmdSending'):(locked?$t('user.vehicles.lockOpen'):$t('user.vehicles.lockClose')) }}</span>
+  <div class="grid grid-cols-4 gap-2 mb-3" data-od-id="mv-quick-actions">
+    <div v-show="opLock" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" :class="lockLoading?'opacity-70 pointer-events-none':''" data-cp @click="cLockTo(false)" data-od-id="mv-quick-unlock">
+      <span v-html="luci(lockLoading?'loader':'unlock','w-6 h-6 transition-all '+(lockLoading?'anim-spin':''))" style="color:#2F6FEB"></span>
+      <span class="text-[11px] font-semibold text-center text-[#333]">{{ lockLoading?$t('user.vehicles.cmdSending'):$t('user.vehicles.lockOpen') }}</span>
     </div>
-    <div v-show="opHorn" class="bg-white rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[90px] cursor-pointer select-none transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" :style="hornLoading?{background:'#FFF3E0',borderColor:'#E67E22',pointerEvents:'none'}:{}" data-cp @click="sendHorn" data-od-id="mv-quick-horn" data-page-node-id="qWNh2U1y0yEEATb7YQ5FPI">
-      <span v-html="luci(hornLoading?'loader':'volume-2','w-6 h-6 transition-all '+(hornLoading?'anim-spin':''))" :style="hornLoading?{color:'#E67E22'}:{color:'#FF6A00'}" data-page-node-id="wt4Hoj66ndufIHwn1sIFzv"></span>
-      <span class="text-[12px] font-medium text-center" :style="hornLoading?{color:'#E67E22'}:{color:'#333'}" data-page-node-id="KZKLbZpQNuF3jmX3oYL0b4">{{ hornLoading?$t('common.vehicles.findingVehicle'):$t('user.vehicles.findVehicle') }}</span>
+    <div v-show="opLock" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" :class="lockLoading?'opacity-70 pointer-events-none':''" data-cp @click="cLockTo(true)" data-od-id="mv-quick-lock">
+      <span v-html="luci(lockLoading?'loader':'lock','w-6 h-6 transition-all '+(lockLoading?'anim-spin':''))" style="color:#DC2626"></span>
+      <span class="text-[11px] font-semibold text-center text-[#333]">{{ lockLoading?$t('user.vehicles.cmdSending'):$t('user.vehicles.lockClose') }}</span>
     </div>
-    <div v-if="currentVehicle && currentVehicle.status !== '租用中'" class="bg-white rounded-2xl py-3.5 flex flex-col items-center gap-2" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-page-node-id="EuNDYc8CbDYwu25E4KygbE">
-      <span v-html="luci('users','w-6 h-6 text-[#FF6A00]')" data-page-node-id="lL5Uw8Ato4B33It3TpsMCz"></span>
-      <span class="text-[12px] font-medium text-[#333] text-center" data-page-node-id="LkO8T9utUcCGZgnqLhfE6K">{{ $t('user.orders.renter') }}</span>
+    <div v-show="opHorn" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" :style="hornLoading?{background:'#FFF3E0',borderColor:'#E67E22',pointerEvents:'none'}:{}" data-cp @click="sendHorn" data-od-id="mv-quick-horn">
+      <span v-html="luci(hornLoading?'loader':'volume-2','w-6 h-6 transition-all '+(hornLoading?'anim-spin':''))" :style="hornLoading?{color:'#E67E22'}:{color:'#FF6A00'}"></span>
+      <span class="text-[11px] font-semibold text-center" :style="hornLoading?{color:'#E67E22'}:{color:'#333'}">{{ hornLoading?$t('common.vehicles.findingVehicle'):$t('user.vehicles.findVehicle') }}</span>
     </div>
-    <div v-show="opPower" class="bg-white rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[90px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" :class="engineLoading?'opacity-70 pointer-events-none':''" data-cp @click="togglePower" data-od-id="mv-quick-power" data-page-node-id="MvPwr00a"><span v-html="luci(engineLoading?'loader':(engineOn?'power':'zap'),'w-6 h-6 transition-all '+(engineLoading?'anim-spin':''))" :style="engineOn?{color:'#22D098'}:{color:'#FF6A00'}" data-page-node-id="MvPwr01a"></span><span class="text-[12px] font-medium text-center">{{ engineLoading?$t('user.vehicles.cmdSending'):(engineOn?$t('user.vehicles.powerOff'):$t('user.vehicles.powerOn')) }}</span></div>
+
+    <div class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="cArmTo(true)" data-od-id="mv-op-arm-on">
+      <span v-html="luci('shield-check','w-6 h-6 text-[#333]')"></span>
+      <span class="text-[11px] font-semibold text-center text-[#333]">{{ $t('merchant.vehicles.actionArm') }}</span>
+    </div>
+    <div class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="cArmTo(false)" data-od-id="mv-op-arm-off">
+      <span v-html="luci('shield-off','w-6 h-6 text-[#666]')"></span>
+      <span class="text-[11px] font-semibold text-center text-[#333]">{{ $t('merchant.vehicles.actionDisarm') }}</span>
+    </div>
+    <div class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="cMotorTo(true)" data-od-id="mv-op-motor-on">
+      <span v-html="luci('alert-triangle','w-6 h-6 text-[#333]')"></span>
+      <span class="text-[11px] font-semibold text-center text-[#333]">{{ $t('merchant.vehicles.batteryLockMotor') }}</span>
+    </div>
+    <div class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="cMotorTo(false)" data-od-id="mv-op-motor-off">
+      <span v-html="luci('alert-circle','w-6 h-6 text-[#666]')"></span>
+      <span class="text-[11px] font-semibold text-center text-[#333]">{{ $t('merchant.vehicles.batteryUnlockMotor') }}</span>
+    </div>
   </div>
 
   <!-- 双并列地图卡片 -->
@@ -1229,7 +1245,16 @@ body.host-single-m #root-user{display:none}
         <span v-html="luci('bike','w-[100px] h-[100px] '+(vdDevice&& vdDevice.dark?'text-white':'text-[#2B3F5F]'))" data-page-node-id="VcUmLJthN7omjVbcjB9co1"></span>
       </div>
     </div>
-    
+
+    <kv-card :title="$t('common.vehicles.info')" class="mb-3" data-od-id="vd-info-card">
+  <kv-row :label="$t('common.vehicles.model')" :value="vdDevice?vdDevice.name:'-'"></kv-row>
+  <kv-row :label="$t('common.label.frameNo')" :value="vdDevice?vdDevice.vin:'-'" :copyable="!!(vdDevice&&vdDevice.vin)" @copy="t=>copyText(t,$t('common.label.frameNo'))"></kv-row>
+  <kv-row v-if="!scanBindMode&&vdDevice&&vdDevice.status!=='租用中'" :label="$t('user.vehicles.vehicleName')" value-class="flex items-center justify-end gap-1.5">
+    <template #value><span class="min-w-0 truncate">{{ vdDevice?vdDevice.displayName:'-' }}</span><span v-if="vdDevice" data-cp @click="openVNameEdit" class="w-4 h-4 rounded-full flex items-center justify-center active:bg-[#F0F0F0] shrink-0" v-html="luci('pencil','w-3.5 h-3.5 text-[#666]')"></span></template>
+  </kv-row>
+  <kv-row :label="$t('user.vehicles.motorStatus')" :value="vdDevice&&vdDevice.locked?$t('user.vehicles.motorOn'):$t('user.vehicles.motorOff')" :value-style="{color:vdDevice&&vdDevice.locked?'#DC2626':'#17A34A'}" data-od-id="vd-motor-status"></kv-row>
+</kv-card>
+
     <div v-if="!scanBindMode&&vdDevice&&vdDevice.status==='占用中'" class="py-4 flex items-center justify-center" data-page-node-id="iRSwRf53A4wksMLIFGYDGu">
       <span data-cp @click="openUnbindConfirm" class="text-[14px] font-medium cursor-pointer select-none active:opacity-70" style="color:#DC2626" data-od-id="vd-unbind" data-page-node-id="dsbbq6V5VcsUegm60R87Y1">{{ $t('user.vehicles.unbind') }}</span>
     </div>
@@ -1249,6 +1274,7 @@ body.host-single-m #root-user{display:none}
     </div><div v-if="vNameError" class="px-1 -mt-2 text-[12px] text-[#DC2626]" data-page-node-id="ZFv5xXtvJ0n3EyBG6aaxbR">{{ $t('user.vehicles.vehicleNamePlaceholder') }}</div></confirm-dialog>
 
 <!-- 解绑二次确认弹窗 -->
+<confirm-dialog :open="cMod" :title="cModTitle" :desc="cModDesc" :loading="cModLoading" z="2400" oid="c-veh-cmd-confirm" @close="cMod=null" @confirm="cModConfirm"></confirm-dialog>
 <confirm-dialog :open="showUnbindConfirm" :title="$t('user.vehicles.unbindVehicle')" :desc="$t('user.vehicles.unbindVehicleDesc')" :loading="unbindLoading" z="2000" oid="vd-unbind-confirm" @close="closeUnbindConfirm()" @confirm="confirmUnbind()"></confirm-dialog>
 
 <!-- 绑定二次确认弹窗（扫码/手动输入后） -->
@@ -3885,7 +3911,7 @@ body.host-single-m #root-user{display:none}
 <div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci(e.icon,'w-5 h-5')"></span></div>
 <span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ e.l }}</span>
 </div>
-<div v-if="can('charge_order.list')" data-cp @click="coOpenList" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" data-od-id="home-charge-order-entry">
+<div v-if="can('charge_device.list')" data-cp @click="coOpenList" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" data-od-id="home-charge-order-entry">
 <div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci('plug-zap','w-5 h-5')"></span></div>
 <span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ $t('merchant.chargingOrder.title') }}</span>
 </div>
@@ -4027,12 +4053,12 @@ body.host-single-m #root-user{display:none}
       </div>
 </div>
 <div v-if="curAlert.status==='pending'" class="absolute bottom-0 left-0 right-0 bg-white px-5 pt-3 pb-8 flex gap-3" style="border-top:1px solid #E5E5E5;box-shadow:0 -2px 8px rgba(0,0,0,.04)">
- <button v-if="can('alarm.ignore')" data-od-id="alert-btn-ignore" data-cp @click="alertMod='ignore'" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold cursor-pointer" style="background:#fff;color:#111;border:1px solid #E5E5E5">{{ $t('merchant.alert.actionIgnore') }}</button>
- <button v-if="can('alarm.handle')" data-od-id="alert-btn-start" data-cp @click="startProcessAlert" class="flex-1 py-3.5 rounded-xl text-white text-[15px] font-semibold cursor-pointer border-none" style="background:var(--accent)">{{ $t('merchant.alert.timelineClaimed') }}</button>
+ <button v-if="can('alarm.detail')" data-od-id="alert-btn-ignore" data-cp @click="alertMod='ignore'" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold cursor-pointer" style="background:#fff;color:#111;border:1px solid #E5E5E5">{{ $t('merchant.alert.actionIgnore') }}</button>
+ <button v-if="can('alarm.detail')" data-od-id="alert-btn-start" data-cp @click="startProcessAlert" class="flex-1 py-3.5 rounded-xl text-white text-[15px] font-semibold cursor-pointer border-none" style="background:var(--accent)">{{ $t('merchant.alert.timelineClaimed') }}</button>
  </div>
  <div v-else-if="curAlert.status==='processing'" class="absolute bottom-0 left-0 right-0 bg-white px-5 pt-3 pb-8 flex gap-3" style="border-top:1px solid #E5E5E5;box-shadow:0 -2px 8px rgba(0,0,0,.04)">
- <button v-if="can('alarm.ignore')" data-od-id="alert-btn-ignore-proc" data-cp @click="alertMod='ignore'" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold cursor-pointer" style="background:#fff;color:#111;border:1px solid #E5E5E5">{{ $t('merchant.alert.actionIgnore') }}</button>
- <button v-if="can('alarm.handle')" data-od-id="alert-btn-resolve" data-cp @click="resolveAlert" class="flex-1 py-3.5 rounded-xl text-white text-[15px] font-semibold cursor-pointer border-none" style="background:var(--accent)">{{ $t('merchant.alert.actionResolve') }}</button>
+ <button v-if="can('alarm.detail')" data-od-id="alert-btn-ignore-proc" data-cp @click="alertMod='ignore'" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold cursor-pointer" style="background:#fff;color:#111;border:1px solid #E5E5E5">{{ $t('merchant.alert.actionIgnore') }}</button>
+ <button v-if="can('alarm.detail')" data-od-id="alert-btn-resolve" data-cp @click="resolveAlert" class="flex-1 py-3.5 rounded-xl text-white text-[15px] font-semibold cursor-pointer border-none" style="background:var(--accent)">{{ $t('merchant.alert.actionResolve') }}</button>
  </div>
   <div v-else-if="curAlert.status==='ignored'" class="absolute bottom-0 left-0 right-0 bg-white px-5 pt-3 pb-8" style="border-top:1px solid #E5E5E5">
   <button data-od-id="alert-btn-reopen" data-cp @click="reopenAlert" class="w-full py-3.5 rounded-xl text-[15px] font-semibold cursor-pointer" style="background:#fff;color:var(--link);border:1px solid var(--link)">{{ $t('merchant.alert.timelineReopened') }}</button>
@@ -4073,7 +4099,9 @@ body.host-single-m #root-user{display:none}
  <template #extra><span class="font-medium shrink-0" :style="{color:v.online?'#17A34A':'#D97706'}">{{ v.online?$t('merchant.status.online'):$t('merchant.status.offline') }}</span></template>
  <kv-row :label="$t('common.vehicles.model')" :value="v.model"></kv-row>
  <kv-row :label="$t('common.vehicles.batteryLevel')" :value="$t('common.vehicles.batteryMainShort')+v.batteryMain+'% / '+$t('merchant.vehicles.batterySubShort')+v.batterySub+'%'" :value-style="{color:bc(v.batteryMain)}"></kv-row>
- <kv-row :label="$t('merchant.vehicles.operatingStatus')" :value="vehStatusLabel(v.status)" :value-style="{color:sc(v.status)}"></kv-row>
+ 
+<kv-row :label="$t('merchant.vehicles.operatingStatus')" :value="vehStatusLabel(v.status)" :value-style="{color:sc(v.status)}"></kv-row>
+<kv-row :label="$t('merchant.vehicles.motorStatus')" :value="v.motorLocked?$t('merchant.vehicles.motorOn'):$t('merchant.vehicles.motorOff')" :value-style="{color:v.motorLocked?'#DC2626':'#17A34A'}"></kv-row>
  <kv-row :label="$t('merchant.vehicles.lastSignalTime')" :value="v.time"></kv-row>
  </kv-card>
  </template>
@@ -4141,7 +4169,7 @@ body.host-single-m #root-user{display:none}
 
 <!-- ═══ VEHICLE DETAIL ═══ -->
 <page :open="vehOV==='detail'" :z="560" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('common.vehicles.detail')" border-color="#E5E5E5" @back="goBack"><template #right><span v-if="can('vehicle.edit')||can('vehicle.change_shop')" class="w-full h-full flex items-center justify-center cursor-pointer active:opacity-70" style="color:var(--accent)" data-cp @click="vehMoreOpen=true" data-od-id="veh-more-btn" :title="$t('common.action.more')"><span v-html="luci('more-horizontal','w-5 h-5')"></span></span></template></nav-bar>
+<nav-bar :title="$t('common.vehicles.detail')" border-color="#E5E5E5" @back="goBack"><template #right><span v-if="can('vehicle.edit')||can('vehicle.edit')" class="w-full h-full flex items-center justify-center cursor-pointer active:opacity-70" style="color:var(--accent)" data-cp @click="vehMoreOpen=true" data-od-id="veh-more-btn" :title="$t('common.action.more')"><span v-html="luci('more-horizontal','w-5 h-5')"></span></span></template></nav-bar>
 <div class="flex-1 overflow-y-auto px-5 pt-4 pb-10 hide-scroll" style="touch-action:pan-y">
 <div class="mb-3 rounded-xl overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-od-id="veh-detail-map-track-block">
 <div class="w-full h-[170px] relative cursor-pointer active:opacity-95" style="background:#E8EEF5;background-image:linear-gradient(rgba(43,63,95,.06)1px,transparent 1px),linear-gradient(90deg,rgba(43,63,95,.06)1px,transparent 1px);background-size:28px 28px" data-od-id="veh-detail-open-location" data-cp @click="openVehLocation">
@@ -4166,25 +4194,40 @@ body.host-single-m #root-user{display:none}
   </div>
   </div>
 </div>
-<div class="grid grid-cols-2 gap-3 mb-3">
-<div v-if="can('vehicle.command.lock')" class="bg-white rounded-xl p-4 flex flex-col items-center justify-center gap-2 min-h-[90px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);transition:background .3s" @mousedown="startPress" @mouseup="endPress" @mouseleave="endPress" @touchstart.prevent="startPress" @touchend="endPress" @touchcancel="endPress">
-<div class="absolute bottom-0 left-0 w-full transition-all duration-75 ease-linear" :style="{height:pressProgress+'%',background:locked?'rgba(220,38,38,0.1)':'rgba(39,111,235,0.1)'}"></div>
-<div class="relative z-10 flex flex-col items-center gap-1 transition-all" :style="lockJustDone?{transform:'scale(1.08)'}:{transform:'scale(1)'}">
-<span v-html="luci(locked?'lock':'unlock','w-7 h-7 transition-all')"></span>
-<span class="text-[13px] font-semibold text-center">{{ locked?$t('merchant.vehicles.pressToLock'):$t('merchant.vehicles.pressToUnlock') }}</span>
+<div class="grid grid-cols-4 gap-2 mb-3">
+<div v-if="can('vehicle.command.lock')" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" @mousedown="startPress($event,false)" @mouseup="endPress" @mouseleave="endPress" @touchstart.prevent="startPress($event,false)" @touchend="endPress" @touchcancel="endPress" data-od-id="veh-op-lock-false">
+<div class="absolute bottom-0 left-0 w-full transition-all duration-75 ease-linear" :style="{height:pressProgress+'%',background:false?'rgba(220,38,38,0.1)':'rgba(39,111,235,0.1)'}"></div>
+<div class="relative z-10 flex flex-col items-center gap-1" :style="lockJustDone?{transform:'scale(1.08)'}:{transform:'scale(1)'}">
+<span v-html="luci('unlock','w-6 h-6')"></span>
+<span class="text-[11px] font-semibold text-center">{{ $t('merchant.vehicles.pressToUnlock') }}</span>
 </div>
 </div>
-<div v-if="can('vehicle.command.find_car')" class="bg-white rounded-xl p-4 flex flex-col items-center justify-center gap-2 min-h-[90px] cursor-pointer select-none" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);transition:all .3s" :style="findLoading?{background:'#FFF3E0',borderColor:'#E67E22',pointerEvents:'none'}:{}" data-cp @click="doFind">
-<span v-html="luci(findLoading?'loader':'locate','w-7 h-7 transition-all'+(findLoading?' anim-spin':''))" :style="findLoading?{color:'#E67E22'}:{}"></span>
-<span class="text-[13px] font-semibold text-center" :style="findLoading?{color:'#E67E22'}:{}">{{ findLoading?$t('common.vehicles.findingVehicle'):$t('merchant.vehicles.findVehicle') }}</span>
+<div v-if="can('vehicle.command.lock')" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" @mousedown="startPress($event,true)" @mouseup="endPress" @mouseleave="endPress" @touchstart.prevent="startPress($event,true)" @touchend="endPress" @touchcancel="endPress" data-od-id="veh-op-lock-true">
+<div class="absolute bottom-0 left-0 w-full transition-all duration-75 ease-linear" :style="{height:pressProgress+'%',background:true?'rgba(220,38,38,0.1)':'rgba(39,111,235,0.1)'}"></div>
+<div class="relative z-10 flex flex-col items-center gap-1" :style="lockJustDone?{transform:'scale(1.08)'}:{transform:'scale(1)'}">
+<span v-html="luci('lock','w-6 h-6')"></span>
+<span class="text-[11px] font-semibold text-center">{{ $t('merchant.vehicles.pressToLock') }}</span>
 </div>
-<div v-if="can('vehicle.command.arm')" class="bg-white rounded-xl p-4 flex flex-col items-center justify-center gap-2 min-h-[90px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="vehOpenArm">
-<span v-html="luci('shield-check','w-7 h-7 transition-all')"></span>
-<span class="text-[13px] font-semibold text-center">{{ armed?$t('merchant.vehicles.actionDisarm'):$t('merchant.vehicles.actionArm') }}</span>
 </div>
-<div v-if="can('vehicle.command.motor_lock')" class="bg-white rounded-xl p-4 flex flex-col items-center justify-center gap-2 min-h-[90px] cursor-pointer select-none active:bg-[#F6F7F9] transition-all" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="vehOpenMotorLock">
-<span v-html="luci('alert-triangle','w-7 h-7 transition-all')"></span>
-<span class="text-[13px] font-semibold text-center">{{ motorLocked?$t('merchant.vehicles.batteryUnlockMotor'):$t('merchant.vehicles.batteryLockMotor') }}</span>
+<div v-if="can('vehicle.command.find_car')" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="doFind" data-od-id="veh-op-find">
+<span v-html="luci(findLoading?'loader':'locate','w-6 h-6'+(findLoading?' anim-spin':''))" :style="findLoading?{color:'#E67E22'}:{}"></span>
+<span class="text-[11px] font-semibold text-center" :style="findLoading?{color:'#E67E22'}:{}">{{ findLoading?$t('common.vehicles.findingVehicle'):$t('merchant.vehicles.findVehicle') }}</span>
+</div>
+<div v-if="can('vehicle.command.arm')" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="vehArmTo(true)" data-od-id="veh-op-arm-on">
+<span v-html="luci('shield-check','w-6 h-6')"></span>
+<span class="text-[11px] font-semibold text-center">{{ $t('merchant.vehicles.actionArm') }}</span>
+</div>
+<div v-if="can('vehicle.command.arm')" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="vehArmTo(false)" data-od-id="veh-op-arm-off">
+<span v-html="luci('shield-off','w-6 h-6')"></span>
+<span class="text-[11px] font-semibold text-center">{{ $t('merchant.vehicles.actionDisarm') }}</span>
+</div>
+<div v-if="can('vehicle.command.motor_lock')" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="vehMotorTo(true)" data-od-id="veh-op-motor-on">
+<span v-html="luci('alert-triangle','w-6 h-6')"></span>
+<span class="text-[11px] font-semibold text-center">{{ $t('merchant.vehicles.batteryLockMotor') }}</span>
+</div>
+<div v-if="can('vehicle.command.motor_lock')" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center gap-1 min-h-[76px] cursor-pointer select-none active:bg-[#F6F7F9] relative overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-cp @click="vehMotorTo(false)" data-od-id="veh-op-motor-off">
+<span v-html="luci('alert-circle','w-6 h-6')"></span>
+<span class="text-[11px] font-semibold text-center">{{ $t('merchant.vehicles.batteryUnlockMotor') }}</span>
 </div>
 </div>
 <kv-card :title="dv.vin" label-width="5rem" class="mb-3" :copyable="!!dv.vin" @copy="t=>copyText(t,$t('common.vehicles.frameNo'))">
@@ -4194,13 +4237,18 @@ body.host-single-m #root-user{display:none}
   <kv-row :label="$t('common.vehicles.model')" :value="dv.model"></kv-row>
   <kv-row :label="$t('common.vehicles.batteryLevel')" :value="$t('common.vehicles.batteryMainShort')+dv.batteryMain+'% / '+$t('merchant.vehicles.batterySubShort')+dv.batterySub+'%'" :value-style="{color:bc(dv.batteryMain)}"></kv-row>
   <kv-row :label="$t('merchant.vehicles.operatingStatus')" :value="vehStatusLabel(dv.status)"></kv-row>
+  
+  <div class="flex items-center" style="min-height:40px" data-od-id="veh-detail-motor-status">
+  <span class="text-[13px] shrink-0" style="color:#999;width:5rem">{{ $t('merchant.vehicles.motorStatus') }}</span>
+  <span class="flex-1 text-right text-[13px] font-medium tabular-nums" :style="{color:motorLocked?'#DC2626':'#17A34A'}" data-od-id="veh-detail-motor-status-val">{{ motorLocked?$t('merchant.vehicles.motorOn'):$t('merchant.vehicles.motorOff') }}</span>
+  </div>
   <kv-row :label="$t('merchant.vehicles.lastSignalTime')" :value="dv.time"></kv-row>
 </kv-card>
 <div class="bg-white rounded-xl p-4 mb-3" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-od-id="veh-detail-user-card">
 <div class="flex items-center cursor-pointer active:opacity-70" data-cp @click="goUserDetail(dvUser?dvUser.account:'')">
 <div class="w-10 h-10 rounded-full bg-[#EBF1FD] flex items-center justify-center mr-3 shrink-0"><span v-html="luci('user','w-5 h-5 text-[var(--accent)]')"></span></div>
 <div class="flex-1 min-w-0"><div class="text-[15px] font-semibold mb-0.5">{{ dvUser?dvUser.account:$t('merchant.profile.unboundUser') }}</div><div v-if="dvUser&&(dvUser.phone||dvUser.email)" class="text-[13px] text-[#666]">{{ dvUser.phone||dvUser.email }}</div></div>
-<span v-if="!dvUser && can('vehicle.bind') && (!dv || dv.status!=='已买断')" data-cp @click.stop="openUserPick('vehicle')" class="text-[14px] font-medium cursor-pointer select-none text-[var(--link)] active:opacity-70 shrink-0">{{ $t('common.action.bind') }}</span>
+<span v-if="!dvUser && can('vehicle.edit') && (!dv || dv.status!=='已买断')" data-cp @click.stop="openUserPick('vehicle')" class="text-[14px] font-medium cursor-pointer select-none text-[var(--link)] active:opacity-70 shrink-0">{{ $t('common.action.bind') }}</span>
 </div>
 <div v-if="assetOrderOf(dv)" class="flex items-center justify-between pt-3 mt-3 cursor-pointer active:opacity-70" style="border-top:1px solid #F0F0F0" data-cp @click="ordersOpenDetail(assetOrderOf(dv))" data-od-id="veh-detail-order-row">
 <span class="text-[13px]" style="color:#999">{{ $t('merchant.rto.relatedOrder') }}</span>
@@ -4214,7 +4262,7 @@ body.host-single-m #root-user{display:none}
 <bottom-sheet :open="vehMoreOpen" :title="$t('merchant.common.moreOps')" :mask-z="900" panel-oid="veh-ops-sheet" @close="vehMoreOpen=false">
 <div class="pt-1">
 <div v-if="can('vehicle.edit')" data-cp @click="vehMoreOpen=false;openVehEdit()" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" data-od-id="veh-op-edit"><span class="text-[15px] font-medium">{{ $t('common.action.edit') }}</span></div>
-<div v-if="can('vehicle.change_shop')" data-cp @click="vehMoreOpen=false;openShopPick('veh')" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED" data-od-id="veh-op-shop"><span class="text-[15px] font-medium">{{ $t('merchant.chargingDevice.changeShop') }}</span></div>
+<div v-if="can('vehicle.edit')" data-cp @click="vehMoreOpen=false;openShopPick('veh')" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED" data-od-id="veh-op-shop"><span class="text-[15px] font-medium">{{ $t('merchant.chargingDevice.changeShop') }}</span></div>
 </div>
 </bottom-sheet>
 
@@ -4453,8 +4501,8 @@ body.host-single-m #root-user{display:none}
 <div class="mb-4">
 <div class="text-[14px] font-semibold mb-2">{{ $t('merchant.vehicles.batteryMotorStatus') }}</div>
 <div class="flex flex-wrap gap-2">
-<div data-cp @click="vehToggleFSLost(false)" class="px-4 py-2 rounded-full text-[14px] font-medium cursor-pointer transition-all" :style="vehFsLostC===false?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ $t('merchant.status.unlocked') }}</div>
-<div data-cp @click="vehToggleFSLost(true)" class="px-4 py-2 rounded-full text-[14px] font-medium cursor-pointer transition-all" :style="vehFsLostC===true?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ $t('merchant.status.locked') }}</div>
+<div data-cp @click="vehToggleFSMotor(false)" class="px-4 py-2 rounded-full text-[14px] font-medium cursor-pointer transition-all" :style="vehFsMotorC===false?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}" data-od-id="veh-fs-motor-off">{{ $t('merchant.status.unlocked') }}</div>
+<div data-cp @click="vehToggleFSMotor(true)" class="px-4 py-2 rounded-full text-[14px] font-medium cursor-pointer transition-all" :style="vehFsMotorC===true?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}" data-od-id="veh-fs-motor-on">{{ $t('merchant.status.locked') }}</div>
 </div>
 </div>
 </div>
@@ -4632,7 +4680,7 @@ body.host-single-m #root-user{display:none}
 
 <!-- ═══ BATTERY DETAIL 二级页 ═══ -->
 <page :open="ordersOV==='battDetail'" :z="500" :swipe-close="()=>goBack()" oid="battery-detail-page">
-<nav-bar :title="$t('common.vehicles.batteryDetail')" border-color="#E5E5E5" @back="goBack"><template #right><span v-if="can('battery.edit')||can('battery.change_shop')" class="w-full h-full flex items-center justify-center cursor-pointer active:opacity-70" style="color:var(--accent)" data-cp @click="battMoreOpen=true" data-od-id="batt-more-btn" :title="$t('common.action.more')"><span v-html="luci('more-horizontal','w-5 h-5')"></span></span></template></nav-bar>
+<nav-bar :title="$t('common.vehicles.batteryDetail')" border-color="#E5E5E5" @back="goBack"><template #right><span v-if="can('battery.edit')||can('battery.edit')" class="w-full h-full flex items-center justify-center cursor-pointer active:opacity-70" style="color:var(--accent)" data-cp @click="battMoreOpen=true" data-od-id="batt-more-btn" :title="$t('common.action.more')"><span v-html="luci('more-horizontal','w-5 h-5')"></span></span></template></nav-bar>
 <div class="flex-1 overflow-y-auto px-5 pt-4 pb-10 hid">
 <template v-if="curBatt">
 <div class="mb-3 rounded-xl overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-od-id="batt-detail-map-block">
@@ -4678,7 +4726,7 @@ body.host-single-m #root-user{display:none}
 <div class="flex items-center cursor-pointer active:opacity-70" data-cp @click="goUserDetail(battUser?battUser.account:'')">
 <div class="w-10 h-10 rounded-full bg-[#EBF1FD] flex items-center justify-center mr-3 shrink-0"><span v-html="luci('user','w-5 h-5 text-[var(--accent)]')"></span></div>
 <div class="flex-1 min-w-0"><div class="text-[15px] font-semibold mb-0.5">{{ battUser?battUser.account:$t('merchant.profile.unboundUser') }}</div><div v-if="battUser&&(battUser.phone||battUser.email)" class="text-[13px] text-[#666]">{{ battUser.phone||battUser.email }}</div></div>
-<span v-if="!battUser && can('battery.bind') && (!curBatt || curBatt.status!=='已买断')" data-cp @click.stop="openUserPick('battery')" class="text-[14px] font-medium cursor-pointer select-none text-[var(--link)] active:opacity-70 shrink-0">{{ $t('common.action.bind') }}</span>
+<span v-if="!battUser && can('battery.edit') && (!curBatt || curBatt.status!=='已买断')" data-cp @click.stop="openUserPick('battery')" class="text-[14px] font-medium cursor-pointer select-none text-[var(--link)] active:opacity-70 shrink-0">{{ $t('common.action.bind') }}</span>
 </div>
 <div v-if="assetOrderOf(curBatt)" class="flex items-center justify-between pt-3 mt-3 cursor-pointer active:opacity-70" style="border-top:1px solid #F0F0F0" data-cp @click="ordersOpenDetail(assetOrderOf(curBatt))" data-od-id="batt-detail-order-row">
 <span class="text-[13px]" style="color:#999">{{ $t('merchant.rto.relatedOrder') }}</span>
@@ -4693,7 +4741,7 @@ body.host-single-m #root-user{display:none}
 <bottom-sheet :open="battMoreOpen" :title="$t('merchant.common.moreOps')" :mask-z="900" panel-oid="batt-ops-sheet" @close="battMoreOpen=false">
 <div class="pt-1">
 <div v-if="can('battery.edit')" data-cp @click="battMoreOpen=false;openBattEdit()" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" data-od-id="batt-op-edit"><span class="text-[15px] font-medium">{{ $t('common.action.edit') }}</span></div>
-<div v-if="can('battery.change_shop')" data-cp @click="battMoreOpen=false;openShopPick('batt')" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED" data-od-id="batt-op-shop"><span class="text-[15px] font-medium">{{ $t('merchant.chargingDevice.changeShop') }}</span></div>
+<div v-if="can('battery.edit')" data-cp @click="battMoreOpen=false;openShopPick('batt')" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED" data-od-id="batt-op-shop"><span class="text-[15px] font-medium">{{ $t('merchant.chargingDevice.changeShop') }}</span></div>
 </div>
 </bottom-sheet>
 
@@ -5068,7 +5116,7 @@ body.host-single-m #root-user{display:none}
 <div v-if="do_.type!=='battery'" data-od-id="mc-od-asset-vehicle">
 <div class="flex items-center justify-between gap-2 mb-1">
 <span class="text-[13px] font-semibold" style="color:#666">{{ $t('common.vehicles.info') }}</span>
-<span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('operate.change_vehicle')" data-cp @click="openOrderPick('changeVehicle')" class="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('operate.assign_vehicle')" data-cp @click="openOrderPick('assignVehicle')" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)">{{ $t('common.action.bind') }}</span>
+<span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('order.detail')" data-cp @click="openOrderPick('changeVehicle')" class="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('order.detail')" data-cp @click="openOrderPick('assignVehicle')" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)">{{ $t('common.action.bind') }}</span>
 </div>
 <kv-row :label="$t('common.vehicles.model')" :value="do_.type==='package'?(pkgScopeText(do_,'vehicle')||do_.item.split('+')[0]):do_.item"></kv-row>
 <kv-row v-if="do_.vin" :label="$t('common.vehicles.frameNo')" :copyable="!!do_.vin" @copy="t=>copyText(t,$t('common.vehicles.frameNo'))"><template #value><span v-if="do_.vin" class="text-[var(--link)] cursor-pointer active:opacity-70" data-cp @click="goVehicleDetail(do_.vin)">{{ do_.vin }}</span><span v-else>-</span></template></kv-row>
@@ -5078,7 +5126,7 @@ body.host-single-m #root-user{display:none}
 <div v-if="do_.type!=='vehicle'" data-od-id="mc-od-asset-battery">
 <div class="flex items-center justify-between gap-2 mb-1">
 <span class="text-[13px] font-semibold" style="color:#666">{{ $t('common.vehicles.batteryInfo') }}</span>
-<span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('operate.change_battery')" data-cp @click="openOrderPick('changeBattery')" class="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('operate.assign_battery')" data-cp @click="openOrderPick('assignBattery')" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)">{{ $t('common.action.bind') }}</span>
+<span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('order.detail')" data-cp @click="openOrderPick('changeBattery')" class="w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('order.detail')" data-cp @click="openOrderPick('assignBattery')" class="h-7 px-2.5 rounded-lg text-[12px] font-medium flex items-center cursor-pointer select-none active:opacity-70" style="border:1px solid var(--link);color:var(--link)">{{ $t('common.action.bind') }}</span>
 </div>
 <kv-row :label="$t('common.label.model')" :value="do_.type==='package'?(pkgScopeText(do_,'battery')||do_.item.split('+')[1]):do_.item"></kv-row>
 <kv-row v-if="do_.battNo" :label="$t('merchant.orders.batteryNo')" :copyable="!!do_.battNo" @copy="t=>copyText(t,$t('merchant.orders.batteryNo'))"><template #value><span v-if="do_.battNo" class="text-[var(--link)] cursor-pointer active:opacity-70" data-cp @click="goBatteryDetail(do_.battNo)">{{ do_.battNo }}</span><span v-else>-</span></template></kv-row>
@@ -5088,7 +5136,7 @@ body.host-single-m #root-user{display:none}
 
 <!-- ═══ 车辆信息 · 卡片（用车人下方） ═══ -->
 <kv-card v-if="do_.type!=='battery'" :title="$t('common.vehicles.info')" class="mb-3">
-<template #extra><span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('operate.change_vehicle')" data-cp @click="openOrderPick('changeVehicle')" class="cursor-pointer select-none text-[var(--link)] active:opacity-70" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('operate.assign_vehicle')" data-cp @click="openOrderPick('assignVehicle')" class="cursor-pointer select-none text-[13px] font-medium text-[var(--link)] active:opacity-70">{{ $t('common.action.bind') }}</span></template>
+<template #extra><span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('order.detail')" data-cp @click="openOrderPick('changeVehicle')" class="cursor-pointer select-none text-[var(--link)] active:opacity-70" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('order.detail')" data-cp @click="openOrderPick('assignVehicle')" class="cursor-pointer select-none text-[13px] font-medium text-[var(--link)] active:opacity-70">{{ $t('common.action.bind') }}</span></template>
 <kv-row :label="$t('common.vehicles.model')" :value="do_.type==='package'?(pkgScopeText(do_,'vehicle')||do_.item.split('+')[0]):do_.item"></kv-row>
 <kv-row v-if="do_.vin" :label="$t('common.vehicles.frameNo')" :copyable="!!do_.vin" @copy="t=>copyText(t,$t('common.vehicles.frameNo'))"><template #value><span v-if="do_.vin" class="text-[var(--link)] cursor-pointer active:opacity-70" data-cp @click="goVehicleDetail(do_.vin)">{{ do_.vin }}</span><span v-else>-</span></template></kv-row>
 <kv-row v-if="dSt!=='created'&&dSt!=='pickup'" :label="$t('common.orders.pickupTime')" :value="do_.rentStart"></kv-row>
@@ -5096,7 +5144,7 @@ body.host-single-m #root-user{display:none}
 
 <!-- ═══ 电池信息 · 卡片（用车人下方） ═══ -->
 <kv-card v-if="do_.type!=='vehicle'" :title="$t('common.vehicles.batteryInfo')" class="mb-3">
-<template #extra><span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('operate.change_battery')" data-cp @click="openOrderPick('changeBattery')" class="cursor-pointer select-none text-[var(--link)] active:opacity-70" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('operate.assign_battery')" data-cp @click="openOrderPick('assignBattery')" class="cursor-pointer select-none text-[13px] font-medium text-[var(--link)] active:opacity-70">{{ $t('common.action.bind') }}</span></template>
+<template #extra><span v-if="['progress','return','overdue','breach'].indexOf(dSt)!==-1&&orderPerm('order.detail')" data-cp @click="openOrderPick('changeBattery')" class="cursor-pointer select-none text-[var(--link)] active:opacity-70" v-html="luci('refresh-cw','w-4 h-4')"></span><span v-else-if="dSt==='pickup'&&orderPerm('order.detail')" data-cp @click="openOrderPick('assignBattery')" class="cursor-pointer select-none text-[13px] font-medium text-[var(--link)] active:opacity-70">{{ $t('common.action.bind') }}</span></template>
 <kv-row :label="$t('common.label.model')" :value="do_.type==='package'?(pkgScopeText(do_,'battery')||do_.item.split('+')[1]):do_.item"></kv-row>
 <kv-row v-if="do_.battNo" :label="$t('merchant.orders.batteryNo')" :copyable="!!do_.battNo" @copy="t=>copyText(t,$t('merchant.orders.batteryNo'))"><template #value><span v-if="do_.battNo" class="text-[var(--link)] cursor-pointer active:opacity-70" data-cp @click="goBatteryDetail(do_.battNo)">{{ do_.battNo }}</span><span v-else>-</span></template></kv-row>
 <kv-row v-if="dSt!=='created'&&dSt!=='pickup'" :label="$t('common.orders.pickupTime')" :value="do_.rentStart"></kv-row>
@@ -5229,15 +5277,15 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.wallet.topupAmount')" :value="fmtRp(curRechargeOrder.amount)"></kv-row>
 <kv-row :label="$t('merchant.wallet.giftAmount')" :value="fmtRp(curRechargeOrder.giftAmount||0)"></kv-row>
 </kv-card>
-<kv-card v-if="roCanRefundRecords()&&can('recharge_order.refund.list')" :title="$t('common.orders.refundDetail')" class="mb-3 cursor-pointer active:bg-[#FAFAFA]" label-width="5rem" data-cp @click="roOpenRefunds">
+<kv-card v-if="roCanRefundRecords()&&can('recharge_order.detail')" :title="$t('common.orders.refundDetail')" class="mb-3 cursor-pointer active:bg-[#FAFAFA]" label-width="5rem" data-cp @click="roOpenRefunds">
 <template #extra><span v-html="luci('chevron-right','w-4 h-4 text-[#bbb]')"></span></template>
 <kv-row :label="$t('common.wallet.topupAmount')" :value="fmtRp(curRechargeOrder.refundAmount||0)"></kv-row>
 <kv-row :label="$t('merchant.wallet.giftAmount')" :value="fmtRp(curRechargeOrder.refundGiftAmount||0)"></kv-row>
 </kv-card>
 <div v-if="curRechargeOrder.payStatus==='UNPAID'||roCanRefund()" class="absolute bottom-0 left-0 right-0 px-5 pb-7 pt-3 z-[10]" style="background:rgba(246,247,249,.95);backdrop-filter:blur(10px)">
 <div class="flex gap-3">
-<button v-if="curRechargeOrder.payStatus==='UNPAID'&&can('recharge_order.operate.cancel')" data-cp @click="roRequestCancel" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer" style="background:#DC2626">{{ $t('common.orders.cancelOrder') }}</button>
-<button v-if="roCanRefund()&&can('recharge_order.refund.create')" data-cp @click="roOpenRefund" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer" style="background:var(--accent)">{{ $t('common.orders.refund') }}</button>
+<button v-if="curRechargeOrder.payStatus==='UNPAID'&&can('recharge_order.detail')" data-cp @click="roRequestCancel" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer" style="background:#DC2626">{{ $t('common.orders.cancelOrder') }}</button>
+<button v-if="roCanRefund()&&can('recharge_order.detail')" data-cp @click="roOpenRefund" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer" style="background:var(--accent)">{{ $t('common.orders.refund') }}</button>
 </div></div>
 </div></page>
 
@@ -5402,7 +5450,7 @@ body.host-single-m #root-user{display:none}
 <div class="od-card-meta"><template v-if="r.payMethod">{{ r.payMethod }} · </template>{{ r.payStatus }}<span v-if="r.payTime&&r.payTime!=='-'"> · {{ r.payTime }}</span></div>
 <div v-if="r.voided" class="mt-2 text-[12px]" style="color:#999" data-od-id="mc-fee-rto-voided">{{ $t('common.rto.voided') }} · {{ $t('common.rto.notPayable') }}</div>
 <div v-else class="od-card-acts">
-<div v-if="r.payCode==='pending'&&orderPerm('order.pay')" class="od-btn primary" data-cp @click="mcFeePayPeriod(r)" :data-od-id="'mc-fee-rto-pay-'+r.periodNo">{{ $t('merchant.order.operate.confirm_payment') }}</div>
+<div v-if="r.payCode==='pending'&&orderPerm('order.detail')" class="od-btn primary" data-cp @click="mcFeePayPeriod(r)" :data-od-id="'mc-fee-rto-pay-'+r.periodNo">{{ $t('merchant.order.operate.confirm_payment') }}</div>
 <div class="od-btn ghost" data-cp @click="mcFeeRefundPeriod(r)" :data-od-id="'mc-fee-rto-refund-'+r.periodNo">{{ $t('common.orders.refundRecords') }}</div>
 </div>
 </template>
@@ -5444,7 +5492,7 @@ body.host-single-m #root-user{display:none}
 <div class="od-amt-row"><span class="od-amt-label">{{ $t('common.orders.deposit') }}</span><span class="od-amt-val">{{ fmtRp(r.deposit,2) }}</span></div>
 <div class="od-amt-row"><span class="od-amt-label">{{ $t('common.profile.total') }}</span><span class="od-amt-val">{{ fmtRp(r.total,2) }}</span></div>
 <div class="od-card-meta">{{ r.payMethod }} · {{ r.payStatus }}<span v-if="r.payTime&&!r.canceled"> · {{ r.payTime }}</span></div>
-<div v-if="r.payCode==='pending'&&r.payMethod!=='线下支付'&&orderPerm('order.pay')" class="od-card-acts">
+<div v-if="r.payCode==='pending'&&r.payMethod!=='线下支付'&&orderPerm('order.detail')" class="od-card-acts">
 <div class="od-btn primary" data-cp @click="mcFeePayPeriod(r)">{{ $t('merchant.order.operate.confirm_payment') }}</div>
 </div>
 </div>
@@ -5473,12 +5521,12 @@ body.host-single-m #root-user{display:none}
 <div class="text-[12px] text-[#999]">{{ doc.time }}</div>
 </div>
 <!-- ══ 删除按钮 ══ -->
-<div v-if="canEditDocs&&orderPerm('operate.docs_delete')" data-cp @click.stop="deleteDoc(doc.id)" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 cursor-pointer active:opacity-80 ml-auto" style="background:#FEE2E2;color:#DC2626"><span v-html="luci('trash-2','w-3.5 h-3.5')"></span></div>
+<div v-if="canEditDocs&&orderPerm('order.detail')" data-cp @click.stop="deleteDoc(doc.id)" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 cursor-pointer active:opacity-80 ml-auto" style="background:#FEE2E2;color:#DC2626"><span v-html="luci('trash-2','w-3.5 h-3.5')"></span></div>
 </div>
 </div>
 </template>
 </div>
-<div v-if="canEditDocs&&orderPerm('operate.docs_upload')" class="absolute bottom-0 left-0 right-0 px-4 pt-3 pb-5" style="background:#fff;border-top:1px solid #F0F0F0;padding-bottom:max(20px,env(safe-area-inset-bottom))">
+<div v-if="canEditDocs&&orderPerm('order.detail')" class="absolute bottom-0 left-0 right-0 px-4 pt-3 pb-5" style="background:#fff;border-top:1px solid #F0F0F0;padding-bottom:max(20px,env(safe-area-inset-bottom))">
 <button data-cp @click="openDocSheet" class="w-full py-3.5 rounded-xl text-white text-[16px] font-semibold cursor-pointer active:opacity-90 transition-opacity" style="background:var(--accent)">{{ $t('common.orders.docAddButton') }}</button>
 </div>
 </page>
@@ -5598,10 +5646,10 @@ body.host-single-m #root-user{display:none}
 <bottom-sheet :open="showMoreActions" :title="$t('merchant.common.moreOps')" :mask-z="900" panel-oid="order-ops-sheet" @close="showMoreActions=false">
 <div class="pt-1">
 <div v-if="ordersOV!=='feedetail'" data-cp @click="showMoreActions=false;navOpen();ordersOV='feedetail'" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" ><span class="text-[15px] font-medium">{{ $t('common.profile.feeDetail') }}</span></div>
-<div v-if="(canPriceOperate||(feeMoreRow&&feeMoreRow.payCode==='pending'))&&orderPerm('operate.price_change')" data-cp @click="showMoreActions=false;openPaySplit(feeMoreRow||null)" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED"><span class="text-[15px] font-medium">{{ $t('merchant.price.title') }}</span></div>
-<div v-if="orderPerm('operate.price_change_record')" data-cp @click="showMoreActions=false;navOpen();ordersOV='oprecords'" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED"><span class="text-[15px] font-medium">{{ $t('merchant.price.record') }}</span></div>
-<div v-if="(['paid','partialRefund'].indexOf(feeMoreRow&&feeMoreRow.payCode)!==-1)&&orderPerm('refund.create')" data-cp @click="showMoreActions=false;openRefund('refund',feeMoreRow)" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]"><span class="text-[15px] font-medium">{{ $t('common.orders.refund') }}</span></div>
-<div v-if="(['refunding','partialRefund','fullRefund'].indexOf(feeMoreRow&&feeMoreRow.payCode)!==-1)&&orderPerm('refund.list')" data-cp @click="showMoreActions=false;openRefundRecords(feeMoreRow)" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED"><span class="text-[15px] font-medium">{{ $t('common.orders.refundRecords') }}</span></div>
+<div v-if="(canPriceOperate||(feeMoreRow&&feeMoreRow.payCode==='pending'))&&orderPerm('order.detail')" data-cp @click="showMoreActions=false;openPaySplit(feeMoreRow||null)" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED"><span class="text-[15px] font-medium">{{ $t('merchant.price.title') }}</span></div>
+<div v-if="orderPerm('order.detail')" data-cp @click="showMoreActions=false;navOpen();ordersOV='oprecords'" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED"><span class="text-[15px] font-medium">{{ $t('merchant.price.record') }}</span></div>
+<div v-if="(['paid','partialRefund'].indexOf(feeMoreRow&&feeMoreRow.payCode)!==-1)&&orderPerm('order.detail')" data-cp @click="showMoreActions=false;openRefund('refund',feeMoreRow)" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]"><span class="text-[15px] font-medium">{{ $t('common.orders.refund') }}</span></div>
+<div v-if="(['refunding','partialRefund','fullRefund'].indexOf(feeMoreRow&&feeMoreRow.payCode)!==-1)&&orderPerm('order.detail')" data-cp @click="showMoreActions=false;openRefundRecords(feeMoreRow)" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED"><span class="text-[15px] font-medium">{{ $t('common.orders.refundRecords') }}</span></div>
 </div></bottom-sheet>
 
 <!-- ═══ DOC DELETE CONFIRMATION ═══ -->
@@ -6053,7 +6101,7 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('merchant.chargingOrder.selectedDuration')" :value="coDurText(curChargeOrder.selectedDuration)"></kv-row>
 <kv-row :label="$t('merchant.chargingOrder.actualDuration')" :value="coDurText(curChargeOrder.actualDuration)"></kv-row>
 </kv-card>
-<kv-card v-if="coCanRefundRecords(curChargeOrder)&&can('charge_order.refund.list')" label-width="5rem" class="mb-3 cursor-pointer active:bg-[#FAFAFA]" data-cp @click="coOpenRefundRecords" data-od-id="co-detail-refund">
+<kv-card v-if="coCanRefundRecords(curChargeOrder)&&can('charge_device.detail')" label-width="5rem" class="mb-3 cursor-pointer active:bg-[#FAFAFA]" data-cp @click="coOpenRefundRecords" data-od-id="co-detail-refund">
 <template #title>{{ $t('common.orders.refundDetail') }}</template>
 <template #extra><span v-html="luci('chevron-right','w-4 h-4 text-[#bbb]')"></span></template>
 <kv-row :label="$t('merchant.chargingOrder.refundAmount')" :value="fmtRp(coRefundedAmount(curChargeOrder),0)"></kv-row>
@@ -6061,9 +6109,9 @@ body.host-single-m #root-user{display:none}
 </div>
 <div v-if="coActionsVisible" class="absolute bottom-0 left-0 right-0 px-5 pb-7 pt-3 z-[10]" style="background:rgba(246,247,249,.95);backdrop-filter:blur(10px)" data-od-id="co-detail-actions">
 <div class="flex gap-3">
-<button v-if="curChargeOrder.orderStatus==='CREATED'&&can('charge_order.operate.cancel')" type="button" data-cp @click="coRequestCancel" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90 transition-opacity" style="background:#DC2626" data-od-id="co-cancel-btn">{{ $t('common.orders.cancelOrder') }}</button>
-<button v-if="curChargeOrder.orderStatus==='CHARGING'&&can('charge_order.operate.finish')" type="button" data-cp @click="coRequestFinish" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90 transition-opacity" style="background:#DC2626" data-od-id="co-finish-btn">{{ $t('merchant.chargingOrder.finishOrder') }}</button>
-<button v-if="coCanRefund(curChargeOrder)&&can('charge_order.refund.create')" type="button" data-cp @click="coOpenRefund" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90 transition-opacity" style="background:var(--accent)" data-od-id="co-refund-btn">{{ $t('common.orders.refund') }}</button>
+<button v-if="curChargeOrder.orderStatus==='CREATED'&&can('charge_device.detail')" type="button" data-cp @click="coRequestCancel" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90 transition-opacity" style="background:#DC2626" data-od-id="co-cancel-btn">{{ $t('common.orders.cancelOrder') }}</button>
+<button v-if="curChargeOrder.orderStatus==='CHARGING'&&can('charge_device.detail')" type="button" data-cp @click="coRequestFinish" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90 transition-opacity" style="background:#DC2626" data-od-id="co-finish-btn">{{ $t('merchant.chargingOrder.finishOrder') }}</button>
+<button v-if="coCanRefund(curChargeOrder)&&can('charge_device.detail')" type="button" data-cp @click="coOpenRefund" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90 transition-opacity" style="background:var(--accent)" data-od-id="co-refund-btn">{{ $t('common.orders.refund') }}</button>
 </div>
 </div>
 </page>
@@ -6348,7 +6396,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
-<div v-if="can('model.price')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openModelPrice(m)" data-od-id="model-price-btn">{{ $t('merchant.profile.pricing') }}</div>
+<div v-if="can('model.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openModelPrice(m)" data-od-id="model-price-btn">{{ $t('merchant.profile.pricing') }}</div>
 <div v-if="can('model.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openModelEdit(m)">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
@@ -6405,7 +6453,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
-<div v-if="can('package.price')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openPackagePrice(m)" data-od-id="pkg-price-btn">{{ $t('merchant.profile.pricing') }}</div>
+<div v-if="can('package.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openPackagePrice(m)" data-od-id="pkg-price-btn">{{ $t('merchant.profile.pricing') }}</div>
 <div v-if="can('package.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openPackageEdit(m)">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
@@ -6429,11 +6477,11 @@ body.host-single-m #root-user{display:none}
 
 <page :open="profileSub==='mPrice'" :z="510" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid" style="touch-action:pan-y">
+<div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
 <pricing-board :form="fm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
 <div class="absolute bottom-7 left-5 right-5">
-<button data-cp @click="openPriceAdd" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
+<button data-cp @click="openPriceAdd('lease')" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
 </div>
 </page>
 
@@ -6454,11 +6502,11 @@ body.host-single-m #root-user{display:none}
 
 <page :open="profileSub==='bmPrice'" :z="510" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid" style="touch-action:pan-y">
+<div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
 <pricing-board :form="fbm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
 <div class="absolute bottom-7 left-5 right-5">
-<button data-cp @click="openPriceAdd" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
+<button data-cp @click="openPriceAdd('lease')" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
 </div>
 </page>
 
@@ -6505,11 +6553,11 @@ body.host-single-m #root-user{display:none}
 
 <page :open="profileSub==='pkgPrice'" :z="510" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.profile.pricing')" border-color="#E5E5E5" @back="goBack"></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid" style="touch-action:pan-y">
+<div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
 <pricing-board :form="fpk" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
 </div>
 <div class="absolute bottom-7 left-5 right-5">
-<button data-cp @click="openPriceAdd" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
+<button data-cp @click="openPriceAdd('lease')" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-add">{{ $t('merchant.pricingEntry.add') }}</button>
 </div>
 </page>
 
@@ -7153,7 +7201,7 @@ body.host-single-m #root-user{display:none}
      事件的触发规则（到期前提前多久、连续失败几次）不在本页配置——统一由「订单配置」页管理
      （cfg.renewAdvanceMinutes / renewAdvanceDays / renewFailThreshold），本页不再重复设置，故无 timing 状态与校验 -->
 <page :open="profileOV==='msg'" :z="500" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.menuMessage')" border-color="#E5E5E5" @back="goBack"><template #right><span v-if="can('message_config.edit')" class="text-sm font-medium cursor-pointer shrink-0" :style="msgSaving?{color:'#999',pointerEvents:'none'}:{color:'var(--link)'}" data-cp @click="saveMsgCfg">{{ $t('common.action.save') }}</span></template></nav-bar>
+<nav-bar :title="$t('merchant.profile.menuMessage')" border-color="#E5E5E5" @back="goBack"><template #right><span v-if="can('msg_notice.edit')" class="text-sm font-medium cursor-pointer shrink-0" :style="msgSaving?{color:'#999',pointerEvents:'none'}:{color:'var(--link)'}" data-cp @click="saveMsgCfg">{{ $t('common.action.save') }}</span></template></nav-bar>
 <div class="flex-1 overflow-y-auto px-5 pt-4 pb-10 hid">
 <div class="form-plain" data-od-id="msg-config-form">
 <div class="od-card">
@@ -7464,7 +7512,7 @@ body.host-single-m #root-user{display:none}
   </kv-card>
 
   <!-- 用户钱包 -->
-  <template v-if="can('user.wallet')">
+  <template v-if="can('user.detail')">
   <kv-card :title="$t('merchant.profile.userWallet')" class="mb-5" label-width="5rem">
     <template #extra><span data-cp @click="openUWalletOps" class="w-4 h-4 flex items-center justify-center cursor-pointer active:opacity-70" :title="$t('merchant.wallet.moreOps')" data-od-id="wallet-more-btn"><span v-html="luci('more-horizontal','w-4 h-4 text-[#666]')"></span></span></template>
     <kv-row :label="$t('merchant.wallet.totalBalance')" :value="'Rp '+(uWallet.total+uWallet.rechargeFrozen+uWallet.bonusFrozen)" value-style="color:var(--accent)"></kv-row>
@@ -7483,7 +7531,7 @@ body.host-single-m #root-user{display:none}
   <!-- 车辆列表 -->
   <div class="flex items-center justify-between mb-2">
     <span class="text-[13px] font-semibold text-[#999]">{{ $t('merchant.vehicle.list') }}</span>
-    <span v-if="can('user.bind')" data-cp @click="openUBind('vehicle')" class="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer active:bg-[#EBF1FD] shrink-0" data-od-id="bind-vehicle-btn" :title="$t('common.vehicles.bindVehicle')"><span v-html="luci('link','w-4 h-4 text-[var(--link)]')"></span></span>
+    <span v-if="can('user.detail')" data-cp @click="openUBind('vehicle')" class="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer active:bg-[#EBF1FD] shrink-0" data-od-id="bind-vehicle-btn" :title="$t('common.vehicles.bindVehicle')"><span v-html="luci('link','w-4 h-4 text-[var(--link)]')"></span></span>
   </div>
   <div v-if="uVehicles.length" class="bg-white rounded-xl mb-5 overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)">
     <div v-for="(v,i) in uVehicles" :key="v.vin" data-cp @click="goVehicleDetail(v.vin)" class="flex items-center px-4 py-3 cursor-pointer active:bg-[#F6F7F9]" :style="i<uVehicles.length-1?{borderBottom:'1px solid #EDEDED'}:{}">
@@ -7492,7 +7540,7 @@ body.host-single-m #root-user{display:none}
         <div class="text-[14px] font-semibold truncate">{{ v.vin }}</div>
         <div class="text-[12px] text-[#666] mt-0.5 truncate">{{ v.model }}</div>
       </div>
-      <span v-if="v._manual&&v.status==='占用中'&&can('user.bind')" data-cp @click.stop="openUUnbind('vehicle',v)" class="w-8 h-8 flex items-center justify-center rounded-full ml-1 cursor-pointer active:bg-[#FDE8E8] shrink-0" :title="$t('merchant.profile.unbindVehicleTitle')" data-od-id="unbind-vehicle-btn"><span v-html="luci('unlink','w-4 h-4 text-[#DC2626]')"></span></span>
+      <span v-if="v._manual&&v.status==='占用中'&&can('user.detail')" data-cp @click.stop="openUUnbind('vehicle',v)" class="w-8 h-8 flex items-center justify-center rounded-full ml-1 cursor-pointer active:bg-[#FDE8E8] shrink-0" :title="$t('merchant.profile.unbindVehicleTitle')" data-od-id="unbind-vehicle-btn"><span v-html="luci('unlink','w-4 h-4 text-[#DC2626]')"></span></span>
     </div>
   </div>
   <div v-else class="flex flex-col items-center py-8 mb-5 bg-white rounded-xl" style="border:1px solid #E5E5E5">
@@ -7503,7 +7551,7 @@ body.host-single-m #root-user{display:none}
   <!-- 电池列表 -->
   <div class="flex items-center justify-between mb-2">
     <span class="text-[13px] font-semibold text-[#999]">{{ $t('merchant.battery.list') }}</span>
-    <span v-if="can('user.bind')" data-cp @click="openUBind('battery')" class="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer active:bg-[#EBF1FD] shrink-0" data-od-id="bind-battery-btn" :title="$t('common.vehicles.bindBattery')"><span v-html="luci('link','w-4 h-4 text-[var(--link)]')"></span></span>
+    <span v-if="can('user.detail')" data-cp @click="openUBind('battery')" class="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer active:bg-[#EBF1FD] shrink-0" data-od-id="bind-battery-btn" :title="$t('common.vehicles.bindBattery')"><span v-html="luci('link','w-4 h-4 text-[var(--link)]')"></span></span>
   </div>
   <div v-if="uBatteries.length" class="bg-white rounded-xl overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)">
     <div v-for="(b,i) in uBatteries" :key="b.code" data-cp @click="goBatteryDetail(b.code)" class="flex items-center px-4 py-3 cursor-pointer active:bg-[#F6F7F9]" :style="i<uBatteries.length-1?{borderBottom:'1px solid #EDEDED'}:{}">
@@ -7512,7 +7560,7 @@ body.host-single-m #root-user{display:none}
         <div class="text-[14px] font-semibold truncate">{{ b.code }}</div>
         <div class="text-[12px] text-[#666] mt-0.5 truncate">{{ b.model }}</div>
       </div>
-      <span v-if="b._manual&&b.status==='占用中'&&can('user.bind')" data-cp @click.stop="openUUnbind('battery',b)" class="w-8 h-8 flex items-center justify-center rounded-full ml-1 cursor-pointer active:bg-[#FDE8E8] shrink-0" :title="$t('merchant.profile.unbindBatteryTitle')" data-od-id="unbind-battery-btn"><span v-html="luci('unlink','w-4 h-4 text-[#DC2626]')"></span></span>
+      <span v-if="b._manual&&b.status==='占用中'&&can('user.detail')" data-cp @click.stop="openUUnbind('battery',b)" class="w-8 h-8 flex items-center justify-center rounded-full ml-1 cursor-pointer active:bg-[#FDE8E8] shrink-0" :title="$t('merchant.profile.unbindBatteryTitle')" data-od-id="unbind-battery-btn"><span v-html="luci('unlink','w-4 h-4 text-[#DC2626]')"></span></span>
     </div>
   </div>
   <div v-else class="flex flex-col items-center py-8 bg-white rounded-xl" style="border:1px solid #E5E5E5;margin-top:0">
@@ -7579,7 +7627,7 @@ body.host-single-m #root-user{display:none}
 <!-- ═══ 用户钱包 · 更多操作 ═══ -->
 <bottom-sheet :open="uWalletOps" :title="$t('merchant.common.moreOps')" :mask-z="600" panel-oid="wallet-ops-sheet" @close="uWalletOps=false">
 <div class="pt-1">
-<div v-if="can('user.wallet.adjust')" data-cp @click="opsPick('adjust')" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]"><span class="text-[15px] font-medium">{{ $t('merchant.wallet.giftEdit') }}</span></div>
+<div v-if="can('user.detail')" data-cp @click="opsPick('adjust')" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]"><span class="text-[15px] font-medium">{{ $t('merchant.wallet.giftEdit') }}</span></div>
 </div></bottom-sheet>
 
 </page>
@@ -7856,7 +7904,7 @@ function fmtRp(n,dec){var v=Number(n);if(v==null||isNaN(v))v=0;var c=MONEY.cur,a
 /* ══ 共享权威数据（商户端为准；双端局用同一引用，消费型投影仍在 MERGED） ══ */
 const vehicles=Vue.ref([
   {vin:'LSVAU2Z0A88888000',shopId:1,ctrl:'860123456789012',model:'雅迪 E-Bike Pro',plate:'京A·88888',account:'user001',phone:'+86 13800001111',email:'',status:'空闲',online:true,batteryMain:92,batterySub:85,time:'2024-10-24 14:30:00',lost:false,lat:39.9219,lng:116.4435,location:'北京市朝阳区三里屯'},
-  {vin:'LSVAU2Z0B12345000',shopId:1,ctrl:'860123456789028',model:'雅迪 City Cruiser',plate:'京B·12345',account:'user002',phone:'',email:'359878734@qq.com',status:'占用中',online:true,batteryMain:67,batterySub:28,time:'2024-10-24 13:15:00',lost:false,lat:null,lng:null,location:''},
+  {vin:'LSVAU2Z0B12345000',shopId:1,ctrl:'860123456789028',model:'雅迪 City Cruiser',plate:'京B·12345',account:'user002',phone:'',email:'359878734@qq.com',status:'占用中',online:true,batteryMain:67,batterySub:28,time:'2024-10-24 13:15:00',lost:false,locked:true,motorLocked:true,lat:null,lng:null,location:''},
   {vin:'LSVAU2Z0C66666000',shopId:2,ctrl:'860123456789034',model:'雅迪 Mountain X',plate:'京C·66666',account:'user003',phone:'',email:'',status:'租用中',online:false,batteryMain:18,batterySub:15,time:'2024-10-24 12:00:00',lost:true,lat:39.9042,lng:116.4074,location:'北京市西城区西单'},
   {vin:'LSVAU2Z0D77777000',shopId:3,ctrl:'860123456789045',model:'雅迪 City Cruiser',plate:'京D·77777',account:'',phone:'',email:'',status:'空闲',online:true,batteryMain:78,batterySub:70,time:'2024-10-24 15:02:00',lost:false,lat:39.9365,lng:116.4521,location:'北京市朝阳区工体北路'},
   /* RTO 演示：以租代购订单占用的车辆（关联订单 = YD202609010101） */
@@ -8317,6 +8365,7 @@ function normalizePricing(m,tr){
           deposit:(m['deposit'+K]!=null?m['deposit'+K]:(m.deposit||0)),
           days:(k==='week'?(m.baseWeekDays==null?7:m.baseWeekDays):(k==='month'?(m.baseMonthDays==null?30:m.baseMonthDays):0)),
           items:[]};
+    +'</div>'
       });
     }
     keys.forEach(function(k){
@@ -8509,10 +8558,16 @@ function registerSheetKit(app){
     previewItems:function(e){return (e.items||[]).slice(0,3)},
     restItems:function(e){return Math.max(0,(e.items||[]).length-3)}
   },
-  template:'<div class="flex flex-col gap-3">'
-    +'<div class="flex" style="border-bottom:1px solid #E5E5E5">'
-    +`'<div v-for="b in ['lease','rentToOwn']" :key="b" data-cp @click="biz=b;menu=-1" class="flex-1 text-center py-2.5 text-[14px] cursor-pointer" :class="biz===b?'font-semibold':''" :style="biz===b?{color:'#111',borderBottom:'2px solid #2B3F5F',marginBottom:'-1px'}:{color:'#999'}" :data-od-id="'pe-seg-'+b">{{ $t(b==='lease'?'merchant.profile.pricingForm.bizLease':'merchant.profile.pricingForm.bizRto') }}</div>`
+  template:'<div class="flex flex-col">'
+    +'<div class="flex items-stretch bg-white" style="border-bottom:1px solid #F0F0F0" data-od-id="pe-tabs">'
+    +`<div v-for="b in ['lease','rentToOwn']" :key="b" data-cp @click="biz=b;menu=-1" class="flex-1 flex items-center justify-center pt-4 cursor-pointer select-none" :data-od-id="'pe-seg-'+b">`
+    +'<span class="inline-flex flex-col items-center">'
+    +`<span class="text-[15px] leading-none transition-colors" :style="biz===b?{color:'#111',fontWeight:'600'}:{color:'#999',fontWeight:'400'}">{{ $t(b==='lease'?'merchant.profile.pricingForm.bizLease':'merchant.profile.pricingForm.bizRto') }}</span>`
+    +`<span class="mt-2.5 h-[3px] w-full rounded-full transition-opacity" :style="biz===b?{background:'#2B3F5F',opacity:'1'}:{opacity:'0'}"></span>`
+    +'</span>'
     +'</div>'
+    +'</div>'
+    +'<div class="px-4 pt-4 pb-24 flex flex-col gap-3">'
     +'<div class="text-[12px]" style="color:#999" data-od-id="pe-stat">{{ $t(\'merchant.pricingEntry.stat\',{n:entries.length,m:enabledCount()}) }}</div>'
     +'<div v-if="!entries.length" class="flex flex-col items-center py-16" data-od-id="pe-empty"><span v-html="luci(\'file-text\',\'w-12 h-12 text-[#CCC]\')" class="mb-3"></span><span class="text-[13px]" style="color:#999">{{ $t(\'merchant.pricingEntry.empty\') }}</span></div>'
     +'<div v-for="(e,i) in entries" :key="e.id" class="rounded-xl p-3.5 cursor-pointer active:opacity-80" :class="e.enabled===false?\'pe-card-off\':\'\'" style="background:#fff;border:1px solid #E5E5E5" @click="$emit(\'detail\',e)" :data-od-id="\'pe-card-\'+i">'
@@ -8534,6 +8589,7 @@ function registerSheetKit(app){
     +'<div v-if="e.composition===\'itemized\'&&e.items&&e.items.length" class="mt-2 pt-2" style="border-top:1px dashed #E5E5E5">'
     +'<div v-for="(it,ii) in previewItems(e)" :key="ii" class="flex justify-between text-[11px] py-0.5" style="color:#666"><span class="truncate">{{ it.name }}<span v-if="it.visible===false"> · {{ $t(\'merchant.pricingEntry.hidden\') }}</span></span><span>Rp {{ Number(it.amount||0).toFixed(2) }}</span></div>'
     +'<div v-if="restItems(e)>0" class="text-[11px]" style="color:#999">{{ $t(\'merchant.pricingEntry.moreItems\',{n:restItems(e)}) }}</div>'
+    +'</div>'
     +'</div>'
     +'</div>'
     +'</div>'
@@ -9360,7 +9416,65 @@ const showVNameEdit=ref(false);
 const vNameInput=ref('');
 const vNameLoading=ref(false);
 const vNameError=ref(false);
-function openVehicleDetail(){if(!currentVehicle.value)return;scanBindMode.value=false;navOpen('vehicleDetail');showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600);nextTick(()=>{initPullToRefresh('sc-vd','ptr-vd',refreshVd)})}
+function openVehicleDetail(){if(!currentVehicle.value)return;scanBindMode.value=false;navOpen('vehicleDetail');showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600);nextTick(()=>{initPullToRefresh('sc-vd','ptr-vd',refreshVd)});cArmed.value=!!(currentVehicle.value&&currentVehicle.value.armed);cMotorLocked.value=!!(currentVehicle.value&&currentVehicle.value.motorLocked)}
+/* C 端车辆操作：长按开/关锁、设防、电机锁（与 B 端同构，写回 SYS_VEHICLES） */
+var cArmed=ref(false),cMotorLocked=ref(false),cPressTimer=null,cPressStart=0;
+function cVehSync(patch){
+  var v=currentVehicle.value;if(!v||!v.vin)return;
+  var apply=function(list){(list||[]).forEach(function(x){if(x&&x.vin===v.vin)Object.assign(x,patch)})};
+  apply(MERGED.myVehicles);apply(SYS_VEHICLES.value);apply(vehicles.value);
+}
+function cLockTo(target){
+  var v=currentVehicle.value;if(!v||lockLoading.value)return;
+  lockLoading.value=true;
+  setTimeout(function(){
+    lockLoading.value=false;
+    cVehSync({locked:target,online:true});
+    toast(t(target?'merchant.vehicles.lockToastClose':'merchant.vehicles.lockToastOpen'),'success');
+  },600);
+}
+function cStartPress(e,target){
+  e.preventDefault();
+  cPressStart=Date.now();
+  if(cPressTimer)clearInterval(cPressTimer);
+  cPressTimer=setInterval(function(){
+    if(Date.now()-cPressStart>=800){clearInterval(cPressTimer);cPressTimer=null;cLockTo(target)}
+  },80);
+}
+function cEndPress(){if(cPressTimer){clearInterval(cPressTimer);cPressTimer=null}}
+var cMod=ref(null),cModTarget=ref(null),cModLoading=ref(false);
+const cModTitle=computed(()=>{
+  if(cMod.value==='arm')return cModTarget.value?t('merchant.vehicles.confirmArm'):t('merchant.vehicles.actionDisarm');
+  if(cMod.value==='motorLock')return cModTarget.value?t('merchant.vehicles.batteryLockMotor'):t('merchant.vehicles.batteryUnlockMotor');
+  return '';
+});
+const cModDesc=computed(()=>{
+  if(cMod.value==='arm')return cModTarget.value?t('merchant.vehicles.confirmArmDesc'):t('merchant.vehicles.confirmDisarmDesc');
+  if(cMod.value==='motorLock')return cModTarget.value?t('merchant.vehicles.motorLockHint'):t('merchant.vehicles.motorUnlockHint');
+  return '';
+});
+const cModDanger=computed(()=>(cMod.value==='arm'&&!cModTarget.value)||(cMod.value==='motorLock'&&!!cModTarget.value));
+function cArmTo(v){cModTarget.value=v;cMod.value='arm'}
+function cMotorTo(v){cModTarget.value=v;cMod.value='motorLock'}
+function cModConfirm(){
+  if(cModLoading.value)return;
+  cModLoading.value=true;
+  setTimeout(function(){
+    cModLoading.value=false;
+    if(cMod.value==='arm'){
+      cArmed.value=cModTarget.value;
+      if(cArmed.value){cMotorLocked.value=false;cVehSync({motorLocked:false})}
+      toast(t(cArmed.value?'merchant.vehicles.armSuccess':'merchant.vehicles.disarmSuccess'),'success');
+    }
+    if(cMod.value==='motorLock'){
+      cMotorLocked.value=cModTarget.value;
+      cVehSync({motorLocked:cModTarget.value});
+      if(cMotorLocked.value){cArmed.value=false;cVehSync({armed:false})}
+      toast(t(cMotorLocked.value?'merchant.vehicles.motorLockedToast':'merchant.vehicles.motorUnlockedToast'),'success');
+    }
+    cMod.value=null;
+  },400);
+}
 function closeVehicleDetail(){showVehicleDetail.value=false;if(scanBindMode.value){scanBindMode.value=false;scanBindDevice.value=null}}
 function openVNameEdit(){vNameInput.value=currentVehicle.value?currentVehicle.value.displayName:'';vNameLoading.value=false;vNameError.value=false;showVNameEdit.value=true}
 function closeVNameEdit(){showVNameEdit.value=false}
@@ -10504,7 +10618,7 @@ if(showChargeList.value)return 'chargeList';
 
 onMounted(()=>{initPullToRefresh('sc-home','ptr-home',refreshHome);buildChargeDevices();setInterval(function(){goHomeBanner((homeBannerIdx.value+1)%homeBanners.length)},4000);if(!fbHistory.value.length)fbHistory.value.push({id:'fb-mock-1',tag:'issue',content:t('user.feedback.mockContent'),photos:[{id:'fb-mock-p1',time:'2026-10-20 09:12:35'},{id:'fb-mock-p2',time:'2026-10-20 09:12:36'}],status:'handled',handleTime:'2026-10-21 10:26:40',reply:t('user.feedback.mockHandledReply'),time:'2026-10-20 09:12:30'})});
 function setLoggedIn(v){loggedIn.value=v}
-return{fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,toggleLock,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,showDatePicker,rentTypeIdx,rentBizMode,rentTypeOptions,catOptLabels,dateOptions,rentDateLabel,datePickerTitle,rentDateSel,closeDatePicker,selectDate,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,rentNow,showConfirm,selectedVehicle,confRentDays,confTotal,confTotalDays,confDurationLabel,confFeeDetail,confFeePlans,confFeeUnit,confCycleUnit,confTab,confPayType,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confAddDays,confSubDays,confirmOrder,confTotal,confRtoPeriods,confRtoTotal,confDeposit,confGrandTotal,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,ocUserCancel,ocUserPickup,ocUserReturn,ocUserPay,ocUserBuyout,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressOf,odStatusColor,odPlanLabel,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
+return{fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cStartPress,cEndPress,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,toggleLock,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,showDatePicker,rentTypeIdx,rentBizMode,rentTypeOptions,catOptLabels,dateOptions,rentDateLabel,datePickerTitle,rentDateSel,closeDatePicker,selectDate,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,rentNow,showConfirm,selectedVehicle,confRentDays,confTotal,confTotalDays,confDurationLabel,confFeeDetail,confFeePlans,confFeeUnit,confCycleUnit,confTab,confPayType,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confAddDays,confSubDays,confirmOrder,confTotal,confRtoPeriods,confRtoTotal,confDeposit,confGrandTotal,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,ocUserCancel,ocUserPickup,ocUserReturn,ocUserPay,ocUserBuyout,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressOf,odStatusColor,odPlanLabel,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
 });
 
 app.directive('swipe-close',{mounted(el,b){var sx=0,sy=0;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(sx<40&&dx>60&&Math.abs(dy)<Math.abs(dx)*0.5)b.value()},{passive:true})}});
@@ -10759,9 +10873,9 @@ function homeClose(){alertMod.value=null;navBack()}
 /* 详情叠层：只设 curAlert，不改 homeOV，返回动画与其它二级页一致（仅本层 sl 滑出） */
 function openAlertDetail(a){if(!can('alarm.detail')){deny();return}navOpen();curAlert.value=a;alertMod.value=null;alertTimelineExpanded.value=false}
 function closeAlertDetail(){alertMod.value=null;navBack()}
-function startProcessAlert(){if(!can('alarm.handle')){deny();return}if(!curAlert.value||curAlert.value.status!=='pending')return;const i=allAlerts.value.findIndex(x=>x.id===curAlert.value.id);if(i>=0){allAlerts.value[i].status='processing';allAlerts.value[i].closeSource='';allAlerts.value[i].closedTime='';pushTimeline(allAlerts.value[i],{kind:'claimed'});curAlert.value=allAlerts.value[i]}toast(t('merchant.alert.startedProcess'),'success')}
-function resolveAlert(){if(!can('alarm.handle')){deny();return}if(!curAlert.value||curAlert.value.status!=='processing')return;const a=closeAlertById(curAlert.value.id,'manual');if(a){a.ignoreReason='';curAlert.value=a}toast(t('merchant.status.closed'),'success')}
-const ignoreLoading=ref(false); function confirmIgnoreAlert(){if(ignoreLoading.value)return;ignoreLoading.value=true;setTimeout(()=>{ignoreLoading.value=false;if(!can('alarm.ignore')){deny();return}if(!curAlert.value||!OPEN_ALERT_STS.includes(curAlert.value.status))return;const i=allAlerts.value.findIndex(x=>x.id===curAlert.value.id);if(i>=0){allAlerts.value[i].status='ignored';allAlerts.value[i].ignoreReason=ignoreReasonPick.value;allAlerts.value[i].closeSource='';allAlerts.value[i].closedTime='';pushTimeline(allAlerts.value[i],{kind:'ignored',reason:ignoreReasonPick.value});curAlert.value=allAlerts.value[i]}alertMod.value=null},600)}
+function startProcessAlert(){if(!can('alarm.detail')){deny();return}if(!curAlert.value||curAlert.value.status!=='pending')return;const i=allAlerts.value.findIndex(x=>x.id===curAlert.value.id);if(i>=0){allAlerts.value[i].status='processing';allAlerts.value[i].closeSource='';allAlerts.value[i].closedTime='';pushTimeline(allAlerts.value[i],{kind:'claimed'});curAlert.value=allAlerts.value[i]}toast(t('merchant.alert.startedProcess'),'success')}
+function resolveAlert(){if(!can('alarm.detail')){deny();return}if(!curAlert.value||curAlert.value.status!=='processing')return;const a=closeAlertById(curAlert.value.id,'manual');if(a){a.ignoreReason='';curAlert.value=a}toast(t('merchant.status.closed'),'success')}
+const ignoreLoading=ref(false); function confirmIgnoreAlert(){if(ignoreLoading.value)return;ignoreLoading.value=true;setTimeout(()=>{ignoreLoading.value=false;if(!can('alarm.detail')){deny();return}if(!curAlert.value||!OPEN_ALERT_STS.includes(curAlert.value.status))return;const i=allAlerts.value.findIndex(x=>x.id===curAlert.value.id);if(i>=0){allAlerts.value[i].status='ignored';allAlerts.value[i].ignoreReason=ignoreReasonPick.value;allAlerts.value[i].closeSource='';allAlerts.value[i].closedTime='';pushTimeline(allAlerts.value[i],{kind:'ignored',reason:ignoreReasonPick.value});curAlert.value=allAlerts.value[i]}alertMod.value=null},600)}
 function reopenAlert(){if(!curAlert.value||curAlert.value.status!=='ignored')return;const i=allAlerts.value.findIndex(x=>x.id===curAlert.value.id);if(i>=0){allAlerts.value[i].status='pending';allAlerts.value[i].ignoreReason='';allAlerts.value[i].closeSource='';allAlerts.value[i].closedTime='';pushTimeline(allAlerts.value[i],{kind:'reopened'});curAlert.value=allAlerts.value[i]}}
 function goAlertVehicle(){navOpen();if(!curAlert.value)return;if(!can('vehicle.detail')){deny();return}const vin=curAlert.value.vin;const v=vehicles.value.find(x=>x.vin===vin)||vehicles.value[0];homeOV.value=null;curAlert.value=null;alertMod.value=null;tab.value='vehicles';if(v)vehOpenDetail(v)}
 function doFindFromAlert(){if(!can('vehicle.command.find_car')){deny();return}toast(t('merchant.alert.findSent'),'success')}
@@ -10794,13 +10908,13 @@ const locked=ref(false),pressProgress=ref(0),lockJustDone=ref(false);
 let pressTimer=null,pressStart=0;const PRESS_DURATION=1500;
 
 const vehModels=[{name:'雅迪 E-Bike Pro',protocolType:'HTTP'},{name:'雅迪 City Cruiser',protocolType:'TCP'},{name:'雅迪 Mountain X',protocolType:'HTTP'}];
-const vehQ=ref(''),vehPill=ref(''),vehFsModel=ref([]),vehFsOnline=ref(null),vehFsLost=ref(null),vehFsModelC=ref([]),vehFsOnlineC=ref(null),vehFsLostC=ref(null);
+const vehQ=ref(''),vehPill=ref(''),vehFsModel=ref([]),vehFsOnline=ref(null),vehFsLost=ref(null),vehFsMotor=ref(null),vehFsModelC=ref([]),vehFsOnlineC=ref(null),vehFsLostC=ref(null),vehFsMotorC=ref(null);
 const vehView=ref('list'),mapSelectedVin=ref(null);
 /* 高亮口径：只看弹窗筛选条件；快捷 chips（vehPill）不参与，避免筛选图标与快捷筛选联动 */
-const vehHasF=computed(()=>!!vehFsModel.value.length||vehFsOnline.value!==null||vehFsLost.value!==null);
+const vehHasF=computed(()=>!!vehFsModel.value.length||vehFsOnline.value!==null||vehFsLost.value!==null||vehFsMotor.value!==null);
 const pills=computed(()=>[{l:t('common.label.all'),v:''},{l:t('merchant.vehicles.statusIdle'),v:'空闲'},{l:t('merchant.vehicles.statusOccupied'),v:'占用中'},{l:t('merchant.vehicles.statusRented'),v:'租用中'}]);
-const pillCnt=computed(()=>{const base=demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehQ.value&&!v.vin.toLowerCase().includes(vehQ.value.toLowerCase()))return false;return true});const m={};let n=0;base.forEach(v=>{m[v.status]=(m[v.status]||0)+1;n++});return{'':n,'空闲':m['空闲']||0,'占用中':m['占用中']||0,'租用中':m['租用中']||0}});
-const filtered=computed(()=>demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehPill.value&&v.status!==vehPill.value)return false;if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehQ.value&&!v.vin.toLowerCase().includes(vehQ.value.toLowerCase()))return false;return true}));
+const pillCnt=computed(()=>{const base=demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehFsMotor.value!==null&&!!v.motorLocked!==vehFsMotor.value)return false;if(vehQ.value&&!v.vin.toLowerCase().includes(vehQ.value.toLowerCase()))return false;return true});const m={};let n=0;base.forEach(v=>{m[v.status]=(m[v.status]||0)+1;n++});return{'':n,'空闲':m['空闲']||0,'占用中':m['占用中']||0,'租用中':m['租用中']||0}});
+const filtered=computed(()=>demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehPill.value&&v.status!==vehPill.value)return false;if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehFsMotor.value!==null&&!!v.motorLocked!==vehFsMotor.value)return false;if(vehQ.value&&!v.vin.toLowerCase().includes(vehQ.value.toLowerCase()))return false;return true}));
 const mapVehicles=computed(()=>filtered.value.filter(v=>v.lat!=null&&v.lng!=null&&!Number.isNaN(v.lat)&&!Number.isNaN(v.lng)));
 const vehNoLocationCount=computed(()=>filtered.value.filter(v=>v.lat==null||v.lng==null||Number.isNaN(v.lat)||Number.isNaN(v.lng)).length);
 const mapSelectedVeh=computed(()=>mapSelectedVin.value?filtered.value.find(v=>v.vin===mapSelectedVin.value)||null:null);
@@ -11008,16 +11122,19 @@ function onTrackWheelScroll(kind,e){
   },80);
 }
 function vehDoSearch(){brandLoading.value=true;setTimeout(function(){brandLoading.value=false},600)}
-function startPress(e){e.preventDefault();if(!can('vehicle.command.lock')){deny();return}pressStart=Date.now();pressProgress.value=0;const update=()=>{const now=Date.now();const elapsed=now-pressStart;pressProgress.value=Math.min((elapsed/PRESS_DURATION)*100,100);if(elapsed>=PRESS_DURATION){locked.value=!locked.value;pressProgress.value=0;lockJustDone.value=true;toast(t(locked.value?'merchant.vehicles.lockToastOpen':'merchant.vehicles.lockToastClose'),'success');setTimeout(()=>lockJustDone.value=false,300);return}pressTimer=requestAnimationFrame(update)};pressTimer=requestAnimationFrame(update)}
+function startPress(e,target){e.preventDefault();if(!can('vehicle.command.lock')){deny();return}pressStart=Date.now();pressProgress.value=0;const update=()=>{const now=Date.now();const elapsed=now-pressStart;pressProgress.value=Math.min((elapsed/PRESS_DURATION)*100,100);if(elapsed>=PRESS_DURATION){locked.value=(typeof target==='boolean')?target:!locked.value;pressProgress.value=0;lockJustDone.value=true;toast(t(locked.value?'merchant.vehicles.lockToastClose':'merchant.vehicles.lockToastOpen'),'success');setTimeout(()=>lockJustDone.value=false,300);return}pressTimer=requestAnimationFrame(update)};pressTimer=requestAnimationFrame(update)}
 function endPress(){if(pressTimer){cancelAnimationFrame(pressTimer);pressTimer=null}const decay=()=>{if(pressProgress.value>0){pressProgress.value=Math.max(0,pressProgress.value-5);requestAnimationFrame(decay)}};requestAnimationFrame(decay)}
 function doFind(){if(findLoading.value)return;if(!can('vehicle.command.find_car')){deny();return}findLoading.value=true;setTimeout(()=>{findLoading.value=false;toast(t('merchant.alert.findSent'),'success')},600)}
-function vehOpenArm(){if(!can('vehicle.command.arm')){deny();return}vehMod.value='arm'}
-function vehOpenMotorLock(){if(!can('vehicle.command.motor_lock')){deny();return}vehMod.value='motorLock'}
+var vehModTarget=ref(null);
+function vehOpenArm(){if(!can('vehicle.command.arm')){deny();return}vehModTarget.value=!armed.value;vehMod.value='arm'}
+function vehArmTo(v){if(!can('vehicle.command.arm')){deny();return}vehModTarget.value=v;vehMod.value='arm'}
+function vehOpenMotorLock(){if(!can('vehicle.command.motor_lock')){deny();return}vehModTarget.value=!motorLocked.value;vehMod.value='motorLock'}
+function vehMotorTo(v){if(!can('vehicle.command.motor_lock')){deny();return}vehModTarget.value=v;vehMod.value='motorLock'}
 function vehOpenLost(){if(!can('vehicle.command.motor_lock')){deny();return}vehMod.value='lost'}
-const vehModTitle=computed(()=>{if(vehMod.value==='arm')return armed.value?t('merchant.vehicles.actionDisarm'):t('merchant.vehicles.confirmArm');if(vehMod.value==='motorLock')return motorLocked.value?t('merchant.vehicles.batteryUnlockMotor'):t('merchant.vehicles.batteryLockMotor');if(vehMod.value==='lost')return lost.value?t('merchant.orders.reportUnlost'):t('merchant.orders.reportLost');if(vehMod.value==='unbind')return t('merchant.profile.unbindUser');return''});
-const vehModDesc=computed(()=>{if(vehMod.value==='arm')return armed.value?t('merchant.vehicles.confirmDisarmDesc'):t('merchant.vehicles.confirmArmDesc');if(vehMod.value==='motorLock')return motorLocked.value?t('merchant.vehicles.motorUnlockHint'):t('merchant.vehicles.motorLockHint');if(vehMod.value==='lost')return lost.value?t('merchant.orders.confirmUnlostDesc'):t('merchant.orders.confirmLostDesc');if(vehMod.value==='unbind')return t('merchant.vehicles.confirmUnbindVehicle');return''});
-const vehModDanger=computed(()=>(vehMod.value==='arm'&&armed.value)||(vehMod.value==='motorLock'&&!motorLocked.value)||(vehMod.value==='lost'&&!lost.value));
-const vehModLoading=ref(false); function vehConfirmMod(){if(vehModLoading.value)return;vehModLoading.value=true;setTimeout(()=>{vehModLoading.value=false;if(vehMod.value==='arm'){armed.value=!armed.value;toast(t(armed.value?'merchant.vehicles.armSuccess':'merchant.vehicles.disarmSuccess'),'success')}if(vehMod.value==='motorLock'){motorLocked.value=!motorLocked.value;toast(t(motorLocked.value?'merchant.vehicles.motorLockedToast':'merchant.vehicles.motorUnlockedToast'),'success')}if(vehMod.value==='lost'){lost.value=!lost.value;if(dv.value)dv.value.lost=lost.value;toast(t(lost.value?'merchant.orders.lostSuccess':'merchant.orders.unlostSuccess'),'success')}if(vehMod.value==='unbind'){if(!dvUser.value){vehMod.value=null;return}vehUnboundFromOrder.value=true;if(dv.value&&dv.value.vin){var _mv=vehicles.value.find(function(v){return v.vin===dv.value.vin});if(_mv){_mv.status='空闲';_mv.account='';_mv.phone='';_mv.email=''}dv.value.account='';dv.value.phone='';dv.value.email='';dv.value.status='空闲'}toast(t('merchant.vehicles.unbindSuccess'),'success')}vehMod.value=null},600)}
+const vehModTitle=computed(()=>{if(vehMod.value==='arm')return vehModTarget.value?t('merchant.vehicles.confirmArm'):t('merchant.vehicles.actionDisarm');if(vehMod.value==='motorLock')return vehModTarget.value?t('merchant.vehicles.batteryLockMotor'):t('merchant.vehicles.batteryUnlockMotor');if(vehMod.value==='lost')return lost.value?t('merchant.orders.reportUnlost'):t('merchant.orders.reportLost');if(vehMod.value==='unbind')return t('merchant.profile.unbindUser');return''});
+const vehModDesc=computed(()=>{if(vehMod.value==='arm')return vehModTarget.value?t('merchant.vehicles.confirmArmDesc'):t('merchant.vehicles.confirmDisarmDesc');if(vehMod.value==='motorLock')return vehModTarget.value?t('merchant.vehicles.motorLockHint'):t('merchant.vehicles.motorUnlockHint');if(vehMod.value==='lost')return lost.value?t('merchant.orders.confirmUnlostDesc'):t('merchant.orders.confirmLostDesc');if(vehMod.value==='unbind')return t('merchant.vehicles.confirmUnbindVehicle');return''});
+const vehModDanger=computed(()=>(vehMod.value==='arm'&&!vehModTarget.value)||(vehMod.value==='motorLock'&&!!vehModTarget.value)||(vehMod.value==='lost'&&!lost.value));
+const vehModLoading=ref(false); function vehConfirmMod(){if(vehModLoading.value)return;vehModLoading.value=true;setTimeout(()=>{vehModLoading.value=false;if(vehMod.value==='arm'){armed.value=(typeof vehModTarget.value==='boolean')?vehModTarget.value:!armed.value;if(armed.value)motorLocked.value=false;toast(t(armed.value?'merchant.vehicles.armSuccess':'merchant.vehicles.disarmSuccess'),'success')}if(vehMod.value==='motorLock'){motorLocked.value=(typeof vehModTarget.value==='boolean')?vehModTarget.value:!motorLocked.value;if(motorLocked.value)armed.value=false;toast(t(motorLocked.value?'merchant.vehicles.motorLockedToast':'merchant.vehicles.motorUnlockedToast'),'success')}if(vehMod.value==='lost'){lost.value=!lost.value;if(dv.value)dv.value.lost=lost.value;toast(t(lost.value?'merchant.orders.lostSuccess':'merchant.orders.unlostSuccess'),'success')}if(vehMod.value==='unbind'){if(!dvUser.value){vehMod.value=null;return}vehUnboundFromOrder.value=true;if(dv.value&&dv.value.vin){var _mv=vehicles.value.find(function(v){return v.vin===dv.value.vin});if(_mv){_mv.status='空闲';_mv.account='';_mv.phone='';_mv.email=''}dv.value.account='';dv.value.phone='';dv.value.email='';dv.value.status='空闲'}toast(t('merchant.vehicles.unbindSuccess'),'success')}vehMod.value=null},600)}
 const addModel=ref(''),addVin=ref(''),addCtrl=ref(''),modelQ=ref('');
 const selectedModel=computed(()=>vehModels.find(m=>m.name===addModel.value)||null);
 const selectedProtocol=computed(()=>selectedModel.value?selectedModel.value.protocolType:'HTTP');
@@ -11034,7 +11151,7 @@ const uUnbindMod=ref(null);
 const uUnbindTarget=ref(null);
 const uUnbindTitle=computed(()=>uUnbindMod.value==='vehicle'?t('merchant.profile.unbindVehicleTitle'):t('merchant.profile.unbindBatteryTitle'));
 const uUnbindDesc=computed(()=>uUnbindMod.value==='vehicle'?t('merchant.profile.unbindVehicleDesc'):t('merchant.profile.unbindBatteryDesc'));
-function openUUnbind(t,x){if(!can('user.bind')){deny();return}if(unbindBlocked(x&&x.status))return;uUnbindMod.value=t;uUnbindTarget.value=x}
+function openUUnbind(t,x){if(!can('user.detail')){deny();return}if(unbindBlocked(x&&x.status))return;uUnbindMod.value=t;uUnbindTarget.value=x}
 const uUnbindLoading=ref(false); function confirmUUnbind(){if(uUnbindLoading.value)return;
   if(unbindBlocked(uUnbindTarget.value&&uUnbindTarget.value.status)){uUnbindMod.value=null;uUnbindTarget.value=null;return}
   uUnbindLoading.value=true;setTimeout(()=>{uUnbindLoading.value=false;
@@ -11046,17 +11163,18 @@ const uUnbindLoading=ref(false); function confirmUUnbind(){if(uUnbindLoading.val
 function openManualInput(){manualVin.value='';showManualInput.value=true}
 function confirmManualVin(){const n=manualVin.value.trim();if(!n){toast(t(scanTarget.value==='battNo'?'common.orders.batteryNoPlaceholder':'common.vehicles.addVinPlaceholder'),'warn');return}if(scanFrom.value==='vehList'){vehQ.value=n;vehDoSearch()}else if(scanFrom.value==='battList'){battQ.value=n;battDoSearch()}else if(orderPickActive.value){orderPickQ.value=n}else if(uBindMod.value){uBindQ.value=n}else if(scanTarget.value==='battNo'){battAddNo.value=n}else{addVin.value=n}showManualInput.value=false;scanFrom.value='';scanning.value=false}
 function submitAdd(){if(!canSubmit.value)return;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;toast(t('merchant.vehicles.addSuccess'),'success');vehOV.value=null;addModel.value='';addVin.value='';addCtrl.value=''},600)}
-function vehOpenFS(){vehFsModelC.value=vehFsModel.value.slice();vehFsOnlineC.value=vehFsOnline.value;vehFsLostC.value=vehFsLost.value;vehShowFS.value=true}
+function vehOpenFS(){vehFsModelC.value=vehFsModel.value.slice();vehFsOnlineC.value=vehFsOnline.value;vehFsLostC.value=vehFsLost.value;vehFsMotorC.value=vehFsMotor.value;vehShowFS.value=true}
 /* 车型多选：点一次加入/移出草稿集合，空集合=不限 */
 function vehToggleFSModel(m){var a=vehFsModelC.value.slice();var i=a.indexOf(m);if(i===-1)a.push(m);else a.splice(i,1);vehFsModelC.value=a}
 function vehClearFSModel(){vehFsModelC.value=[]}
 function vehToggleFSOnline(v){vehFsOnlineC.value=vehFsOnlineC.value===v?null:v}
 function vehToggleFSLost(v){vehFsLostC.value=vehFsLostC.value===v?null:v}
-function vehResetFS(){vehFsModelC.value=[];vehFsOnlineC.value=null;vehFsLostC.value=null}
-function vehApplyFS(){vehFsModel.value=vehFsModelC.value.slice();vehFsOnline.value=vehFsOnlineC.value;vehFsLost.value=vehFsLostC.value;vehShowFS.value=false;brandLoading.value=true;setTimeout(function(){brandLoading.value=false},600)}
+function vehToggleFSMotor(v){vehFsMotorC.value=vehFsMotorC.value===v?null:v}
+function vehResetFS(){vehFsModelC.value=[];vehFsOnlineC.value=null;vehFsLostC.value=null;vehFsMotorC.value=null}
+function vehApplyFS(){vehFsModel.value=vehFsModelC.value.slice();vehFsOnline.value=vehFsOnlineC.value;vehFsLost.value=vehFsLostC.value;vehFsMotor.value=vehFsMotorC.value;vehShowFS.value=false;brandLoading.value=true;setTimeout(function(){brandLoading.value=false},600)}
 function vehSetPill(v){vehPill.value=vehPill.value===v?'':v;brandLoading.value=true;setTimeout(function(){brandLoading.value=false},600)}
-function vehClearFilters(){vehQ.value='';vehPill.value='';vehFsModel.value=[];vehFsOnline.value=null;vehFsLost.value=null;vehFsModelC.value=[];vehFsOnlineC.value=null;vehFsLostC.value=null}
-function sc(s){return s==='空闲'?'#2B3F5F':s==='已报失'?'#DC2626':'#D97706'}
+function vehClearFilters(){vehQ.value='';vehPill.value='';vehFsModel.value=[];vehFsOnline.value=null;vehFsLost.value=null;vehFsMotor.value=null;vehFsModelC.value=[];vehFsOnlineC.value=null;vehFsLostC.value=null;vehFsMotorC.value=null}
+function sc(s){if(s==='空闲')return '#1A82F4';if(s==='租用中'||s==='占用中')return '#FF4343';if(s==='已报失')return '#DC2626';return '#D97706'}
 function bi(n){return n>=80?'battery-full':n>=30?'battery-medium':'battery-low'}
 function bc(n){return n>=80?'#17A34A':n>=30?'#D97706':'#DC2626'}
 
@@ -11065,20 +11183,20 @@ const ordersOV=ref(null),ordersMod=ref(null),ordersShowFS=ref(false),showRefund=
 const demoOpsActive=computed(()=>!showLogin.value);
 /* ══ PERMS (demo) · 权限字典 V2.0 最新业务树 ══ */
 const ALL_PERM_CODES=[
-  'home.view','home.stats.business','home.stats.vehicle',
-  'vehicle.list','vehicle.detail','vehicle.add','vehicle.edit',
-  'vehicle.command.lock','vehicle.command.find_car','vehicle.command.arm','vehicle.command.motor_lock',
-  'battery.list','battery.detail','battery.add','battery.edit','battery.discharge',
-  'order.list','order.detail',
-  'order.battery.list','order.battery.detail',
-  'order.package.list','order.package.detail',
-  'model.list','model.edit','batt_model.list','batt_model.edit','package.list','package.add','package.edit',
-  'account.list','account.detail','account.add','account.edit','account.status.disable','account.status.enable',
-  'position.list','position.detail','position.add','position.edit','position.delete','cs_info.list','cs_info.add','cs_info.edit','cs_info.delete','order_config.detail','order_config.edit','message_config.detail','message_config.edit',
-  'alarm.list','alarm.detail',
-  'recharge_order.list','recharge_order.detail',
-  'charge_order.list','charge_order.detail','charge_order.refund.create','charge_order.refund.list','charge_order.operate.cancel','charge_order.operate.finish',
-  'user.list','user.detail',
+  'home.view','home.stats.business','home.stats.vehicle','alarm.list',
+  'alarm.detail','order.list','order.detail','order.battery.list',
+  'order.battery.detail','order.package.list','order.package.detail','recharge_order.list',
+  'recharge_order.detail','charge_device.list','charge_device.detail','vehicle.list',
+  'vehicle.detail','vehicle.add','vehicle.edit','vehicle.command.lock',
+  'vehicle.command.find_car','vehicle.command.arm','vehicle.command.motor_lock','battery.list',
+  'battery.detail','battery.add','battery.edit','battery.discharge',
+  'model.list','model.edit','batt_model.list','batt_model.edit',
+  'package.list','package.add','package.edit','account.list',
+  'account.detail','account.add','account.edit','account.status.disable',
+  'account.status.enable','position.list','position.detail','position.add',
+  'position.edit','position.delete','user.list','user.detail',
+  'order_config.detail','order_config.edit','msg_notice.detail','msg_notice.edit',
+  'cs_info.list','cs_info.add','cs_info.edit','cs_info.delete',
   'recharge.list','recharge.add','recharge.edit','recharge.delete'
 ];
 const perms=ref(Object.fromEntries(ALL_PERM_CODES.map(c=>[c,true])));
@@ -11098,12 +11216,12 @@ const permGroups=[
   {id:'alarm',name:'告警中心',codes:['alarm.list','alarm.detail'],items:[
     {c:'alarm.list',n:'告警列表'},{c:'alarm.detail',n:'告警详情'}
   ]},
-  {id:'veh',name:'车辆管理',codes:['vehicle.list','vehicle.detail','vehicle.add','vehicle.edit','vehicle.change_shop','vehicle.command.lock','vehicle.command.find_car','vehicle.command.arm','vehicle.command.motor_lock'],items:[
-    {c:'vehicle.list',n:'车辆列表'},{c:'vehicle.detail',n:'车辆详情'},{c:'vehicle.add',n:'新增车辆'},{c:'vehicle.edit',n:'编辑车辆'},{c:'vehicle.change_shop',n:'更换门店'},
+  {id:'veh',name:'车辆管理',codes:['vehicle.list','vehicle.detail','vehicle.add','vehicle.edit','vehicle.command.lock','vehicle.command.find_car','vehicle.command.arm','vehicle.command.motor_lock'],items:[
+    {c:'vehicle.list',n:'车辆列表'},{c:'vehicle.detail',n:'车辆详情'},{c:'vehicle.add',n:'新增车辆'},{c:'vehicle.edit',n:'编辑车辆'},
     {c:'vehicle.command.lock',n:'开关锁'},{c:'vehicle.command.find_car',n:'寻车鸣笛'},{c:'vehicle.command.arm',n:'设防'},{c:'vehicle.command.motor_lock',n:'锁电机'}
   ]},
-  {id:'batt',name:'电池管理',codes:['battery.list','battery.detail','battery.add','battery.edit','battery.discharge','battery.change_shop'],items:[
-    {c:'battery.list',n:'电池列表'},{c:'battery.detail',n:'电池详情'},{c:'battery.add',n:'新增电池'},{c:'battery.edit',n:'编辑电池'},{c:'battery.discharge',n:'电池放电'},{c:'battery.change_shop',n:'更换门店'}
+  {id:'batt',name:'电池管理',codes:['battery.list','battery.detail','battery.add','battery.edit','battery.discharge'],items:[
+    {c:'battery.list',n:'电池列表'},{c:'battery.detail',n:'电池详情'},{c:'battery.add',n:'新增电池'},{c:'battery.edit',n:'编辑电池'},{c:'battery.discharge',n:'电池放电'}
   ]},
   {id:'ord',name:'车辆订单',codes:['order.list','order.detail'],items:[
     {c:'order.list',n:'订单列表'},{c:'order.detail',n:'订单详情'}
@@ -11117,15 +11235,20 @@ const permGroups=[
   {id:'ro',name:'充值订单',codes:['recharge_order.list','recharge_order.detail'],items:[
     {c:'recharge_order.list',n:'订单列表'},{c:'recharge_order.detail',n:'订单详情'}
   ]},
-  {id:'chargeOrd',name:'充电订单',codes:['charge_order.list','charge_order.detail','charge_order.refund.create','charge_order.refund.list','charge_order.operate.cancel','charge_order.operate.finish'],items:[
-    {c:'charge_order.list',n:'订单列表'},{c:'charge_order.detail',n:'订单详情'},{c:'charge_order.operate.cancel',n:'取消订单'},{c:'charge_order.operate.finish',n:'结束订单'},{c:'charge_order.refund.create',n:'退款'},{c:'charge_order.refund.list',n:'退款记录'}
+  {id:'chargeOrd',name:'充电设备',codes:['charge_device.list','charge_device.detail'],items:[
+    {c:'charge_device.list',n:'设备列表'},{c:'charge_device.detail',n:'设备详情'}
   ]},
   {id:'user',name:'用户管理',codes:['user.list','user.detail'],items:[
     {c:'user.list',n:'用户列表'},{c:'user.detail',n:'用户详情'}
   ]},
-  {id:'sys',name:'系统配置',codes:['model.list','model.edit','batt_model.list','batt_model.edit','package.list','package.add','package.edit','recharge.list','recharge.add','recharge.edit','recharge.delete','account.list','account.detail','account.add','account.edit','account.status.disable','account.status.enable','position.list','position.detail','position.add','position.edit','position.delete','cs_info.list','cs_info.add','cs_info.edit','cs_info.delete','order_config.detail','order_config.edit','message_config.detail','message_config.edit'],items:[
-    {c:'model.list',n:'车型列表'},{c:'model.edit',n:'编辑车型'},{c:'batt_model.list',n:'电池型号列表'},{c:'batt_model.edit',n:'编辑电池型号'},{c:'package.list',n:'套餐列表'},{c:'package.add',n:'新增套餐'},{c:'package.edit',n:'编辑套餐'},{c:'recharge.list',n:'充值配置列表'},{c:'recharge.add',n:'新增充值配置'},{c:'recharge.edit',n:'编辑充值配置'},{c:'recharge.delete',n:'删除充值配置'},{c:'account.list',n:'账号列表'},{c:'account.detail',n:'账号详情'},{c:'account.add',n:'新增账号'},{c:'account.edit',n:'编辑账号'},{c:'account.status.disable',n:'禁用账号'},{c:'account.status.enable',n:'启用账号'},
-    {c:'position.list',n:'职位列表'},{c:'position.detail',n:'职位详情'},{c:'position.add',n:'新增职位'},{c:'position.edit',n:'编辑职位'},{c:'position.delete',n:'删除职位'},{c:'cs_info.list',n:'客服列表'},{c:'cs_info.add',n:'新增客服'},{c:'cs_info.edit',n:'编辑客服'},{c:'cs_info.delete',n:'删除客服'},{c:'order_config.detail',n:'订单配置'},{c:'order_config.edit',n:'编辑配置'},{c:'message_config.detail',n:t('common.label.messageNotify')},{c:'message_config.edit',n:t('merchant.profile.editPushConfig')}
+  {id:'sys',name:'我的',codes:['model.list','model.edit','batt_model.list','batt_model.edit','package.list','package.add','package.edit','account.list','account.detail','account.add','account.edit','account.status.disable','account.status.enable','position.list','position.detail','position.add','position.edit','position.delete','order_config.detail','order_config.edit','msg_notice.detail','msg_notice.edit','cs_info.list','cs_info.add','cs_info.edit','cs_info.delete','recharge.list','recharge.add','recharge.edit','recharge.delete'],items:[
+    {c:'model.list',n:'车型列表'},{c:'model.edit',n:'编辑车型'},{c:'batt_model.list',n:'电池型号列表'},{c:'batt_model.edit',n:'编辑电池型号'},{c:'package.list',n:'套餐列表'},{c:'package.add',n:'新增套餐'},{c:'package.edit',n:'编辑套餐'},
+    {c:'account.list',n:'账号列表'},{c:'account.detail',n:'账号详情'},{c:'account.add',n:'新增账号'},{c:'account.edit',n:'编辑账号'},{c:'account.status.disable',n:'禁用账号'},{c:'account.status.enable',n:'启用账号'},
+    {c:'position.list',n:'职位列表'},{c:'position.detail',n:'职位详情'},{c:'position.add',n:'新增职位'},{c:'position.edit',n:'编辑职位'},{c:'position.delete',n:'删除职位'},
+    {c:'order_config.detail',n:'订单配置'},{c:'order_config.edit',n:'编辑配置'},
+    {c:'msg_notice.detail',n:t('common.label.messageNotify')},{c:'msg_notice.edit',n:t('merchant.profile.editPushConfig')},
+    {c:'cs_info.list',n:'客服列表'},{c:'cs_info.add',n:'新增客服'},{c:'cs_info.edit',n:'编辑客服'},{c:'cs_info.delete',n:'删除客服'},
+    {c:'recharge.list',n:'充值配置列表'},{c:'recharge.add',n:'新增充值配置'},{c:'recharge.edit',n:'编辑充值配置'},{c:'recharge.delete',n:'删除充值配置'}
   ]}
 ];
 function pickPermGroup(id,codeFilter){
@@ -11146,17 +11269,17 @@ const demoPagePermCtx=computed(()=>{
   if(cdOV.value==='add')return{title:t('merchant.chargingDevice.addTitle'),groups:[]};
   if(cdOV.value==='edit')return{title:t('merchant.chargingDevice.editTitle'),groups:[]};
   if(cdOV.value==='addrMap')return{title:'选择地址',groups:[]};
-  if(coOV.value==='list')return{title:'充电订单',groups:[pickPermGroup('chargeOrd',['charge_order.list'])].filter(Boolean)};
-  if(coOV.value==='detail')return{title:t('merchant.chargingOrder.detailTitle'),groups:[pickPermGroup('chargeOrd',['charge_order.operate.cancel','charge_order.operate.finish','charge_order.refund.create','charge_order.refund.list'])].filter(Boolean)};
-  if(coOV.value==='refunds')return{title:t('merchant.chargingOrder.refundListTitle'),groups:[pickPermGroup('chargeOrd',['charge_order.refund.list'])].filter(Boolean)};
+  if(coOV.value==='list')return{title:'充电订单',groups:[pickPermGroup('chargeOrd',['charge_device.list'])].filter(Boolean)};
+  if(coOV.value==='detail')return{title:t('merchant.chargingOrder.detailTitle'),groups:[pickPermGroup('chargeOrd',['charge_device.detail'])].filter(Boolean)};
+  if(coOV.value==='refunds')return{title:t('merchant.chargingOrder.refundListTitle'),groups:[pickPermGroup('chargeOrd',['charge_device.detail'])].filter(Boolean)};
   if(tab.value==='home'){
     if(homeOV.value==='alerts')return{title:'告警中心',groups:[pickPermGroup('alarm',['alarm.list','alarm.detail'])].filter(Boolean)};
     /* 首页总览：进入码 home.view 在「底部 Tab」；本页只露看板/统计/最近告警 + 三种订单合并到一个「首页」分组 */
-    return{title:'首页',groups:[{id:'homeMgmt',name:'首页',codes:['home.stats.business','home.stats.vehicle','order.list','order.battery.list','order.package.list','recharge_order.list','charge_order.list','alarm.list'],items:[{c:'home.stats.business',n:'经营数据看板'},{c:'home.stats.vehicle',n:'车辆运营统计'},{c:'order.list',n:t('merchant.orders.listVehicleTitle')},{c:'order.battery.list',n:t('merchant.orders.listBatteryTitle')},{c:'order.package.list',n:t('merchant.orders.listPackageTitle')},{c:'recharge_order.list',n:t('merchant.orders.listRechargeTitle')},{c:'charge_order.list',n:t('merchant.orders.listChargeTitle')},{c:'alarm.list',n:'告警列表'}]}].filter(Boolean)};
+    return{title:'首页',groups:[{id:'homeMgmt',name:'首页',codes:['home.stats.business','home.stats.vehicle','order.list','order.battery.list','order.package.list','recharge_order.list','charge_device.list','alarm.list'],items:[{c:'home.stats.business',n:'经营数据看板'},{c:'home.stats.vehicle',n:'车辆运营统计'},{c:'order.list',n:t('merchant.orders.listVehicleTitle')},{c:'order.battery.list',n:t('merchant.orders.listBatteryTitle')},{c:'order.package.list',n:t('merchant.orders.listPackageTitle')},{c:'recharge_order.list',n:t('merchant.orders.listRechargeTitle')},{c:'charge_device.list',n:t('merchant.orders.listChargeTitle')},{c:'alarm.list',n:'告警列表'}]}].filter(Boolean)};
   }
   if(tab.value==='vehicles'){
     if(vehOV.value==='detail')return{title:'车辆详情',groups:[pickPermGroup('veh',[
-      'vehicle.edit','vehicle.bind','vehicle.command.lock','vehicle.command.find_car','vehicle.command.arm','vehicle.command.motor_lock'
+      'vehicle.edit','vehicle.edit','vehicle.command.lock','vehicle.command.find_car','vehicle.command.arm','vehicle.command.motor_lock'
     ])].filter(Boolean)};
     if(vehOV.value==='location')return{title:'车辆位置',groups:[pickPermGroup('veh',['vehicle.command.find_car'])].filter(Boolean)};
     if(vehOV.value==='track')return{title:'车辆轨迹',groups:[]};
@@ -11168,22 +11291,22 @@ const demoPagePermCtx=computed(()=>{
   if(tab.value==='orders'){
     /* 充值订单页（roOV）优先：roOpenList 不设置 ordersOV */
     if(roOV.value==='list')return{title:'充值订单',groups:[pickPermGroup('ro',['recharge_order.list'])].filter(Boolean)};
-    if(roOV.value==='detail')return{title:'充值订单详情',groups:[pickPermGroup('ro',['recharge_order.operate.cancel','recharge_order.refund.create','recharge_order.refund.list'])].filter(Boolean)};
-    if(roOV.value==='refunds')return{title:'充值退款记录',groups:[pickPermGroup('ro',['recharge_order.refund.list'])].filter(Boolean)};
+    if(roOV.value==='detail')return{title:'充值订单详情',groups:[pickPermGroup('ro',['recharge_order.detail'])].filter(Boolean)};
+    if(roOV.value==='refunds')return{title:'充值退款记录',groups:[pickPermGroup('ro',['recharge_order.detail'])].filter(Boolean)};
     /* 电池设备列表（底部 Tab 电池）*/
     if(!ordersOV.value)return{title:'电池列表',groups:[pickPermGroup('batt',['battery.detail','battery.add'])].filter(Boolean)};
     /* 电池详情 */
-    if(ordersOV.value==='battDetail')return{title:'电池详情',groups:[pickPermGroup('batt',['battery.edit','battery.bind','battery.discharge'])].filter(Boolean)};
+    if(ordersOV.value==='battDetail')return{title:'电池详情',groups:[pickPermGroup('batt',['battery.edit','battery.discharge'])].filter(Boolean)};
     const otype=(do_.value&&do_.value.type)||ordersType.value||'vehicle';
     const ogid=otype==='battery'?'ordBatt':otype==='package'?'ordPkg':'ord';
     const op=otype==='battery'?'order.battery.':otype==='package'?'order.package.':'order.';
-    if(ordersOV.value==='refunds')return{title:'退款记录',groups:[pickPermGroup(ogid,[op+'refund.list'])].filter(Boolean)};
-    if(ordersOV.value==='docs')return{title:'用户资料',groups:[pickPermGroup(ogid,[op+'operate.docs_upload',op+'operate.docs_delete'])].filter(Boolean)};
-    if(ordersOV.value==='oprecords')return{title:'改价记录',groups:[pickPermGroup(ogid,[op+'operate.price_change_record'])].filter(Boolean)};
+    if(ordersOV.value==='refunds')return{title:'退款记录',groups:[pickPermGroup(ogid,[op+'order.detail'])].filter(Boolean)};
+    if(ordersOV.value==='docs')return{title:'用户资料',groups:[pickPermGroup(ogid,[op+'order.detail',op+'order.detail'])].filter(Boolean)};
+    if(ordersOV.value==='oprecords')return{title:'改价记录',groups:[pickPermGroup(ogid,[op+'order.detail'])].filter(Boolean)};
     if(ordersOV.value==='detail'){
-      const ocodes=[op+'operate.cancel',op+'operate.confirm_payment',op+'operate.return_vehicle',op+'operate.cancel_renew',op+'operate.auto_renew',op+'refund.list'];if(otype!=='battery')ocodes.push(op+'operate.assign_vehicle',op+'operate.change_vehicle');if(otype!=='vehicle')ocodes.push(op+'operate.assign_battery',op+'operate.change_battery');
+      const ocodes=[op+'order.detail',op+'order.detail',op+'order.detail',op+'order.detail',op+'order.detail',op+'order.detail'];if(otype!=='battery')ocodes.push(op+'order.detail',op+'order.detail');if(otype!=='vehicle')ocodes.push(op+'order.detail',op+'order.detail');
       /* 费用明细分组：改价/改价记录/退款（退款记录绑定退款明细卡片已在上方） */
-      return{title:'订单详情',groups:[pickPermGroup(ogid,ocodes),pickPermGroup(ogid,[op+'operate.price_change',op+'operate.price_change_record',op+'refund.create'])].filter(Boolean)}
+      return{title:'订单详情',groups:[pickPermGroup(ogid,ocodes),pickPermGroup(ogid,[op+'order.detail',op+'order.detail',op+'order.detail'])].filter(Boolean)}
     }
     /* 订单列表：进入码在「首页订单管理」；本页只露详情 */
     return{title:'订单列表',groups:[pickPermGroup(ogid,[op+'detail'])].filter(Boolean)};
@@ -11209,7 +11332,7 @@ const demoPagePermCtx=computed(()=>{
     if(sub==='csEdit'||ov==='cs')return{title:sub==='csEdit'?(csIdx.value===-1?'新增客服':'编辑客服'):'客服信息',groups:[pickPermGroup('sys',sub==='csEdit'?(csIdx.value===-1?['cs_info.add']:['cs_info.edit','cs_info.delete']):['cs_info.add','cs_info.edit','cs_info.delete'])].filter(Boolean)};
     /* 已在配置页：不露 order_config.detail（入口在「我的」） */
     if(ov==='config')return{title:'订单配置',groups:[pickPermGroup('sys',['order_config.edit'])].filter(Boolean)};
-    if(ov==='msg')return{title:'消息推送',groups:[pickPermGroup('sys',['message_config.edit'])].filter(Boolean)};
+    if(ov==='msg')return{title:'消息推送',groups:[pickPermGroup('sys',['msg_notice.edit'])].filter(Boolean)};
     if(ov==='recharge'||sub==='rechargeEdit')return{title:sub==='rechargeEdit'?(rechargeIdx.value===-1?'新增充值配置':'编辑充值配置'):'充值配置',groups:[pickPermGroup('sys',sub==='rechargeEdit'?[rechargeIdx.value===-1?'recharge.add':'recharge.edit']:['recharge.add','recharge.edit','recharge.delete'])].filter(Boolean)};
     if(ov==='store')return{title:'切换门店',groups:[]};
     if(ov==='user'||sub==='userDetail'){
@@ -11223,10 +11346,10 @@ const demoPagePermCtx=computed(()=>{
       /* 其它未登记的二级页：不展示任何权限组（避免误显示「我的」） */
       if(ov)return{title:'',groups:[]};
       /* 我的根页：10 个菜单入口码按页面菜单顺序展示（经营管理→员工与用户→运营配置） */
-      return{title:'我的',groups:[{id:'profileRoot',name:'我的',codes:['model.list','batt_model.list','package.list','account.list','position.list','user.list','order_config.detail','message_config.detail','cs_info.list','recharge.list'],items:[
+      return{title:'我的',groups:[{id:'profileRoot',name:'我的',codes:['model.list','batt_model.list','package.list','account.list','position.list','user.list','order_config.detail','msg_notice.detail','cs_info.list','recharge.list'],items:[
       {c:'model.list',n:'车型管理'},{c:'batt_model.list',n:'电池型号管理'},{c:'package.list',n:'套餐管理'},
       {c:'account.list',n:'账号管理'},{c:'position.list',n:'职位管理'},{c:'user.list',n:'用户管理'},
-      {c:'order_config.detail',n:'订单配置'},{c:'message_config.detail',n:'消息推送'},{c:'cs_info.list',n:'客服信息'},{c:'recharge.list',n:'充值配置'}
+      {c:'order_config.detail',n:'订单配置'},{c:'msg_notice.detail',n:'消息推送'},{c:'cs_info.list',n:'客服信息'},{c:'recharge.list',n:'充值配置'}
     ]}].filter(Boolean)};
   }
   return{title:'-',groups:[]};
@@ -11289,14 +11412,14 @@ let listLoadTimer;
 function orderPerm(suffix){const t=(do_.value&&do_.value.type)||'vehicle';const prefix=t==='vehicle'?'order.':('order.'+t+'.');return can(prefix+suffix)}
 const showPrimaryAction=computed(()=>{
   const isOff=dPaySt.value==='pending'&&dPm.value==='offline'&&!do_.value.paymentSplit;
-  if(dSt.value==='created'||(dPaySt.value==='pending'&&!isOff)||dSt.value==='pickup')return orderPerm('operate.cancel');
-  if(isOff)return orderPerm('operate.confirm_payment');
-  if(['progress','return','overdue','breach'].includes(dSt.value))return orderPerm('operate.return_vehicle');
-  if(refundable.value)return orderPerm('refund.create');
+  if(dSt.value==='created'||(dPaySt.value==='pending'&&!isOff)||dSt.value==='pickup')return orderPerm('order.detail');
+  if(isOff)return orderPerm('order.detail');
+  if(['progress','return','overdue','breach'].includes(dSt.value))return orderPerm('order.detail');
+  if(refundable.value)return orderPerm('order.detail');
   return false;
 });
 const showDangerAction=computed(()=>{
-  if(dPaySt.value==='pending'&&dPm.value==='offline')return orderPerm('operate.cancel');
+  if(dPaySt.value==='pending'&&dPm.value==='offline')return orderPerm('order.detail');
   return false;
 });
 const showOrderActionsBar=computed(()=>showActions.value&&(showPrimaryAction.value||(dualMode.value&&showDangerAction.value)));
@@ -11673,7 +11796,7 @@ function ocMcCancel(o){if(!o)return;ocCancelOrder(o);toast(t('common.orders.orde
 function ocMcEnd(o){if(!o)return;ocEndOrder(o);toast(t('common.toast.orderEnded'),'success')}
 function ocMcTerminate(o){if(!o)return;ocEndOrder(o);toast(t('merchant.rto.terminate'),'success')}
 var autoRenew=ref(false);
-function toggleAutoRenew(){if(!orderPerm('operate.auto_renew')){deny();return}var next=!autoRenew.value;autoRenew.value=next;var o=do_.value;if(o)o.autoRenew=next}
+function toggleAutoRenew(){if(!orderPerm('order.detail')){deny();return}var next=!autoRenew.value;autoRenew.value=next;var o=do_.value;if(o)o.autoRenew=next}
 var dHasRealName=computed(()=>{var o=do_.value;return !!(o&&o.realName!==false)});
 function demoSetRealName(v){var o=do_.value;if(!o)return;o.realName=!!v}
 function copyId(){copyText(do_.value&&do_.value.id)}
@@ -11697,7 +11820,7 @@ var orderPickSel=ref(null);
 var orderPickQ=ref('');
 var orderPickList=computed(function(){var idle=function(o){return o.status==='空闲'};var q=(orderPickQ.value||'').trim().toLowerCase();var hasQ=q.length>0;var match=function(no){return !hasQ||(no||'').toLowerCase().indexOf(q)!==-1};var scope=(function(){var o=do_.value;if(!o||o.type!=='package')return null;var arr=orderPickIsBatt.value?o.batteryModelList:o.carModelList;return Array.isArray(arr)&&arr.length?arr:null})();var hit=function(model){return !scope||scope.indexOf(model)!==-1};return orderPickIsBatt.value?batteries.value.filter(idle).filter(function(b){return hit(b.model)&&match(b.battNo)}).map(function(b){return{key:'b'+b.battNo,no:b.battNo,title:b.model,sub:(b.battNo||'')+' · '+(b.online?t('merchant.status.online'):t('merchant.status.offline')),online:b.online,meta:(b.level!=null?b.level:0)+'%'}}):vehicles.value.filter(idle).filter(function(v){return hit(v.model)&&match(v.vin)}).map(function(v){return{key:'v'+v.vin,no:v.vin,title:v.model,sub:(v.vin||'-')+' · '+(v.online?t('merchant.status.online'):t('merchant.status.offline')),online:v.online,meta:(v.batteryMain!=null?v.batteryMain:0)+'% / '+(v.batterySub!=null?v.batterySub:0)+'%'}})});
 var orderPickEmpty=computed(()=>orderPickList.value.length===0);
-function openOrderPick(m){var suf={assignVehicle:'operate.assign_vehicle',changeVehicle:'operate.change_vehicle',assignBattery:'operate.assign_battery',changeBattery:'operate.change_battery'}[m];if(suf&&!orderPerm(suf)){deny();return}orderPickSel.value=null;orderPickQ.value='';ordersMod.value=m}
+function openOrderPick(m){var suf={assignVehicle:'order.detail',changeVehicle:'order.detail',assignBattery:'order.detail',changeBattery:'order.detail'}[m];if(suf&&!orderPerm(suf)){deny();return}orderPickSel.value=null;orderPickQ.value='';ordersMod.value=m}
 function closeOrderPick(){ordersMod.value=null;orderPickSel.value=null;orderPickQ.value=''}
 function confirmOrderPick(){var m=ordersMod.value,sel=orderPickSel.value;if(!sel){toast(t('merchant.common.pleaseSelect')+(orderPickIsBatt.value?t('common.tab.battery'):t('common.tab.vehicles')),'warn');return}var o=do_.value;if(m==='assignVehicle'||m==='changeVehicle'){o.vin=sel.no;if(o.type==='vehicle'&&sel.title)o.item=sel.title}if(m==='assignBattery'||m==='changeBattery'){o.battNo=sel.no;if(o.type==='battery'&&sel.title)o.item=sel.title}if(o.vin){var _bv=vehicles.value.find(function(v){return v.vin===o.vin});if(_bv)_bv.status='租用中'}if(o.battNo){var _bb=batteries.value.find(function(b){return b.battNo===o.battNo});if(_bb)_bb.status='租用中'}ordersMod.value=null;orderPickSel.value=null;var _lbl={assignVehicle:t('merchant.orders.vehicleBound'),assignBattery:t('merchant.orders.battBound'),changeVehicle:t('merchant.orders.vehicleChanged'),changeBattery:t('merchant.battery.replaced')};toast(_lbl[m],'success')}
 /* ══ 绑定/解绑用户（设备详情） ══ */
@@ -11736,7 +11859,7 @@ const userPickQ=ref('');
 const userPickSel=ref(null);
 const userPickList=computed(()=>{var q=(userPickQ.value||'').trim().toLowerCase();if(!q)return [];return users.value.filter(function(u){return (u.account+' '+(u.phone||'')+' '+(u.email||'')).toLowerCase().indexOf(q)!==-1}).map(function(u){return{key:u.account,account:u.account,phone:u.phone,email:u.email,sub:u.phone||u.email||''}})});
 const userPickEmpty=computed(()=>userPickList.value.length===0);
-function openUserPick(type){var code=type==='battery'?'battery.bind':'vehicle.bind';if(!can(code)){deny();return}userPickSel.value=null;userPickQ.value='';userPickActive.value=type}
+function openUserPick(type){var code=type==='battery'?'battery.edit':'vehicle.edit';if(!can(code)){deny();return}userPickSel.value=null;userPickQ.value='';userPickActive.value=type}
 function closeUserPick(){userPickActive.value='';userPickSel.value=null;userPickQ.value=''}
 function confirmUserPick(){var u=userPickSel.value;if(!u){toast(t('merchant.common.pleaseSelectUser'),'warn');return}if(userPickActive.value==='vehicle'){if(dv.value){dv.value.account=u.account;dv.value.phone=u.phone;dv.value.email=u.email;dv.value.status='占用中'}var mv=vehicles.value.find(function(x){return x.vin===dv.value.vin});if(mv){mv.account=u.account;mv.phone=u.phone;mv.email=u.email;mv.status='占用中'}}else if(userPickActive.value==='battery'){if(curBatt.value){curBatt.value.account=u.account;curBatt.value.phone=u.phone;curBatt.value.email=u.email;curBatt.value.status='占用中';var mb=batteries.value.find(function(b){return b.battNo===curBatt.value.battNo});if(mb){mb.account=u.account;mb.phone=u.phone;mb.email=u.email;mb.status='占用中'}}}vehUnboundFromOrder.value=false;battUnboundFromOrder.value=false;toast(t('merchant.profile.bindSuccess'),'success');userPickActive.value='';userPickSel.value=null;userPickQ.value=''}
 var refundMode=ref('return'),rTab=ref('rent'),rReason=ref('');
@@ -11767,7 +11890,7 @@ var refundTotal=computed(function(){return (rRent2c2p.value||0)+(rRentWallet.val
 var refundValid=computed(function(){return refundMode.value==='return'||refundTotal.value>0;});
 function refundChClamp(refv,cap){var v=Number(refv.value);if(isNaN(v)||v<0)v=0;if(v>cap)v=cap;refv.value=v;}
 function refundChBlur(refv,cap){var v=Number(refv.value);if(isNaN(v)||v<0)v=0;if(v>cap)v=cap;if(Number(refv.value)!==v)refv.value=v;}
-function openRefund(mode,row){if(!orderPerm('refund.create')){deny();return}refundMode.value=mode;rfRow.value=(row&&row.isRenew)?row:null;rTab.value=mode==='return'?'deposit':'rent';rRent2c2p.value=0;rRentWallet.value=0;rRentOffline.value=0;rDep2c2p.value=0;rDepWallet.value=0;rDepOffline.value=0;rReason.value='';
+function openRefund(mode,row){if(!orderPerm('order.detail')){deny();return}refundMode.value=mode;rfRow.value=(row&&row.isRenew)?row:null;rTab.value=mode==='return'?'deposit':'rent';rRent2c2p.value=0;rRentWallet.value=0;rRentOffline.value=0;rDep2c2p.value=0;rDepWallet.value=0;rDepOffline.value=0;rReason.value='';
   // 单渠道默认：依据订单支付渠道，将可退金额预填到对应单一渠道，其余为 0（buildSplit / pushRefundRecord 内部 if 多渠道分支保留，方便后续扩展）
   var _capR=refundRentCapCh.value||{}, _capD=refundDepCapCh.value||{};
   if(do_.value&&do_.value.payment==='offline'){ rRentOffline.value=_capR.OFFLINE||0; rDepOffline.value=_capD.OFFLINE||0; }
@@ -11806,7 +11929,7 @@ function submitRefund(){if(refundSaving.value)return;if(refundMode.value!=='retu
   if(refRecScope.value)list=list.filter(function(r){return r&&r.targetNo===refRecScope.value});
   return list.sort(function(a,b){return (b.refundTime||'').localeCompare(a.refundTime||'')});
  });
- function openRefundRecords(row){navOpen();if(!do_.value)return;if(!orderPerm('refund.list')){deny();return}refRecScope.value=(row&&row.isRenew)?row.subOrderNo:null;ordersOV.value='refunds'}
+ function openRefundRecords(row){navOpen();if(!do_.value)return;if(!orderPerm('order.detail')){deny();return}refRecScope.value=(row&&row.isRenew)?row.subOrderNo:null;ordersOV.value='refunds'}
   function refundStLabel(s){return {PROCESSING:t('common.orders.refundProcessing'),REFUNDING:t('common.orders.refundProcessing'),SUCCESS:t('common.orders.refundSuccess'),FAILED:t('common.orders.refundFailed')}[s]||'-'}
   function refundStg(s){var m={PROCESSING:'#F59E0B',REFUNDING:'#F59E0B',SUCCESS:'#17A34A',FAILED:'#DC2626'};return m[s]||'#999'}
   function refundSourceLabel(r){var v=(r&&r.refundSource)||'';var m={'运营平台':t('merchant.orders.refundSourcePlatform'),'商户端':t('merchant.orders.refundSourceMerchant'),'用户端':t('common.orders.refundSourceUser')};return m[v]||v||'-'}
@@ -11865,7 +11988,7 @@ function buildBeforeSnapshot(o){
     depositSplit:(sp&&sp.depositSplit&&sp.depositSplit.length)?sp.depositSplit:psDefaultSplit(dep) };
 }
 function openPaySplit(row){
-  if(!orderPerm('operate.price_change')){deny();return}
+  if(!orderPerm('order.detail')){deny();return}
   var o=do_.value; if(!o)return;
   psTarget.value=(row&&row.isRenew)?((o.renewSubOrders||[]).find(function(s){return s&&s.subOrderNo===row.subOrderNo})||null):null;
   var t=psTarget.value; var sp=t?(t.paymentSplit||null):(o.paymentSplit||null);
@@ -12000,7 +12123,7 @@ var feeModSub=ref(null);
 var feeMoreRow=ref(null);
 function openRowMore(r){ feeMoreRow.value=r; showMoreActions.value=true; }
 function feeRowOnlyOffline(r){ if(!r)return false; var sp=(r&&r.paymentSplit)||{}; var arr=[].concat(sp.rentSplit||[],sp.depositSplit||[]).filter(function(c){return c&&Number(c.amount)>0}); if(!arr.length)return false; return arr.every(function(c){return c.method==='OFFLINE'}); }
-function feeAskAction(type,row){ if(type==='feePaySplit'){ if(!orderPerm('operate.price_change')){deny();return} openPaySplit(row); return; } if(type==='feeCancelRenew'&&!orderPerm('operate.cancel_renew')){deny();return} if(type==='feePayRenew'&&!orderPerm('operate.confirm_payment')){deny();return} var o=do_.value; if(!o)return; var sub=(o.renewSubOrders||[]).find(function(s){return s&&s.subOrderNo===row.subOrderNo}); if(!sub){toast(t('merchant.renewal.notFound'),'warn');return} feeModSub.value=sub; ordersMod.value=type; }
+function feeAskAction(type,row){ if(type==='feePaySplit'){ if(!orderPerm('order.detail')){deny();return} openPaySplit(row); return; } if(type==='feeCancelRenew'&&!orderPerm('order.detail')){deny();return} if(type==='feePayRenew'&&!orderPerm('order.detail')){deny();return} var o=do_.value; if(!o)return; var sub=(o.renewSubOrders||[]).find(function(s){return s&&s.subOrderNo===row.subOrderNo}); if(!sub){toast(t('merchant.renewal.notFound'),'warn');return} feeModSub.value=sub; ordersMod.value=type; }
 var feeTick=ref(0);
 /* 以租代购（B 端）费用行：第 1 期 + 各账期，统一「第 k/N 期」；作废账期保留展示但不可支付 */
 function mcRtoFeeRows(d){
@@ -12324,11 +12447,11 @@ const docImageTypes=computed(()=>[{label:t('common.orders.docIdCard'),icon:'came
 const showDocCard=computed(()=>true);
 const canEditDocs=computed(()=>(dSt.value==='created'||dSt.value==='pickup')&&true);
 const curDocs=computed(()=>{const id=do_.value.id;return orderDocs.value[id]||[]});
-function openDocsPage(){if(!orderPerm('operate.docs_view')){deny();return}navOpen();ordersOV.value='docs'}
-function openDocSheet(){if(!orderPerm('operate.docs_upload')){deny();return}docSheetTab.value='image';docText.value='';showDocSheet.value=true}
-function addDocImage(img){if(!orderPerm('operate.docs_upload')){deny();return}const id=do_.value.id;if(!orderDocs.value[id])orderDocs.value[id]=[];orderDocs.value[id].push({id:Date.now(),type:'image',label:img.label,color:img.color,time:now()});showDocSheet.value=false}
-function addDocText(){if(!orderPerm('operate.docs_upload')){deny();return}if(!docText.value.trim())return;const id=do_.value.id;if(!orderDocs.value[id])orderDocs.value[id]=[];orderDocs.value[id].push({id:Date.now(),type:'text',content:docText.value.trim(),time:now()});docText.value='';showDocSheet.value=false}
-function deleteDoc(docId){if(!orderPerm('operate.docs_delete')){deny();return}docDeleteTarget.value=docId;docDeleteMod.value=true}
+function openDocsPage(){if(!orderPerm('order.detail')){deny();return}navOpen();ordersOV.value='docs'}
+function openDocSheet(){if(!orderPerm('order.detail')){deny();return}docSheetTab.value='image';docText.value='';showDocSheet.value=true}
+function addDocImage(img){if(!orderPerm('order.detail')){deny();return}const id=do_.value.id;if(!orderDocs.value[id])orderDocs.value[id]=[];orderDocs.value[id].push({id:Date.now(),type:'image',label:img.label,color:img.color,time:now()});showDocSheet.value=false}
+function addDocText(){if(!orderPerm('order.detail')){deny();return}if(!docText.value.trim())return;const id=do_.value.id;if(!orderDocs.value[id])orderDocs.value[id]=[];orderDocs.value[id].push({id:Date.now(),type:'text',content:docText.value.trim(),time:now()});docText.value='';showDocSheet.value=false}
+function deleteDoc(docId){if(!orderPerm('order.detail')){deny();return}docDeleteTarget.value=docId;docDeleteMod.value=true}
 const delDocLoading=ref(false); function confirmDeleteDoc(){if(delDocLoading.value)return;delDocLoading.value=true;setTimeout(()=>{delDocLoading.value=false;const id=docDeleteTarget.value;const oid=do_.value.id;if(oid&&orderDocs.value[oid]){const idx=orderDocs.value[oid].findIndex(d=>d.id===id);if(idx>=0)orderDocs.value[oid].splice(idx,1)}docDeleteMod.value=false;docDeleteTarget.value=null},600)}
 
 /* ══ PROFILE ══ */
@@ -12465,7 +12588,7 @@ function doResetPwd(){
 
 function goBack(){navBack()}
 const hdrTitle=computed(()=>{const m={info:t('common.profile.personalInfo'),store:t('merchant.profile.storeList'),model:t('merchant.profile.menuModel'),battModel:t('merchant.vehicles.batteryModelManage'),package:t('merchant.package.manage'),account:t('merchant.profile.menuAccount'),pos:t('merchant.profile.menuPosition'),cs:t('merchant.profile.csInfo'),config:t('merchant.profile.menuConfig'),recharge:t('merchant.wallet.rechargeConfig'),user:t('merchant.profile.userManage'),settings:t('common.profile.settings')};const s={mEdit:t('merchant.profile.modelEdit'),bmEdit:t('merchant.vehicles.batteryModelEdit'),pkgEdit:t('merchant.profile.packageEdit'),pkgAdd:t('merchant.profile.packageAdd'),aDetail:t('merchant.profile.accountDetail'),aAdd:t('merchant.profile.accountAdd'),aEdit:t('merchant.profile.accountEdit'),pDetail:t('merchant.profile.positionDetail'),pAdd:t('merchant.profile.positionAdd'),pEdit:t('merchant.profile.positionEdit'),csEdit:csIdx.value===-1?t('merchant.profile.csAdd'):t('merchant.profile.csEdit'),lang:t('common.action.switchLang'),bindPhone:t('common.profile.bindPhone'),bindEmail:t('common.profile.bindEmail'),pwdVerify:t('common.profile.changePassword'),pwdReset:t('common.profile.resetPassword'),userDetail:t('merchant.profile.userDetail')};return profileSub.value?(s[profileSub.value]||''):(m[profileOV.value]||'')});
-const hdrAction=computed(()=>{if(profileOV.value==='account'&&can('account.add'))return{label:t('common.action.add'),fn:()=>openAccAdd()};if(profileOV.value==='cs'&&can('cs_info.add'))return{label:t('common.action.add'),fn:()=>openCsEdit(-1)};if(profileOV.value==='recharge'&&can('recharge.add'))return{label:t('common.action.add'),fn:()=>openRechargeEdit(-1)};if(profileSub.value==='pDetail'&&can('position.add'))return{label:t('merchant.profile.addSubPosition'),fn:()=>openPosAdd(dp.value.name)};if(profileOV.value==='config'&&can('order_config.edit'))return{label:t('common.action.save'),fn:saveCfg};if(profileOV.value==='msg'&&can('message_config.edit'))return{label:t('common.action.save'),fn:saveMsgCfg};return null});
+const hdrAction=computed(()=>{if(profileOV.value==='account'&&can('account.add'))return{label:t('common.action.add'),fn:()=>openAccAdd()};if(profileOV.value==='cs'&&can('cs_info.add'))return{label:t('common.action.add'),fn:()=>openCsEdit(-1)};if(profileOV.value==='recharge'&&can('recharge.add'))return{label:t('common.action.add'),fn:()=>openRechargeEdit(-1)};if(profileSub.value==='pDetail'&&can('position.add'))return{label:t('merchant.profile.addSubPosition'),fn:()=>openPosAdd(dp.value.name)};if(profileOV.value==='config'&&can('order_config.edit'))return{label:t('common.action.save'),fn:saveCfg};if(profileOV.value==='msg'&&can('msg_notice.edit'))return{label:t('common.action.save'),fn:saveMsgCfg};return null});
 const curStore=ref('');
 /* 「我的」菜单按业务域分四组：分组即卡片（每组一张白卡、组内最多 4 列）；
    整组无权限项时该组整卡不渲染 */
@@ -12477,7 +12600,7 @@ const menuGroups=computed(()=>{
     {id:'battModel',label:t('merchant.vehicles.batteryModelManage'),icon:'battery-charging',code:'batt_model.list'},
     {id:'package',label:t('merchant.package.manage'),icon:'package',code:'package.list'},
     {id:'config',label:t('merchant.profile.menuConfig'),icon:'settings',code:'order_config.detail'},
-    {id:'msg',label:t('merchant.profile.menuMessage'),icon:'bell',code:'message_config.detail'},
+    {id:'msg',label:t('merchant.profile.menuMessage'),icon:'bell',code:'msg_notice.detail'},
     {id:'cs',label:t('merchant.profile.csInfo'),icon:'headset',code:'cs_info.list'},
     {id:'recharge',label:t('merchant.wallet.rechargeConfig'),icon:'wallet',code:'recharge.list'},
     {id:'account',label:t('merchant.profile.menuAccount'),icon:'users',code:'account.list'},
@@ -12646,6 +12769,7 @@ function saveActivePricing(){
 function priceToast(key){toast(t(key),'success')}
 function openPriceEdit(e){priceTarget.value=e;priceDraft.value=JSON.parse(JSON.stringify(e));priceMode.value='edit';priceBiz.value=(activeEntries('rentToOwn').indexOf(e)>=0)?'rentToOwn':'lease';navOpen();profileSub.value='priceEntry'}
 function openPriceAdd(biz){
+  if(typeof biz!=='string')biz='lease';
   priceBiz.value=biz||'lease';priceTarget.value=null;
   var e=priceBlankEntry(priceBiz.value,t);
   e.sort=activeEntries(priceBiz.value).length;
@@ -12710,7 +12834,7 @@ function deletePriceEntry(){
   d.deletedAt=Date.now();saveActivePricing();
   toast(t('merchant.pricingEntry.deleted'),'success');navBack();
 }
-function openModelPrice(m){navOpen();if(!can('model.price')){deny();return}fm.value=fmOf(m);fE.value={};priceDetailTarget.value=m;profileSub.value='mPrice'}
+function openModelPrice(m){navOpen();if(!can('model.edit')){deny();return}fm.value=fmOf(m);fE.value={};priceDetailTarget.value=m;profileSub.value='mPrice'}
 var modelSaving=ref(false);
 /* 定价校验：新结构为准，覆盖 P0 校验表 */
 function validatePricing(p,tr){
@@ -12794,7 +12918,7 @@ let pkgEditTarget=null;
 
 function pkgOf(m){return {name:m.name,vehicleModels:(m.vehicleModels||[]).slice(),batteryModels:(m.batteryModels||[]).slice(),mainImg:!!m.mainImg,plans:Object.assign({hour:false,day:false,week:false,month:false},m.plans||{}),priceHour:m.priceHour||0,priceDay:m.priceDay||0,priceWeek:m.priceWeek||0,priceMonth:m.priceMonth||0,depositHour:m.depositHour==null?(m.deposit||0):m.depositHour,depositDay:m.depositDay==null?(m.deposit||0):m.depositDay,depositWeek:m.depositWeek==null?(m.deposit||0):m.depositWeek,depositMonth:m.depositMonth==null?(m.deposit||0):m.depositMonth,baseWeekDays:m.baseWeekDays==null?7:m.baseWeekDays,baseMonthDays:m.baseMonthDays==null?30:m.baseMonthDays,deposit:m.deposit||0,sort:m.sort||0,remark:m.remark||'',status:m.status||'上架',pricing:normalizePricing(m,t)}}
 function openPackageEdit(m){if(!can('package.edit')){deny();return}navOpen();pkgEditTarget=m;fE.value={};fpk.value=pkgOf(m);profileSub.value='pkgEdit'}
-function openPackagePrice(m){if(!can('package.price')){deny();return}navOpen();pkgEditTarget=m;fE.value={};fpk.value=pkgOf(m);priceDetailTarget.value=m;profileSub.value='pkgPrice'}
+function openPackagePrice(m){if(!can('package.edit')){deny();return}navOpen();pkgEditTarget=m;fE.value={};fpk.value=pkgOf(m);priceDetailTarget.value=m;profileSub.value='pkgPrice'}
 function openPackageAdd(){if(!can('package.add')){deny();return}navOpen();fpk.value={name:'',vehicleModels:[],batteryModels:[],mainImg:false,plans:{hour:false,day:false,week:false,month:false},priceHour:0,priceDay:0,priceWeek:0,priceMonth:0,depositHour:0,depositDay:0,depositWeek:0,depositMonth:0,baseWeekDays:7,baseMonthDays:30,deposit:0,sort:0,remark:'',status:'上架'};fE.value={};profileSub.value='pkgAdd'}
 const pkgPicker=ref(null);
 const pkgPickerQ=ref('');
@@ -12892,7 +13016,7 @@ function openUserDetail(u){
   navOpen();
   du.value={...u,phone:(PROFILE&&PROFILE.phone)||u.phone,email:(PROFILE&&PROFILE.email)||u.email};
   uWallet.value=walletFor(u.account);
-  uVehicles.value=vehicles.value.filter(function(v){return v.account===u.account&&v.vin}).map(function(v){return{vin:v.vin,model:v.model,status:v.status,online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub}});
+  uVehicles.value=vehicles.value.filter(function(v){return v.account===u.account&&v.vin}).map(function(v){return{vin:v.vin,model:v.model,status:v.status,online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}});
   uBatteries.value=batteries.value.filter(function(b){return b.account===u.account&&b.battNo}).map(function(b){return{code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge}});
   profileSub.value='userDetail'; if(typeof publishMerged==='function')publishMerged();
 }
@@ -12931,11 +13055,11 @@ const uFlowList=computed(function(){
 });
 const walletLedgerTxnOpts=computed(()=>[{v:'全部',l:t('common.label.all')},{v:'充值',l:t('common.wallet.topup')},{v:'充值退款',l:t('merchant.wallet.ledgerRechargeRefund')},{v:'订单消费',l:t('merchant.wallet.ledgerOrderConsume')},{v:'订单退款',l:t('common.wallet.orderRefund')},{v:'赠送',l:t('merchant.wallet.ledgerGift')},{v:'扣减',l:t('common.wallet.deduct')}]);
 function uFlowAmt(r){const neg=String(r.amount).trim().charAt(0)==='-';return{neg:neg,val:Math.abs(Number(r.amount))}}
-function openUFlow(type){if(!can('user.wallet.flow')){deny();return}navOpen();uFlowType.value=type;uFlowTxn.value='全部';uWalletView.value='flow'}
-function openUAdjust(){if(!can('user.wallet.adjust')){deny();return}Object.assign(uAdjust,{txnType:'ADD',amount:null,remark:''});uAdjustErr.amount='';uWalletSheet.value='adjust'}
+function openUFlow(type){if(!can('user.detail')){deny();return}navOpen();uFlowType.value=type;uFlowTxn.value='全部';uWalletView.value='flow'}
+function openUAdjust(){if(!can('user.detail')){deny();return}Object.assign(uAdjust,{txnType:'ADD',amount:null,remark:''});uAdjustErr.amount='';uWalletSheet.value='adjust'}
 function closeUWallet(){navBack()}
 const uWalletOps=ref(false);
-function openUWalletOps(){if(!can('user.wallet')){deny();return}uWalletOps.value=true}
+function openUWalletOps(){if(!can('user.detail')){deny();return}uWalletOps.value=true}
 function opsPick(k){uWalletOps.value=false;if(k==='adjust')openUAdjust()}
 function handleUBalanceChange(nr){uWallet.value.rechargeBalance=nr;uWallet.value.total=uWallet.value.rechargeBalance+uWallet.value.bonusBalance}
 function submitUAdjust(){if(!uAdjust.txnType){toast(t('merchant.wallet.selectType'),'warn');return}if(!uAdjust.amount||uAdjust.amount<=0){uAdjustErr.amount=t('merchant.wallet.amountRequired');return}uAdjustErr.amount='';if(uAdjust.txnType==='DEDUCT'&&uAdjust.amount>uWallet.value.bonusBalance){toast(t('merchant.wallet.deductExceedGift'),'warn');return}uWallet.value.bonusBalance+=(uAdjust.txnType==='ADD'?uAdjust.amount:-uAdjust.amount);uWallet.value.total=uWallet.value.rechargeBalance+uWallet.value.bonusBalance;toast(t('merchant.wallet.giftAdjustSuccess'),'success');uWalletSheet.value=null}
@@ -12962,10 +13086,10 @@ const uBindList=computed(function(){
     : vehicles.value.filter(idle).filter(function(v){return match(v.vin)}).map(function(v){return{key:'v'+v.vin,no:v.vin,title:v.model,sub:(v.vin||'-')+' · '+(v.online?t('merchant.status.online'):t('merchant.status.offline')),online:v.online,meta:(v.batteryMain!=null?v.batteryMain:0)+'% / '+(v.batterySub!=null?v.batterySub:0)+'%'}});
 });
 const uBindEmpty=computed(()=>uBindList.value.length===0);
-function openUBind(t){if(!can('user.bind')){deny();return}uBindMod.value=t;uBindSel.value=null;uBindQ.value=''}
+function openUBind(t){if(!can('user.detail')){deny();return}uBindMod.value=t;uBindSel.value=null;uBindQ.value=''}
 function closeUBind(){uBindMod.value=null;uBindSel.value=null;uBindQ.value=''}
 function confirmUBind(){
-  if(!can('user.bind')){deny();return}
+  if(!can('user.detail')){deny();return}
   var sel=uBindSel.value;
   if(!sel){toast(t(uBindIsBatt.value?'merchant.profile.selectBindBattery':'merchant.profile.selectBindVehicle'),'warn');return}
   if(uBindIsBatt.value){
@@ -13139,7 +13263,7 @@ function toggleMsgChannel(cat,v){
   if(i>=0)a.splice(i,1);else a.push(v);
 }
 /* 保存：本页已无触发时机等可非法输入项（触发规则由订单配置管理），仅走权限校验 + 保存反馈 */
-function saveMsgCfg(){if(!can('message_config.edit')){deny();return}if(msgSaving.value)return;msgSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;msgSaving.value=false;toast(t('merchant.profile.configSaved'),'success')},400)}
+function saveMsgCfg(){if(!can('msg_notice.edit')){deny();return}if(msgSaving.value)return;msgSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;msgSaving.value=false;toast(t('merchant.profile.configSaved'),'success')},400)}
 
 function saveCfg(){if(!can('order_config.edit')){deny();return}if(cfgSaving.value)return;var e={};if(!Number.isInteger(cfg.value.hourPre)||cfg.value.hourPre<0||cfg.value.hourPre>60)e.hourPre=t('merchant.profile.rangeInteger',{min:0,max:60});if(!Number.isInteger(cfg.value.hourBreach)||cfg.value.hourBreach<0||cfg.value.hourBreach>60)e.hourBreach=t('merchant.profile.rangeInteger',{min:0,max:60});if(!Number.isInteger(cfg.value.pre)||cfg.value.pre<0||cfg.value.pre>365)e.pre=t('merchant.profile.rangeInteger',{min:0,max:365});if(!Number.isInteger(cfg.value.breach)||cfg.value.breach<0||cfg.value.breach>365)e.breach=t('merchant.profile.rangeInteger',{min:0,max:365});if(cfg.value.renewAuto&&(!Number.isInteger(cfg.value.renewAdvanceMinutes)||cfg.value.renewAdvanceMinutes<0||cfg.value.renewAdvanceMinutes>60))e.renewAdvanceMinutes=t('merchant.profile.rangeInteger',{min:0,max:60});if(cfg.value.renewAuto&&(!Number.isInteger(cfg.value.renewAdvanceDays)||cfg.value.renewAdvanceDays<0||cfg.value.renewAdvanceDays>30))e.renewAdvanceDays=t('merchant.profile.rangeInteger',{min:0,max:30});if(cfg.value.renewAuto&&(!Number.isInteger(cfg.value.renewFailThreshold)||cfg.value.renewFailThreshold<0||cfg.value.renewFailThreshold>10))e.renewFailThreshold=t('merchant.profile.rangeInteger',{min:0,max:10});cfgErr.value=e;if(e.hourPre||e.hourBreach||e.pre||e.breach||e.renewAdvanceMinutes||e.renewAdvanceDays||e.renewFailThreshold)return;if(cfg.value.renewAuto&&!cfg.value.renewTypes.length){toast(t('merchant.renewal.needOrderType'),'warn');return}if(cfg.value.renewEnabled&&!cfg.value.renewStatuses.length){toast(t('merchant.renewal.needOrderStatus'),'warn');return}cfgSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;toast(t('merchant.profile.configSaved'),'success');cfgSaving.value=false},400)}
 /* ══ 充值配置 ══ */
@@ -13167,14 +13291,14 @@ function roCloseList(){navBack()}
 function roGoBack(){navBack()}
 function roCanRefund(){var s=curRechargeOrder.value&&curRechargeOrder.value.payStatus;return s==='PAID'||s==='PARTIAL_REFUND'}
 function roCanRefundRecords(){var s=curRechargeOrder.value&&curRechargeOrder.value.payStatus;return ['REFUNDING','PARTIAL_REFUND','FULL_REFUND'].indexOf(s)!==-1}
-function roOpenRefunds(){if(!can('recharge_order.refund.list')){deny();return}navOpen();var o=curRechargeOrder.value;roRefunds.value=[{applyTime:'2026-08-10 09:12:00',rechargeAmount:o.refundAmount||0,giftAmount:o.refundGiftAmount||0,operator:'zhang.wei',refundReason:'客户要求退款',refundStatus:'REFUNDING',refundTime:o.payStatus==='FULL_REFUND'?'2026-08-11 11:00:00':''}];roOV.value='refunds'}
+function roOpenRefunds(){if(!can('recharge_order.detail')){deny();return}navOpen();var o=curRechargeOrder.value;roRefunds.value=[{applyTime:'2026-08-10 09:12:00',rechargeAmount:o.refundAmount||0,giftAmount:o.refundGiftAmount||0,operator:'zhang.wei',refundReason:'客户要求退款',refundStatus:'REFUNDING',refundTime:o.payStatus==='FULL_REFUND'?'2026-08-11 11:00:00':''}];roOV.value='refunds'}
 function roRefundTotal(){var a=Number(roRefundForm.value.amount)||0,b=Number(roRefundForm.value.giftAmount)||0;return a+b}
-function roOpenRefund(){if(!can('recharge_order.refund.create')){deny();return}if(!roCanRefund())return;roRefundForm.value={amount:null,giftAmount:null,reason:''};roRefundMod.value=true}
+function roOpenRefund(){if(!can('recharge_order.detail')){deny();return}if(!roCanRefund())return;roRefundForm.value={amount:null,giftAmount:null,reason:''};roRefundMod.value=true}
 function roSubmitRefund(){var a=Number(roRefundForm.value.amount)||0,b=Number(roRefundForm.value.giftAmount)||0,o=curRechargeOrder.value;if(a<=0&&b<=0){toast(t('common.toast.inputRefundAmount'),'warn');return}if(a>o.amount){toast(t('merchant.wallet.rechargeExceedRefund'),'warn');return}if(b>o.giftAmount){toast(t('merchant.wallet.giftExceedRefund'),'warn');return}roRefundConfirm.value=true}
 const roRefundLoading=ref(false); function roConfirmRefund(){if(roRefundLoading.value)return;roRefundLoading.value=true;setTimeout(()=>{roRefundLoading.value=false;var o=curRechargeOrder.value;o.payStatus='REFUNDING';roRefundConfirm.value=false;toast(t('common.toast.refundSubmitted'),'success')},600)}
 const roCancelMod=ref(false);
 const roCancelLoading=ref(false);
-function roRequestCancel(){if(!can('recharge_order.operate.cancel')){deny();return}roCancelMod.value=true}
+function roRequestCancel(){if(!can('recharge_order.detail')){deny();return}roCancelMod.value=true}
 function roConfirmCancel(){if(roCancelLoading.value)return;roCancelLoading.value=true;setTimeout(function(){roCancelLoading.value=false;roCancelMod.value=false;var o=curRechargeOrder.value;if(o){o.payStatus='CANCELLED';o.cancelTime=now()}toast(t('common.orders.orderCancelled'),'success')},600)}
 /* ══ 充值订单列表：搜索 / 状态 / 筛选 ══ */
 const roQ=ref('');
@@ -13579,25 +13703,25 @@ function confirmCoDatePicker(){var ymd=ymdFromParts(coDateDraft.value);if(coDate
 function scrollCoDateWheelsToDraft(){var d=coDateDraft.value;var map=[[coDateWheelYear,coDateYears.indexOf(d.year)],[coDateWheelMonth,trackMonths.indexOf(d.month)],[coDateWheelDay,coDateDays.value.indexOf(d.day)]];map.forEach(function(pair){var el=pair[0],idx=pair[1];if(el.value&&idx>=0)el.value.scrollTop=idx*36})}
 function onCoDateWheelScroll(kind,e){clearTimeout(coDateWheelTimers[kind]);coDateWheelTimers[kind]=setTimeout(function(){var el=e.target,idx=Math.round(el.scrollTop/36);el.scrollTop=idx*36;var d=Object.assign({},coDateDraft.value);if(kind==='year'){d.year=coDateYears[Math.min(Math.max(idx,0),coDateYears.length-1)];var maxD=new Date(d.year,d.month,0).getDate();if(d.day>maxD)d.day=maxD}if(kind==='month'){d.month=trackMonths[Math.min(Math.max(idx,0),11)];var maxD2=new Date(d.year,d.month,0).getDate();if(d.day>maxD2)d.day=maxD2}if(kind==='day'){var days=coDateDays.value;d.day=days[Math.min(Math.max(idx,0),days.length-1)]}coDateDraft.value=d},80)}
 /* —— 页面进出 —— */
-function coOpenList(){if(!can('charge_order.list')){deny();return}navOpen();coClearFilters();coOV.value='list';tab.value='orders'}
-function coOpenDetail(o){if(!can('charge_order.detail')){deny();return}navOpen();curChargeOrder.value=o;coOV.value='detail'}
+function coOpenList(){if(!can('charge_device.list')){deny();return}navOpen();coClearFilters();coOV.value='list';tab.value='orders'}
+function coOpenDetail(o){if(!can('charge_device.detail')){deny();return}navOpen();curChargeOrder.value=o;coOV.value='detail'}
 function coCloseList(){navBack()}
 function coGoBack(){navBack()}
-function coOpenRefundRecords(){if(!can('charge_order.refund.list')){deny();return}navOpen();coOV.value='refunds'}
+function coOpenRefundRecords(){if(!can('charge_device.detail')){deny();return}navOpen();coOV.value='refunds'}
 const coRefunds=computed(()=>((curChargeOrder.value&&curChargeOrder.value.refundRecords)||[]));
 /* —— 取消订单（原因 ≤64 字 → 二次确认） —— */
 const coCancelMod=ref(false),coCancelConfirm=ref(false),coCancelLoading=ref(false),coCancelForm=ref({reason:''}),coCancelErr=ref('');
-function coRequestCancel(){if(!can('charge_order.operate.cancel')){deny();return}var o=curChargeOrder.value;if(!o||o.orderStatus!=='CREATED')return;coCancelForm.value={reason:''};coCancelErr.value='';coCancelMod.value=true}
+function coRequestCancel(){if(!can('charge_device.detail')){deny();return}var o=curChargeOrder.value;if(!o||o.orderStatus!=='CREATED')return;coCancelForm.value={reason:''};coCancelErr.value='';coCancelMod.value=true}
 function coSubmitCancel(){var r=String(coCancelForm.value.reason||'').trim();if(r.length>64){coCancelErr.value=t('merchant.orders.cancelReasonMax',{n:64});return}coCancelErr.value='';coCancelConfirm.value=true}
 function coConfirmCancel(){if(coCancelLoading.value)return;coCancelLoading.value=true;setTimeout(function(){coCancelLoading.value=false;coCancelConfirm.value=false;coCancelMod.value=false;var o=curChargeOrder.value;if(o){o.orderStatus='CANCELLED';o.cancelTime=now();o.cancelReason=String(coCancelForm.value.reason||'').trim();if(o.payStatus==='PAID'){o.payStatus='UNPAID';o.payTime=''}}toast(t('common.orders.orderCancelled'),'success')},600)}
 /* —— 结束订单（原因 ≤255 字 → 二次确认） —— */
 const coFinishMod=ref(false),coFinishConfirm=ref(false),coFinishLoading=ref(false),coFinishForm=ref({reason:''}),coFinishErr=ref('');
-function coRequestFinish(){if(!can('charge_order.operate.finish')){deny();return}var o=curChargeOrder.value;if(!o||o.orderStatus!=='CHARGING')return;coFinishForm.value={reason:''};coFinishErr.value='';coFinishMod.value=true}
+function coRequestFinish(){if(!can('charge_device.detail')){deny();return}var o=curChargeOrder.value;if(!o||o.orderStatus!=='CHARGING')return;coFinishForm.value={reason:''};coFinishErr.value='';coFinishMod.value=true}
 function coSubmitFinish(){var r=String(coFinishForm.value.reason||'').trim();if(!r){coFinishErr.value=t('merchant.orders.endReasonRequired');return}if(r.length>255){coFinishErr.value=t('merchant.orders.endReasonMax',{n:255});return}coFinishErr.value='';coFinishConfirm.value=true}
 function coConfirmFinish(){if(coFinishLoading.value)return;coFinishLoading.value=true;setTimeout(function(){coFinishLoading.value=false;coFinishConfirm.value=false;coFinishMod.value=false;var o=curChargeOrder.value;if(o){o.orderStatus='FINISHED';o.completeTime=now();o.finishReason=String(coFinishForm.value.reason||'').trim();if(o.payStatus==='PAID'&&!o.payTime)o.payTime=now()}toast(t('merchant.orders.orderEnded'),'success')},600)}
 /* —— 退款（金额 ≤ 可退额度 → 二次确认 → 记录退款中 → 1.5s 办结） —— */
 const coRefundMod=ref(false),coRefundConfirm=ref(false),coRefundLoading=ref(false),coRefundForm=ref({amount:null,reason:''}),coRefundErr=ref({});
-function coOpenRefund(){if(!can('charge_order.refund.create')){deny();return}var o=curChargeOrder.value;if(!o||!coCanRefund(o))return;coRefundForm.value={amount:null,reason:''};coRefundErr.value={};coRefundMod.value=true}
+function coOpenRefund(){if(!can('charge_device.detail')){deny();return}var o=curChargeOrder.value;if(!o||!coCanRefund(o))return;coRefundForm.value={amount:null,reason:''};coRefundErr.value={};coRefundMod.value=true}
 function coSubmitRefund(){var o=curChargeOrder.value;if(!o)return;var a=Number(coRefundForm.value.amount),e={};
   if(!(a>0))e.amount=t('common.toast.inputRefundAmount');else if(a>coRefundable(o))e.amount=t('merchant.chargingOrder.refundExceed');
   coRefundErr.value=e;if(Object.keys(e).length)return;
@@ -13620,9 +13744,9 @@ function coConfirmRefund(){if(coRefundLoading.value)return;coRefundLoading.value
 function refreshCo(){setTimeout(function(){},800)}
 /* 详情页底部操作栏可见性（按订单状态 + 权限互斥；退款记录入口在退款明细卡片上） */
 const coActionsVisible=computed(function(){var o=curChargeOrder.value;if(!o)return false;
-  return (o.orderStatus==='CREATED'&&can('charge_order.operate.cancel'))||
-         (o.orderStatus==='CHARGING'&&can('charge_order.operate.finish'))||
-         (coCanRefund(o)&&can('charge_order.refund.create'))});
+  return (o.orderStatus==='CREATED'&&can('charge_device.detail'))||
+         (o.orderStatus==='CHARGING'&&can('charge_device.detail'))||
+         (coCanRefund(o)&&can('charge_device.detail'))});
 
 /* 统一页面导航栈（快照式，与 C 端用户端同一实现，见 createNav）
    本端 NAV_SCREENS 为空，页面开关全部由 pageRefList 快照恢复驱动。 */
@@ -13774,8 +13898,8 @@ function initI18nData(){
 }
 watch(protoForceUpdate,(newVal)=>{if(newVal!=='none'&&!showVersionCheck.value){setTimeout(()=>checkVersion(),100)}});
 (function(){if(!uWallet.value||(!uWallet.value.total&&!uWallet.value.rechargeBalance&&!uWallet.value.bonusBalance))uWallet.value=(typeof walletFor==="function")?walletFor("user001"):uWallet.value})();
-function publishMerged(){MERGED_REFRESH.fn=publishMerged;try{MERGED.orderCount=(( (orders.value||orders)||[]).length)||0;MERGED.vehicleCount=(vehicles?(((vehicles.value||vehicles)||[]).length)||0:0);MERGED.batteryCount=(batteries?(((batteries.value||batteries)||[]).length)||0:0);MERGED.walletBalance=(uWallet&&uWallet.total)?uWallet.total:0;var _o=(((orders.value||orders)||[])[0])||null;MERGED.lastOrderId=_o?(_o.orderId||_o.id||"-"):"-";MERGED.updatedAt=Date.now();MERGED.myVehicles=(function(){var _fr=(((vehicles&&vehicles.value)||[]).filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return {vin:v.vin,model:v.model,status:v.status||(v.online?"在线":"离线"),online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub}}));if(uVehicles&&uVehicles.value)uVehicles.value.forEach(function(x){if(x&&x._manual&&_fr.findIndex(function(f){return f.vin===x.vin})<0)_fr.push(x)});return _fr})();MERGED.myBatteries=(function(){var _fb=(((batteries&&batteries.value)||[]).filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return {code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge||(b.online?"在线":"离线")}}));if(uBatteries&&uBatteries.value)uBatteries.value.forEach(function(x){if(x&&x._manual&&_fb.findIndex(function(f){return f.code===x.code})<0)_fb.push(x)});return _fb})();MERGED.myWallet=(function(){var _w=(uWallet&&uWallet.value)?uWallet.value:null;return (_w)?{totalBalance:_w.total,rechargeBalance:_w.rechargeBalance,bonusBalance:_w.bonusBalance,rechargeFrozen:_w.rechargeFrozen,bonusFrozen:_w.bonusFrozen,totalFrozen:(_w.rechargeFrozen||0)+(_w.bonusFrozen||0)}:null})();MERGED.myOrders=(function(){var _cols=ORDER_ST_COLOR,_txt={created:t('common.orderStatus.created'),pickup:t('common.orderStatus.pickup'),progress:t('common.orderStatus.progress'),'return':t('common.orderStatus.return'),overdue:t('common.orderStatus.overdue'),breach:t('common.orderStatus.breachRto'),complete:t('merchant.status.completed'),cancelled:t('common.orderStatus.cancelled')};var _shop=(stores&&stores.value&&stores.value[0])?(stores.value[0].name||"测试门店"):"测试门店";return (((orders.value||orders)||[]).filter(function(o){return true})||[]).map(function(o){return {id:o.id||o.orderId||"",status:o.status,statusText:_txt[o.status]||"已创建",statusColor:_cols[o.status]||"#FF8C1B",model:o.item||o.type||"",img:"#FF6A00",desc:"",store:_shop,plan:o.plan||"",created:o.created||"",payTime:o.payTime||"",pickupTime:o.rentStart||o.created||"",returnTime:o.rentEnd||planEndOf(o.plan,o.rentStart||o.created),amount:o.amount||0,frame:o.vin||"",battNo:o.battNo||"",type:o.type||"",vModel:o.item||o.type||""}})})();MERGED.stores=(stores&&stores.value)?stores.value.map(function(s){return s.name}):[];}catch(e){}}
-(function(){if(!(uVehicles&&uVehicles.value&&uVehicles.value.length)){uVehicles.value=vehicles.value.filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return{vin:v.vin,model:v.model,status:v.status,online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub}})}if(!(uBatteries&&uBatteries.value&&uBatteries.value.length)){uBatteries.value=batteries.value.filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return{code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge}})}})();
+function publishMerged(){MERGED_REFRESH.fn=publishMerged;try{MERGED.orderCount=(( (orders.value||orders)||[]).length)||0;MERGED.vehicleCount=(vehicles?(((vehicles.value||vehicles)||[]).length)||0:0);MERGED.batteryCount=(batteries?(((batteries.value||batteries)||[]).length)||0:0);MERGED.walletBalance=(uWallet&&uWallet.total)?uWallet.total:0;var _o=(((orders.value||orders)||[])[0])||null;MERGED.lastOrderId=_o?(_o.orderId||_o.id||"-"):"-";MERGED.updatedAt=Date.now();MERGED.myVehicles=(function(){var _fr=(((vehicles&&vehicles.value)||[]).filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return {vin:v.vin,model:v.model,status:v.status||(v.online?"在线":"离线"),online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}}));if(uVehicles&&uVehicles.value)uVehicles.value.forEach(function(x){if(x&&x._manual&&_fr.findIndex(function(f){return f.vin===x.vin})<0)_fr.push(x)});return _fr})();MERGED.myBatteries=(function(){var _fb=(((batteries&&batteries.value)||[]).filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return {code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge||(b.online?"在线":"离线")}}));if(uBatteries&&uBatteries.value)uBatteries.value.forEach(function(x){if(x&&x._manual&&_fb.findIndex(function(f){return f.code===x.code})<0)_fb.push(x)});return _fb})();MERGED.myWallet=(function(){var _w=(uWallet&&uWallet.value)?uWallet.value:null;return (_w)?{totalBalance:_w.total,rechargeBalance:_w.rechargeBalance,bonusBalance:_w.bonusBalance,rechargeFrozen:_w.rechargeFrozen,bonusFrozen:_w.bonusFrozen,totalFrozen:(_w.rechargeFrozen||0)+(_w.bonusFrozen||0)}:null})();MERGED.myOrders=(function(){var _cols=ORDER_ST_COLOR,_txt={created:t('common.orderStatus.created'),pickup:t('common.orderStatus.pickup'),progress:t('common.orderStatus.progress'),'return':t('common.orderStatus.return'),overdue:t('common.orderStatus.overdue'),breach:t('common.orderStatus.breachRto'),complete:t('merchant.status.completed'),cancelled:t('common.orderStatus.cancelled')};var _shop=(stores&&stores.value&&stores.value[0])?(stores.value[0].name||"测试门店"):"测试门店";return (((orders.value||orders)||[]).filter(function(o){return true})||[]).map(function(o){return {id:o.id||o.orderId||"",status:o.status,statusText:_txt[o.status]||"已创建",statusColor:_cols[o.status]||"#FF8C1B",model:o.item||o.type||"",img:"#FF6A00",desc:"",store:_shop,plan:o.plan||"",created:o.created||"",payTime:o.payTime||"",pickupTime:o.rentStart||o.created||"",returnTime:o.rentEnd||planEndOf(o.plan,o.rentStart||o.created),amount:o.amount||0,frame:o.vin||"",battNo:o.battNo||"",type:o.type||"",vModel:o.item||o.type||""}})})();MERGED.stores=(stores&&stores.value)?stores.value.map(function(s){return s.name}):[];}catch(e){}}
+(function(){if(!(uVehicles&&uVehicles.value&&uVehicles.value.length)){uVehicles.value=vehicles.value.filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return{vin:v.vin,model:v.model,status:v.status,online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}})}if(!(uBatteries&&uBatteries.value&&uBatteries.value.length)){uBatteries.value=batteries.value.filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return{code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge}})}})();
 watch(function(){return[(((orders.value||orders)||[]).length)||0,(vehicles?(((vehicles.value||vehicles)||[]).length)||0:0),(batteries?(((batteries.value||batteries)||[]).length)||0:0),(uWallet&&uWallet.total)||0,(vehicles?JSON.stringify((vehicles.value||[]).map(function(v){return v.status+':'+(v.locked?'1':'0')+':'+(v.engineOn?'1':'0')})):''),(batteries?JSON.stringify((batteries.value||[]).map(function(b){return b.status})):'')]},publishMerged,{immediate:true});
 publishMerged();
 onMounted(()=>{brandLoading.value=true;initI18nData();setTimeout(()=>{brandLoading.value=false;paint();if(protoForceUpdate.value!=='none'&&!showVersionCheck.value)checkVersion()},800)});
@@ -13788,11 +13912,11 @@ return{luci,planText,roleLabel,roleText,alertTypeLabel,vehStatusLabel,ignoreReas
  TAB_PERM_CODES,tabPermItems,demoPagePermGroups,demoPagePermTitle,demoPagePermCodes,demoIsTopTab,pageRoute,copyPermCode,
  homeOV,homeRefreshing,store,bizStats,vehStats,goHomeVehStat,recent,allAlerts,pendingAlertCount,alertStatus,alertType,alertStatusTabs,alertTypeTabs,alertStatusCnt,filteredAlerts,alertEmptyTitle,alertEmptySub,demoHasAlerts,demoSetHasAlerts,demoListEmpty,demoSetListEmpty,curAlert,alertMod,ignoreReasonPick,ignoreReasons,lvBg,stBg,stLabel,closeSourceLabel,lvLabel,timelineLabel,timelineDotClass,curAlertTimeline,curAlertTimelineHasMore,alertTimelineExpanded,homeOpen,homeClose,openAlertDetail,closeAlertDetail,startProcessAlert,resolveAlert,confirmIgnoreAlert,reopenAlert,demoOpsActive,demoSetAlertCloseSource,goAlertVehicle,doFindFromAlert,
 vehOV,vehMod,vehShowModelSheet,vehShowFS,dvUser,assetOrderOf,vehRefreshing,locked,pressProgress,lockJustDone,
-vehicles,vehModels,vehQ,vehPill,vehFsModel,vehFsOnline,vehFsLost,vehFsModelC,vehFsOnlineC,vehFsLostC,vehHasF,pills,pillCnt,filtered,
+vehicles,vehModels,vehQ,vehPill,vehFsModel,vehFsOnline,vehFsLost,vehFsMotor,vehFsModelC,vehFsOnlineC,vehFsLostC,vehFsMotorC,vehHasF,vehToggleFSMotor,pills,pillCnt,filtered,
 vehView,mapVehicles,vehNoLocationCount,mapSelectedVin,mapSelectedVeh,vehToggleView,vehMapSelect,vehMapPinStyle,vehCluster,
 dv,armed,lost,motorLocked,findLoading,addModel,addVin,addCtrl,modelQ,selectedModel,selectedProtocol,filteredModels,canSubmit,
 vehModTitle,vehModDesc,vehModDanger,
-vehOpenDetail,vehOpenAdd,vehToggleViewSafe,vehDoSearch,startPress,endPress,doFind,vehOpenArm,vehOpenLost,vehOpenMotorLock,vehConfirmMod,pickModel,scanVin,doScan,scanning,scanTorch,showManualInput,manualVin,openManualInput,confirmManualVin,submitAdd,
+vehOpenDetail,vehOpenAdd,vehToggleViewSafe,vehDoSearch,startPress,endPress,doFind,vehOpenArm,vehOpenLost,vehOpenMotorLock,vehArmTo,vehMotorTo,vehModTarget,vehConfirmMod,pickModel,scanVin,doScan,scanning,scanTorch,showManualInput,manualVin,openManualInput,confirmManualVin,submitAdd,
 vehOpenFS,vehToggleFSModel,vehClearFSModel,vehToggleFSOnline,vehToggleFSLost,vehResetFS,vehApplyFS,vehClearFilters,vehSetPill,sc,bi,bc,
 editCtrl,editModel,editPlate,editSelectedModel,editSelectedProtocol,openVehEdit,saveVehEdit,vehMoreOpen,
 openVehLocation,locLoading,locRinging,locFocus,locVehPt,locUserPt,locAddressFull,locAddressShort,locDistM,locWalkMin,locFocusUser,locFocusVehicle,locRingVehicle,locOpenNav,

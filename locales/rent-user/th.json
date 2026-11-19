@@ -640,7 +640,16 @@
       "lockClosed": "ล็อคแล้ว",
       "lockOpened": "ปลดล็อคแล้ว",
       "current": "ปัจจุบัน",
-      "packageName": "ชื่อแพ็กเกจ"
+      "packageName": "ชื่อแพ็กเกจ",
+      "armStatus": "สถานะการตั้งค่ากันขโมย",
+      "armOn": "เปิดอยู่",
+      "armOff": "ปิดอยู่",
+      "motorStatus": "สถานะมอเตอร์",
+      "motorOn": "ล็อกแล้ว",
+      "motorOff": "ปลดล็อกแล้ว",
+      "batteryLevel": "ระดับแบตเตอรี่",
+      "operatingStatus": "สถานะการทำงาน",
+      "lastSignalTime": "สัญญาณล่าสุด"
     },
     "battery": {
       "unbind": "ยกเลิกการผูกแบตเตอรี่",
@@ -828,5 +837,27 @@
     "btnReturn": "คืนยานพาหนะ",
     "btnPay": "ชำระเงิน",
     "btnBuyout": "ขอซื้อขาด"
+  },
+  "merchant": {
+    "vehicles": {
+      "pressToUnlock": "กดค้างเพื่อปลดล็อก",
+      "pressToLock": "กดค้างเพื่อล็อก",
+      "findVehicle": "ค้นหารถ",
+      "actionArm": "ตั้งระบบกันขโมย",
+      "actionDisarm": "ปิดระบบกันขโมย",
+      "batteryLockMotor": "ล็อกมอเตอร์",
+      "batteryUnlockMotor": "ปลดล็อกมอเตอร์",
+      "armSuccess": "ตั้งระบบกันขโมยแล้ว",
+      "disarmSuccess": "ปิดระบบกันขโมยแล้ว",
+      "motorLockedToast": "ล็อกมอเตอร์แล้ว",
+      "motorUnlockedToast": "ปลดล็อกมอเตอร์แล้ว",
+      "lockToastOpen": "ปลดล็อกแล้ว",
+      "lockToastClose": "ล็อกแล้ว",
+      "confirmArm": "ตั้งระบบกันขโมย",
+      "confirmArmDesc": "ยืนยันตั้งระบบกันขโมยรถหรือไม่?",
+      "confirmDisarmDesc": "ยืนยันปิดระบบกันขโมยรถหรือไม่?",
+      "motorLockHint": "เมื่อล็อกมอเตอร์จะไม่สามารถขี่รถได้",
+      "motorUnlockHint": "เมื่อปลดล็อกมอเตอร์จะขี่รถได้ตามปกติ"
+    }
   }
 }

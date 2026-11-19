@@ -739,7 +739,13 @@
       "batteryNoData": "暂无电池",
       "batteryNoPosition": "暂无电池位置",
       "unbindSuccess": "解绑成功",
-      "confirmUnbindVehicle": "确认将该车辆与用户解绑？解绑后将变为空闲车辆，可重新绑定用户"
+      "confirmUnbindVehicle": "确认将该车辆与用户解绑？解绑后将变为空闲车辆，可重新绑定用户",
+      "armStatus": "设防状态",
+      "armOn": "已设防",
+      "armOff": "未设防",
+      "motorStatus": "电机状态",
+      "motorOn": "已锁",
+      "motorOff": "未锁"
     },
     "alert": {
       "timelineReopened": "重新打开为待处理",

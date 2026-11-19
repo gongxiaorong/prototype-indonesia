@@ -739,7 +739,13 @@
       "batteryNoData": "No Batteries",
       "batteryNoPosition": "No battery location",
       "unbindSuccess": "Unbound successfully",
-      "confirmUnbindVehicle": "Unbind this vehicle from the user? It will become idle and can be bound to a user again."
+      "confirmUnbindVehicle": "Unbind this vehicle from the user? It will become idle and can be bound to a user again.",
+      "armStatus": "Arm status",
+      "armOn": "Armed",
+      "armOff": "Disarmed",
+      "motorStatus": "Motor status",
+      "motorOn": "Locked",
+      "motorOff": "Unlocked"
     },
     "alert": {
       "timelineReopened": "Reopened as Pending",

@@ -640,7 +640,16 @@
       "lockClosed": "已關鎖",
       "lockOpened": "已開鎖",
       "current": "當前",
-      "packageName": "套餐名稱"
+      "packageName": "套餐名稱",
+      "armStatus": "設防狀態",
+      "armOn": "已設防",
+      "armOff": "未設防",
+      "motorStatus": "電機狀態",
+      "motorOn": "已鎖",
+      "motorOff": "未鎖",
+      "batteryLevel": "電量",
+      "operatingStatus": "運營狀態",
+      "lastSignalTime": "最後信號時間"
     },
     "battery": {
       "unbind": "解綁電池",
@@ -828,5 +837,27 @@
     "btnReturn": "歸還車輛",
     "btnPay": "去支付",
     "btnBuyout": "申請買斷"
+  },
+  "merchant": {
+    "vehicles": {
+      "pressToUnlock": "長按開鎖",
+      "pressToLock": "長按關鎖",
+      "findVehicle": "尋車",
+      "actionArm": "設防",
+      "actionDisarm": "解除設防",
+      "batteryLockMotor": "鎖電機",
+      "batteryUnlockMotor": "解鎖電機",
+      "armSuccess": "設防成功",
+      "disarmSuccess": "解除設防成功",
+      "motorLockedToast": "鎖電機成功",
+      "motorUnlockedToast": "解鎖電機成功",
+      "lockToastOpen": "已開鎖",
+      "lockToastClose": "已關鎖",
+      "confirmArm": "車輛設防",
+      "confirmArmDesc": "確定對車輛設防？",
+      "confirmDisarmDesc": "確定對車輛解除設防？",
+      "motorLockHint": "電機鎖定後車輛將無法騎行",
+      "motorUnlockHint": "電機解鎖後車輛將恢復騎行"
+    }
   }
 }

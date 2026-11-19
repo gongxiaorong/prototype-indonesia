@@ -640,7 +640,16 @@
       "lockClosed": "Locked",
       "lockOpened": "Unlocked",
       "current": "Current",
-      "packageName": "Package Name"
+      "packageName": "Package Name",
+      "armStatus": "Arm status",
+      "armOn": "Armed",
+      "armOff": "Disarmed",
+      "motorStatus": "Motor status",
+      "motorOn": "Locked",
+      "motorOff": "Unlocked",
+      "batteryLevel": "Battery",
+      "operatingStatus": "Status",
+      "lastSignalTime": "Last signal"
     },
     "battery": {
       "unbind": "Unbind Battery",
@@ -828,5 +837,27 @@
     "btnReturn": "Return vehicle",
     "btnPay": "Pay now",
     "btnBuyout": "Apply for buyout"
+  },
+  "merchant": {
+    "vehicles": {
+      "pressToUnlock": "Hold to unlock",
+      "pressToLock": "Hold to lock",
+      "findVehicle": "Find vehicle",
+      "actionArm": "Arm",
+      "actionDisarm": "Disarm",
+      "batteryLockMotor": "Lock motor",
+      "batteryUnlockMotor": "Unlock motor",
+      "armSuccess": "Armed",
+      "disarmSuccess": "Disarmed",
+      "motorLockedToast": "Motor locked",
+      "motorUnlockedToast": "Motor unlocked",
+      "lockToastOpen": "Unlocked",
+      "lockToastClose": "Locked",
+      "confirmArm": "Arm vehicle",
+      "confirmArmDesc": "Arm this vehicle?",
+      "confirmDisarmDesc": "Disarm this vehicle?",
+      "motorLockHint": "The vehicle cannot be ridden once the motor is locked",
+      "motorUnlockHint": "The vehicle can be ridden again after unlocking the motor"
+    }
   }
 }
