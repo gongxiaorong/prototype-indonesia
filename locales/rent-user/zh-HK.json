@@ -6,7 +6,6 @@
     "pullToRefresh": "下拉更新",
     "refreshing": "更新中…",
     "releaseToRefresh": "放開更新",
-    "reset": "重設",
     "startTime": "開始時間",
     "dialcode": {
       "australia": "澳大利亞",
@@ -46,7 +45,6 @@
       "register": "註冊帳號"
     },
     "orderStatus": {
-      "breach": "違約鎖單",
       "cancelled": "已取消",
       "created": "已建立",
       "overdue": "已到期",
@@ -58,10 +56,7 @@
       "breachLease": "超期鎖單",
       "breachRto": "逾期鎖單",
       "overdueRto": "已逾期",
-      "terminated": "已終止",
-      "breachBoth": "超期鎖單 / 逾期鎖單",
-      "overdueBoth": "已到期 / 已逾期",
-      "completeBoth": "已完成 / 已終止"
+      "terminated": "已終止"
     },
     "orders": {
       "cancelOrder": "取消訂單",
@@ -85,15 +80,12 @@
       "payPaid": "已付款",
       "payPending": "待付款",
       "payUnpaid": "未付款",
-      "payTime": "付款時間",
       "payment": "付款方式",
       "plan": "租賃週期",
-      "refund": "退款",
       "refundDetail": "退款明細",
       "refundEmptyTitle": "暫無退款記錄",
       "refundFailed": "退款失敗",
       "refundRecords": "退款記錄",
-      "refundSourceUser": "用戶端",
       "refundSuccess": "退款成功",
       "rent": "租金",
       "status": "訂單狀態",
@@ -107,12 +99,9 @@
       "typeBattery": "電池租賃",
       "typeVehicle": "車輛租賃",
       "typePackage": "車電套餐",
-      "orderNoPlaceholder": "請輸入訂單編號",
       "fundsTitle": "訂單資金",
       "assetTitle": "租賃物",
-      "renewRecords": "續租記錄",
-      "periodList": "賬期明細",
-      "orderInfo": "訂單資訊"
+      "periodList": "賬期明細"
     },
     "profile": {
       "avatar": "頭像",
@@ -141,7 +130,6 @@
       "pwdConfirmPlaceholder": "請再次輸入密碼",
       "pwdMismatch": "兩次輸入的密碼不一致",
       "pwdUpdated": "密碼已更新",
-      "rentTime": "租賃時間",
       "resetPassword": "重設密碼",
       "setPassword": "設定密碼",
       "settings": "系統設定",
@@ -162,9 +150,7 @@
     },
     "tab": {
       "home": "首頁",
-      "profile": "我的",
-      "vehicles": "車輛",
-      "battery": "電池"
+      "profile": "我的"
     },
     "toast": {
       "loginSuccess": "登入成功",
@@ -176,23 +162,15 @@
       "codeFormat": "驗證碼格式不正確",
       "phoneFormat": "手機號格式不正確，請檢查號碼與區號是否匹配",
       "pwdChars": "密碼僅支援大小寫字母、數字、鍵盤符號",
-      "noPermission": "無權限",
-      "required": "必填項",
       "paySuccess": "付款成功",
       "waitStoreConfirm": "請等待門店確認",
-      "refundSubmitted": "退款申請已提交",
-      "inputRefundAmount": "請輸入退款金額",
-      "fillRefundAmount": "請填寫退款金額",
       "renewCancelled": "已取消續租",
       "hornSent": "鳴笛尋車指令已發送",
-      "orderEndedRefunding": "訂單已結束，按金退款中",
       "walletInsufficient": "錢包餘額不足，請增值",
       "topupNotOpen": "增值功能未開放",
       "dialing": "撥號中…",
       "accountDeactivated": "帳號已註銷",
-      "accountStatusUpdated": "帳號狀態已更新",
       "confirmPaySuccess": "確認付款成功",
-      "noHomePermission": "當前帳號沒有首頁任何功能權限，請聯繫管理員開通",
       "nothingToCopy": "無內容可複製",
       "saveSuccess": "儲存成功",
       "copySuccess": "複製成功",
@@ -202,7 +180,6 @@
     },
     "vehicles": {
       "addVinPlaceholder": "請輸入車架號",
-      "batteryMainShort": "主",
       "detail": "車輛詳情",
       "distanceFromYou": "距您",
       "findingVehicle": "尋車中...",
@@ -224,17 +201,13 @@
       "bindBattery": "綁定電池",
       "frameNo": "車架號",
       "bindVehicle": "綁定車輛",
-      "batteryDischargeOn": "允許放電",
       "batteryDetail": "電池詳情",
-      "batteryInfo": "電池資訊",
-      "batteryDischargeOff": "禁止放電",
-      "batteryLevel": "電量"
+      "batteryInfo": "電池資訊"
     },
     "version": {
       "appExited": "應用已退出",
       "downloading": "下載中…",
       "downloadingPackage": "正在下載更新包…",
-      "exitApp": "退出應用",
       "gotIt": "知道了",
       "latest": "已是最新版本",
       "latestVersion": "V{version}",
@@ -262,27 +235,18 @@
       "datePickerYear": "年",
       "datePickerMonth": "月",
       "datePickerDay": "日",
-      "second": "秒",
-      "rangeTo": "至",
-      "startDate": "開始日期",
-      "endDate": "結束日期"
+      "second": "秒"
     },
     "label": {
       "account": "帳號",
       "all": "全部",
       "email": "電郵",
       "name": "姓名",
-      "status": "狀態",
-      "amount": "金額",
-      "type": "類型",
-      "registrationTime": "註冊時間",
-      "refundSource": "退款來源",
       "amountDue": "應付金額",
       "messageNotify": "訊息通知",
       "regulator": "監管機構",
       "durationMinutes": "{n}分鐘",
       "validUntil": "有效期至{date}",
-      "batteryModel": "電池型號",
       "frameNo": "車架編號",
       "noPhone": "無手機號",
       "emptyFeeDetail": "暫無費用明細",
@@ -293,40 +257,28 @@
       "rechargeOrder": "增值訂單",
       "renewal": "續租",
       "balanceFlow": "餘額流水",
-      "beforeDue": "到期前",
       "periodWeek": "週租",
       "planMonth": "月租",
-      "model": "型號",
       "other": "其他",
       "unitWeek": "週",
-      "unitMonth": "月",
-      "updateTime": "更新時間"
+      "unitMonth": "月"
     },
     "action": {
       "cancel": "取消",
       "confirm": "確定",
       "delete": "刪除",
       "save": "儲存",
-      "unbind": "解綁",
       "add": "新增",
       "edit": "編輯",
-      "more": "更多",
       "takePhoto": "拍照",
       "change": "更改",
       "album": "相冊",
       "bind": "綁定",
-      "viewFeeDetail": "查看費用明細",
       "deactivateAccount": "註銷帳號",
-      "viewDetails": "查看詳情",
       "confirmReplace": "確認替換",
       "logout": "登出",
       "switchLang": "切換語言",
       "nextStep": "下一步",
-      "iKnow": "我知道了",
-      "collapse": "收起",
-      "sort": "排序",
-      "clear": "清空",
-      "useCurrentLocation": "使用當前定位",
       "confirmLabel": "確認"
     },
     "promo": {
@@ -338,12 +290,7 @@
     "scan": {
       "hint": "請將二維碼對準取景框"
     },
-    "home": {
-      "recentAlerts": "最近告警"
-    },
     "status": {
-      "disabled": "停用",
-      "enabled": "啟用",
       "processing": "處理中"
     },
     "businessMode": {
@@ -352,33 +299,18 @@
     },
     "rto": {
       "periodLabel": "第{k}/{n}期",
-      "colPeriod": "期次",
       "colBill": "帳期",
-      "colPerf": "履約狀態",
       "perfNormal": "正常",
       "perfOverdue": "逾期",
       "totalPeriods": "總期數",
       "periodRent": "每期租金",
-      "rentedLabel": "已租 {k} / {n} 期",
-      "nextDue": "下期應付",
-      "dueDate": "付款日",
       "voided": "已作廢",
       "notPayable": "不可支付",
-      "financeSummary": "資金彙總",
       "financeDetail": "資金明細",
       "buyoutTime": "買斷時間",
-      "buyout": "買斷",
-      "bizModeLabel": "業務模式",
       "periodUnit": "期",
       "finalPayment": "尾款",
       "colDueDate": "付款日",
-      "progressTitle": "账期進度",
-      "progress": "進度",
-      "receivable": "應收總額",
-      "received": "已收",
-      "outstanding": "待收",
-      "overdueUnreceived": "逾期未收",
-      "overduePeriods": "逾期賬期",
       "payDay": "付款日",
       "days": "天",
       "autoUnlock": "逾期賬期已全部結清，訂單已自動解鎖",
@@ -396,7 +328,6 @@
         "4": "請遵守當地交通法規，安全騎行",
         "5": "庫存以門店實際現貨為準，建議提前聯絡門店確認諮詢"
       },
-      "renter": "用車人",
       "selfPickupReturn": "自行前往門店領取/歸還",
       "payNow": "立即付款",
       "tabOverdue": "逾期規則",
@@ -466,12 +397,6 @@
       "payFullRefund": "全額退款",
       "payProcessing": "付款中",
       "rentDurationShort": "共{n}{unit}",
-      "noRefund": "無退款",
-      "goodsInfo": "商品資訊",
-      "basicInfo": "基本資訊",
-      "storeName": "門店名稱",
-      "rentedPeriods": "已租期數",
-      "periodUnit": "期",
       "paid": "已付",
       "dueToPay": "待付",
       "overdue": "逾期",
@@ -560,7 +485,7 @@
       "guestTip": "登入後可查看訂單、錢包"
     },
     "about": {
-      "hotline": "客服電話",
+      "hotline": "客戶服務電話",
       "email": "客服郵箱",
       "currentVersion": "當前版本",
       "copyright": "© 2026 PT YADEA DISTRIBUTOR INDONESIA. All Rights Reserved.",
@@ -606,14 +531,12 @@
     },
     "vehicles": {
       "vehicleNamePlaceholder": "請輸入車輛名稱",
-      "motorUnlocked": "未鎖電機",
       "findVehicle": "尋車",
       "goHomeToBind": "請前往主頁下單後綁定",
       "lockOpen": "開鎖",
       "unbindVehicleDesc": "解綁後該車輛將從你的帳號下移除，相關智慧服務將一併失效",
       "vehicleNameHint": "輸入車輛名稱（最多 64 字）",
       "cmdSending": "指令下發中…",
-      "motorLocked": "已鎖電機",
       "noDeviceBound": "未綁定設備",
       "unbind": "解除綁定",
       "confirmBindVehicle": "確認將該車輛綁定到你的帳號？",
@@ -630,8 +553,6 @@
       "vehicleName": "車輛名稱",
       "goHome": "前往主頁",
       "confirmBindBattery": "確認將該電池綁定到你的帳號？",
-      "powerOn": "啟動",
-      "powerOff": "斷電",
       "powerOnToast": "已啟動",
       "powerOffToast": "已斷電",
       "unnamedVehicle": "未命名車輛",
@@ -640,16 +561,9 @@
       "lockClosed": "已關鎖",
       "lockOpened": "已開鎖",
       "current": "當前",
-      "packageName": "套餐名稱",
-      "armStatus": "設防狀態",
-      "armOn": "已設防",
-      "armOff": "未設防",
       "motorStatus": "電機狀態",
       "motorOn": "已鎖",
-      "motorOff": "未鎖",
-      "batteryLevel": "電量",
-      "operatingStatus": "運營狀態",
-      "lastSignalTime": "最後信號時間"
+      "motorOff": "未鎖"
     },
     "battery": {
       "unbind": "解綁電池",
@@ -782,7 +696,6 @@
     "message": {
       "title": "訊息中心",
       "empty": "暫無訊息",
-      "emptySub": "新的訂單或續租訊息會顯示在這裡",
       "categoryOrderStatusDesc": "訂單狀態、續租扣款等通知",
       "categoryFeeRefund": "費用與退款",
       "categoryFeeRefundDesc": "訂單改價、退款等通知",
@@ -807,42 +720,21 @@
       "buyoutDesc": "買斷價 {price}（含未付 {u} 期 {unpaidAmount} + 剩餘 {n} 期 × 每期租金）。確認後一次支付並轉為「已買斷」，剩餘帳期作廢、不再扣款。",
       "buyoutBlocked": "目前沒有可買斷的期次",
       "buyoutSuccess": "買斷成功，訂單已轉為已買斷",
-      "buyoutPrice": "買斷價",
-      "periodPaid": "已支付",
-      "periodUnpaid": "待支付"
+      "buyoutPrice": "買斷價"
     }
   },
   "orderCard": {
     "status": {
-      "pickup": "待取用",
-      "inUse": "租用中",
-      "toReturn": "待歸還",
-      "overdue": "逾期",
-      "breach": "違約",
-      "completed": "已完成",
-      "cancelled": "已取消",
-      "buyout": "已買斷"
+      "inUse": "租用中"
     },
-    "tipDue": "有帳單待支付",
-    "tipOverdue": "已逾期 {n} 天",
-    "tipBreach": "已違約鎖單",
     "overduePeriods": "逾期 {n} 期",
     "duePrefix": "待支付",
     "periodUnit": "期",
     "copied": "已複製",
-    "btnCancel": "取消訂單",
-    "btnEnd": "結束訂單",
-    "btnTerminate": "終止分期",
-    "btnPickup": "去取車",
-    "btnReturn": "歸還車輛",
-    "btnPay": "去支付",
-    "btnBuyout": "申請買斷"
+    "btnPay": "去支付"
   },
   "merchant": {
     "vehicles": {
-      "pressToUnlock": "長按開鎖",
-      "pressToLock": "長按關鎖",
-      "findVehicle": "尋車",
       "actionArm": "設防",
       "actionDisarm": "解除設防",
       "batteryLockMotor": "鎖電機",

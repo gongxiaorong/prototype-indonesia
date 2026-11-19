@@ -6,7 +6,6 @@
     "pullToRefresh": "ดึงลงเพื่อรีเฟรช",
     "refreshing": "กำลังรีเฟรช…",
     "releaseToRefresh": "ปล่อยเพื่อรีเฟรช",
-    "reset": "รีเซ็ต",
     "startTime": "เวลาเริ่มต้น",
     "dialcode": {
       "australia": "ออสเตรเลีย",
@@ -46,7 +45,6 @@
       "register": "ลงทะเบียนบัญชี"
     },
     "orderStatus": {
-      "breach": "ถูกล็อค",
       "cancelled": "ยกเลิกแล้ว",
       "created": "สร้างแล้ว",
       "overdue": "หมดอายุ",
@@ -58,10 +56,7 @@
       "breachLease": "ล็อกเกินกำหนด (เช่า)",
       "breachRto": "ล็อกเกินกำหนด (RTO)",
       "overdueRto": "เกินกำหนด",
-      "terminated": "ยุติแล้ว",
-      "breachBoth": "ล็อก (เช่าเกินกำหนด) / ล็อก (RTO เกินกำหนด)",
-      "overdueBoth": "หมดอายุ / เกินกำหนด",
-      "completeBoth": "เสร็จสิ้น / ยุติ"
+      "terminated": "ยุติแล้ว"
     },
     "orders": {
       "cancelOrder": "ยกเลิกคำสั่งซื้อ",
@@ -85,15 +80,12 @@
       "payPaid": "ชำระแล้ว",
       "payPending": "รอชำระเงิน",
       "payUnpaid": "ยังไม่ชำระ",
-      "payTime": "เวลาชำระเงิน",
       "payment": "วิธีการชำระเงิน",
       "plan": "รอบการเช่า",
-      "refund": "คืนเงิน",
       "refundDetail": "รายละเอียดการคืนเงิน",
       "refundEmptyTitle": "ไม่มีประวัติการคืนเงิน",
       "refundFailed": "คืนเงินไม่สำเร็จ",
       "refundRecords": "ประวัติการคืนเงิน",
-      "refundSourceUser": "แอปผู้ใช้",
       "refundSuccess": "คืนเงินสำเร็จ",
       "rent": "ค่าเช่า",
       "status": "สถานะคำสั่งซื้อ",
@@ -107,12 +99,9 @@
       "typeBattery": "เช่าแบตเตอรี่",
       "typeVehicle": "เช่ายานพาหนะ",
       "typePackage": "แพ็กเกจยานพาหนะและแบตเตอรี่",
-      "orderNoPlaceholder": "กรุณากรอกหมายเลขคำสั่งซื้อ",
       "fundsTitle": "เงินของคำสั่งซื้อ",
       "assetTitle": "รายการเช่า",
-      "renewRecords": "ประวัติต่ออายุ",
-      "periodList": "รายละเอียดงวด",
-      "orderInfo": "ข้อมูลคำสั่งซื้อ"
+      "periodList": "รายละเอียดงวด"
     },
     "profile": {
       "avatar": "รูปโปรไฟล์",
@@ -141,7 +130,6 @@
       "pwdConfirmPlaceholder": "กรุณากรอกรหัสผ่านอีกครั้ง",
       "pwdMismatch": "รหัสผ่านทั้งสองไม่ตรงกัน",
       "pwdUpdated": "อัปเดตรหัสผ่านแล้ว",
-      "rentTime": "เวลาเช่า",
       "resetPassword": "รีเซ็ตรหัสผ่าน",
       "setPassword": "ตั้งรหัสผ่าน",
       "settings": "การตั้งค่าระบบ",
@@ -162,9 +150,7 @@
     },
     "tab": {
       "home": "หน้าแรก",
-      "profile": "โปรไฟล์",
-      "vehicles": "ยานพาหนะ",
-      "battery": "แบตเตอรี่"
+      "profile": "โปรไฟล์"
     },
     "toast": {
       "loginSuccess": "เข้าสู่ระบบสำเร็จ",
@@ -176,33 +162,24 @@
       "codeFormat": "รูปแบบรหัสยืนยันไม่ถูกต้อง",
       "phoneFormat": "หมายเลขโทรศัพท์ไม่ถูกต้อง กรุณาตรวจสอบหมายเลขและรหัสพื้นที่",
       "pwdChars": "รหัสผ่านสามารถมีได้เฉพาะตัวอักษร ตัวเลข และสัญลักษณ์บนแป้นพิมพ์",
-      "noPermission": "ไม่มีสิทธิ์",
-      "required": "ช่องที่จำเป็น",
       "paySuccess": "ชำระเงินสำเร็จ",
       "waitStoreConfirm": "กรุณารอการยืนยันจากร้านค้า",
-      "refundSubmitted": "ส่งคำขอคืนเงินแล้ว",
-      "inputRefundAmount": "กรุณากรอกจำนวนเงินคืน",
-      "fillRefundAmount": "กรุณากรอกจำนวนเงินคืนให้ครบถ้วน",
       "renewCancelled": "ยกเลิกการต่ออายุแล้ว",
       "hornSent": "ส่งคำสั่งบีบแตรแล้ว",
-      "orderEndedRefunding": "คำสั่งซื้อสิ้นสุด กำลังคืนเงินมัดจำ",
       "walletInsufficient": "ยอดคงเหลือในกระเป๋าไม่เพียงพอ กรุณาเติมเงิน",
       "topupNotOpen": "ฟีเจอร์เติมเงินยังไม่เปิดใช้งาน",
       "dialing": "กำลังโทร…",
       "accountDeactivated": "ปิดใช้งานบัญชีแล้ว",
-      "accountStatusUpdated": "อัปเดตสถานะบัญชีแล้ว",
       "confirmPaySuccess": "ยืนยันการชำระเงินสำเร็จ",
-      "noHomePermission": "บัญชีนี้ไม่มีสิทธิ์หน้าแรก กรุณาติดต่อผู้ดูแล",
       "nothingToCopy": "ไม่มีอะไรให้คัดลอก",
       "saveSuccess": "บันทึกสำเร็จ",
       "copySuccess": "คัดลอกแล้ว",
       "codeSent": "ส่งรหัสยืนยันแล้ว",
       "accountSaved": "บันทึกบัญชีแล้ว",
-      "orderEnded": "จบคำสั่งซื้อแล้ว"
+      "orderEnded": "คำสั่งซื้อสิ้นสุดแล้ว"
     },
     "vehicles": {
       "addVinPlaceholder": "กรุณากรอกหมายเลขตัวถัง",
-      "batteryMainShort": "หลัก",
       "detail": "รายละเอียดยานพาหนะ",
       "distanceFromYou": "ห่างจากคุณ",
       "findingVehicle": "กำลังค้นหายานพาหนะ...",
@@ -224,17 +201,13 @@
       "bindBattery": "ผูกแบตเตอรี่",
       "frameNo": "VIN",
       "bindVehicle": "ผูกยานพาหนะ",
-      "batteryDischargeOn": "อนุญาตการปล่อยประจุ",
       "batteryDetail": "รายละเอียดแบตเตอรี่",
-      "batteryInfo": "ข้อมูลแบตเตอรี่",
-      "batteryDischargeOff": "ปิดการปล่อยประจุ",
-      "batteryLevel": "ระดับแบตเตอรี่"
+      "batteryInfo": "ข้อมูลแบตเตอรี่"
     },
     "version": {
       "appExited": "ออกจากแอปพลิเคชันแล้ว",
       "downloading": "กำลังดาวน์โหลด…",
       "downloadingPackage": "กำลังดาวน์โหลดแพ็กเกจอัปเดต…",
-      "exitApp": "ออกจากแอป",
       "gotIt": "เข้าใจแล้ว",
       "latest": "เป็นเวอร์ชันล่าสุดแล้ว",
       "latestVersion": "V{version}",
@@ -262,27 +235,18 @@
       "datePickerYear": "ปี",
       "datePickerMonth": "เดือน",
       "datePickerDay": "วัน",
-      "second": "วินาที",
-      "rangeTo": "ถึง",
-      "startDate": "วันที่เริ่ม",
-      "endDate": "วันที่สิ้นสุด"
+      "second": "วินาที"
     },
     "label": {
       "account": "บัญชี",
       "all": "ทั้งหมด",
       "email": "อีเมล",
       "name": "ชื่อ",
-      "status": "สถานะ",
-      "amount": "จำนวนเงิน",
-      "type": "ประเภท",
-      "registrationTime": "เวลาลงทะเบียน",
-      "refundSource": "แหล่งเงินคืน",
       "amountDue": "ยอดที่ต้องชำระ",
       "messageNotify": "การแจ้งเตือน",
       "regulator": "หน่วยงานกำกับดูแล",
       "durationMinutes": "{n} นาที",
       "validUntil": "ใช้ได้ถึง {date}",
-      "batteryModel": "รุ่นแบตเตอรี่",
       "frameNo": "หมายเลขตัวถัง",
       "noPhone": "ไม่มีหมายเลขโทรศัพท์",
       "emptyFeeDetail": "ยังไม่มีรายละเอียดค่าใช้จ่าย",
@@ -293,40 +257,28 @@
       "rechargeOrder": "คำสั่งซื้อเติมเงิน",
       "renewal": "การต่ออายุ",
       "balanceFlow": "รายการยอดคงเหลือ",
-      "beforeDue": "ก่อนครบกำหนด",
       "periodWeek": "รายสัปดาห์",
       "planMonth": "รายเดือน",
-      "model": "รุ่น",
       "other": "อื่นๆ",
       "unitWeek": "สัปดาห์",
-      "unitMonth": "เดือน",
-      "updateTime": "อัปเดต"
+      "unitMonth": "เดือน"
     },
     "action": {
       "cancel": "ยกเลิก",
       "confirm": "ยืนยัน",
       "delete": "ลบ",
       "save": "บันทึก",
-      "unbind": "ยกเลิกการผูก",
       "add": "เพิ่ม",
       "edit": "แก้ไข",
-      "more": "เพิ่มเติม",
       "takePhoto": "ถ่ายรูป",
       "change": "เปลี่ยน",
       "album": "อัลบั้ม",
       "bind": "ผูก",
-      "viewFeeDetail": "ดูรายละเอียดค่าใช้จ่าย",
       "deactivateAccount": "ปิดใช้งานบัญชี",
-      "viewDetails": "ดูรายละเอียด",
       "confirmReplace": "ยืนยันการเปลี่ยน",
       "logout": "ออกจากระบบ",
       "switchLang": "ภาษา",
       "nextStep": "ถัดไป",
-      "iKnow": "เข้าใจแล้ว",
-      "collapse": "ยุบ",
-      "sort": "เรียงลำดับ",
-      "clear": "ล้าง",
-      "useCurrentLocation": "ใช้ตำแหน่งปัจจุบัน",
       "confirmLabel": "ยืนยัน"
     },
     "promo": {
@@ -338,12 +290,7 @@
     "scan": {
       "hint": "จัดแนวรหัส QR กับกรอบ"
     },
-    "home": {
-      "recentAlerts": "การแจ้งเตือนล่าสุด"
-    },
     "status": {
-      "disabled": "ปิดใช้งาน",
-      "enabled": "เปิดใช้งาน",
       "processing": "กำลังดำเนินการ"
     },
     "businessMode": {
@@ -352,33 +299,18 @@
     },
     "rto": {
       "periodLabel": "งวดที่ {k}/{n}",
-      "colPeriod": "งวดที่",
       "colBill": "รอบบิล",
-      "colPerf": "สถานะการชำระ",
       "perfNormal": "ปกติ",
       "perfOverdue": "เกินกำหนด",
       "totalPeriods": "จำนวนงวดทั้งหมด",
       "periodRent": "ค่าเช่าต่องวด",
-      "rentedLabel": "เช่าแล้ว {k} / {n} งวด",
-      "nextDue": "ยอดที่ต้องชำระถัดไป",
-      "dueDate": "วันที่ชำระ",
       "voided": "ยกเลิกแล้ว",
       "notPayable": "ไม่สามารถชำระได้",
-      "financeSummary": "สรุปการเงิน",
       "financeDetail": "รายละเอียดการเงิน",
       "buyoutTime": "เวลาซื้อขาด",
-      "buyout": "ซื้อขาด",
-      "bizModeLabel": "รูปแบบธุรกิจ",
       "periodUnit": "งวด",
       "finalPayment": "ยอดชำระสุดท้าย",
       "colDueDate": "วันครบกำหนด",
-      "progressTitle": "ความคืบหน้างวด",
-      "progress": "ความคืบหน้า",
-      "receivable": "ยอดค้างรับรวม",
-      "received": "รับแล้ว",
-      "outstanding": "ยังไม่ได้รับ",
-      "overdueUnreceived": "เกินกำหนดยังไม่ได้รับ",
-      "overduePeriods": "งวดเกินกำหนด",
       "payDay": "วันครบกำหนด",
       "days": "วัน",
       "autoUnlock": "งวดเกินกำหนดชำระครบแล้ว ปลดล็อกคำสั่งซื้ออัตโนมัติ",
@@ -396,7 +328,6 @@
         "4": "กรุณาปฏิบัติตามกฎจราจรท้องถิ่นและขับขี่อย่างปลอดภัย",
         "5": "สินค้าคงคลังขึ้นอยู่กับสต็อกที่ร้านหน้างาน แนะนำให้ติดต่อร้านล่วงหน้าเพื่อยืนยัน"
       },
-      "renter": "ผู้เช่า",
       "selfPickupReturn": "รับและคืนที่ร้านด้วยตนเอง",
       "payNow": "ชำระเลย",
       "tabOverdue": "กฎการเกินกำหนด",
@@ -466,12 +397,6 @@
       "payFullRefund": "คืนเงินเต็มจำนวน",
       "payProcessing": "กำลังดำเนินการ",
       "rentDurationShort": "รวม {n} {unit}",
-      "noRefund": "ยังไม่มีการคืนเงิน",
-      "goodsInfo": "ข้อมูลสินค้า",
-      "basicInfo": "ข้อมูลพื้นฐาน",
-      "storeName": "ชื่อร้าน",
-      "rentedPeriods": "จำนวนงวดที่เช่า",
-      "periodUnit": "งวด",
       "paid": "ชำระแล้ว",
       "dueToPay": "ค้างชำระ",
       "overdue": "เกินกำหนด",
@@ -560,7 +485,7 @@
       "guestTip": "เข้าสู่ระบบเพื่อดูคำสั่งซื้อและกระเป๋าเงิน"
     },
     "about": {
-      "hotline": "โทรศัพท์",
+      "hotline": "โทรศัพท์บริการลูกค้า",
       "email": "อีเมล",
       "currentVersion": "เวอร์ชันปัจจุบัน",
       "copyright": "© 2026 PT YADEA DISTRIBUTOR INDONESIA. All Rights Reserved.",
@@ -572,7 +497,7 @@
       "typeLabel": "ประเภทข้อเสนอแนะ",
       "photoTip": "ภาพหน้าจอของปัญหา",
       "photoMax": "อัปโหลดได้สูงสุด 5 รูป",
-      "deleteImage": "ลบรูปภาพ",
+      "deleteImage": "ลบรูป",
       "placeholder": "กรุณากรอกรายละเอียดปัญหา",
       "contentLabel": "รายละเอียดปัญหา",
       "history": "ประวัติข้อเสนอแนะ",
@@ -606,14 +531,12 @@
     },
     "vehicles": {
       "vehicleNamePlaceholder": "กรุณากรอกชื่อยานพาหนะ",
-      "motorUnlocked": "ปลดล็อคมอเตอร์แล้ว",
       "findVehicle": "ค้นหายานพาหนะ",
       "goHomeToBind": "กรุณาสั่งคำสั่งซื้อในหน้าแรก จากนั้นผูก",
       "lockOpen": "ปลดล็อค",
       "unbindVehicleDesc": "หลังจากยกเลิกการผูก ยานพาหนะนี้จะถูกลบออกจากบัญชีของคุณและบริการอัจฉริยะที่เกี่ยวข้องจะถูกปิดใช้งาน",
       "vehicleNameHint": "กรุณากรอกชื่อยานพาหนะ (สูงสุด 64 ตัวอักษร)",
       "cmdSending": "กำลังส่งคำสั่ง…",
-      "motorLocked": "ล็อคมอเตอร์แล้ว",
       "noDeviceBound": "ไม่มีอุปกรณ์ผูก",
       "unbind": "ยกเลิกการผูก",
       "confirmBindVehicle": "ยืนยันการผูกยานพาหนะนี้กับบัญชีของคุณหรือไม่?",
@@ -630,26 +553,17 @@
       "vehicleName": "ชื่อยานพาหนะ",
       "goHome": "หน้าแรก",
       "confirmBindBattery": "ยืนยันการผูกแบตเตอรี่นี้กับบัญชีของคุณหรือไม่?",
-      "powerOn": "สตาร์ท",
-      "powerOff": "ปิดเครื่อง",
       "powerOnToast": "สตาร์ทแล้ว",
       "powerOffToast": "ปิดเครื่องแล้ว",
       "unnamedVehicle": "ยานพาหนะที่ยังไม่ตั้งชื่อ",
       "noBindableBattery": "ไม่มีแบตเตอรี่ให้ผูก",
       "noBindableVehicle": "ไม่มียานพาหนะให้ผูก",
-      "lockClosed": "ล็อคแล้ว",
-      "lockOpened": "ปลดล็อคแล้ว",
+      "lockClosed": "ล็อกแล้ว",
+      "lockOpened": "ปลดล็อกแล้ว",
       "current": "ปัจจุบัน",
-      "packageName": "ชื่อแพ็กเกจ",
-      "armStatus": "สถานะการตั้งค่ากันขโมย",
-      "armOn": "เปิดอยู่",
-      "armOff": "ปิดอยู่",
       "motorStatus": "สถานะมอเตอร์",
       "motorOn": "ล็อกแล้ว",
-      "motorOff": "ปลดล็อกแล้ว",
-      "batteryLevel": "ระดับแบตเตอรี่",
-      "operatingStatus": "สถานะการทำงาน",
-      "lastSignalTime": "สัญญาณล่าสุด"
+      "motorOff": "ปลดล็อกแล้ว"
     },
     "battery": {
       "unbind": "ยกเลิกการผูกแบตเตอรี่",
@@ -782,7 +696,6 @@
     "message": {
       "title": "ศูนย์ข้อความ",
       "empty": "ยังไม่มีข้อความ",
-      "emptySub": "ข้อความเกี่ยวกับคำสั่งซื้อหรือการต่ออายุใหม่จะแสดงที่นี่",
       "categoryOrderStatusDesc": "สถานะคำสั่งซื้อ การตัดเงินต่ออายุ ฯลฯ",
       "categoryFeeRefund": "ค่าใช้จ่ายและการคืนเงิน",
       "categoryFeeRefundDesc": "การปรับราคา การคืนเงิน ฯลฯ",
@@ -807,42 +720,21 @@
       "buyoutDesc": "ราคาซื้อขาด {price} (รวม {u} งวดที่ยังไม่ชำระ {unpaidAmount} + {n} งวดที่เหลือ × ค่าเช่าต่องวด) เมื่อยืนยันจะชำระทั้งหมดและเปลี่ยนเป็น \"ซื้อขาดแล้ว\" งวดที่เหลือจะถูกยกเลิกและไม่เรียกเก็บอีก",
       "buyoutBlocked": "ไม่มีงวดที่สามารถซื้อขาดได้",
       "buyoutSuccess": "ซื้อขาดสำเร็จ คำสั่งซื้อเป็น “ซื้อขาดแล้ว”",
-      "buyoutPrice": "ราคาซื้อขาด",
-      "periodPaid": "ชำระแล้ว",
-      "periodUnpaid": "ยังไม่ชำระ"
+      "buyoutPrice": "ราคาซื้อขาด"
     }
   },
   "orderCard": {
     "status": {
-      "pickup": "รอรับสินค้า",
-      "inUse": "กำลังใช้งาน",
-      "toReturn": "รอคืน",
-      "overdue": "เกินกำหนด",
-      "breach": "ผิดสัญญา",
-      "completed": "เสร็จสิ้น",
-      "cancelled": "ยกเลิกแล้ว",
-      "buyout": "ซื้อขาดแล้ว"
+      "inUse": "เช่าแล้ว"
     },
-    "tipDue": "มีบิลค้างชำระ",
-    "tipOverdue": "เกินกำหนด {n} วัน",
-    "tipBreach": "ถูกล็อกเนื่องจากผิดสัญญา",
     "overduePeriods": "ค้างชำระ {n} งวด",
     "duePrefix": "ค้างชำระ",
     "periodUnit": "งวด",
     "copied": "คัดลอกแล้ว",
-    "btnCancel": "ยกเลิกคำสั่งซื้อ",
-    "btnEnd": "จบคำสั่งซื้อ",
-    "btnTerminate": "ยุติการผ่อน",
-    "btnPickup": "ไปรับสินค้า",
-    "btnReturn": "คืนยานพาหนะ",
-    "btnPay": "ชำระเงิน",
-    "btnBuyout": "ขอซื้อขาด"
+    "btnPay": "ชำระเงิน"
   },
   "merchant": {
     "vehicles": {
-      "pressToUnlock": "กดค้างเพื่อปลดล็อก",
-      "pressToLock": "กดค้างเพื่อล็อก",
-      "findVehicle": "ค้นหารถ",
       "actionArm": "ตั้งระบบกันขโมย",
       "actionDisarm": "ปิดระบบกันขโมย",
       "batteryLockMotor": "ล็อกมอเตอร์",
@@ -857,7 +749,7 @@
       "confirmArmDesc": "ยืนยันตั้งระบบกันขโมยรถหรือไม่?",
       "confirmDisarmDesc": "ยืนยันปิดระบบกันขโมยรถหรือไม่?",
       "motorLockHint": "เมื่อล็อกมอเตอร์จะไม่สามารถขี่รถได้",
-      "motorUnlockHint": "เมื่อปลดล็อกมอเตอร์จะขี่รถได้ตามปกติ"
+      "motorUnlockHint": "สามารถขับยานพาหนะได้อีกครั้งเมื่อปลดล็อคมอเตอร์"
     }
   }
 }

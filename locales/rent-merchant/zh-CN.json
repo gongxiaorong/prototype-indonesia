@@ -47,7 +47,6 @@
       "register": "注册账号"
     },
     "orderStatus": {
-      "breach": "违约锁单",
       "cancelled": "已取消",
       "created": "已创建",
       "overdue": "已到期",
@@ -59,10 +58,7 @@
       "breachLease": "超期锁单",
       "breachRto": "逾期锁单",
       "overdueRto": "已逾期",
-      "terminated": "已终止",
-      "breachBoth": "超期锁单 / 逾期锁单",
-      "overdueBoth": "已到期 / 已逾期",
-      "completeBoth": "已完成 / 已终止"
+      "terminated": "已终止"
     },
     "orders": {
       "cancelOrder": "取消订单",
@@ -78,13 +74,11 @@
       "docSheetText": "文本资料",
       "docTextPlaceholder": "请输入文本资料",
       "finishTime": "完成时间",
-      "listTitle": "订单列表",
       "orderCancelled": "订单已取消",
       "orderId": "订单编号",
       "payPaid": "已支付",
       "payPending": "待支付",
       "payTime": "支付时间",
-      "payment": "支付方式",
       "plan": "租赁周期",
       "refund": "退款",
       "refundDetail": "退款明细",
@@ -109,8 +103,7 @@
       "fundsTitle": "订单资金",
       "assetTitle": "租赁物",
       "renewRecords": "续租记录",
-      "periodList": "账期明细",
-      "orderInfo": "订单信息"
+      "periodList": "账期明细"
     },
     "profile": {
       "avatar": "头像",
@@ -147,13 +140,6 @@
       "settingsVersion": "当前版本",
       "total": "合计",
       "verifyByEmail": "邮箱验证",
-      "editNickname": "修改昵称",
-      "editAccount": "修改账号",
-      "nicknamePlaceholder": "请输入昵称",
-      "nicknameHint": "支持输入2-20个字符，不限中文、数字、字母、符号",
-      "nicknameSaved": "昵称已保存",
-      "accountFormatHint": "必须字母开头，仅支持字母、数字、下划线，长度4～20位",
-      "confirmDeactivateDesc": "确定要注销当前账号吗？注销后所有数据将被清除，且无法恢复。",
       "docTypesHint": "可上传身份证、驾驶证、合同等",
       "realName": "用车人",
       "namePlaceholder": "请输入姓名"
@@ -176,23 +162,14 @@
       "pwdChars": "密码仅支持大小写字母、数字、键盘符号",
       "noPermission": "无权限",
       "required": "必填项",
-      "paySuccess": "支付成功",
-      "waitStoreConfirm": "请等待门店确认",
       "refundSubmitted": "退款申请已提交",
       "inputRefundAmount": "请输入退款金额",
       "fillRefundAmount": "请填写退款金额",
-      "renewCancelled": "已取消续租",
-      "hornSent": "鸣笛寻车指令已发送",
       "orderEndedRefunding": "订单已结束，押金退款中",
-      "walletInsufficient": "钱包余额不足，请充值",
-      "topupNotOpen": "充值功能未开放",
-      "dialing": "拨号中…",
-      "accountDeactivated": "账号已注销",
       "accountStatusUpdated": "账号状态已更新",
       "confirmPaySuccess": "确认支付成功",
       "noHomePermission": "当前账号没有首页任何功能权限，请联系管理员开通",
       "nothingToCopy": "无内容可复制",
-      "saveSuccess": "保存成功",
       "copySuccess": "复制成功",
       "codeSent": "验证码已发送",
       "accountSaved": "账号已保存",
@@ -232,7 +209,6 @@
       "appExited": "应用已退出",
       "downloading": "下载中…",
       "downloadingPackage": "正在下载更新包…",
-      "exitApp": "退出应用",
       "gotIt": "知道了",
       "latest": "已是最新版本",
       "latestVersion": "V{version}",
@@ -259,7 +235,6 @@
       "datePickerYear": "年",
       "datePickerMonth": "月",
       "datePickerDay": "日",
-      "second": "秒",
       "rangeTo": "至",
       "startDate": "开始日期",
       "endDate": "结束日期",
@@ -275,29 +250,21 @@
       "type": "类型",
       "registrationTime": "注册时间",
       "refundSource": "退款来源",
-      "amountDue": "应付金额",
       "messageNotify": "消息通知",
       "regulator": "监管机构",
       "durationMinutes": "{n}分钟",
-      "validUntil": "有效期至{date}",
       "batteryModel": "电池型号",
-      "frameNo": "车架编号",
-      "noPhone": "无手机号",
-      "emptyFeeDetail": "暂无费用明细",
       "sceneRestaurant": "餐饮门店",
       "sceneOfficeBuilding": "商业楼宇",
       "sceneOffice": "写字楼",
       "sceneParking": "停车场",
       "rechargeOrder": "充值订单",
-      "renewal": "续租",
       "balanceFlow": "余额流水",
       "beforeDue": "到期前",
       "periodWeek": "周租",
       "planMonth": "月租",
       "model": "型号",
       "other": "其他",
-      "unitWeek": "周",
-      "unitMonth": "月",
       "updateTime": "更新时间"
     },
     "action": {
@@ -305,16 +272,10 @@
       "confirm": "确定",
       "delete": "删除",
       "save": "保存",
-      "unbind": "解绑",
       "add": "新增",
       "edit": "编辑",
       "more": "更多",
-      "takePhoto": "拍照",
-      "change": "更改",
-      "album": "相册",
       "bind": "绑定",
-      "viewFeeDetail": "查看费用明细",
-      "deactivateAccount": "注销账号",
       "viewDetails": "查看详情",
       "confirmReplace": "确认替换",
       "logout": "退出登录",
@@ -325,13 +286,7 @@
       "sort": "排序",
       "clear": "清空",
       "useCurrentLocation": "使用当前定位",
-      "confirmLabel": "确认",
-      "clearAll": "清除全部"
-    },
-    "promo": {
-      "slogan": "花小钱 骑雅迪",
-      "safety": "您的安全是我们最关心的事！",
-      "features": "定位 · 远程锁定 · 鸣笛"
+      "confirmLabel": "确认"
     },
     "createTime": "创建时间",
     "scan": {
@@ -346,28 +301,18 @@
       "processing": "处理中"
     },
     "businessMode": {
-      "lease": "租赁",
       "rentToOwn": "以租代购"
     },
     "rto": {
       "periodLabel": "第 {k}/{n} 期",
-      "colPeriod": "期次",
-      "colBill": "账期",
-      "colPerf": "履约状态",
       "perfNormal": "正常",
       "perfOverdue": "逾期",
       "totalPeriods": "总期数",
-      "periodRent": "每期租金",
-      "rentedLabel": "已租 {k} / {n} 期",
-      "nextDue": "下期应付",
-      "dueDate": "付款日",
       "voided": "已作废",
       "notPayable": "不可支付",
       "financeSummary": "资金汇总",
       "financeDetail": "资金明细",
       "buyoutTime": "买断时间",
-      "buyout": "买断",
-      "bizModeLabel": "业务模式",
       "periodUnit": "期",
       "minutesAfter": "分钟后",
       "daysAfter": "天后",
@@ -395,7 +340,6 @@
       "deviceNo": "设备编号",
       "address": "设备地址",
       "addrPlaceholder": "请选择设备地址",
-      "addrRequired": "请选择设备地址",
       "addrMapSearch": "搜索地点",
       "selectAddr": "选择地址",
       "addrMapHint": "请在地图上选择地址",
@@ -431,7 +375,6 @@
       "editTitle": "编辑设备",
       "disableAction": "禁用设备",
       "enableAction": "启用设备",
-      "addrMapSelect": "地图选择地址",
       "inputDeviceNo": "请输入设备编号",
       "deviceNoExists": "设备编号已存在",
       "priceRequired": "请输入单价",
@@ -522,7 +465,6 @@
       "baseMonthDays": "月租天数",
       "baseDaysPlaceholder": "请输入天数",
       "baseDaysRangeError": "请输入 0–366 之间的整数",
-      "planDays": "{n}天",
       "positionDetail": "职位详情",
       "bindSuccess": "绑定成功",
       "docSupplement": "补充资料",
@@ -555,7 +497,6 @@
       "phoneBound": "已绑定手机号",
       "positionError": "请选择职位",
       "menuConfig": "订单配置",
-      "lastUpdateLabel": "更新时间：{time}",
       "roleStaff": "员工",
       "userInfo": "用户资料",
       "selectAll": "全选",
@@ -645,10 +586,7 @@
         "payDayNext": "下一期期末",
         "payDayHint": "希望先付款再使用请滑到期初；希望先使用再付款请选择对应时刻。",
         "syncToOthers": "同步其它方案",
-        "noPeriodEnabled": "请至少开放一个租赁周期",
-        "enabled": "已开放",
-        "disabled": "未开放",
-        "detailTitle": "定价详情"
+        "noPeriodEnabled": "请至少开放一个租赁周期"
       }
     },
     "home": {
@@ -740,9 +678,6 @@
       "batteryNoPosition": "暂无电池位置",
       "unbindSuccess": "解绑成功",
       "confirmUnbindVehicle": "确认将该车辆与用户解绑？解绑后将变为空闲车辆，可重新绑定用户",
-      "armStatus": "设防状态",
-      "armOn": "已设防",
-      "armOff": "未设防",
       "motorStatus": "电机状态",
       "motorOn": "已锁",
       "motorOff": "未锁"
@@ -861,9 +796,6 @@
       "datePickerStart": "选择开始日期",
       "orderEnded": "订单已结束",
       "vehicleChanged": "车辆已更换",
-      "rechargeDetail": "充值订单详情",
-      "rechargeRefunds": "充值退款记录",
-      "typePackage": "套餐",
       "reportUnlost": "解除报失",
       "battNoLabel": "电池编号：",
       "bindBatteryHint": "请为订单绑定指定电池",
@@ -896,8 +828,7 @@
       "cancelReasonMax": "取消原因不超过 {n} 字",
       "endReasonRequired": "请输入结束原因",
       "endReasonMax": "结束原因不超过 {n} 字",
-      "searchAllPlaceholder": "搜索订单",
-      "priceChange": "改价"
+      "searchAllPlaceholder": "搜索订单"
     },
     "perm": {
       "permViewOrderDetail": "查看订单详情",
@@ -919,7 +850,6 @@
       "searchUserPlaceholder": "输入账号 / 手机号 / 邮箱搜索",
       "emptyNoAccess": "暂无可访问内容",
       "pleaseSelectUser": "请先选择用户",
-      "thumbnail": "缩略图",
       "clickUpload": "点击上传",
       "moreOps": "更多操作",
       "renewalAutoDeduct": "续租费用从钱包自动扣除"
@@ -942,9 +872,6 @@
       "confirmUnbindBattery": "确认将该电池与用户解绑？解绑后将变为空闲电池，可重新绑定用户"
     },
     "order": {
-      "refund": {
-        "list": "查看退款记录"
-      },
       "operate": {
         "confirm_payment": "确认支付"
       }
@@ -1009,7 +936,6 @@
       "settingsGroupInner": "应用内",
       "settingsPageRow": "消息中心页",
       "masterRow": "接收消息通知",
-      "osDeniedRow": "系统通知权限",
       "groupOrderRenew": "订单续租",
       "groupInstallment": "订单账期",
       "channelRequired": "请至少选择一个推送渠道"
@@ -1046,16 +972,10 @@
       "renewFailedBody": "订单自动续租第{n}/{total}次扣款失败，原因为{failReason}，请关注该订单后续状态。",
       "orderOverdueBody": "订单{orderNo}已到期，提醒用户尽快归还，避免产生逾期费用。",
       "orderBreachBody": "订单{orderNo}已逾期{days}天，设备已执行远程锁定，请及时跟进处理。",
-      "orderRefundingBody": "订单{orderNo}发起退款{amount}，退款处理中，预计1-7个工作日原路退回。",
-      "orderRefundedBody": "订单{orderNo}退款{amount}已成功退回至用户原支付渠道。",
       "installmentPaidTitle": "账期扣款成功",
-      "installmentPaidBody": "订单第{k}/{n}期扣款成功，扣款{amount}。",
       "installmentFailedTitle": "账期扣款失败",
-      "installmentFailedBody": "订单第{k}/{n}期扣款失败，原因为{failReason}，请关注该订单后续状态。",
       "installmentOverdueTitle": "账期已逾期",
-      "installmentOverdueBody": "订单第{k}/{n}期已逾期{days}天，请及时跟进处理。",
-      "orderRtoOverdueTitle": "订单已逾期",
-      "orderRtoOverdueBody": "订单 {orderNo} 已逾期，账期未按时支付"
+      "orderRtoOverdueTitle": "订单已逾期"
     },
     "rto": {
       "sectionTitle": "以租代购",
@@ -1068,10 +988,7 @@
       "selfBuyout": "允许用户自助买断",
       "selfBuyoutTip": "关闭后 C 端不展示自助买断入口",
       "relatedOrder": "关联订单",
-      "relatedUser": "关联用户",
-      "userInfo": "用户信息",
-      "terminate": "终止分期",
-      "terminateConfirm": "确认终止该以租代购订单的分期？终止后剩余账期不再扣款。"
+      "terminate": "终止分期"
     },
     "pricingEntry": {
       "stat": "共 {n} 张 · 启用 {m} 张",
@@ -1118,36 +1035,16 @@
   },
   "user": {
     "orders": {
-      "rentedPeriods": "已租期数",
       "leaseOrders": "租赁订单",
       "rtoOrders": "以租代购",
       "periodUnit": "期"
     }
   },
   "orderCard": {
-    "status": {
-      "pickup": "待取用",
-      "inUse": "租用中",
-      "toReturn": "待归还",
-      "overdue": "逾期",
-      "breach": "违约",
-      "completed": "已完成",
-      "cancelled": "已取消",
-      "buyout": "已买断"
-    },
-    "tipDue": "有账单待支付",
-    "tipOverdue": "已逾期 {n} 天",
-    "tipBreach": "已违约锁单",
     "overduePeriods": "逾期 {n} 期",
     "duePrefix": "待支付",
     "periodUnit": "期",
     "copied": "已复制",
-    "btnCancel": "取消订单",
-    "btnEnd": "结束订单",
-    "btnTerminate": "终止分期",
-    "btnPickup": "去取车",
-    "btnReturn": "归还车辆",
-    "btnPay": "去支付",
-    "btnBuyout": "申请买断"
+    "btnPay": "去支付"
   }
 }
