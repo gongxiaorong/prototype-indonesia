@@ -63,7 +63,7 @@
       "anyVehicle": "不限制",
       "anyBatteryModel": "不限制",
       "cancelTime": "取消時間",
-      "confirmCancelDesc": "確定取消該訂單？取消後不可恢復",
+      "confirmCancelDesc": "取消此訂單？取消後無法復原。",
       "deposit": "按金",
       "detail": "訂單詳情",
       "docAddButton": "添加資料",
@@ -108,7 +108,7 @@
       "bindEmail": "綁定電郵",
       "bindPhone": "綁定手機號",
       "changePassword": "修改密碼",
-      "confirmLogoutDesc": "確定要退出當前帳號嗎？退出後需重新登入。",
+      "confirmLogoutDesc": "登出後須重新登入。",
       "emailAddress": "電郵地址",
       "emailBoundSuccess": "電郵綁定成功",
       "emailFormatError": "電郵格式不正確",
@@ -143,7 +143,7 @@
       "nicknameHint": "支持輸入2-20個字符，不限中文、數字、字母、符號",
       "nicknameSaved": "暱稱已儲存",
       "accountFormatHint": "必須字母開頭，僅支持字母、數字、底線，長度4～20位",
-      "confirmDeactivateDesc": "確定要註銷當前帳號嗎？註銷後所有數據將被清除，且無法恢復。",
+      "confirmDeactivateDesc": "註銷後，所有帳號資料將被永久刪除，無法復原。",
       "docTypesHint": "可上傳身份證、駕照、合約等",
       "realName": "用車人",
       "namePlaceholder": "請輸入姓名"
@@ -277,7 +277,7 @@
       "deactivateAccount": "註銷帳號",
       "confirmReplace": "確認替換",
       "logout": "登出",
-      "switchLang": "切換語言",
+      "switchLang": "語言",
       "nextStep": "下一步",
       "confirmLabel": "確認"
     },
@@ -332,8 +332,8 @@
       "payNow": "立即付款",
       "tabOverdue": "逾期規則",
       "storeInfo": "門店資訊",
-      "rentDurationTotal": "租賃時長（共{n}{unit}）",
-      "confirmDeleteDoc": "確定刪除這份資料嗎？",
+      "rentDurationTotal": "租期（共{n}{unit}）",
+      "confirmDeleteDoc": "刪除這份資料？",
       "tabBilling": "計費規則",
       "tabRenew": "續租規則",
       "contactStore": "聯絡門店",
@@ -347,7 +347,7 @@
       "billingRules": {
         "1": "租賃開始時間為用戶綁定車輛/電池的時間",
         "2": "租金按訂單選定的租賃方案（時租、日租、週租、月租）核算",
-        "3": "租賃時長不足1個週期的，按1個週期計費"
+        "3": "租期不足1個週期的，按1個週期計費"
       },
       "returnTimeLabel": "歸還時間",
       "overdueRules": {
@@ -391,7 +391,7 @@
       "refundReason": "退款原因",
       "batteryNo": "電池編號",
       "cancelRenew": "取消續租",
-      "cancelRenewConfirm": "確定取消該續租？取消後不可恢復",
+      "cancelRenewConfirm": "取消本次續租？取消後無法復原。",
       "pay": "付款",
       "payPartialRefund": "部分退款",
       "payFullRefund": "全額退款",
@@ -533,13 +533,13 @@
       "vehicleNamePlaceholder": "請輸入車輛名稱",
       "findVehicle": "尋車",
       "goHomeToBind": "請前往主頁下單後綁定",
-      "lockOpen": "開鎖",
-      "unbindVehicleDesc": "解綁後該車輛將從你的帳號下移除，相關智慧服務將一併失效",
+      "lockOpen": "啟動",
+      "unbindVehicleDesc": "此車輛將從你的帳號移除，相關智能服務將停用。",
       "vehicleNameHint": "輸入車輛名稱（最多 64 字）",
       "cmdSending": "指令下發中…",
       "noDeviceBound": "未綁定設備",
       "unbind": "解除綁定",
-      "confirmBindVehicle": "確認將該車輛綁定到你的帳號？",
+      "confirmBindVehicle": "將此車輛綁定到你的帳號？",
       "noDevice": "暫無設備",
       "noSwitchableDevice": "暫無可切換設備",
       "deviceLocation": "設備位置",
@@ -547,12 +547,12 @@
       "track": "軌跡",
       "companionMileage": "陪伴里程",
       "unbindVehicle": "解綁車輛",
-      "lockClose": "關鎖",
+      "lockClose": "關閉",
       "serviceEnabled": "已開通",
       "smartServices": "智能服務",
       "vehicleName": "車輛名稱",
       "goHome": "前往主頁",
-      "confirmBindBattery": "確認將該電池綁定到你的帳號？",
+      "confirmBindBattery": "將此電池綁定到你的帳號？",
       "powerOnToast": "已啟動",
       "powerOffToast": "已斷電",
       "unnamedVehicle": "未命名車輛",
@@ -568,7 +568,7 @@
     "battery": {
       "unbind": "解綁電池",
       "orderProgress": "訂單進行中",
-      "unbindDesc": "解綁後該電池將從你的帳號下移除"
+      "unbindDesc": "此電池將從你的帳號移除。"
     },
     "login": {
       "emailCodePlaceholder": "請輸入郵箱驗證碼",
@@ -606,7 +606,7 @@
       "photoReplaced": "{source}：已替換當前圖片",
       "license": "駕駛證",
       "supplement": "補充資料",
-      "deleteConfirm": "確定要刪除該用車人嗎？刪除後不可恢復",
+      "deleteConfirm": "刪除此用車人？刪除後無法復原。",
       "idUnselected": "未選擇用車人"
     },
     "plan": {
@@ -728,7 +728,7 @@
       "inUse": "租用中"
     },
     "overduePeriods": "逾期 {n} 期",
-    "duePrefix": "待支付",
+    "duePrefix": "待付款",
     "periodUnit": "期",
     "copied": "已複製",
     "btnPay": "去支付"
@@ -737,19 +737,19 @@
     "vehicles": {
       "actionArm": "設防",
       "actionDisarm": "解除設防",
-      "batteryLockMotor": "鎖電機",
-      "batteryUnlockMotor": "解鎖電機",
+      "batteryLockMotor": "鎖車",
+      "batteryUnlockMotor": "解鎖",
       "armSuccess": "設防成功",
       "disarmSuccess": "解除設防成功",
-      "motorLockedToast": "鎖電機成功",
-      "motorUnlockedToast": "解鎖電機成功",
+      "motorLockedToast": "鎖車成功",
+      "motorUnlockedToast": "解鎖成功",
       "lockToastOpen": "已開鎖",
       "lockToastClose": "已關鎖",
       "confirmArm": "車輛設防",
       "confirmArmDesc": "確定對車輛設防？",
       "confirmDisarmDesc": "確定對車輛解除設防？",
-      "motorLockHint": "電機鎖定後車輛將無法騎行",
-      "motorUnlockHint": "電機解鎖後車輛將恢復騎行"
+      "motorLockHint": "鎖車後，後輪電機將鎖止，車輛無法騎行。",
+      "motorUnlockHint": "解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。"
     }
   }
 }
