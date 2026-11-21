@@ -311,7 +311,7 @@
       "voided": "已作廢",
       "notPayable": "不可支付",
       "financeSummary": "資金彙總",
-      "financeDetail": "資金明細",
+      "financeDetail": "訂單明細",
       "buyoutTime": "買斷時間",
       "periodUnit": "期",
       "minutesAfter": "分鐘後",
@@ -1026,14 +1026,19 @@
       "enabledToast": "定價已啟用",
       "disabledToast": "定價已停用",
       "deleteConfirmTitle": "刪除定價",
-      "deleteConfirmDesc": "確定刪除該定價嗎？刪除後不可恢復。"
+      "deleteConfirmDesc": "確定刪除該定價嗎？刪除後不可恢復。",
+      "discardTitle": "放棄編輯",
+      "discardDesc": "返回後本次修改不會儲存。",
+      "serviceFee": "手續費"
     }
   },
   "user": {
     "orders": {
       "leaseOrders": "租賃訂單",
       "rtoOrders": "以租代購",
-      "periodUnit": "期"
+      "periodUnit": "期",
+      "rentPeriodLabel": "租期",
+      "entryTotal": "共{n}筆"
     }
   },
   "orderCard": {

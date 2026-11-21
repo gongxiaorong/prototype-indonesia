@@ -81,7 +81,7 @@
       "payPending": "To Pay",
       "payUnpaid": "Unpaid",
       "payment": "Payment Method",
-      "plan": "Rental cycle",
+      "plan": "Rental Plan",
       "refundDetail": "Refund Details",
       "refundEmptyTitle": "No refund records",
       "refundFailed": "Refund failed",
@@ -306,7 +306,7 @@
       "periodRent": "Rent per period",
       "voided": "Voided",
       "notPayable": "Not payable",
-      "financeDetail": "Payment details",
+      "financeDetail": "Order details",
       "buyoutTime": "Buyout time",
       "periodUnit": "period(s)",
       "finalPayment": "Final payment",
@@ -406,7 +406,7 @@
       "entryUnpaid": "{n} unpaid",
       "entryOverdue": "{n} periods overdue",
       "remainHours": "{hour}h {minute}m left",
-      "planLabel": "Plan",
+      "planLabel": "Rental Plan",
       "payableTotal": "Amount Due",
       "rentPeriodLabel": "Lease term"
     },
@@ -616,7 +616,11 @@
       "noService": "No service available for this product type and cycle",
       "rentalType": "Product type",
       "renewalType": "Renewal Type",
-      "renewalPlan": "Renewal Plan"
+      "renewalPlan": "Renewal Plan",
+      "priceFrom": "from",
+      "noAvailable": "No rental plans available",
+      "includedOther": "Other fees included",
+      "totalPeriodsN": "{n} periods in total"
     },
     "wallet": {
       "topupCustom": "Custom Amount",
@@ -750,6 +754,10 @@
       "confirmDisarmDesc": "Disarm this vehicle?",
       "motorLockHint": "The rear-wheel motor will be locked and the vehicle cannot be ridden.",
       "motorUnlockHint": "The rear-wheel motor will be unlocked and the vehicle can be ridden again."
+    },
+    "pricingEntry": {
+      "baseRent": "Base rent",
+      "serviceFee": "Service fee"
     }
   }
 }

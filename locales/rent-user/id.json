@@ -81,7 +81,7 @@
       "payPending": "Belum Dibayar",
       "payUnpaid": "Belum Dibayar",
       "payment": "Metode Pembayaran",
-      "plan": "Siklus sewa",
+      "plan": "Paket Sewa",
       "refundDetail": "Detail Pengembalian Dana",
       "refundEmptyTitle": "Belum ada riwayat pengembalian dana",
       "refundFailed": "Pengembalian Dana Gagal",
@@ -306,7 +306,7 @@
       "periodRent": "Sewa per periode",
       "voided": "Dibatalkan",
       "notPayable": "Tidak dapat dibayar",
-      "financeDetail": "Rincian dana",
+      "financeDetail": "Rincian pesanan",
       "buyoutTime": "Waktu beli putus",
       "periodUnit": "periode",
       "finalPayment": "Pembayaran akhir",
@@ -406,7 +406,7 @@
       "entryUnpaid": "{n} belum dibayar",
       "entryOverdue": "{n} periode lewat tempo",
       "remainHours": "Tersisa {hour} jam {minute} menit",
-      "planLabel": "Paket",
+      "planLabel": "Paket Sewa",
       "payableTotal": "Total Tagihan",
       "rentPeriodLabel": "Masa sewa"
     },
@@ -616,7 +616,11 @@
       "noService": "Tidak ada layanan untuk jenis produk dan siklus ini",
       "rentalType": "Jenis produk",
       "renewalType": "Jenis Perpanjangan",
-      "renewalPlan": "Paket Perpanjangan"
+      "renewalPlan": "Paket Perpanjangan",
+      "priceFrom": "mulai",
+      "noAvailable": "Belum ada paket sewa",
+      "includedOther": "Biaya lain sudah termasuk",
+      "totalPeriodsN": "total {n} periode"
     },
     "wallet": {
       "topupCustom": "Jumlah Kustom",
@@ -750,6 +754,10 @@
       "confirmDisarmDesc": "Nonaktifkan pengaman kendaraan?",
       "motorLockHint": "Motor roda belakang akan dikunci sehingga kendaraan tidak dapat dikendarai.",
       "motorUnlockHint": "Kunci motor roda belakang akan dilepas sehingga kendaraan dapat dikendarai kembali."
+    },
+    "pricingEntry": {
+      "baseRent": "Sewa dasar",
+      "serviceFee": "Biaya layanan"
     }
   }
 }

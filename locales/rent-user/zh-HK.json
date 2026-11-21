@@ -81,7 +81,7 @@
       "payPending": "待付款",
       "payUnpaid": "未付款",
       "payment": "付款方式",
-      "plan": "租賃週期",
+      "plan": "租賃方案",
       "refundDetail": "退款明細",
       "refundEmptyTitle": "暫無退款記錄",
       "refundFailed": "退款失敗",
@@ -306,7 +306,7 @@
       "periodRent": "每期租金",
       "voided": "已作廢",
       "notPayable": "不可支付",
-      "financeDetail": "資金明細",
+      "financeDetail": "訂單明細",
       "buyoutTime": "買斷時間",
       "periodUnit": "期",
       "finalPayment": "尾款",
@@ -406,7 +406,7 @@
       "entryUnpaid": "{n}筆待付",
       "entryOverdue": "{n}期逾期",
       "remainHours": "剩餘{hour}小時{minute}分鐘",
-      "planLabel": "方案",
+      "planLabel": "租賃方案",
       "payableTotal": "應付總額",
       "rentPeriodLabel": "租期"
     },
@@ -616,7 +616,11 @@
       "noService": "該產品類型與週期暫無可選服務",
       "rentalType": "產品類型",
       "renewalType": "續租類型",
-      "renewalPlan": "續租方案"
+      "renewalPlan": "續租方案",
+      "priceFrom": "起",
+      "noAvailable": "暫無可租方案",
+      "includedOther": "已含其他費用",
+      "totalPeriodsN": "共 {n} 期"
     },
     "wallet": {
       "topupCustom": "自訂金額",
@@ -750,6 +754,10 @@
       "confirmDisarmDesc": "確定對車輛解除設防？",
       "motorLockHint": "鎖車後，後輪電機將鎖止，車輛無法騎行。",
       "motorUnlockHint": "解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。"
+    },
+    "pricingEntry": {
+      "baseRent": "基礎租金",
+      "serviceFee": "手續費"
     }
   }
 }

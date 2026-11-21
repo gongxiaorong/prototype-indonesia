@@ -311,7 +311,7 @@
       "voided": "Dibatalkan",
       "notPayable": "Tidak dapat dibayar",
       "financeSummary": "Ringkasan dana",
-      "financeDetail": "Rincian dana",
+      "financeDetail": "Rincian pesanan",
       "buyoutTime": "Waktu beli putus",
       "periodUnit": "periode",
       "minutesAfter": "menit kemudian",
@@ -1026,14 +1026,19 @@
       "enabledToast": "Harga diaktifkan",
       "disabledToast": "Harga dinonaktifkan",
       "deleteConfirmTitle": "Hapus harga",
-      "deleteConfirmDesc": "Hapus harga ini? Tindakan ini tidak dapat diurungkan."
+      "deleteConfirmDesc": "Hapus harga ini? Tindakan ini tidak dapat diurungkan.",
+      "discardTitle": "Buang perubahan?",
+      "discardDesc": "Perubahan Anda tidak akan disimpan.",
+      "serviceFee": "Biaya layanan"
     }
   },
   "user": {
     "orders": {
       "leaseOrders": "Pesanan sewa",
       "rtoOrders": "Sewa beli",
-      "periodUnit": "periode"
+      "periodUnit": "periode",
+      "rentPeriodLabel": "Masa sewa",
+      "entryTotal": "{n} catatan"
     }
   },
   "orderCard": {

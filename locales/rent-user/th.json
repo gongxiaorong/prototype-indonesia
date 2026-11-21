@@ -81,7 +81,7 @@
       "payPending": "รอชำระ",
       "payUnpaid": "ยังไม่ชำระ",
       "payment": "วิธีการชำระเงิน",
-      "plan": "รอบการเช่า",
+      "plan": "แผนการเช่า",
       "refundDetail": "รายละเอียดการคืนเงิน",
       "refundEmptyTitle": "ไม่มีประวัติการคืนเงิน",
       "refundFailed": "คืนเงินไม่สำเร็จ",
@@ -306,7 +306,7 @@
       "periodRent": "ค่าเช่าต่องวด",
       "voided": "ยกเลิกแล้ว",
       "notPayable": "ไม่สามารถชำระได้",
-      "financeDetail": "รายละเอียดการเงิน",
+      "financeDetail": "รายละเอียดคำสั่งซื้อ",
       "buyoutTime": "เวลาซื้อขาด",
       "periodUnit": "งวด",
       "finalPayment": "ยอดชำระสุดท้าย",
@@ -406,7 +406,7 @@
       "entryUnpaid": "ค้างชำระ {n} รายการ",
       "entryOverdue": "เกินกำหนด {n} งวด",
       "remainHours": "เหลือ {hour} ชั่วโมง {minute} นาที",
-      "planLabel": "แผน",
+      "planLabel": "แผนการเช่า",
       "payableTotal": "ยอดที่ต้องชำระ",
       "rentPeriodLabel": "ระยะเวลาเช่า"
     },
@@ -616,7 +616,11 @@
       "noService": "ไม่มีบริการสำหรับประเภทผลิตภัณฑ์และรอบนี้",
       "rentalType": "ประเภทผลิตภัณฑ์",
       "renewalType": "ประเภทการต่ออายุ",
-      "renewalPlan": "แผนการต่ออายุ"
+      "renewalPlan": "แผนการต่ออายุ",
+      "priceFrom": "เริ่มต้น",
+      "noAvailable": "ยังไม่มีแพ็กเกจให้เช่า",
+      "includedOther": "รวมค่าใช้จ่ายอื่นแล้ว",
+      "totalPeriodsN": "รวม {n} งวด"
     },
     "wallet": {
       "topupCustom": "จำนวนเงินกำหนดเอง",
@@ -750,6 +754,10 @@
       "confirmDisarmDesc": "ยืนยันปิดระบบกันขโมยรถหรือไม่?",
       "motorLockHint": "เมื่อล็อกรถ มอเตอร์ล้อหลังจะถูกล็อกและไม่สามารถขี่รถได้",
       "motorUnlockHint": "เมื่อปลดล็อกมอเตอร์ล้อหลัง จะกลับมาขี่รถได้"
+    },
+    "pricingEntry": {
+      "baseRent": "ค่าเช่าพื้นฐาน",
+      "serviceFee": "ค่าบริการ"
     }
   }
 }

@@ -276,10 +276,10 @@ body{font-family:var(--font-body)}
 #root-user .store-search-box input::placeholder{color:#999}
 #root-user .store-item{background:#fff;border:1px solid #E5E5E5;border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);cursor:pointer}
 #root-user .store-item:active{opacity:.85}
-#root-user .vehicle-card{background:#fff;border:1px solid #E5E5E5;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)}
+#root-user .vehicle-card{background:#fff;border:1px solid #E5E5E5;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)}
 #root-user .vehicle-card:active{opacity:.85}
 #root-user .store-thumb{width:50px;height:50px;border-radius:14px;background:#F6F7F9;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#root-user .vehicle-list-thumb{width:85px;height:85px;border-radius:16px}
+#root-user .vehicle-list-thumb{width:64px;height:64px;border-radius:12px}
 /* 规则卡片 tab 条：可横向滑动——内容不足时等分撑满，超出时滑动且不收缩、不换行；配 v-long-pan 支持原型内鼠标拖拽滑动 */
 #root-user .conf-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;touch-action:pan-x;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #root-user .conf-tabs:active{cursor:grabbing}
@@ -853,30 +853,25 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 
-<div class="flex flex-col gap-3 mb-4" v-if="vehicleList.length" data-page-node-id="9H1FxdlGOOxGMc2eetvZV1">
-<div v-for="(v,i) in vehicleList" :key="i" class="vehicle-card cursor-pointer" data-cp @click="rentNow(v)" data-page-node-id="p0HPywtCd7eHCN4EphT3G7">
-<div class="flex items-stretch gap-3" data-page-node-id="VvTWi6DkShYRnFa08PzaDI">
+<div class="flex flex-col gap-2.5 mb-3" v-if="vehicleList.length" data-page-node-id="9H1FxdlGOOxGMc2eetvZV1">
+<div v-for="(v,i) in vehicleList" :key="v.entryId||i" class="vehicle-card cursor-pointer" data-cp @click="rentNow(v)" data-page-node-id="p0HPywtCd7eHCN4EphT3G7">
+<div class="flex items-center gap-2.5" data-page-node-id="VvTWi6DkShYRnFa08PzaDI">
 <div class="store-thumb vehicle-list-thumb shrink-0" :style="{background:(v.img||'#2B3F5F')+'10'}" data-page-node-id="2oFmz3XEfF8rQMJ87c5ESZ">
 <span v-html="luci(v.type==='battery'?'battery':'bike','w-10 h-10')" :style="{color:(v.img||'#2B3F5F')}" data-page-node-id="3KASh7AJmoxs8IbnrOzGhB"></span>
 </div>
-<div class="flex-1 min-w-0 flex flex-col justify-between" data-page-node-id="P8UmjG9q8QkWR4jicgbBZI">
-<div data-page-node-id="tWb1HS4sUNjUHYL7JwtHHF">
-<div class="text-[16px] font-bold text-[#111] mb-1" data-page-node-id="0d5e3gCzPgL4SYmrbTCQWd">{{ v.name }}</div>
-<div class="text-[12px] text-[#999] leading-relaxed truncate" data-page-node-id="WPsBTckeAIkBY4NVPnrWc0">{{ v.desc }}</div>
-</div>
-<div class="flex items-end justify-between" data-page-node-id="qkbUKD2SwqhnFxSqGhGdBQ">
-<div data-page-node-id="zElsMTyDwzUGmQQRjIjDdy">
-<span class="text-[17px] font-bold text-[#FF6A00]" data-page-node-id="20ihPItH135LxKd1hiTUy4">{{ v.price }}</span>
-<span class="text-[11px] text-[#999] ml-1" data-page-node-id="4881Xl5H88aLkwFK04gzCW">/{{ v.unit }}</span>
-</div>
-<div class="px-3 py-1.5 rounded-md text-white text-[12px] font-semibold leading-tight text-center cursor-pointer active:opacity-90 transition-opacity" style="background:#2B3F5F" @click data-page-node-id="2oYOEhR9UTvGEnmosDPPQJ">{{ $t('user.plan.rentNow') }}</div>
+<div class="flex-1 min-w-0" data-page-node-id="P8UmjG9q8QkWR4jicgbBZI">
+<div class="text-[15px] font-bold text-[#111] truncate leading-tight" data-od-id="sku-name">{{ v.name }}</div>
+<div class="text-[11px] mt-0.5 truncate leading-tight" style="color:#999" data-od-id="sku-desc">{{ v.desc }}</div>
+<div class="flex items-center justify-between gap-2 mt-1.5">
+<span class="whitespace-nowrap shrink-0" data-od-id="sku-price"><span class="text-[15px] font-bold tabular-nums leading-none" style="color:#FF6A00">{{ v.priceValue }}</span><span class="text-[11px] font-medium leading-none" style="color:#999">{{ v.priceSuffix }}</span></span>
+<div class="shrink-0 px-2.5 py-1.5 rounded-lg text-white text-[12px] font-semibold leading-none text-center cursor-pointer active:opacity-90 transition-opacity" style="background:#2B3F5F" data-cp @click.stop="rentNow(v)" data-od-id="sku-btn">{{ $t('user.plan.rentNow') }}</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 
-<empty-state icon="package-x" :text="$t('user.plan.empty')" text-class="text-[15px] font-semibold text-[#333] mb-1.5" circle-class="w-16 h-16 rounded-full flex items-center justify-center mb-4" v-if="!vehicleList.length"><div class="text-[12px] text-[#999] leading-relaxed" data-page-node-id="t2kP7Q6lpqRvN85WugUECB">{{ $t('user.plan.noService') }}</div></empty-state>
+<empty-state icon="package-x" :text="$t('user.plan.noAvailable')" text-class="text-[15px] font-semibold text-[#333] mb-1.5" circle-class="w-16 h-16 rounded-full flex items-center justify-center mb-4" v-if="!vehicleList.length"><div class="text-[12px] text-[#999] leading-relaxed" data-page-node-id="t2kP7Q6lpqRvN85WugUECB">{{ $t('user.plan.noService') }}</div></empty-state>
 <div class="text-center text-[12px] text-[#999] pb-4" v-if="vehicleList.length" data-page-node-id="jWJzNvEbSRn4Kl1AwRb2ng">{{ $t('user.orders.noticeRules.5') }}</div>
 </div>
 </page>
@@ -895,37 +890,47 @@ body.host-single-m #root-user{display:none}
 </div>
 <div class="store-thumb" :style="{background:(selectedVehicle?selectedVehicle.img:'#2B3F5F')+'10'}" data-page-node-id="2g3OTuJ4yoVNO1L2mniQd9"><span v-html="luci('bike','w-6 h-6')" :style="{color:(selectedVehicle?selectedVehicle.img:'#2B3F5F')}" data-page-node-id="a1EC1w8LN2kb8pRxAzDLQT"></span></div>
 </div>
-<kv-card :title="$t('common.orders.plan')" class="mb-3" data-od-id="conf-plan-card" data-page-node-id="TccGeJrNiRcAJzPRRSkiGZ">
-<div class="conf-pay-row mb-3" v-long-pan data-page-node-id="rME6qyDzo46TJYX4i7h58t">
-<div v-if="!rtoBizActive" class="conf-pay" :class="rentPeriodIdx===0?'is-selected':''" data-cp @click="rentPeriodIdx=0" data-idx="0" data-page-node-id="XHnceJXPatj8Fj4Gt8UqtD">{{ $t('common.profile.planHour') }}</div>
-<div class="conf-pay" :class="rentPeriodIdx===1?'is-selected':''" data-cp @click="rentPeriodIdx=1" data-idx="1" data-page-node-id="SaYTs7AkMCFww5lcqgHxBx">{{ $t('common.profile.planDay') }}</div>
-<div class="conf-pay" :class="rentPeriodIdx===2?'is-selected':''" data-cp @click="rentPeriodIdx=2" data-idx="2" data-page-node-id="fahAB20PYPcZvESSe6fr8j">{{ $t('common.label.periodWeek') }}</div>
-<div class="conf-pay" :class="rentPeriodIdx===3?'is-selected':''" data-cp @click="rentPeriodIdx=3" data-idx="3" data-page-node-id="2u3vOo8SYPf9Yua2bQ1IGM">{{ $t('common.label.planMonth') }}</div>
+<kv-card :title="$t('common.orders.plan')" class="mb-3" data-od-id="conf-plan-card">
+<div v-if="!cGroups.length" class="py-6 flex flex-col items-center" data-od-id="conf-plan-empty">
+<span v-html="luci('package-x','w-9 h-9 text-[#CCC]')" class="mb-2"></span>
+<span class="text-[13px]" style="color:#999">{{ $t('user.plan.noAvailable') }}</span>
 </div>
-<div class="flex items-center justify-between mt-3" v-if="rentBizMode!=='rentToOwn'" data-page-node-id="i6k0NLuzeKLtjK083rYff4">
-<span class="text-[13px] text-[#666]" data-page-node-id="9NtXMs9DT7pJwDycmfSgpd">{{ $t('user.orders.rentDurationTotal',{n:confDurationLabel.n,unit:confDurationLabel.unit}) }}</span>
-<div class="conf-stepper" data-page-node-id="tuig7MSJ4MWHx3LATVpo4L">
-<div class="conf-stepper-btn" data-cp @click="confSubDays" data-page-node-id="jD31WLXEZ57IEuFj5gv0Hh">−</div>
-<div class="conf-stepper-num" data-page-node-id="SX4rUrgQ705SIzjYO516gC">{{ confRentDays }}</div>
-<div class="conf-stepper-btn" data-cp @click="confAddDays" data-page-node-id="1105EnCJzkSKA4iaEeaHup">+</div>
+<template v-else>
+<div class="conf-pay-row mb-3" data-od-id="conf-period-seg">
+<div v-for="g in cGroups" :key="g.key" class="conf-pay" :class="cActivePeriod===g.key?'is-selected':''" data-cp @click="cPickPeriod(g.key)" :data-od-id="'conf-seg-'+g.key">{{ $t(g.label) }}</div>
+</div>
+<div :class="cActiveCards.length===1?'grid-cols-1':(cActiveCards.length===2?'grid-cols-2':'grid-cols-3')" class="grid gap-2" data-od-id="conf-entry-grid">
+<div v-for="e in cActiveCards" :key="e.id" data-cp @click="cSelectEntry(e)" class="rounded-xl px-2 py-3 text-center cursor-pointer transition-all duration-150" :style="cSelectedEntryId===e.id?{border:'1.5px solid #2B3F5F',background:'#F5F7FA'}:{border:'1px solid #E5E5E5',background:'#fff'}" :data-od-id="'conf-entry-'+e.id">
+<div class="text-[13px] font-bold tabular-nums leading-tight" :style="{color:cSelectedEntryId===e.id?'#111':'#333'}">{{ fmtRp(cEntryRent(e)) }}</div>
+<div class="text-[11px] mt-0.5" style="color:#999">{{ cEntryPeriod(e) }}</div>
+<div v-if="cIsRto&&e.totalPeriods" class="text-[11px] mt-1" style="color:#999">{{ $t('user.plan.totalPeriodsN',{n:e.totalPeriods}) }}</div>
 </div>
 </div>
+</template>
 </kv-card>
+<div v-if="cGroups.length&&!cIsRto" class="bg-white rounded-2xl px-4 py-2.5 mb-3 flex items-center justify-between" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-od-id="conf-periods-row">
+<span class="text-[13px]" style="color:#666">{{ $t('user.orders.rentCycle') }}</span>
+<div class="conf-stepper">
+<div class="conf-stepper-btn" data-cp @click="cSubPeriod" data-od-id="conf-period-sub">−</div>
+<div class="conf-stepper-num" data-od-id="conf-period-num">{{ cPeriods }}</div>
+<div class="conf-stepper-btn" data-cp @click="cAddPeriod" data-od-id="conf-period-add">+</div>
+</div>
+</div>
 <!-- 费用明细：标准 KV 卡片；明细为后台按档位下发的「名称 + 金额」，押金固定末行；每期费用 / 租金为加粗汇总行 -->
-<kv-card :title="$t('common.profile.feeDetail')" class="mb-3" data-od-id="conf-fee-card" data-page-node-id="ConfFeeCard">
-<kv-row v-for="(it,i) in confFeeDetail.items" :key="rentPeriodIdx+'-'+i" :label="it.name" :value="fmtRp(it.amount)" :data-od-id="'conf-fee-'+i" data-page-node-id="ConfFeeItem"></kv-row>
-<template v-if="rentBizMode==='rentToOwn'">
-<kv-row :label="$t('common.rto.periodRent')" :value="fmtRp(confFeeUnit)" class="conf-fee-strong" data-od-id="conf-rto-period-rent"></kv-row>
-<kv-row :label="$t('common.rto.totalPeriods')" :value="confRtoPeriods+' '+$t('common.rto.periodUnit')" data-od-id="conf-rto-periods"></kv-row>
-<kv-row :label="$t('user.orders.rentTotal')" :value="fmtRp(confRtoTotal)" class="conf-fee-strong" data-od-id="conf-rto-total"></kv-row>
-<kv-row :label="$t('common.rto.finalPayment')" :value="fmtRp(confFinalPayment)" data-od-id="conf-rto-final"></kv-row>
+<kv-card :title="$t('common.profile.feeDetail')" class="mb-3" data-od-id="conf-fee-card">
+<kv-row v-for="(it,i) in cFeeItems" :key="'fi'+i" :label="it.name" :value="fmtRp(it.amount)" :data-od-id="'conf-fee-'+i"></kv-row>
+<kv-row v-if="cFeeHidden>0" :label="cFeeHiddenLabel" :value="fmtRp(cFeeHidden)" data-od-id="conf-fee-hidden"></kv-row>
+<template v-if="cIsRto">
+<kv-row :label="$t('common.rto.periodRent')" :value="fmtRp(cRent)" class="conf-fee-strong" data-od-id="conf-rto-period-rent"></kv-row>
+<kv-row :label="$t('common.rto.totalPeriods')" :value="cRtoPeriods+' '+$t('common.rto.periodUnit')" data-od-id="conf-rto-periods"></kv-row>
+<kv-row :label="$t('user.orders.rentTotal')" :value="fmtRp(cTotalRent)" class="conf-fee-strong" data-od-id="conf-rto-total"></kv-row>
+<kv-row :label="$t('common.rto.finalPayment')" :value="fmtRp(cFinalPay)" data-od-id="conf-rto-final"></kv-row>
 </template>
 <template v-else>
-<kv-row :label="$t('user.orders.perPeriodTotal')" :value="fmtRp(confFeeUnit)" class="conf-fee-strong" data-od-id="conf-fee-period-total" data-page-node-id="ConfFeePeriodTotal"></kv-row>
-<kv-row :label="$t('user.orders.rentCycle')" :value="confRentDays+' '+confCycleUnit" data-od-id="conf-fee-cycle" data-page-node-id="ConfFeeCycle"></kv-row>
-<kv-row :label="$t('user.orders.rentTotal')" :value="fmtRp(confTotal)" class="conf-fee-strong" data-od-id="conf-fee-rent-total" data-page-node-id="ConfFeeRentTotal"></kv-row>
+<kv-row :label="$t('user.orders.rentCycle')" :value="cDurationText" data-od-id="conf-fee-cycle"></kv-row>
+<kv-row :label="$t('user.orders.rentTotal')" :value="fmtRp(cTotalRent)" class="conf-fee-strong" data-od-id="conf-fee-rent-total"></kv-row>
 </template>
-<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(confFeeDetail.deposit)" data-od-id="conf-fee-deposit" data-page-node-id="ConfFeeDeposit"></kv-row>
+<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(cDeposit)" data-od-id="conf-fee-deposit"></kv-row>
 </kv-card>
 <kv-card class="mb-3 cursor-pointer active:bg-[#F6F7F9]" data-od-id="confirm-id-entry" data-page-node-id="6qMUuDk1iawM82obgnBP0e" data-cp @click="openIdSelect">
 <template #title><span class="min-w-0 truncate"><span v-if="uploadIdEnabled" class="mr-0.5" style="color:#DC2626">*</span>{{ $t('common.profile.realName') }}</span></template>
@@ -950,7 +955,7 @@ body.host-single-m #root-user{display:none}
 <div class="text-[12px] text-[#999] mb-4" data-page-node-id="xIhpU8S08ut8d9rx06f29e">{{ $t('user.orders.selfPickupReturn') }}</div>
 <div class="relative pl-7" data-page-node-id="D8PV92kRgbGfkT99aec9vZ">
 <div class="absolute left-[6px] top-3 bottom-3 border-l-2 border-dashed border-[#D0D5DD]" data-page-node-id="8LbJICrXuYIH8FELfVYsue"></div>
-<span class="absolute text-[11px] font-medium whitespace-nowrap bg-white px-1.5 rounded" style="left:6px;top:50%;transform:translate(-50%,-50%);color:#333" data-page-node-id="MlGO2hzoyoMgf6ME9wajxG">{{ $t('user.orders.rentDurationShort',{n:confDurationLabel.n,unit:confDurationLabel.unit}) }}</span>
+<span class="absolute text-[11px] font-medium whitespace-nowrap bg-white px-1.5 rounded" style="left:6px;top:50%;transform:translate(-50%,-50%);color:#333" data-page-node-id="MlGO2hzoyoMgf6ME9wajxG">{{ cDurationText }}</span>
 <div class="relative" data-page-node-id="A6i6FahzT8QVElNUV1FUaH">
 <div class="absolute -left-7 top-0.5 w-3.5 h-3.5 rounded-full" style="background:#FF6A00;box-shadow:0 0 0 3px rgba(255,106,0,.12)" data-page-node-id="yA29upmBScFBS0DXxtlAg6"></div>
 <div class="flex items-center justify-between" data-page-node-id="c0CW4eGH726cxE9snKNeIE">
@@ -999,13 +1004,36 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="absolute bottom-0 left-0 right-0 z-20 bg-white px-4 py-3" style="border-top:1px solid #F0F0F0;box-shadow:0 -2px 8px rgba(0,0,0,.04);padding-bottom:max(12px,env(safe-area-inset-bottom))" data-page-node-id="l1dbrOQz9eBS3AxB2pDK3r">
-<div class="flex items-center justify-between" data-page-node-id="HU5HD8I5BJYqhKC7KztAvZ">
-<div class="flex items-baseline gap-1" data-page-node-id="LcaYCHArdsxBSbGQzr6Vnu">
-<span class="text-[14px] text-[#666]" data-page-node-id="343znNKaGRj0sUxv5SzibF">{{ $t('common.profile.total') }}</span>
-<span class="text-[20px] font-bold" style="color:#FF6A00" data-page-node-id="b5FSGhV5HQiZ6bXX9G4bGE">{{ fmtRp(confGrandTotal) }}</span>
+<template v-if="cGroups.length">
+<div v-if="confFeeOpen" class="mb-2.5 rounded-xl px-3 py-2.5" style="background:#F7F8FA" data-od-id="conf-fee-pop">
+<div v-for="(it,i) in cFeeItems" :key="'pp'+i" class="flex items-center justify-between gap-2 py-0.5">
+<span class="text-[12px] truncate" style="color:#666">{{ it.name }}</span>
+<span class="text-[12px] tabular-nums shrink-0" style="color:#333">{{ fmtRp(it.amount) }}</span>
 </div>
-<div class="px-8 py-3 rounded-xl text-white text-[16px] font-semibold cursor-pointer active:opacity-90 transition-opacity" style="background:#2B3F5F" data-cp @click="confirmOrder()" data-page-node-id="x5GDpZNuPtDQnwrNyzxCLQ">{{ $t('user.orders.confirmOrder') }}</div>
+<div v-if="cFeeHidden>0" class="flex items-center justify-between gap-2 py-0.5">
+<span class="text-[12px]" style="color:#666">{{ cFeeHiddenLabel }}</span>
+<span class="text-[12px] tabular-nums" style="color:#333">{{ fmtRp(cFeeHidden) }}</span>
 </div>
+<div class="flex items-center justify-between gap-2 py-0.5">
+<span class="text-[12px]" style="color:#666">{{ cDurationText }}</span>
+<span class="text-[12px] tabular-nums" style="color:#333">{{ fmtRp(cTotalRent) }}</span>
+</div>
+<div class="flex items-center justify-between gap-2 py-0.5">
+<span class="text-[12px]" style="color:#666">{{ $t('common.orders.deposit') }}</span>
+<span class="text-[12px] tabular-nums" style="color:#333">{{ fmtRp(cDeposit) }}</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3">
+<div data-cp @click="confFeeOpen=!confFeeOpen" class="flex items-center gap-1 cursor-pointer min-w-0" data-od-id="conf-fee-toggle">
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] leading-tight" style="color:#999">{{ $t('common.profile.total') }}</span>
+<span class="text-[18px] font-bold tabular-nums leading-tight" style="color:#2B3F5F" data-od-id="conf-grand-total">{{ fmtRp(cGrand) }}</span>
+</div>
+<span v-html="luci(confFeeOpen?'chevron-down':'chevron-up','w-4 h-4 shrink-0')" style="color:#999"></span>
+</div>
+<div data-cp @click="confirmOrder()" class="shrink-0 px-6 py-2.5 rounded-lg text-[15px] font-semibold text-white active:opacity-90 transition-opacity" style="background:#2B3F5F" data-od-id="conf-submit">{{ $t('user.orders.confirmOrder') }}</div>
+</div>
+</template>
 </div>
 </page>
 
@@ -2130,11 +2158,13 @@ body.host-single-m #root-user{display:none}
 </div>
 <div class="flex-1 overflow-y-auto min-h-0 conf-scroll-hide px-4 pt-3 pb-[112px]" style="touch-action:pan-y;-webkit-overflow-scrolling:touch" data-page-node-id="f6LZUMyfiPLxSFBDY50FyT">
 <kv-card class="mb-3" data-od-id="od-hero">
-<div class="flex items-start justify-between gap-2">
-<span class="text-[13px] text-[#999] min-w-0 break-words" data-od-id="od-hero-store">{{ orderInfo.storeName }}</span>
-<span class="text-[13px] font-semibold shrink-0" :style="{color:odStatusColor(orderInfo)}" data-od-id="od-hero-status">{{ orderStatusText(orderInfo) }}</span>
+<div class="flex items-start justify-between gap-3">
+<div class="flex-1 min-w-0">
+<div class="text-[15px] font-medium leading-[1.4] text-[#1F2937] break-words" data-od-id="od-hero-store">{{ orderInfo.storeName }}</div>
+<div class="text-[13px] text-[#6B7280] mt-1 tabular-nums flex items-center gap-1" data-cp @click="copyText(orderInfo.orderId,$t('common.orders.orderId'))" data-od-id="od-hero-no"><span class="truncate">No. {{ orderInfo.orderId }}</span><span class="shrink-0" v-html="luci('copy','w-3.5 h-3.5 text-[#B8BECA]')"></span></div>
 </div>
-<div class="text-[12px] text-[#99A0AE] mt-1 tabular-nums flex items-center gap-1" data-cp @click="copyText(orderInfo.orderId,$t('common.orders.orderId'))" data-od-id="od-hero-no"><span>No. {{ orderInfo.orderId }}</span><span v-html="luci('copy','w-3.5 h-3.5 text-[#B8BECA]')"></span></div>
+<span class="text-[13px] font-semibold shrink-0" :style="{color:odStatusColor(odLiveOrder||orderInfo)}" data-od-id="od-hero-status">{{ orderStatusText(odLiveOrder||orderInfo) }}</span>
+</div>
 <div class="flex items-center gap-3 mt-2.5">
 <div class="store-thumb flex-shrink-0" :style="{background:((orderInfo.img||'#2B3F5F')+'10')}"><span v-html="luci('package','w-6 h-6')" :style="{color:(orderInfo.img||'#2B3F5F')}"></span></div>
 <div class="flex-1 min-w-0 text-[15px] font-semibold text-[#111] break-words" data-od-id="od-hero-item">{{ orderInfo.item || orderInfo.model || (selectedVehicle?selectedVehicle.name:'') }}</div>
@@ -2144,7 +2174,6 @@ body.host-single-m #root-user{display:none}
 <span class="text-[13px] text-[#999] w-16 flex-shrink-0 leading-[1.5]">{{ $t('user.orders.rentPeriodLabel') }}</span>
 <span class="flex-1 min-w-0 text-right text-[13px] text-[#333] leading-[1.5] tabular-nums">{{ feeCardRow?feeCardRow.periodStart:'-' }}<br>{{ feeCardRow?feeCardRow.periodEnd:'-' }}</span>
 </div>
-<kv-row :label="$t('user.orders.planLabel')" :value="odPlanLabel" data-od-id="od-hero-plan"></kv-row>
 <kv-row v-if="isRto(orderInfo)" :label="$t('user.orders.payableTotal')" :value="fmtRp((rtoProg&&rtoProg.receivable)||0)" data-od-id="od-hero-receivable"></kv-row>
 <kv-row :label="$t('common.createTime')" :value="orderInfo.createTime||'-'" data-od-id="od-hero-created"></kv-row>
 
@@ -2176,12 +2205,11 @@ body.host-single-m #root-user{display:none}
 <div><div class="od-m-label">{{ $t('user.orders.overdueUnpaid') }}</div><div :class="'od-m-val'+((rtoProg&&rtoProg.overdueAmount>0)?' is-warn':'')">{{ fmtRp((rtoProg&&rtoProg.overdueAmount)||0) }}</div></div>
 </div>
 <div class="fund-entry-row" style="margin-top:12px" data-cp @click="showFeeDetail=true" data-od-id="od-entry-periods">
-<span class="flex items-center gap-2 min-w-0">
-<span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('file-text','w-4 h-4 text-[#666]')"></span>
+<span class="flex items-center min-w-0">
 <span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.periodList') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
-<span class="text-[12px] tabular-nums" :style="{color:odPeriodSummary.overdue>0?'#E03131':'#999'}" data-od-id="od-entry-periods-sum">{{ odPeriodSummary.overdue>0 ? $t('user.orders.entryOverdue',{n:odPeriodSummary.overdue}) : $t('user.orders.entryTotal',{n:odPeriodSummary.total}) }}</span>
+<span class="text-[12px] tabular-nums" :style="{color:odPeriodSummary.overdue>0?'#E03131':'#333'}" data-od-id="od-entry-periods-sum">{{ odPeriodSummary.overdue>0 ? $t('user.orders.entryOverdue',{n:odPeriodSummary.overdue}) : $t('user.orders.entryTotal',{n:odPeriodSummary.total}) }}</span>
 <span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
 </span>
 </div>
@@ -2202,9 +2230,21 @@ body.host-single-m #root-user{display:none}
 <div v-if="depositOpen" class="space-y-1 pb-1 pl-1" data-od-id="od-funds-deposit-items">
 <div v-for="(it,ii) in odDepositItemsAgg" :key="'di'+ii" class="flex items-center justify-between text-[12px]"><span class="text-[#999] min-w-0 truncate">{{ it.name }}</span><span class="text-[#666] shrink-0 pl-2 tabular-nums">{{ fmtRp(it.amount,2) }}</span></div>
 </div>
-<div class="flex items-center justify-between gap-2">
+<div class="flex items-center justify-between gap-2 cursor-pointer active:opacity-60" data-cp @click.stop="totalOpen=!totalOpen" data-od-id="od-funds-total-row">
 <span class="text-[#999] w-16 flex-shrink-0">{{ $t('common.profile.total') }}</span>
 <span class="flex-1 text-right font-semibold tabular-nums" style="color:var(--accent)">{{ fmtRp(feeStatAgg.total,2) }}</span>
+<span class="shrink-0" v-html="luci(totalOpen?'chevron-up':'chevron-down','w-3.5 h-3.5 text-[#C0C4CC]')"></span>
+</div>
+<div v-if="totalOpen" class="space-y-1 pb-1 pl-1" data-od-id="od-funds-total-items">
+<div class="flex items-center justify-between gap-2 text-[12px]" style="color:#666">
+<span>{{ $t('common.orders.rent') }}</span><span class="tabular-nums">{{ fmtRp(feeStatAgg.rent,2) }}</span>
+</div>
+<div class="flex items-center justify-between gap-2 text-[12px]" style="color:#666">
+<span>{{ $t('common.orders.deposit') }}</span><span class="tabular-nums">{{ fmtRp(feeStatAgg.deposit,2) }}</span>
+</div>
+<div v-if="feeStatAgg.final>0" class="flex items-center justify-between gap-2 text-[12px]" style="color:#666">
+<span>{{ $t('common.rto.finalPayment') }}</span><span class="tabular-nums">{{ fmtRp(feeStatAgg.final,2) }}</span>
+</div>
 </div>
 </div>
 <div v-if="feeCardRow&&feeCardRow.no&&feeCardRow.payCode!=='paid'" class="mt-2 flex gap-2" data-od-id="od-funds-renew-quick">
@@ -2213,23 +2253,21 @@ body.host-single-m #root-user{display:none}
 </div>
 <div class="h-px bg-[#F0F1F4] my-3"></div>
 <div class="fund-entry-row" data-cp @click="showRenewRecords=true" data-od-id="od-entry-renew">
-<span class="flex items-center gap-2 min-w-0">
-<span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('repeat','w-4 h-4 text-[#666]')"></span>
+<span class="flex items-center min-w-0">
 <span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.rto.financeDetail') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
-<span class="text-[12px] tabular-nums" style="color:#999" data-od-id="od-entry-renew-sum">{{ $t('user.orders.entryTotal',{n:odRenewSummary.total}) }}<template v-if="odRenewSummary.unpaid"> · <span style="color:#E03131">{{ $t('user.orders.entryUnpaid',{n:odRenewSummary.unpaid}) }}</span></template></span>
+<span class="text-[12px] tabular-nums" style="color:#333" data-od-id="od-entry-renew-sum">{{ $t('user.orders.entryTotal',{n:odRenewSummary.total}) }}<template v-if="odRenewSummary.unpaid"> · <span style="color:#E03131">{{ $t('user.orders.entryUnpaid',{n:odRenewSummary.unpaid}) }}</span></template></span>
 <span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
 </span>
 </div>
 </template>
 <div class="fund-entry-row" data-cp @click="openRefundList" data-od-id="od-refund-entry">
-<span class="flex items-center gap-2 min-w-0">
-<span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('rotate-ccw','w-4 h-4 text-[#666]')"></span>
+<span class="flex items-center min-w-0">
 <span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.refundRecords') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
-<span class="text-[12px] text-[#999] tabular-nums" data-od-id="od-refund-entry-sum">{{ fmtRp(feeSummary.total,2) }}</span>
+<span class="text-[12px] text-[#333] tabular-nums" data-od-id="od-refund-entry-sum">{{ fmtRp(feeSummary.total,2) }}</span>
 <span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
 </span>
 </div>
@@ -4529,6 +4567,7 @@ body.host-single-m #root-user{display:none}
 <confirm-dialog :open="vehMod" :title="vehModTitle" :desc="vehModDesc" :loading="vehModLoading" z="800" @close="vehMod=null" @confirm="vehConfirmMod"></confirm-dialog>
 </template>
 <confirm-dialog :open="priceDelConfirm" :title="$t('merchant.pricingEntry.deleteConfirmTitle')" :desc="$t('merchant.pricingEntry.deleteConfirmDesc')" z="800" oid="pd-del-confirm" @close="priceDelConfirm=false" @confirm="priceDelConfirm=false;deletePriceEntry()"></confirm-dialog>
+<confirm-dialog :open="priceDiscardConfirm" :title="$t('merchant.pricingEntry.discardTitle')" :desc="$t('merchant.pricingEntry.discardDesc')" z="800" oid="pe-discard-confirm" @close="priceDiscardConfirm=false" @confirm="confirmDiscardPrice"></confirm-dialog>
 
 <!-- ═══ SCAN PAGE ═══ -->
 <page :open="scanning" :z="1890" oid="scan-page">
@@ -5007,29 +5046,33 @@ body.host-single-m #root-user{display:none}
 <nav-bar :title="$t('common.orders.detail')" border-color="#F0F0F0" @back="goBack"></nav-bar>
 <div class="flex-1 overflow-y-auto px-5 pt-4 pb-32 hid" style="touch-action:pan-y">
 <kv-card class="mb-3" data-od-id="mc-od-hero">
-<div class="flex items-start justify-between gap-2">
-<span class="order-hero-store min-w-0 break-words" data-od-id="mc-od-hero-store">{{ orderStoreNameOf(do_) }}</span>
+<div class="flex items-start justify-between gap-3">
+<div class="flex-1 min-w-0">
+<div class="text-[15px] font-medium leading-[1.4] text-[#1F2937] break-words" data-od-id="mc-od-hero-store">{{ orderStoreNameOf(do_) }}</div>
+<div class="text-[13px] text-[#6B7280] mt-1 tabular-nums flex items-center gap-1" data-cp @click="copyId()" data-od-id="mc-od-hero-no">
+<span class="truncate">No. {{ do_.id }}</span><span class="shrink-0" v-html="luci('copy','w-3.5 h-3.5 text-[#B8BECA]')"></span>
+</div>
+</div>
 <span class="flex items-center gap-1.5 shrink-0">
 <span v-if="isRto(do_)" class="px-1.5 py-0.5 rounded text-[11px] font-semibold" style="background:#FFF7E6;color:#B8860B;border:1px solid #F0D9A8" data-od-id="mc-detail-rto-tag">{{ $t('common.businessMode.rentToOwn') }}</span>
-<span class="order-hero-status" :style="stg(dSt)" data-od-id="mc-od-hero-status">{{ sl(dSt, do_ && do_.businessMode) }}</span>
+<span class="text-[13px] font-semibold" :style="stg(dSt)" data-od-id="mc-od-hero-status">{{ sl(dSt, do_ && do_.businessMode) }}</span>
 </span>
 </div>
-<div class="order-hero-no mt-1" data-cp @click="copyId()" data-od-id="mc-od-hero-no">No. {{ do_.id }}</div>
-<div class="flex items-start gap-3 mt-2.5">
+<div class="flex items-center gap-3 mt-2.5">
 <div class="store-thumb flex-shrink-0" style="background:#2B3F5F10"><span v-html="luci('package','w-6 h-6')" style="color:#2B3F5F"></span></div>
-<div class="flex-1 min-w-0">
-<div class="text-[15px] font-semibold text-[#111] break-words" data-od-id="mc-od-hero-item">{{ do_.item || do_.model || '-' }}</div>
-<div class="order-hero-sub mt-0.5 break-words leading-[1.4]" data-od-id="mc-od-hero-range">{{ (do_.rentStart||'-') }} ~ {{ rentEndOf(do_) }}</div>
-<div v-if="isRto(do_)&&mcRtoProg" class="order-hero-sub mt-0.5" data-od-id="mc-od-hero-progress">{{ mcRtoProg.progress }}</div>
+<div class="flex-1 min-w-0 text-[15px] font-semibold text-[#111] break-words" data-od-id="mc-od-hero-item">{{ do_.item || do_.model || '-' }}</div>
 </div>
+<div class="h-px bg-[#F0F1F4] my-3"></div>
+<div class="flex items-start gap-2 py-1.5" data-od-id="mc-od-hero-range">
+<span class="text-[13px] text-[#999] w-16 flex-shrink-0 leading-[1.5]">{{ $t('user.orders.rentPeriodLabel') }}</span>
+<span class="flex-1 min-w-0 text-right text-[13px] text-[#333] leading-[1.5] tabular-nums">{{ do_.rentStart||'-' }}<br>{{ rentEndOf(do_)||'-' }}</span>
 </div>
-<div class="hero-amount-row flex items-center justify-between gap-2 mt-2">
-<span class="text-[13px] text-[#666]">{{ isRto(do_) ? ($t('common.label.planMonth')+' × '+rtoPaidPeriods(do_)+'/'+(do_.totalPeriods||0)+' '+$t('common.rto.periodUnit')) : mcRentedPeriods(do_)+' / 920 '+$t('user.orders.periodUnit') }}</span>
-<span class="text-[15px] font-bold text-[#111] tabular-nums" data-od-id="mc-od-hero-amount">{{ fmtRp(feeStatAgg.total||0) }}</span>
-</div>
-<div v-if="dSt==='buyout'" class="order-hero-sub mt-1" data-od-id="mc-od-hero-buyout">{{ $t('common.rto.buyoutTime') }} {{ do_.buyoutTime||'-' }}</div>
-<div v-if="dSt==='complete'" class="order-hero-sub mt-1" data-od-id="mc-od-hero-finish">{{ $t('common.orders.finishTime') }} {{ do_.finishTime||'-' }}</div>
-<div v-if="dSt==='cancelled'" class="order-hero-sub mt-1" data-od-id="mc-od-hero-cancel">{{ $t('common.orders.cancelTime') }} {{ do_.cancelTime||'-' }}</div>
+<kv-row v-if="isRto(do_)" :label="$t('common.rto.receivable')" :value="fmtRp((mcRtoProg&&mcRtoProg.receivable)||0)" data-od-id="mc-od-hero-receivable"></kv-row>
+<kv-row v-if="isRto(do_)&&mcRtoProg" :label="$t('common.rto.progress')" :value="mcRtoProg.progress" data-od-id="mc-od-hero-progress"></kv-row>
+<kv-row :label="$t('common.createTime')" :value="do_.created||'-'" data-od-id="mc-od-hero-created"></kv-row>
+<div v-if="dSt==='buyout'" data-od-id="mc-od-hero-buyout"><kv-row :label="$t('common.rto.buyoutTime')" :value="do_.buyoutTime||'-'"></kv-row></div>
+<div v-if="dSt==='complete'" data-od-id="mc-od-hero-finish"><kv-row :label="$t('common.orders.finishTime')" :value="do_.finishTime||'-'"></kv-row></div>
+<div v-if="dSt==='cancelled'" data-od-id="mc-od-hero-cancel"><kv-row :label="$t('common.orders.cancelTime')" :value="do_.cancelTime||'-'"></kv-row></div>
 </kv-card>
 <kv-card :title="$t('common.orders.fundsTitle')" class="mb-3" data-od-id="mc-od-funds">
 <div v-if="dSt==='overdue'||dSt==='breach'" class="overdue-callout mb-3" data-od-id="mc-od-overdue-callout">
@@ -5037,18 +5080,17 @@ body.host-single-m #root-user{display:none}
 <span class="text-[15px] font-bold tabular-nums" style="color:#FF4343">{{ fmtRp((mcRtoProg&&mcRtoProg.overdueAmount)||0) }}</span>
 </div>
 <template v-if="isRto(do_)">
-<div class="rto-bar mb-3"><div class="rto-bar-fill" :style="{width:mcRtoProgressPct+'%',background:'var(--accent)'}"></div></div>
-<div class="funds-grid" data-od-id="mc-od-funds-grid">
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.progress') }}</span><span class="metric-value">{{ mcRtoProg?mcRtoProg.progress:'-' }}</span></div>
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.receivable') }}</span><span class="metric-value">{{ fmtRp((mcRtoProg&&mcRtoProg.receivable)||0) }}</span></div>
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.received') }}</span><span class="metric-value">{{ fmtRp((mcRtoProg&&mcRtoProg.received)||0) }}</span></div>
-<div class="metric-item"><span class="metric-label">{{ $t('common.rto.outstanding') }}</span><span class="metric-value">{{ fmtRp((mcRtoProg&&mcRtoProg.outstanding)||0) }}</span></div>
-<div :class="'metric-item'+((mcRtoProg&&mcRtoProg.overdueAmount>0)?' is-warn':'')"><span class="metric-label">{{ $t('common.rto.overdueUnreceived') }}</span><span class="metric-value">{{ fmtRp((mcRtoProg&&mcRtoProg.overdueAmount)||0) }}</span></div>
+<div class="rto-bar" style="margin:12px 0 6px"><div class="rto-bar-fill" :style="{width:mcRtoProgressPct+'%',background:'var(--accent)'}"></div></div>
+<div class="od-metrics" data-od-id="mc-od-funds-grid">
+<div><div class="od-m-label">{{ $t('common.rto.progress') }}</div><div class="od-m-val">{{ mcRtoProg?mcRtoProg.progress:'-' }}</div></div>
+<div><div class="od-m-label">{{ $t('common.rto.receivable') }}</div><div class="od-m-val">{{ fmtRp((mcRtoProg&&mcRtoProg.receivable)||0) }}</div></div>
+<div><div class="od-m-label">{{ $t('common.rto.received') }}</div><div class="od-m-val">{{ fmtRp((mcRtoProg&&mcRtoProg.received)||0) }}</div></div>
+<div><div class="od-m-label">{{ $t('common.rto.outstanding') }}</div><div class="od-m-val">{{ fmtRp((mcRtoProg&&mcRtoProg.outstanding)||0) }}</div></div>
+<div><div class="od-m-label">{{ $t('common.rto.overdueUnreceived') }}</div><div :class="'od-m-val'+((mcRtoProg&&mcRtoProg.overdueAmount>0)?' is-warn':'')">{{ fmtRp((mcRtoProg&&mcRtoProg.overdueAmount)||0) }}</div></div>
 </div>
 <div class="fund-entry-row" data-cp @click="navOpen();ordersOV='feedetail'" data-od-id="mc-od-entry-periods">
-<span class="flex items-center gap-2 min-w-0">
-<span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('file-text','w-4 h-4 text-[#666]')"></span>
-<span class="text-[13px] text-[#333] truncate">{{ $t('common.orders.periodList') }}</span>
+<span class="flex items-center min-w-0">
+<span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.periodList') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
 
@@ -5081,10 +5123,18 @@ body.host-single-m #root-user{display:none}
 <div v-for="c in feeStatChannels.total" :key="c.channel" class="flex items-center justify-between text-[12px]"><span class="text-[#999]">{{ c.channel }}</span><span class="text-[#666]">{{ fmtRp(c.amount,2) }}</span></div>
 </div>
 </div>
+<div class="fund-entry-row" data-cp @click="navOpen();ordersOV='feedetail'" data-od-id="mc-od-entry-feedetail">
+<span class="flex items-center min-w-0">
+<span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.rto.financeDetail') }}</span>
+</span>
+<span class="flex items-center gap-1 shrink-0">
+<span class="text-[12px] tabular-nums" style="color:#333">{{ $t('user.orders.entryTotal',{n:feeStatRows.length}) }}</span>
+<span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
+</span>
+</div>
 <div class="fund-entry-row" data-cp @click="navOpen();ordersOV='renewrecords'" data-od-id="mc-od-entry-renew">
-<span class="flex items-center gap-2 min-w-0">
-<span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('repeat','w-4 h-4 text-[#666]')"></span>
-<span class="text-[13px] text-[#333] truncate">{{ $t('common.orders.renewRecords') }}</span>
+<span class="flex items-center min-w-0">
+<span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.renewRecords') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
 
@@ -5094,12 +5144,11 @@ body.host-single-m #root-user{display:none}
 </template>
 </template>
 <div class="fund-entry-row" data-cp @click="openRefundRecords" data-od-id="mc-od-refund-entry">
-<span class="flex items-center gap-2 min-w-0">
-<span class="w-7 h-7 rounded-lg bg-[#F6F7F9] flex items-center justify-center shrink-0" v-html="luci('rotate-ccw','w-4 h-4 text-[#666]')"></span>
-<span class="text-[13px] text-[#333] truncate">{{ $t('common.orders.refundDetail') }}</span>
+<span class="flex items-center min-w-0">
+<span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.refundRecords') }}</span>
 </span>
 <span class="flex items-center gap-1 shrink-0">
-<span class="text-[13px] text-[#333] tabular-nums">{{ fmtRp(orderRefundAgg.total) }}</span>
+<span class="text-[13px] text-[#333] tabular-nums">{{ fmtRp((curRefunds||[]).reduce((sum,r)=>sum+(Number(r.rentAmount)||0)+(Number(r.depositAmount)||0),0)) }}</span>
 <span v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
 </span>
 </div>
@@ -6591,56 +6640,98 @@ body.host-single-m #root-user{display:none}
 </div>
 </page>
 
-<page :open="profileSub==='priceEntry'" :z="530" :swipe-close="()=>goBack()">
-<nav-bar :title="$t(priceMode==='add'?'merchant.pricingEntry.add':'merchant.pricingEntry.edit')" border-color="#F0F0F0" @back="goBack"></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hid">
-<div class="text-[13px] mb-2" style="color:#666">{{ $t('merchant.pricingEntry.periodLabel') }}</div>
-<div class="flex flex-wrap gap-2 mb-4">
-<span v-for="k in (priceBiz==='rentToOwn'?PRICE_RTO_KEYS:PRICE_KEYS)" :key="k" data-cp @click="priceDraftPeriod(k)" class="px-3 py-2 rounded-lg text-[13px] cursor-pointer" :style="priceDraft&&priceDraft.basePeriod===k?{background:'#2B3F5F',color:'#fff'}:{background:'#F2F4F7',color:'#666'}" :data-od-id="'pe-period-'+k">{{ $t(PRICE_LABEL_KEY[k]) }}</span>
+<page :open="profileSub==='priceEntry'" :z="530" :swipe-close="()=>priceEntryBack()">
+<nav-bar :title="$t(priceMode==='add'?'merchant.pricingEntry.add':'merchant.pricingEntry.edit')" border-color="#F0F0F0" @back="priceEntryBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-6 hid">
+<div class="form-plain">
+
+<div class="text-[15px] font-semibold mb-3" style="color:#111">{{ $t('merchant.pricingEntry.sectionBasic') }}</div>
+
+<form-field :label="$t('merchant.pricingEntry.periodLabel')" required bare>
+<div class="grid grid-cols-4 gap-2">
+<div v-for="k in (priceBiz==='rentToOwn'?PRICE_RTO_KEYS:PRICE_KEYS)" :key="k" data-cp @click="priceDraftPeriod(k)" class="h-10 flex items-center justify-center rounded-[10px] text-[13px] font-medium cursor-pointer transition-colors" :class="priceDraft&&priceDraft.basePeriod===k?'text-white':'bg-white'" :style="priceDraft&&priceDraft.basePeriod===k?{background:'var(--accent)'}:{border:'1px solid #E5E5E5',color:'#666'}" :data-od-id="'pe-period-'+k">{{ $t(PRICE_LABEL_KEY[k]) }}</div>
 </div>
-<div v-if="priceDraft&&(priceDraft.basePeriod==='week'||priceDraft.basePeriod==='month')" class="mb-4">
-<div class="text-[13px] mb-2" style="color:#666">{{ $t('merchant.pricingEntry.durationLabel') }}</div>
-<input v-model.number="priceDraft.duration" type="number" min="1" max="365" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-duration">
-<div v-if="priceEntryErrors.duration" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.duration }}</div>
+</form-field>
+
+<form-field v-if="priceDraft&&(priceDraft.basePeriod==='week'||priceDraft.basePeriod==='month')" :label="$t('merchant.pricingEntry.durationLabel')" required :error="priceEntryErrors.duration||''">
+<input v-model.number="priceDraft.duration" type="number" min="1" max="365" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="pe-duration">
+</form-field>
+
+<form-field :label="$t('merchant.pricingEntry.compositionLabel')" required bare>
+<div class="grid grid-cols-2 gap-2">
+<div data-cp @click="priceDraft.composition='fixed'" class="h-10 flex items-center justify-center rounded-[10px] text-[13px] font-medium cursor-pointer transition-colors" :class="priceDraft&&priceDraft.composition==='fixed'?'text-white':'bg-white'" :style="priceDraft&&priceDraft.composition==='fixed'?{background:'var(--accent)'}:{border:'1px solid #E5E5E5',color:'#666'}" data-od-id="pe-comp-fixed">{{ $t('merchant.pricingEntry.fixed') }}</div>
+<div data-cp @click="priceDraft.composition='itemized'" class="h-10 flex items-center justify-center rounded-[10px] text-[13px] font-medium cursor-pointer transition-colors" :class="priceDraft&&priceDraft.composition==='itemized'?'text-white':'bg-white'" :style="priceDraft&&priceDraft.composition==='itemized'?{background:'var(--accent)'}:{border:'1px solid #E5E5E5',color:'#666'}" data-od-id="pe-comp-itemized">{{ $t('merchant.pricingEntry.itemized') }}</div>
 </div>
-<div class="text-[13px] mb-2" style="color:#666">{{ $t('merchant.pricingEntry.compositionLabel') }}</div>
-<div class="flex gap-2 mb-4">
-<span data-cp @click="priceDraft.composition='fixed'" class="px-3 py-2 rounded-lg text-[13px] cursor-pointer" :style="priceDraft&&priceDraft.composition==='fixed'?{background:'#EAF1FE',color:'#2F6FEB'}:{background:'#F2F4F7',color:'#666'}">{{ $t('merchant.pricingEntry.fixed') }}</span>
-<span data-cp @click="priceDraft.composition='itemized'" class="px-3 py-2 rounded-lg text-[13px] cursor-pointer" :style="priceDraft&&priceDraft.composition==='itemized'?{background:'#E9F7EF',color:'#17A34A'}:{background:'#F2F4F7',color:'#666'}">{{ $t('merchant.pricingEntry.itemized') }}</span>
+</form-field>
+
+<div class="text-[15px] font-semibold mb-3 mt-7" style="color:#111">{{ $t('merchant.pricingEntry.sectionPrice') }}</div>
+
+<form-field :label="$t('common.orders.rent')" required :error="priceEntryErrors.price||''">
+<div v-if="priceDraft&&priceDraft.composition==='itemized'" class="w-full px-3.5 py-3.5 flex items-center justify-between" data-od-id="pe-rent-readonly">
+<span class="text-[16px] font-semibold tabular-nums" style="color:#111">{{ fmtRp(priceDraftAmount(),2) }}</span>
+<span class="text-[12px]" style="color:#999">{{ $t('merchant.pricingEntry.sectionItems') }}</span>
 </div>
-<div class="mb-4">
-<div class="text-[13px] mb-2" style="color:#666">{{ $t('common.orders.rent') }}</div>
-<div v-if="priceDraft&&priceDraft.composition==='itemized'" class="h-11 px-3 rounded-[9px] flex items-center text-[14px]" style="background:#F9FAFB;color:#666" data-od-id="pe-rent-readonly">Rp {{ Number(priceDraftAmount()).toFixed(2) }}</div>
-<input v-else v-model.number="priceDraft.price" type="number" min="0" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-price">
-<div v-if="priceEntryErrors.price" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.price }}</div>
+<input v-else v-model.number="priceDraft.price" type="number" min="0" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="pe-price">
+</form-field>
+
+<form-field v-if="priceDraft&&priceDraft.composition==='itemized'" :label="$t('merchant.pricingEntry.sectionItems')" bare>
+<div class="flex flex-col gap-2">
+<div v-for="(it,ii) in priceDraftItems()" :key="it.id" class="rounded-xl p-2.5" style="background:#fff;border:1px solid #E5E5E5">
+<div class="flex items-center gap-1.5">
+<input v-model="it.name" type="text" maxlength="64" class="flex-1 min-w-0 h-9 px-2.5 rounded-lg text-[13px]" style="border:1px solid #E5E5E5;background:#fff" :data-od-id="'pe-item-name-'+ii">
+<span class="text-[10px] shrink-0" style="color:#999">{{ $t('merchant.pricingEntry.visible') }}</span>
+<span data-cp @click="it.visible=it.visible===false" class="shrink-0 flex items-center cursor-pointer" :data-od-id="'pe-item-visible-'+ii"><span class="w-8 h-[18px] rounded-full flex items-center px-[2px] transition-colors" :style="{background:it.visible===false?'#D1D5DB':'var(--accent)'}"><span class="w-[14px] h-[14px] rounded-full bg-white transition-transform" :style="{transform:it.visible===false?'translateX(0)':'translateX(14px)'}"></span></span></span>
+<div data-cp @click="priceDraftDelItem(ii)" class="w-7 h-9 flex items-center justify-center shrink-0 cursor-pointer" style="color:#DC2626" :data-od-id="'pe-item-del-'+ii"><span v-html="luci('x','w-4 h-4')"></span></div>
 </div>
-<div v-if="priceDraft&&priceDraft.composition==='itemized'" class="mb-4">
-<div class="flex items-center justify-between mb-2"><span class="text-[13px]" style="color:#666">{{ $t('merchant.pricingEntry.sectionItems') }}</span><span data-cp @click="priceDraftAddItem" class="text-[12px] cursor-pointer" style="color:#2F6FEB">{{ $t('merchant.pricingEntry.addItem') }}</span></div>
-<div v-for="(it,ii) in priceDraftItems()" :key="it.id" class="rounded-[10px] p-2.5 mb-2" style="background:#F9FAFB">
-<div class="flex items-center gap-2"><span class="text-[12px]" style="color:#999">⠿</span><input v-model="it.name" type="text" maxlength="64" class="flex-1 h-9 px-2 rounded-lg border text-[13px] min-w-0" style="border-color:#E5E5E5" :placeholder="$t('merchant.pricingEntry.itemName')"><input v-model.number="it.amount" type="number" min="0" class="w-24 h-9 px-2 rounded-lg border text-[13px] text-right" style="border-color:#E5E5E5"><span data-cp @click="priceDraftDelItem(ii)" class="w-8 h-9 flex items-center justify-center cursor-pointer" style="color:#DC2626">×</span></div>
-<div class="flex items-center gap-2 mt-1.5 text-[11px]" style="color:#666"><span>{{ $t('merchant.pricingEntry.visible') }}</span><span data-cp @click="it.visible=it.visible===false" class="w-8 h-4 rounded-full flex items-center px-0.5 cursor-pointer" :style="{background:it.visible===false?'#D1D5DB':'#2B3F5F'}"><span class="w-3 h-3 rounded-full bg-white" :style="{transform:it.visible===false?'translateX(0)':'translateX(16px)'}"></span></span></div>
-<div v-if="priceEntryErrors['item'+ii+'name']||priceEntryErrors['item'+ii+'amount']" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors['item'+ii+'name']||priceEntryErrors['item'+ii+'amount'] }}</div>
+<div class="flex items-center gap-1.5 mt-1.5">
+<span class="text-[12px] shrink-0" style="color:#999">Rp</span>
+<input v-model.number="it.amount" type="number" min="0" class="flex-1 min-w-0 h-9 px-2.5 rounded-lg text-[13px] tabular-nums text-right" style="border:1px solid #E5E5E5;background:#fff" :data-od-id="'pe-item-amount-'+ii">
+</div>
+<div v-if="priceEntryErrors['item'+ii+'name']||priceEntryErrors['item'+ii+'amount']" class="text-[11px] mt-1.5" style="color:#DC2626">{{ priceEntryErrors['item'+ii+'name']||priceEntryErrors['item'+ii+'amount'] }}</div>
+</div>
+<div data-cp @click="priceDraftAddItem" class="h-9 rounded-[10px] flex items-center justify-center gap-1 text-[13px] font-medium cursor-pointer" style="border:1px dashed #C9D2E0;color:var(--link)" data-od-id="pe-item-add">
+<span v-html="luci('plus','w-4 h-4')"></span><span>{{ $t('merchant.pricingEntry.addItem') }}</span>
 </div>
 </div>
-<div class="mb-4">
-<div class="text-[13px] mb-2" style="color:#666">{{ $t('common.orders.deposit') }}</div>
-<input v-model.number="priceDraft.deposit" type="number" min="0" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-deposit-input">
-<div v-if="priceEntryErrors.deposit" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.deposit }}</div>
-</div>
+</form-field>
+
+<form-field :label="$t('common.orders.deposit')" required :error="priceEntryErrors.deposit||''">
+<input v-model.number="priceDraft.deposit" type="number" min="0" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="pe-deposit-input">
+</form-field>
+
 <template v-if="priceBiz==='rentToOwn'">
-<div class="mb-4"><div class="text-[13px] mb-2" style="color:#666">{{ $t('common.rto.totalPeriods') }}</div><input v-model.number="priceDraft.totalPeriods" type="number" min="1" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-periods"><div v-if="priceEntryErrors.totalPeriods" class="text-[11px] mt-1" style="color:#DC2626">{{ priceEntryErrors.totalPeriods }}</div></div>
-<div class="mb-4"><div class="text-[13px] mb-2" style="color:#666">{{ $t('common.rto.finalPayment') }}</div><input v-model.number="priceDraft.finalPayment" type="number" min="0" class="w-full h-11 px-3 rounded-[9px] border text-[14px]" style="border-color:#E5E5E5" data-od-id="pe-final"></div>
-<div class="rounded-[10px] p-3.5 mb-4" style="background:#F2F4F7">
-<div class="flex justify-between text-[11px] mb-2" style="color:#999"><span>{{ $t('merchant.pricingEntry.payDayStart') }}</span><span>{{ $t('merchant.pricingEntry.dayN',{n:(priceDraft&&priceDraft.duration)||1}) }}</span></div>
-<input v-model.number="priceDraft.payDayOffset" type="range" min="0" :max="((priceDraft&&priceDraft.duration)||1)*2" class="w-full" data-od-id="pe-payday">
-<div class="text-[12px] mt-2" style="color:#333">{{ priceDraft?pricePayDayText(priceDraft.payDayOffset,priceDraft.duration,$t):'' }}</div>
-<div class="text-[11px] mt-2 leading-[1.7]" style="color:#999">{{ $t('merchant.pricingEntry.payDayHint') }}</div>
+<form-field :label="$t('common.rto.totalPeriods')" required :error="priceEntryErrors.totalPeriods||''">
+<input v-model.number="priceDraft.totalPeriods" type="number" min="1" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="pe-periods">
+</form-field>
+
+<form-field :label="$t('common.rto.finalPayment')">
+<input v-model.number="priceDraft.finalPayment" type="number" min="0" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="pe-final">
+</form-field>
+
+<form-field :label="$t('common.rto.payDay')" bare>
+<div class="rounded-xl p-3.5" style="background:#fff;border:1px solid #E5E5E5">
+<div class="flex items-center justify-between text-[11px] mb-2" style="color:#999"><span>{{ $t('merchant.pricingEntry.payDayStart') }}</span><span>{{ $t('merchant.pricingEntry.dayN',{n:(priceDraft&&priceDraft.duration)||1}) }}</span></div>
+<input v-model.number="priceDraft.payDayOffset" type="range" min="0" :max="((priceDraft&&priceDraft.duration)||1)*2" class="w-full" style="accent-color:var(--accent)" data-od-id="pe-payday">
+<div class="text-[13px] font-semibold mt-2" style="color:#111">{{ priceDraft?pricePayDayText(priceDraft.payDayOffset,priceDraft.duration,$t):'' }}</div>
+<div class="text-[11px] mt-1.5 leading-[1.7]" style="color:#999">{{ $t('merchant.pricingEntry.payDayHint') }}</div>
 </div>
+</form-field>
 </template>
-<div v-if="priceEntryErrors.duplicate" class="rounded-lg p-2.5 mb-3 text-[12px]" style="background:#FEF2F2;color:#DC2626">{{ priceEntryErrors.duplicate }}</div>
-<div class="flex items-center justify-between"><span class="text-[13px]" style="color:#666">{{ $t('merchant.pricingEntry.statusLabel') }}</span><span data-cp @click="priceDraft.enabled=priceDraft.enabled===false" class="w-11 h-11 flex items-center justify-center cursor-pointer"><span class="w-[44px] h-[26px] rounded-full flex items-center px-[3px]" :style="{background:priceDraft&&priceDraft.enabled===false?'#D1D5DB':'#2B3F5F'}"><span class="w-5 h-5 rounded-full bg-white transition-transform" :style="{transform:priceDraft&&priceDraft.enabled===false?'translateX(0)':'translateX(18px)'}"></span></span></span></div>
+
+<form-field :label="$t('merchant.pricingEntry.statusLabel')" bare>
+<div class="flex items-center justify-between rounded-xl px-3.5 py-3" style="background:#fff;border:1px solid #E5E5E5">
+<span class="text-[14px] font-medium" :style="{color:priceDraft&&priceDraft.enabled===false?'#999':'#111'}" data-od-id="pe-status-text">{{ $t(priceDraft&&priceDraft.enabled===false?'merchant.pricingEntry.disabled':'merchant.pricingEntry.enabled') }}</span>
+<span data-cp @click="priceDraft.enabled=priceDraft.enabled===false" class="w-11 h-6 flex items-center justify-end cursor-pointer"><span class="w-[44px] h-[26px] rounded-full flex items-center px-[3px] transition-colors" :style="{background:priceDraft&&priceDraft.enabled===false?'#D1D5DB':'var(--accent)'}"><span class="w-5 h-5 rounded-full bg-white transition-transform" :style="{transform:priceDraft&&priceDraft.enabled===false?'translateX(0)':'translateX(18px)'}"></span></span></span>
 </div>
-<div class="absolute bottom-7 left-5 right-5"><button data-cp @click="savePriceEntry" class="w-full h-11 rounded-[10px] text-[15px] font-semibold text-white border-none cursor-pointer" style="background:var(--accent)" data-od-id="pe-save">{{ $t('common.action.save') }}</button></div>
+</form-field>
+
+<div v-if="priceEntryErrors.duplicate" class="rounded-xl p-3 mb-3 text-[12px] leading-[1.6]" style="background:#FEF2F2;color:#DC2626">{{ priceEntryErrors.duplicate }}</div>
+
+</div>
+</div>
+<div class="shrink-0 px-4 pt-3 pb-5" style="background:#fff;border-top:1px solid #F0F0F0">
+<button data-cp @click="savePriceEntry" class="w-full h-12 rounded-xl text-[16px] font-semibold text-white border-none cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="pe-save">{{ $t('common.action.save') }}</button>
+</div>
 </page>
 
 
@@ -7921,7 +8012,7 @@ function createNav(o){
 /* 货币状态：reactive，双端金额经 fmtRp 联动切换（默认印尼盾；rate 为对 1 IDR 的折算，演示用近似值） */
 var MONEY=Vue.reactive({cur:'IDR',rates:{IDR:1,CNY:0.000357,HKD:0.00192},symbols:{IDR:'Rp ',CNY:'¥',HKD:'HK$ '}});
 /* 共享金额 formatter：随 MONEY.cur 切换货币（dec 可选，用于小数位） */
-function fmtRp(n,dec){var v=Number(n);if(v==null||isNaN(v))v=0;var c=MONEY.cur,a=v*(MONEY.rates[c]||1);var loc=(c==='IDR'?'id-ID':'en-US');var s=dec==null?a.toLocaleString(loc):a.toLocaleString(loc,{minimumFractionDigits:dec,maximumFractionDigits:dec});return (MONEY.symbols[c]||'Rp ')+s}
+function fmtRp(n,dec){var v=Number(n);if(v==null||isNaN(v))v=0;var c=MONEY.cur,a=v*(MONEY.rates[c]||1);var loc=(c==='IDR'?'id-ID':'en-US');var d=(dec==null)?2:dec;var s=a.toLocaleString(loc,{minimumFractionDigits:d,maximumFractionDigits:d});return (MONEY.symbols[c]||'Rp ')+s}
 
 /* 跨端数据桥：商户端为准 → 用户端实时同步。字段名为两端统一契约（命名对齐）。
    契约字段：orderCount/vehicleCount/batteryCount/walletBalance/lastOrderId/updatedAt
@@ -7947,7 +8038,8 @@ const batteries=Vue.ref([
 {battNo:'BATT-YD1016',shopId:1,account:'user003',phone:'+86 13800002002',email:'',model:'天能锂电 72V20Ah',status:'已买断',online:false,level:100,lost:false,discharge:false,vin:'',time:'2026-11-05 14:20:00',lat:39.9219,lng:116.4435,location:'北京市朝阳区三里屯'}
 ]);
 /* ══ 状态文案与颜色：双端统一管理（订单状态 / 支付状态，改这里两端同时生效） ══ */
-var ORDER_ST_COLOR={created:'#FF8C1B',pickup:'#FF8C1B',progress:'#22D098','return':'#1A82F4',overdue:'#FF4343',breach:'#FF4343',complete:'#333333',buyout:'#B8860B',cancelled:'#666666'};
+/* 订单状态文字色：双端 + 列表/详情共用一套（纯文字色，较深，不用作底色） */
+var ORDER_ST_COLOR={created:'#D96C0A',pickup:'#D96C0A',progress:'#0FA97E','return':'#1A82F4',overdue:'#E03131',breach:'#E03131',complete:'#333333',buyout:'#9C7112',cancelled:'#666666'};
 /* ══ 业务模式（双端统一，对齐平台端 businessModeTextMap）：lease 租赁 / rentToOwn 以租代购 ══ */
 var BUSINESS_MODES=['lease','rentToOwn'];
 var PERF_COLOR={normal:'#22D098',overdue:'#FF4343'};
@@ -8223,8 +8315,11 @@ function ocPlanBase(o){var p=String((o&&o.plan)||'');var i=p.indexOf('×');retur
 function ocPlanText(o,periodUnit){
   /* 期数口径与「账期进度」一致：已付期数含首期（第 1 期由订单自身承载） */
   if(isRto(o)){var b=ocBills(o);return ocPlanBase(o)+' × '+rtoPaidPeriods(o)+'/'+(b.periodTotal||Number(o.totalPeriods)||0)+(periodUnit?(' '+periodUnit):'')}
+  /* 共享层没有 i18n 实例，方案标签由订单自身携带（下单/种子写入），缺省只回退期数 */
   var p=String((o&&o.plan)||'').trim();
-  return p||'-';
+  if(p)return p;
+  var sp=(typeof planSpanOf==='function')?planSpanOf(o):null;
+  return sp?('× '+sp.count):'-';
 }
 /* 租期行（第 6 节）：待取用不渲染；RTO 取当前期（最早未付，否则最后一期）区间；无值返回 '' */
 function ocCurrentBill(o){var b=ocBills(o);if(!b.valid.length)return null;var due=b.due.slice().sort(function(x,y){return String(x.dueDate||'').localeCompare(String(y.dueDate||''))});return due[0]||b.valid[b.valid.length-1]}
@@ -8271,7 +8366,7 @@ function SYS_createOrder(p){
   /* 以租代购：amount 为「首期单期租金」（不是期租金 × 期数）；租赁为订单总租金 */
   var orderAmt=(mode==='rentToOwn')?((Number(p&&p.periodRent)||0)||amt):amt;
   var start=(p&&p.rentStart)||(p&&p.createTime)||'';
-  var o={id:id,account:'',status:'created',type:(p&&p.category==='电池租赁')?'battery':(p&&p.category==='车电套餐')?'package':'vehicle',item:(p&&p.model)||'',plan:'',planPeriod:(p&&p.planPeriod),planCount:(p&&p.planCount),amount:orderAmt,payment:'2C2P',paySt:'pending',vin:(p&&p.frame)||'',created:(p&&p.createTime)||'',deposit:dep,paymentSplit:null,paySplitAudits:[],email:'',store:(p&&p.store)||'',
+  var o={id:id,account:'',status:'created',type:(p&&p.category==='电池租赁')?'battery':(p&&p.category==='车电套餐')?'package':'vehicle',item:(p&&p.model)||'',plan:(p&&p.plan)||'',planPeriod:(p&&p.planPeriod),planCount:(p&&p.planCount),amount:orderAmt,payment:'2C2P',paySt:'pending',vin:(p&&p.frame)||'',created:(p&&p.createTime)||'',deposit:dep,paymentSplit:null,paySplitAudits:[],email:'',store:(p&&p.store)||'',
     /* 以租代购：新单落业务模式、期数、期租金、尾款快照与首期应缴日；第 2..N 期账期绑定设备后生成 */
     businessMode:mode,totalPeriods:(p&&p.totalPeriods)||0,periodRent:(p&&p.periodRent)||0,
     rentStart:start,payDayOffset:(p&&p.payDayOffset!=null)?(Number(p.payDayOffset)||0):0,
@@ -8396,14 +8491,24 @@ function normalizePricing(m,tr){
       var rtoExtra={};
       if(biz==='rentToOwn')rtoExtra={totalPeriods:c.totalPeriods||12,finalPayment:Number(c.finalPayment)||0,payDayOffset:Number(c.payDayOffset)||0};
       /* 固定租金 */
+      var _ekey=String((m&&m.name)||'m').replace(/[^\w]/g,'')+'_'+k+(biz==='rentToOwn'?('_'+rtoExtra.totalPeriods):'');
       var f=priceBlankEntry(biz,tr,k);
+      f.id='pe_'+_ekey+'_fx';
       f.composition='fixed';f.price=amt;f.deposit=dep;f.duration=dur;f.enabled=true;Object.assign(f,rtoExtra);
       /* 按项累加（明细默认一条「基础租金」= 原价） */
       var it=priceBlankEntry(biz,tr,k);
+      it.id='pe_'+_ekey+'_it';
       it.composition='itemized';it.price=null;it.deposit=dep;it.duration=dur;it.enabled=true;Object.assign(it,rtoExtra);
       it.items=(c.mode==='detail'&&(c.items||[]).length)
         ?(c.items||[]).map(function(x,i){return {id:x.id||('it'+(i+1)),name:x.name||'',amount:Number(x.amount)||0,visible:x.visible!==false}})
-        :[{id:'it1',name:tr('merchant.pricingEntry.baseRent'),amount:amt,visible:true}];
+        :(function(){
+            /* 明细名是商家录入的数据，原样展示、不做多语言 */
+            var base=Math.round(amt*0.9);
+            return [
+              {id:'it1',name:'基础租金',amount:base,visible:true},
+              {id:'it2',name:'手续费',amount:amt-base,visible:true}
+            ];
+          })();
       out[biz].entries.push(f,it);
     });
     out[biz].entries.forEach(function(e,i){e.sort=i});
@@ -8643,6 +8748,107 @@ function registerSheetKit(app){
     +'</div>'
 });
 
+  app.component('order-card',{
+    name:'order-card',
+    props:{order:{type:Object,required:true},side:{type:String,default:'user'},storeName:{type:String,default:''}},
+    emits:['open','copy','call','cancel','end','terminate','pickup','pay','return','buyout'],
+    computed:{
+      storeText(){return this.order.store||this.storeName||''},
+      stText(){return this.$t(ocStatusKey(this.order))},
+      stColor(){return ocStatusColor(this.order)},
+      noText(){return ocOrderNo(this.order)},
+      rto(){return isRto(this.order)},
+      bills(){return ocBills(this.order)},
+      symbol(){return ocMoneySymbol()},
+      paidText(){return ocMoneyNum(ocPaidAmount(this.order))},
+      dueText(){return ocMoneyNum(this.bills.dueAmount)},
+      planText(){return ocPlanText(this.order,this.$t('orderCard.periodUnit'))},
+      range(){return ocRentRange(this.order)},
+      rangeStart(){var r=this.range;var i=r.indexOf(' ~ ');return i>0?r.slice(0,i):r},
+      rangeTail(){var r=this.range;var i=r.indexOf(' ~ ');return i>0?r.slice(i+3):''},
+      icon(){return this.order.type==='battery'?'battery':(this.order.type==='package'?'package':'bike')},
+      /* B 端主体第 2 行：用户信息按「手机号 > 邮箱 > 账号」优先级取一个有值的展示，仅显示一个 */
+      subLine(){if(this.side!=='merchant')return '';return String(this.order.phone||this.order.email||this.order.account||'').trim()},
+      twoRows(){return !!this.bills.valid.length&&(this.order.status==='overdue'||this.order.status==='breach')},
+      /* 尾款未付且未作废（卡片操作行「去支付」判定用） */
+      finalDue(){var fp=rtoFinalPayment(this.order);return !!(fp&&!fp.voided&&!fp.paid)},
+      actions(){
+        var s=String(this.order.status||''),out=[];
+        if(['complete','completed','cancelled','buyout'].indexOf(s)>-1)return out;
+        if(this.side==='merchant'){
+          /* 与商户端订单详情主操作一致：待取用→取消订单；租用中/待归还/逾期/违约→结束订单（RTO 为终止分期） */
+          if(s==='created'||s==='pickup')out.push({k:'cancel',label:this.$t('common.orders.cancelOrder'),primary:true,danger:true});
+          else if(s==='progress'||s==='return'||s==='overdue'||s==='breach'){
+            if(this.rto)out.push({k:'terminate',label:this.$t('merchant.rto.terminate'),primary:true});
+            else out.push({k:'end',label:this.$t('merchant.orders.endOrder'),primary:true});
+          }
+        }else{
+          /* C 端：动作均落在订单详情既有流程内（去支付 / 自助买断）——
+             已创建→取消订单 + 立即支付；待绑定→仅取消订单；
+             存在待支付账期或尾款→去支付（主按钮）；RTO 无待付且未终态→申请买断 */
+          if(s==='created'){
+            out.push({k:'cancel',label:this.$t('common.orders.cancelOrder'),primary:false,danger:true});
+            out.push({k:'pay',label:this.$t('user.orders.payNow'),primary:true});
+          }else if(s==='pickup'){
+            out.push({k:'cancel',label:this.$t('common.orders.cancelOrder'),primary:true,danger:true});
+          }else{
+            var needPay=this.bills.dueAmount>0||this.finalDue;
+            if(needPay)out.push({k:'pay',label:this.$t('orderCard.btnPay'),primary:true});
+            if(this.rto&&!needPay&&(s==='progress'||s==='return'))out.push({k:'buyout',label:this.$t('user.rto.selfBuyout'),primary:true});
+          }
+        }
+        return out.slice(0,2);
+      }
+    },
+    methods:{
+      tapOpen(){this.$emit('open',this.order)},
+      tapCopy(){this.$emit('copy',this.order)},
+      btnStyle(a){
+        /* 破坏性操作（取消订单）两端统一：红色镂空；其余主按钮深蓝描边、次按钮灰色描边 */
+        if(a.danger)return {padding:'6px 14px',border:'1px solid #DC2626',color:'#DC2626',borderRadius:'8px',fontSize:'13px',fontWeight:'400',background:'#fff'};
+        if(a.primary)return {padding:'6px 14px',border:'1px solid #2B3F5F',color:'#2B3F5F',borderRadius:'8px',fontSize:'13px',fontWeight:'400',background:'#fff'};
+        return {padding:'6px 14px',border:'1px solid #E5E7EB',color:'#6B7280',borderRadius:'8px',fontSize:'13px',fontWeight:'400',background:'#fff'};
+      }
+    },
+    template:'<div class="bg-white rounded-2xl p-4 mb-3 cursor-pointer active:bg-[#F9FAFB]" style="border:1px solid #E5E5E5" data-cp @click="tapOpen" data-od-id="order-card">'
+      /* ① 归属行 + 单号（左列），状态贴卡片右上 */
+      +'<div class="flex items-start justify-between gap-3">'
+      +'<div class="flex-1 min-w-0">'
+      +'<div class="text-[15px] font-medium leading-[1.4]" style="color:#1F2937" data-od-id="oc-store">{{ storeText }}</div>'
+      +'<div class="flex items-center mt-1">'
+      +'<span class="text-[13px] min-w-0 truncate" style="color:#6B7280;font-variant-numeric:tabular-nums" data-od-id="oc-no">{{ noText }}</span>'
+      +'</div>'
+      +'</div>'
+      +'<span class="shrink-0 text-[13px] font-semibold" :style="{color:stColor}" data-od-id="oc-status">{{ stText }}</span>'
+      +'</div>'
+      /* ③ 主体行：主图 + 文字区（B 端 3 行 / C 端 2 行，min-height 保证两端等高） */
+      +'<div class="flex items-center gap-3 mt-2.5">'
+      +'<div class="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style="background:#F6F7F9" data-od-id="oc-thumb"><span v-html="luci(icon,\'w-7 h-7 text-[#6B7280]\')"></span></div>'
+      +'<div class="flex-1 min-w-0 flex flex-col justify-center" style="min-height:58px">'
+      +'<div class="text-[15px] font-semibold truncate leading-[1.4]" style="color:#1F2937" data-od-id="oc-item">{{ order.item||\'\' }}</div>'
+      +'<div v-if="subLine" class="text-[13px] mt-0.5 truncate leading-[1.4]" style="color:#6B7280" data-od-id="oc-user">{{ subLine }}</div>'
+      +'<div v-if="range" class="text-[12px] mt-0.5 leading-[1.4]" style="color:#9CA3AF" data-od-id="oc-range"><span>{{ rangeStart }}</span><template v-if="rangeTail"><span> ~ </span><span>{{ rangeTail }}</span></template></div>'
+      +'</div>'
+      +'</div>'
+      /* ④ 提示条：按产品要求整段移除（逾期/违约仅由标识行状态文字表达） */
+      /* ⑤ 账单区：正常 1 行；逾期/违约 2 行（第 2 行待支付金额红色）；金额整串同一样式 */
+      +'<div class="mt-3">'
+      +'<div class="flex items-center justify-between gap-3">'
+      +'<span class="text-[13px] min-w-0 truncate" style="color:#6B7280" data-od-id="oc-plan">{{ planText }}</span>'
+      +'<span class="shrink-0 text-[15px] font-semibold" style="color:#1F2937;font-variant-numeric:tabular-nums" data-od-id="oc-paid">{{ symbol }} {{ paidText }}</span>'
+      +'</div>'
+      +'<div v-if="twoRows" class="flex items-center justify-between gap-3 mt-1.5">'
+      +'<span class="text-[13px] min-w-0 truncate" style="color:#6B7280" data-od-id="oc-overdue-periods">{{ $t(\'orderCard.overduePeriods\',{n:bills.overdueCount}) }}</span>'
+      +'<span class="shrink-0 text-[15px] font-semibold" style="color:#DC2626;font-variant-numeric:tabular-nums" data-od-id="oc-due">{{ $t(\'orderCard.duePrefix\') }} {{ symbol }} {{ dueText }}</span>'
+      +'</div>'
+      +'</div>'
+      /* ⑥ 操作行：仅业务按钮（无「查看详情」），按钮 stop 冒泡；无按钮时整行不渲染 */
+      +'<div v-if="actions.length" class="flex items-center justify-end gap-3 mt-3" data-od-id="oc-actions">'
+      +'<div v-for="a in actions" :key="a.k" data-cp @click.stop="$emit(a.k,order)" class="cursor-pointer active:opacity-80" :style="btnStyle(a)" :data-od-id="\'oc-act-\'+a.k">{{ a.label }}</div>'
+      +'</div>'
+      +'</div>'
+  });
+
   app.component('kv-card',{
     name:'kv-card',
     props:{title:{type:String,default:''},divider:{type:Boolean,default:false},labelWidth:{type:String,default:'4rem'},copyable:{type:Boolean,default:false},copyText:{type:String,default:''}},
@@ -8725,7 +8931,7 @@ window.addEventListener('error', function (e) {
 /* ---------- 用户端 mountUser ---------- */
 function mountUser(root) {
 
-const{createApp,ref,computed,onMounted,nextTick,reactive}=Vue;
+const{createApp,ref,computed,onMounted,nextTick,reactive,watch}=Vue;
 window.addEventListener('error',function(e){var st=e.error&&e.error.stack?e.error.stack:'';console.log('GLOBALERR='+e.message);console.log('GLOBALSTACK='+st);});
 
 function initPullToRefresh(cid,iid,cb){return ptrBind(root,cid,iid,cb,t)}
@@ -9508,7 +9714,7 @@ const showPeriodPicker=ref(false);
 const rentPlanIdx=ref(0);
 /* 订单确认页方案：0=时租 1=日租 2=周租 3=月租（与筛选联动，不含「全部」） */
 const rentPeriodIdx=ref(3);
-function planText(v){if(v&&typeof v==='object'){var sp=planSpanOf(v);if(sp)return planLbls()[sp.period]+'×'+sp.count+planUnits()[sp.period];v=v.plan}var s=String(v||'');if(!s)return s;var m={'时租':t('common.profile.planHour'),'日租':t('common.profile.planDay'),'周租':t('common.label.periodWeek'),'月租':t('common.label.planMonth'),'小时':t('user.orders.unitHour'),'天':t('user.orders.unitDay'),'周':t('common.label.unitWeek'),'月':t('common.label.unitMonth')};return s.replace(/时租|日租|周租|月租|小时|天|周|月/g,function(k){return m[k]})}function planLbls(){return [t('common.profile.planHour'),t('common.profile.planDay'),t('common.label.periodWeek'),t('common.label.planMonth')]}function planUnits(){return [t('user.orders.unitHour'),t('user.orders.unitDay'),t('common.label.unitWeek'),t('common.label.unitMonth')]}function ruleLines(base,n,p){var a=[];for(var i=1;i<=n;i++)a.push(i+'.'+t(base+'.'+i,p||{}));return a.join('\n')}const periodOptions=computed(planLbls);
+function planText(v){if(v&&typeof v==='object'){var sp=planSpanOf(v);if(sp)return planLbls()[sp.period]+' × '+sp.count;v=v.plan}var s=String(v||'');if(!s)return s;var m={'时租':t('common.profile.planHour'),'日租':t('common.profile.planDay'),'周租':t('common.label.periodWeek'),'月租':t('common.label.planMonth'),'小时':t('user.orders.unitHour'),'天':t('user.orders.unitDay'),'周':t('common.label.unitWeek'),'月':t('common.label.unitMonth')};return s.replace(/时租|日租|周租|月租|小时|天|周|月/g,function(k){return m[k]})}function planLbls(){return [t('common.profile.planHour'),t('common.profile.planDay'),t('common.label.periodWeek'),t('common.label.planMonth')]}function planUnits(){return [t('user.orders.unitHour'),t('user.orders.unitDay'),t('common.label.unitWeek'),t('common.label.unitMonth')]}function ruleLines(base,n,p){var a=[];for(var i=1;i<=n;i++)a.push(i+'.'+t(base+'.'+i,p||{}));return a.join('\n')}const periodOptions=computed(planLbls);
 /* 以租代购不支持时租（只有日/周/月）：筛选选项与列表生成共用同一期档映射，避免过滤后下标错位 */
 const rtoBizActive=computed(()=>rentBizMode.value==='rentToOwn');
 const planPeriodKeys=computed(()=>rtoBizActive.value?[1,2,3]:[0,1,2,3]);
@@ -9553,14 +9759,45 @@ function openStorePlan(s){if(!s)return;selectedStore.value=s;navOpen('vehicle');
 function selectStore(i){const s=storeFiltered.value[i];if(walletStorePick.value){ensureWalletOpened(s.name);walletAccount.value.activeStoreId=s.name;navDrop('store');toast(t('user.wallet.storeSelected'),'success')}else{openStorePlan(s)}}
 const showVehicle=ref(false);
 
-const vehicleData=computed(()=>{if(demoListEmpty.value)return {};var R=RENT_META;var vm=[],bm=[],s1={},s2={};(SYS_VEHICLES&&SYS_VEHICLES.value||[]).forEach(function(v){if(v&&v.model&&!s1['v'+v.model]){s1['v'+v.model]=1;vm.push(v.model)}});(SYS_BATTERIES&&SYS_BATTERIES.value||[]).forEach(function(b){if(b&&b.model&&!s2['b'+b.model]){s2['b'+b.model]=1;bm.push(b.model)}});function card(m,pi,type){var M=R[m];var _rent=(M&&M.prices&&M.prices[pi])||0;return {name:m,desc:(M&&M.desc)||'',price:fmtRp(_rent),period:planLbls()[pi]||'',unit:planUnits()[pi]||'',pi:pi,type:type,img:(M&&M.img)||'#2B3F5F'}}var out={0:{},1:{},2:{}};[0,1,2,3].forEach(function(pi){out[0][pi]=vm.map(function(m){return card(m,pi,'vehicle')});out[1][pi]=bm.map(function(m){return card(m,pi,'battery')});var a=R[vm[0]],bb=R[bm[0]];out[2][pi]=(a&&bb)?[{name:vm[0]+' + '+bm[0],desc:(a.desc||'')+' / '+(bb.desc||''),price:fmtRp(((a.prices&&a.prices[pi])||0)+((bb.prices&&bb.prices[pi])||0)),period:planLbls()[pi]||'',unit:planUnits()[pi]||'',pi:pi,type:'package',img:'#2B3F5F',rto:{totalPeriods:RTO_TOTAL_PERIODS,periodRent:fmtRp(((a.prices&&a.prices[pi])||0)+((bb.prices&&bb.prices[pi])||0)),periodRentRaw:((a.prices&&a.prices[pi])||0)+((bb.prices&&bb.prices[pi])||0),deposit:fmtRp(700)}}]:[]});return out});
 /* 列表：类型/方案均可选「全部」（下标 0），全部时汇总对应维度下的所有数据 */
-const vehicleList=computed(()=>{if(demoListEmpty.value)return[];var ti=rentTypeIdx.value===0?[0,1,2]:[rentTypeIdx.value-1];var allowed=planPeriodKeys.value;var pi=rentPlanIdx.value===0?allowed:[allowed[rentPlanIdx.value-1]];var out=[];ti.forEach(function(t){pi.forEach(function(p){((vehicleData.value[t]||{})[p]||[]).forEach(function(c){out.push(c)})})});return out});
+/* 商品列表 = SKU：一张定价卡一行（主图 + 商品名 + 周期 + 明确价格），不聚合、不出现「起」（c-app-pricing-spec §3.1） */
+const vehicleList=computed(function(){
+  if(demoListEmpty.value)return[];
+  var ti=rentTypeIdx.value===0?[0,1,2]:[rentTypeIdx.value-1];
+  var periodKey=rentPlanIdx.value===0?null:C_PERIOD_KEYS[rentPlanIdx.value-1];
+  var out=[];
+  ti.forEach(function(ty){
+    cProductNames(ty).forEach(function(nm){
+      var list=cEntriesOf(nm);
+      if(periodKey)list=list.filter(function(e){return e.basePeriod===periodKey});
+      if(!list.length)return;
+      var M=(typeof RENT_META!=='undefined'&&RENT_META[nm])||{};
+      list.forEach(function(e){
+        out.push({
+          name:nm,
+          desc:M.desc||'',
+          img:M.img||'#2B3F5F',
+          type:ty===0?'vehicle':(ty===1?'battery':'package'),
+          entryId:e.id,
+          basePeriod:e.basePeriod,
+          sort:Number(e.sort)||0,
+          priceValue:fmtRp(cEntryRent(e)),
+          priceSuffix:cPriceSuffix(e),
+        });
+      });
+    });
+  });
+  out.sort(function(a,b){
+    var pa=C_PERIOD_KEYS.indexOf(a.basePeriod),pb=C_PERIOD_KEYS.indexOf(b.basePeriod);
+    if(pa!==pb)return pa-pb;
+    return a.sort-b.sort;
+  });
+  return out;
+});
 const showConfirm=ref(false);
+const confFeeOpen=ref(false);
 const selectedVehicle=ref(null);
-const confRentDays=ref(2);
 const confTab=ref('notice');
-const confPayType=ref('2c2p');
 const cancelRules=computed(()=>ruleLines('user.orders.cancelRules',4));
 const noticeRules=computed(()=>ruleLines('user.orders.noticeRules',5));
 const billingRules=computed(()=>ruleLines('user.orders.billingRules',3));
@@ -9569,84 +9806,187 @@ const renewRules=computed(()=>ruleLines('user.orders.renewRules',3,{n:'N'}));
 /* 规则卡片 tab → 文案：订单确认页与订单详情页共用（未知 tab 兜底计费规则） */
 const ruleTexts=computed(()=>({notice:noticeRules.value,billing:billingRules.value,renew:renewRules.value,cancel:cancelRules.value,overdue:overdueRules.value}));
 function rulesOf(tab){return ruleTexts.value[tab]||ruleTexts.value.billing}
-function confAddDays(){confRentDays.value++}
-function confSubDays(){if(confRentDays.value>1)confRentDays.value--}
-/* 费用明细：后台按档位（时/日/周/月）配置的一组「名称 + 金额」构成项，押金按档位单独配置（原型 mock，真实由接口下发） */
-const confFeePlans={
-0:{items:[{name:'租车费',amount:2345},{name:'增值税 11%',amount:258}],deposit:200450},
-1:{items:[{name:'租车费',amount:5864},{name:'增值税 11%',amount:645}],deposit:200450},
-2:{items:[{name:'租车费',amount:35182},{name:'增值税 11%',amount:3870}],deposit:200450},
-3:{items:[{name:'租车费',amount:117272},{name:'增值税 11%',amount:12900}],deposit:200450}
-};
-/* 报价读取定价新结构：优先按当前业务模式与周期取产品 pricing；未配置时回落旧写死方案 */
-function confPlanFromPricing(){
-  var v=selectedVehicle.value||{},name=v.name||v.item||'';
+/* ══ C 端定价卡（c-app-pricing-spec v1.2）：选卡即选租期单位，输入期数 ══ */
+const C_PERIOD_KEYS=['hour','day','week','month'];
+const C_PERIOD_LABEL={hour:'common.profile.planHour',day:'common.profile.planDay',week:'common.label.periodWeek',month:'common.label.planMonth'};
+/* 商品名 → pricing（与 B 端同一份数据） */
+function cPricingOf(name){
+  if(!name)return null;
   var pool=[].concat((profileModels&&profileModels.value)||[],(profileBattModels&&profileBattModels.value)||[],(profilePackages&&profilePackages.value)||[]);
-  /* 严格按商品名匹配：名称集合已与列表商品对齐，不做「回落第一个产品」兜底，避免价格串号 */
   var m=pool.filter(function(x){return x&&x.name===name})[0]||null;
-  if(!m)return null;
-  var pricing=m.pricing||normalizePricing(m,t);
-  var biz=(typeof rentBizMode!=='undefined'&&rentBizMode.value==='rentToOwn')?'rentToOwn':'lease';
-  var P=pricing[biz]||null;if(!P)return null;
-  var keys=typeof planPeriodKeys!=='undefined'?planPeriodKeys.value:[0,1,2,3];
-  var key=keys[rentPeriodIdx.value];
-  if(key==null)key=(keys.length?keys[keys.length-1]:'month');
-  var cfg=(P.periods||{})[key];
-  if(!cfg){var open=P.rentalPeriod||[];key=open[0]||'month';cfg=(P.periods||{})[key]}
-  return cfg||null;
-}
-const confFeeDetail=computed(function(){
-  var c=confPlanFromPricing();
-  if(c){
-    var items=(c.items||[]).filter(function(x){return x.visible!==false}).map(function(x){return{name:x.name,amount:Number(x.amount)||0}});
-    if(!items.length&&c.mode==='unified')items=[{name:t('common.orders.rent'),amount:Number(c.price)||0}];
-    return {items:items,deposit:Number(c.deposit)||0,cfg:c};
+  if(!m){
+    /* 套餐名由「车型 + 电池」拼接，与配置里的写法可能差空格，去空白后再匹配一次 */
+    var n2=String(name||'').replace(/\s+/g,'');
+    m=pool.filter(function(x){return x&&String(x.name||'').replace(/\s+/g,'')===n2})[0]||null;
   }
-  var old=confFeePlans[rentPeriodIdx.value]||{items:[],deposit:0};
-  return Object.assign({},old,{cfg:null});
+  if(!m)return null;
+  return m.pricing||normalizePricing(m,t);
+}
+function cEntriesOf(name,biz){
+  var pf=cPricingOf(name);if(!pf)return [];
+  var b=biz||(rentBizMode.value==='rentToOwn'?'rentToOwn':'lease');
+  var list=((pf[b]||{}).entries||[]).filter(function(e){return e&&e.enabled!==false&&!e.deletedAt});
+  return list.slice().sort(function(a,b2){return (Number(a.sort)||0)-(Number(b2.sort)||0)});
+}
+function cEntryRent(e){return e?Number(entryAmount(e))||0:0}
+/* 卡片价格后缀：/小时、/天（时长 1 省略数字）、/7天、/30天 */
+/* 单张卡的时长描述（列表行用）：1 周 · 7 天 / 1 天 / 3 小时 */
+/* 详情卡后缀：带具体时长（Rp 175.000/7天、/小时、/天）；列表用 cPriceSuffix 的周期枚举 */
+/* 详情卡第二行：只有时长（7天 / 30天 / 小时 / 天），不带斜杠 */
+function cEntryPeriod(e){
+  if(!e)return '';
+  var d=Number(e.duration)||1;
+  if(e.basePeriod==='hour')return (d===1?'':d)+t('user.orders.unitHour');
+  if(e.basePeriod==='day')return (d===1?'':d)+t('user.orders.unitDay');
+  return d+t('user.orders.unitDay');
+}
+function cEntrySuffix(e){
+  if(!e)return '';
+  var d=Number(e.duration)||1;
+  if(e.basePeriod==='hour')return '/'+(d===1?'':d)+t('user.orders.unitHour');
+  if(e.basePeriod==='day')return '/'+(d===1?'':d)+t('user.orders.unitDay');
+  return '/'+d+t('user.orders.unitDay');
+}
+function cPriceSuffix(e){
+  if(!e)return '';
+  /* 列表价后缀 = 单位（小时 / 天 / 周 / 月），不带具体时长；具体时长在下单页看 */
+  if(e.basePeriod==='hour')return '/'+t('user.orders.unitHour');
+  if(e.basePeriod==='day')return '/'+t('user.orders.unitDay');
+  if(e.basePeriod==='week')return '/'+t('common.label.unitWeek');
+  if(e.basePeriod==='month')return '/'+t('common.label.unitMonth');
+  return '';
+}
+/* 列表价：当前模式启用卡最低每期租金 + 时长 + 起 */
+/* 商品名集合：车辆/电池取实体 model 去重，套餐为「车+电池」组合名 */
+function cProductNames(ty){
+  var vm=[],bm=[],seen1={},seen2={};
+  ((SYS_VEHICLES&&SYS_VEHICLES.value)||[]).forEach(function(v){if(v&&v.model&&!seen1['v'+v.model]){seen1['v'+v.model]=1;vm.push(v.model)}});
+  ((SYS_BATTERIES&&SYS_BATTERIES.value)||[]).forEach(function(b){if(b&&b.model&&!seen2['b'+b.model]){seen2['b'+b.model]=1;bm.push(b.model)}});
+  /* 演示数据收敛：车辆 / 电池各只保留一个型号，避免列表被同规格条目刷屏 */
+  if(ty===0)return vm.slice(0,1);
+  if(ty===1)return bm.slice(0,1);
+  return (vm[0]&&bm[0])?[vm[0]+' + '+bm[0]]:[];
+}
+/* 当前商品（详情页） */
+const cEntries=computed(function(){
+  var v=selectedVehicle.value||{};
+  return cEntriesOf(v.name||v.item||'');
 });
-const confFeeUnit=computed(()=>confFeeDetail.value.items.reduce(function(s,x){return s+(Number(x.amount)||0)},0));
-/* 租赁周期单位：跟随当前档位（小时 / 天 / 周 / 月） */
-const confCycleUnit=computed(()=>planUnits()[rentPeriodIdx.value]||'');
-const confTotal=computed(()=>confFeeUnit.value*confRentDays.value);
-/* 以租代购：首期应付 = 1 期租金（+押金）；总租金 = 期租金 × 总期数 */
-const confRtoPeriods=computed(function(){var c=confFeeDetail.value.cfg;return (c&&Number(c.totalPeriods)>0)?Number(c.totalPeriods):RTO_TOTAL_PERIODS});
-/* 总租金 = 期租金 × 总期数（期数可配，不能写死 12） */
-const confRtoTotal=computed(()=>confFeeUnit.value*confRtoPeriods.value);
-/* 尾款：不并入任何一期，确认页单独一行展示（0 显示 Rp 0.00） */
-const confFinalPayment=computed(()=>{var c=confFeeDetail.value.cfg;return Number(c&&c.finalPayment)||0});
-const confDeposit=computed(()=>Number(confFeeDetail.value.deposit)||0);
-/* 底部合计：租赁=总租金+押金；以租代购=总租金（期数×期租金）+押金，与费用明细「总租金」一致 */
-const confGrandTotal=computed(()=>{
-  if(typeof rentBizMode!=='undefined'&&rentBizMode.value==='rentToOwn')return confRtoTotal.value+confDeposit.value;
-  return confTotal.value+confDeposit.value;
+const cGroups=computed(function(){
+  var out=[];
+  C_PERIOD_KEYS.forEach(function(k){
+    var list=cEntries.value.filter(function(e){return e.basePeriod===k});
+    if(list.length)out.push({key:k,label:C_PERIOD_LABEL[k],entries:list});
+  });
+  return out;
 });
-const confTotalDays=computed(()=>{const n=confRentDays.value;if(rentPeriodIdx.value===0)return n;if(rentPeriodIdx.value===1)return n;if(rentPeriodIdx.value===2)return n*7;if(rentPeriodIdx.value===3)return n*30;return n});
-const confDurationLabel=computed(()=>({n:confRentDays.value,unit:planUnits()[rentPeriodIdx.value]||''}));
+const cActivePeriod=ref('');
+const cActiveCards=computed(function(){
+  var g=cGroups.value.filter(function(x){return x.key===cActivePeriod.value})[0];
+  return g?g.entries:[];
+});
+function cPickPeriod(k){
+  if(k===cActivePeriod.value)return;
+  cActivePeriod.value=k;
+  var g=cGroups.value.filter(function(x){return x.key===k})[0];
+  cSelectedId.value=(g&&g.entries.length)?g.entries[0].id:null;
+  cPeriods.value=1;
+}
+const cSelectedId=ref(null);
+const cSelected=computed(function(){
+  var all=cEntries.value;
+  var hit=all.filter(function(e){return e.id===cSelectedId.value})[0];
+  return hit||all[0]||null;
+});
+const cSelectedKey=computed(function(){var e=cSelected.value;return e?e.basePeriod:''});
+const cPeriods=ref(1);
+function cSelectEntry(e){
+  if(!e)return;
+  if(cSelectedId.value!==e.id){cSelectedId.value=e.id;cPeriods.value=1}
+}
+function cAddPeriod(){if(cPeriods.value<12)cPeriods.value++}
+function cSubPeriod(){if(cPeriods.value>1)cPeriods.value--}
+const cIsRto=computed(function(){return rentBizMode.value==='rentToOwn'});
+const cRent=computed(function(){return cEntryRent(cSelected.value)});
+const cRtoPeriods=computed(function(){var e=cSelected.value;return e&&Number(e.totalPeriods)>0?Number(e.totalPeriods):0});
+const cTotalRent=computed(function(){return cIsRto.value?cRent.value*cRtoPeriods.value:cRent.value*cPeriods.value});
+const cFinalPay=computed(function(){var e=cSelected.value;return Number(e&&e.finalPayment)||0});
+const cDeposit=computed(function(){var e=cSelected.value;return Number(e&&e.deposit)||0});
+const cGrand=computed(function(){return cIsRto.value?(cRent.value+cDeposit.value):(cTotalRent.value+cDeposit.value)});
+/* 租期行：仅时长描述（不加「N 期」前缀） */
+const cDurationText=computed(function(){
+  var e=cSelected.value;if(!e)return '';
+  var n=cIsRto.value?1:cPeriods.value;          /* 期数 */
+  var per=Number(e.duration)||1;                 /* 每期时长（天 / 小时） */
+  var total=per*n;                               /* 总时长 */
+  if(e.basePeriod==='hour')return total+' '+t('user.orders.unitHour');
+  if(e.basePeriod==='day')return total+' '+t('user.orders.unitDay');
+  if(e.basePeriod==='week')return n+' '+t('common.label.unitWeek')+' · '+total+' '+t('user.orders.unitDay');
+  return n+' '+t('common.label.unitMonth')+' · '+total+' '+t('user.orders.unitDay');
+});
+/* 费用明细分项：固定租金一行；按项累加逐条可见项；隐藏项合并 */
+const cFeeItems=computed(function(){
+  var e=cSelected.value;if(!e)return [];
+  if(e.composition!=='itemized')return [{name:t('common.orders.rent'),amount:Number(e.price)||0}];
+  return (e.items||[]).filter(function(x){return x.visible!==false}).map(function(x){return {name:x.name,amount:Number(x.amount)||0}});
+});
+const cFeeHidden=computed(function(){
+  var e=cSelected.value;if(!e||e.composition!=='itemized')return 0;
+  return (e.items||[]).filter(function(x){return x.visible===false}).reduce(function(sum,x){return sum+(Number(x.amount)||0)},0);
+});
+const cFeeHiddenLabel=computed(function(){return t('user.plan.includedOther')});
+const cSelectedEntryId=computed(function(){var e=cSelected.value;return e?e.id:''});
+watch(cGroups,function(gs){
+  if(!gs.length){cActivePeriod.value='';return}
+  var ok=gs.some(function(g){return g.key===cActivePeriod.value});
+  if(!ok){
+    cActivePeriod.value=gs[0].key;
+    cSelectedId.value=gs[0].entries.length?gs[0].entries[0].id:null;
+    cPeriods.value=1;
+  }
+},{immediate:true});
+/* 下单后重置选中 */
+function cResetSelection(){cSelectedId.value=null;cPeriods.value=1}
 /* 日期展示统一走 Intl（见 fmtDate），不再维护中文星期表 */
 function fmtDate(d){try{var md=new Intl.DateTimeFormat(intlLocale.value,{month:'short',day:'numeric'}).format(d);var wd=new Intl.DateTimeFormat(intlLocale.value,{weekday:'short'}).format(d);return md+' '+wd}catch(e){return (d.getMonth()+1)+'/'+d.getDate()}}
 function fmtDateTime(d){return fmtDate(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function fmtISO(d){const y=d.getFullYear(),m=(d.getMonth()+1).toString().padStart(2,'0'),dd=d.getDate().toString().padStart(2,'0'),hh=d.getHours().toString().padStart(2,'0'),mi=d.getMinutes().toString().padStart(2,'0'),ss=d.getSeconds().toString().padStart(2,'0');return y+'-'+m+'-'+dd+' '+hh+':'+mi+':'+ss}
-function confReturnAt(){const d=new Date();if(rentPeriodIdx.value===0){d.setHours(d.getHours()+confRentDays.value)}else{d.setDate(d.getDate()+confTotalDays.value)}return d}
+function confReturnAt(){
+  const d=new Date();const e=cSelected.value;
+  if(!e){d.setDate(d.getDate()+1);return d}
+  const n=cIsRto.value?1:cPeriods.value;
+  const dur=(Number(e.duration)||1)*n;   /* 已是总天（或总小时）数 */
+  if(e.basePeriod==='hour')d.setHours(d.getHours()+dur);
+  else d.setDate(d.getDate()+dur);
+  return d;
+}
 const confPickupDate=computed(()=>fmtDate(new Date()));
 const confReturnDate=computed(()=>fmtDate(confReturnAt()));
 const confPickupISO=computed(()=>fmtISO(new Date()));
 const confReturnISO=computed(()=>fmtISO(confReturnAt()));
 const confStoreDefault=computed(()=>{var s=stores&&stores.value&&stores.value[0];return s?{name:s.name,addr:s.addr||''}:{name:'默认门店',addr:''}});
 const confStore=computed(()=>selectedStore.value||confStoreDefault.value);
-function rentNow(v){selectedVehicle.value=v;if(v&&typeof v.pi==='number')rentPeriodIdx.value=v.pi;navOpen('confirm')}
+function rentNow(v){
+  selectedVehicle.value=v;
+  cSelectedId.value=(v&&v.entryId)?v.entryId:null;
+  cActivePeriod.value=(v&&v.basePeriod)?v.basePeriod:'';
+  cPeriods.value=1;
+  navOpen('confirm');
+}
 /* 下单用车人校验：订单配置开启「必须上传用车人信息」时，未选择用车人则阻止提交（提示「请先选择用车人」） */
 function confirmOrder(){
+  if(!cGroups.value.length){toast(t('user.plan.noAvailable'),'warn');return}
   if(uploadIdEnabled.value&&!confirmIdInfo.value){toast(t('user.idInfo.realNameRequired'),'warn');return}
   showRentLoading.value=true;
-  const isRtoNow=rentBizMode.value==='rentToOwn';
-  /* 订单金额：租赁=总租金；以租代购=首期单期租金（不是期租金 × 期数） */
-  const payAmount=isRtoNow?(Number(confFeeUnit.value)||0):(Number(confTotal.value)||0);
+  const isRtoNow=cIsRto.value;
+  /* 合计：租赁=总租金+押金；以租代购=每期租金+押金（尾款与后续期数不计入） */
+  const payAmount=Number(cGrand.value)||0;
   const amt=fmtRp(payAmount);
-  const depositVal=Number(confDeposit.value)||0;
-  const _oi={storeName:confStore.value.name,category:'车辆租赁',orderId:'YZ'+new Date().toISOString().slice(0,10).replace(/-/g,'')+(Math.floor(Math.random()*9000)+1000),createTime:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),payee:'2C2P',status:'created',statusText:'已创建',statusColor:'#FF8C1B',model:selectedVehicle.value?selectedVehicle.value.name:'乐迪SAA',desc:selectedVehicle.value?selectedVehicle.value.desc:'',planPeriod:rentPeriodIdx.value,planCount:confRentDays.value,plan:'',amount:amt,amountRaw:payAmount,deposit:fmtRp(depositVal),depositRaw:depositVal,payStatus:'UNPAID',feeItems:(confFeeDetail.value.items||[]).map(function(it){return{name:it.name,amount:Number(it.amount)||0}}),renewOrders:[]};
+  const depositVal=Number(cDeposit.value)||0;
+  const usePeriods=isRtoNow?cRtoPeriods.value:cPeriods.value;
+  const _oi={storeName:confStore.value.name,category:'车辆租赁',orderId:'YZ'+new Date().toISOString().slice(0,10).replace(/-/g,'')+(Math.floor(Math.random()*9000)+1000),createTime:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),payee:'2C2P',status:'created',statusText:'已创建',statusColor:'#FF8C1B',model:selectedVehicle.value?selectedVehicle.value.name:'乐迪SAA',desc:selectedVehicle.value?selectedVehicle.value.desc:'',planPeriod:C_PERIOD_KEYS.indexOf(cSelectedKey.value),planCount:usePeriods,entryId:cSelectedEntryId.value,periods:usePeriods,plan:(t(C_PERIOD_LABEL[cSelectedKey.value]||'common.profile.planDay')+' × '+usePeriods),amount:amt,amountRaw:payAmount,deposit:fmtRp(depositVal),depositRaw:depositVal,payStatus:'UNPAID',feeItems:(cFeeItems.value||[]).map(function(it){return{name:it.name,amount:Number(it.amount)||0}}),renewOrders:[]};
   setTimeout(()=>{payChannel.value='2C2P';cancelBeforePay.value='paid';orderInfo.value=_oi;startOrderTimer();showRentLoading.value=false;navOpen('orderDetail')},600);
-  if(!orders.value.some(function(o){return (o.id||o.orderId)===_oi.orderId}))SYS_createOrder({orderId:_oi.orderId,category:_oi.category,model:_oi.model,plan:_oi.plan,amount:payAmount,deposit:depositVal,store:_oi.storeName,frame:selectedVehicle.value?(selectedVehicle.value.vin||''):'',payee:_oi.payee,createTime:_oi.createTime,rentStart:_oi.createTime,payDayOffset:isRtoNow&&confFeeDetail.value.cfg?(Number(confFeeDetail.value.cfg.payDayOffset)||0):0,businessMode:rentBizMode.value,totalPeriods:isRtoNow?confRtoPeriods.value:0,periodRent:isRtoNow?(Number(confFeeUnit.value)||0):0,finalPayment:isRtoNow&&confFeeDetail.value.cfg?(Number(confFeeDetail.value.cfg.finalPayment)||0):0})
+  if(!orders.value.some(function(o){return (o.id||o.orderId)===_oi.orderId}))SYS_createOrder({orderId:_oi.orderId,category:_oi.category,model:_oi.model,plan:_oi.plan,amount:payAmount,deposit:depositVal,store:_oi.storeName,frame:selectedVehicle.value?(selectedVehicle.value.vin||''):'',payee:_oi.payee,createTime:_oi.createTime,rentStart:_oi.createTime,payDayOffset:isRtoNow&&cSelected.value?(Number(cSelected.value.payDayOffset)||0):0,businessMode:rentBizMode.value,totalPeriods:isRtoNow?cRtoPeriods.value:0,periodRent:isRtoNow?(Number(cRent.value)||0):0,finalPayment:isRtoNow?(Number(cFinalPay.value)||0):0,entryId:cSelectedEntryId.value,periods:usePeriods})
 }
 /* 确认页只负责下单：确认后直接进订单详情，支付统一在详情页点「立即支付」拉起收银台 */
 function closeCashier(){showPayment.value=false}
@@ -9698,7 +10038,7 @@ const refundRecords=computed(()=>{
 var refundPtrInit=false;function openRefundList(){navOpen('refundList')}
 const confirmDocs=ref([]);
 const autoRenew=ref(false);
-function toggleAutoRenew(){const next=!autoRenew.value;autoRenew.value=next;const o=orderInfo.value;if(!o)return;if(next){if(['pickup','progress','return','overdue','breach'].includes(o.status)&&o.payStatus==='PAID'){const start=confReturnISO.value;const end=addPeriod(start,2);const no='RZ'+Date.now().toString().slice(-9);const fee=25000;const r={renewNo:no,parentOrderNo:o.orderId,plan:'周租×1周',newRentStart:start,newRentEnd:end,renewRentFee:fee,renewDeposit:0,payStatus:'PAID',payMethod:'钱包',payTime:formatNow(),createTime:formatNow(),renewType:'auto',autoGenerated:true};o.renewOrders=[...(o.renewOrders||[]),r];deductWallet(fee);orderInfo.value={...o}}}else{const list=(o.renewOrders||[]).filter(x=>!(x.renewType==='auto'&&x.autoGenerated));orderInfo.value={...o,renewOrders:list}}}
+function toggleAutoRenew(){const next=!autoRenew.value;autoRenew.value=next;const o=orderInfo.value;if(!o)return;if(next){if(['pickup','progress','return','overdue','breach'].includes(o.status)&&o.payStatus==='PAID'){const start=confReturnISO.value;const end=addPeriod(start,2);const no='RZ'+Date.now().toString().slice(-9);const fee=25000;const r={renewNo:no,parentOrderNo:o.orderId,plan:'周租 × 1',newRentStart:start,newRentEnd:end,renewRentFee:fee,renewDeposit:0,payStatus:'PAID',payMethod:'钱包',payTime:formatNow(),createTime:formatNow(),renewType:'auto',autoGenerated:true};o.renewOrders=[...(o.renewOrders||[]),r];deductWallet(fee);orderInfo.value={...o}}}else{const list=(o.renewOrders||[]).filter(x=>!(x.renewType==='auto'&&x.autoGenerated));orderInfo.value={...o,renewOrders:list}}}
 const uploadIdEnabled=computed(()=>!!((cfg&&cfg.value)?cfg.value.requireRealName:false));
 const showConfirmDocs=ref(false);
 const showDocSheet=ref(false);
@@ -9807,31 +10147,31 @@ function confirmDeleteDoc(){if(delDocLoading.value)return;delDocLoading.value=tr
 const orderListCategory=ref('');
 const orderDataByCategory={
 '车辆租赁':[
-{id:'YZ202512180001',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'乐迪SAA',vModel:'乐迪SAA',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'月租×2月',created:'2025-12-18 10:30:00',payTime:'2025-12-18 10:35:00',amount:'Rp 117,272',deposit:'Rp 200.45',payStatus:'PAID',feeItems:[{name:'车辆租金',amount:112272},{name:'服务费',amount:5000}],renewOrders:[{renewNo:'RZ202602180001',parentOrderNo:'YZ202512180001',plan:'周租×1周',newRentStart:'2026-02-18 10:35:00',newRentEnd:'2026-02-25 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'2C2P',payTime:'2026-02-18 10:36:00',createTime:'2026-02-18 10:35:00',renewType:'manual'},{renewNo:'RZ202602250002',parentOrderNo:'YZ202512180001',plan:'周租×1周',newRentStart:'2026-02-25 10:35:00',newRentEnd:'2026-03-04 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'钱包',payTime:'2026-02-25 10:35:00',createTime:'2026-02-25 10:35:00',renewType:'auto'},{renewNo:'RZ202603040003',parentOrderNo:'YZ202512180001',plan:'周租×1周',newRentStart:'2026-03-04 10:35:00',newRentEnd:'2026-03-11 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'UNPAID',createTime:'2026-03-04 10:35:00',renewType:'manual'}]},
+{id:'YZ202512180001',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'乐迪SAA',vModel:'乐迪SAA',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'月租×2月',created:'2025-12-18 10:30:00',payTime:'2025-12-18 10:35:00',amount:'Rp 117,272',deposit:'Rp 200.45',payStatus:'PAID',feeItems:[{name:'车辆租金',amount:112272},{name:'服务费',amount:5000}],renewOrders:[{renewNo:'RZ202602180001',parentOrderNo:'YZ202512180001',plan:'周租 × 1',newRentStart:'2026-02-18 10:35:00',newRentEnd:'2026-02-25 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'2C2P',payTime:'2026-02-18 10:36:00',createTime:'2026-02-18 10:35:00',renewType:'manual'},{renewNo:'RZ202602250002',parentOrderNo:'YZ202512180001',plan:'周租 × 1',newRentStart:'2026-02-25 10:35:00',newRentEnd:'2026-03-04 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'钱包',payTime:'2026-02-25 10:35:00',createTime:'2026-02-25 10:35:00',renewType:'auto'},{renewNo:'RZ202603040003',parentOrderNo:'YZ202512180001',plan:'周租 × 1',newRentStart:'2026-03-04 10:35:00',newRentEnd:'2026-03-11 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'UNPAID',createTime:'2026-03-04 10:35:00',renewType:'manual'}]},
 {id:'YZ202512190001',status:'created',statusText:'已创建',statusColor:'#FF8C1B',model:'乐迪SAA',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'日租×3天',created:'2025-12-19 08:00:00',amount:'Rp 17,592'},
 {id:'YZ202512180002',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'乐迪SAA',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'月租×2月',created:'2025-12-18 09:23:00',payTime:'2025-12-18 09:28:00',amount:'Rp 234,544'},
-{id:'YZ202512100002',status:'progress',statusText:'租赁中',statusColor:'#22D098',model:'雅迪冠能3 S9 MAX',vModel:'雅迪冠能3 S9 MAX',frame:'LSN9CA9A8L8193001',img:'#FF6A00',desc:'72V20Ah石墨烯电池·续航100km·蓝牙解锁·GPS定位·智能语音助手·APP远程控制',store:'雅迪电动车(锦江区春熙路店)',plan:'时租×3小时',created:'2025-12-10 14:05:00',payTime:'2025-12-10 14:12:00',pickupTime:'2025-12-10 14:18:00',amount:'Rp 7,035'},
-{id:'YZ202512080003',status:'return',statusText:'即将到期',statusColor:'#1A82F4',model:'乐迪SAA',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193002',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'日租×2天',created:'2025-12-08 10:00:00',payTime:'2025-12-08 10:06:00',pickupTime:'2025-12-08 10:15:00',amount:'Rp 11,728'},
+{id:'YZ202512100002',status:'progress',statusText:'租赁中',statusColor:'#22D098',model:'雅迪冠能3 S9 MAX',vModel:'雅迪冠能3 S9 MAX',frame:'LSN9CA9A8L8193001',img:'#FF6A00',desc:'72V20Ah石墨烯电池·续航100km·蓝牙解锁·GPS定位·智能语音助手·APP远程控制',store:'雅迪电动车(锦江区春熙路店)',plan:'时租 × 3',created:'2025-12-10 14:05:00',payTime:'2025-12-10 14:12:00',pickupTime:'2025-12-10 14:18:00',amount:'Rp 7,035'},
+{id:'YZ202512080003',status:'return',statusText:'即将到期',statusColor:'#1A82F4',model:'乐迪SAA',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193002',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'日租 × 2',created:'2025-12-08 10:00:00',payTime:'2025-12-08 10:06:00',pickupTime:'2025-12-08 10:15:00',amount:'Rp 11,728'},
 {id:'YZ202511280003',status:'overdue',statusText:'已到期',statusColor:'#FF4343',model:'乐迪SAA',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193004',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(武侯区磨子桥店)',plan:'日租×5天',created:'2025-11-28 10:30:00',payTime:'2025-11-28 10:36:00',pickupTime:'2025-11-28 10:42:00',amount:'Rp 29,320'},
 {id:'YZ202511200008',status:'breach',statusText:'违约锁单',statusColor:'#FF4343',model:'雅迪冠能3 S9 MAX',vModel:'雅迪冠能3 S9 MAX',frame:'LSN9CA9A8L8193005',img:'#FF6A00',desc:'72V20Ah石墨烯电池·续航100km·蓝牙解锁·GPS定位·智能语音助手·APP远程控制',store:'雅迪电动车(高新区天府大道店)',plan:'周租×2周',created:'2025-11-20 16:42:00',payTime:'2025-11-20 16:48:00',pickupTime:'2025-11-20 16:55:00',amount:'Rp 70,364'},
-{id:'YZ202511150004',status:'complete',statusText:'已完成',statusColor:'#333333',model:'乐迪SAA',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193008',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(武侯区磨子桥店)',plan:'月租×1月',created:'2025-11-15 08:15:00',payTime:'2025-11-15 08:20:00',pickupTime:'2025-11-15 08:28:00',finishTime:'2025-12-15 08:28:00',amount:'Rp 117,272'},
+{id:'YZ202511150004',status:'complete',statusText:'已完成',statusColor:'#333333',model:'乐迪SAA',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193008',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',store:'雅迪电动车(武侯区磨子桥店)',plan:'月租 × 1',created:'2025-11-15 08:15:00',payTime:'2025-11-15 08:20:00',pickupTime:'2025-11-15 08:28:00',finishTime:'2025-12-15 08:28:00',amount:'Rp 117,272'},
 {id:'YZ202511100005',status:'cancelled',statusText:'已取消',statusColor:'#666666',model:'雅迪冠能3 S9 MAX',vModel:'雅迪冠能3 S9 MAX',frame:'LSN9CA9A8L8193010',img:'#FF6A00',desc:'72V20Ah石墨烯电池·续航100km·蓝牙解锁·GPS定位·智能语音助手·APP远程控制',store:'雅迪电动车(锦江区春熙路店)',plan:'时租×4小时',created:'2025-11-10 11:45:00',payTime:'2025-11-10 11:50:00',pickupTime:'2025-11-10 11:55:00',cancelTime:'2025-11-10 12:10:00',amount:'Rp 9,380'}
 ],
 '电池租赁':[
-{id:'DC202512130005',status:'created',statusText:'已创建',statusColor:'#FF8C1B',model:'天能锂电72V20Ah',img:'#17A34A',desc:'石墨烯锂电池·续航100km·可单独租赁',store:'雅迪电动车(锦江区春熙路店)',plan:'周租×1周',created:'2025-12-13 07:30:00',amount:'Rp 35,182'},
+{id:'DC202512130005',status:'created',statusText:'已创建',statusColor:'#FF8C1B',model:'天能锂电72V20Ah',img:'#17A34A',desc:'石墨烯锂电池·续航100km·可单独租赁',store:'雅迪电动车(锦江区春熙路店)',plan:'周租 × 1',created:'2025-12-13 07:30:00',amount:'Rp 35,182'},
 {id:'DC202512090051',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'超威黑金72V32Ah',img:'#2B3F5F',desc:'大容量锂电池·续航130km·快充2小时·循环寿命1000次·智能BMS管理',store:'雅迪电动车(武侯区磨子桥店)',plan:'时租×5小时',created:'2025-12-09 15:30:00',payTime:'2025-12-09 15:35:00',amount:'Rp 17,325'},
 {id:'DC202512120005',status:'progress',statusText:'租赁中',statusColor:'#22D098',model:'天能锂电72V20Ah',bModel:'天能锂电72V20Ah',battNo:'TNX-72V-B2024106',img:'#17A34A',desc:'石墨烯锂电池·续航100km·可单独租赁',store:'雅迪电动车(锦江区春熙路店)',plan:'日租×7天',created:'2025-12-12 11:08:00',payTime:'2025-12-12 11:15:00',pickupTime:'2025-12-12 11:21:00',amount:'Rp 41,048'},
-{id:'DC202512050053',status:'return',statusText:'即将到期',statusColor:'#1A82F4',model:'超威黑金72V32Ah',bModel:'超威黑金72V32Ah',battNo:'CW-72V-B2024107',img:'#2B3F5F',desc:'大容量锂电池·续航130km·快充2小时·循环寿命1000次·智能BMS管理',store:'雅迪电动车(武侯区磨子桥店)',plan:'月租×1月',created:'2025-12-05 09:00:00',payTime:'2025-12-05 09:05:00',pickupTime:'2025-12-05 09:12:00',amount:'Rp 117,280'},
+{id:'DC202512050053',status:'return',statusText:'即将到期',statusColor:'#1A82F4',model:'超威黑金72V32Ah',bModel:'超威黑金72V32Ah',battNo:'CW-72V-B2024107',img:'#2B3F5F',desc:'大容量锂电池·续航130km·快充2小时·循环寿命1000次·智能BMS管理',store:'雅迪电动车(武侯区磨子桥店)',plan:'月租 × 1',created:'2025-12-05 09:00:00',payTime:'2025-12-05 09:05:00',pickupTime:'2025-12-05 09:12:00',amount:'Rp 117,280'},
 {id:'DC202511280055',status:'overdue',statusText:'已到期',statusColor:'#FF4343',model:'超威黑金72V32Ah',bModel:'超威黑金72V32Ah',battNo:'CW-72V-B2024109',img:'#2B3F5F',desc:'大容量锂电池·续航130km·快充2小时·循环寿命1000次·智能BMS管理',store:'雅迪电动车(武侯区磨子桥店)',plan:'日租×5天',created:'2025-11-28 10:30:00',payTime:'2025-11-28 10:36:00',pickupTime:'2025-11-28 10:42:00',amount:'Rp 29,320'},
 {id:'DC202511200056',status:'breach',statusText:'违约锁单',statusColor:'#FF4343',model:'天能锂电72V20Ah',bModel:'天能锂电72V20Ah',battNo:'TNX-72V-B2024110',img:'#17A34A',desc:'石墨烯锂电池·续航100km·可单独租赁',store:'雅迪电动车(高新区天府大道店)',plan:'周租×2周',created:'2025-11-20 16:42:00',payTime:'2025-11-20 16:48:00',pickupTime:'2025-11-20 16:55:00',amount:'Rp 70,364'},
 {id:'DC202511200006',status:'complete',statusText:'已完成',statusColor:'#333333',model:'天能锂电72V20Ah',bModel:'天能锂电72V20Ah',battNo:'TNX-72V-B2024113',img:'#17A34A',desc:'石墨烯锂电池·续航100km·可单独租赁',store:'雅迪电动车(高新区天府大道店)',plan:'周租×3周',created:'2025-11-20 09:50:00',payTime:'2025-11-20 09:55:00',pickupTime:'2025-11-20 10:02:00',finishTime:'2025-12-11 10:02:00',amount:'Rp 105,546'},
-{id:'DC202511140054',status:'cancelled',statusText:'已取消',statusColor:'#666666',model:'超威黑金72V32Ah',bModel:'超威黑金72V32Ah',battNo:'CW-72V-B2024115',img:'#2B3F5F',desc:'大容量锂电池·续航130km·快充2小时·循环寿命1000次·智能BMS管理',store:'雅迪电动车(双流区雅和北路店)',plan:'日租×2天',created:'2025-11-14 16:15:00',payTime:'2025-11-14 16:20:00',pickupTime:'2025-11-14 16:28:00',cancelTime:'2025-11-14 18:00:00',amount:'Rp 11,728'}
+{id:'DC202511140054',status:'cancelled',statusText:'已取消',statusColor:'#666666',model:'超威黑金72V32Ah',bModel:'超威黑金72V32Ah',battNo:'CW-72V-B2024115',img:'#2B3F5F',desc:'大容量锂电池·续航130km·快充2小时·循环寿命1000次·智能BMS管理',store:'雅迪电动车(双流区雅和北路店)',plan:'日租 × 2',created:'2025-11-14 16:15:00',payTime:'2025-11-14 16:20:00',pickupTime:'2025-11-14 16:28:00',cancelTime:'2025-11-14 18:00:00',amount:'Rp 11,728'}
 ],
 '车电套餐':[
-{id:'TC202512080012',status:'created',statusText:'已创建',statusColor:'#FF8C1B',model:'乐迪SAA+天能72V20Ah',carModelList:['乐迪SAA'],batteryModelList:['天能72V20Ah'],desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(锦江区春熙路店)',plan:'周租×1周',created:'2025-12-08 11:30:00',amount:'Rp 168,128',feeItems:[{name:'车辆租金',amount:100000},{name:'电池租金',amount:60000},{name:'服务费',amount:8128}]},
-{id:'TC202512060007',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'乐迪SAA+天能72V20Ah',carModelList:['乐迪SAA','雅迪冠能3 S9 MAX'],batteryModelList:['天能72V20Ah','超威黑金72V32Ah'],vModel:'乐迪SAA',bModel:'天能72V20Ah',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'月租×1月',created:'2025-12-05 13:20:00',payTime:'2025-12-05 13:25:00',amount:'Rp 452,800'},
+{id:'TC202512080012',status:'created',statusText:'已创建',statusColor:'#FF8C1B',model:'乐迪SAA+天能72V20Ah',carModelList:['乐迪SAA'],batteryModelList:['天能72V20Ah'],desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(锦江区春熙路店)',plan:'周租 × 1',created:'2025-12-08 11:30:00',amount:'Rp 168,128',feeItems:[{name:'车辆租金',amount:100000},{name:'电池租金',amount:60000},{name:'服务费',amount:8128}]},
+{id:'TC202512060007',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'乐迪SAA+天能72V20Ah',carModelList:['乐迪SAA','雅迪冠能3 S9 MAX'],batteryModelList:['天能72V20Ah','超威黑金72V32Ah'],vModel:'乐迪SAA',bModel:'天能72V20Ah',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'月租 × 1',created:'2025-12-05 13:20:00',payTime:'2025-12-05 13:25:00',amount:'Rp 452,800'},
 {id:'TC202511260009',status:'progress',statusText:'租赁中',statusColor:'#22D098',model:'乐迪SAA+天能72V20Ah',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193001',bModel:'天能72V20Ah',battNo:'TNX-72V-B2024106',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(双流区雅和北路店)',plan:'时租×6小时',created:'2025-11-26 10:15:00',payTime:'2025-11-26 10:22:00',pickupTime:'2025-11-26 10:28:00',amount:'Rp 42,072'},
-{id:'TC202511300011',status:'return',statusText:'即将到期',statusColor:'#1A82F4',model:'乐迪SAA+天能72V20Ah',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193003',bModel:'天能72V20Ah',battNo:'TNX-72V-B2024108',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(锦江区春熙路店)',plan:'日租×2天',created:'2025-11-30 09:00:00',payTime:'2025-11-30 09:05:00',pickupTime:'2025-11-30 09:12:00',amount:'Rp 84,928'},
+{id:'TC202511300011',status:'return',statusText:'即将到期',statusColor:'#1A82F4',model:'乐迪SAA+天能72V20Ah',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193003',bModel:'天能72V20Ah',battNo:'TNX-72V-B2024108',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(锦江区春熙路店)',plan:'日租 × 2',created:'2025-11-30 09:00:00',payTime:'2025-11-30 09:05:00',pickupTime:'2025-11-30 09:12:00',amount:'Rp 84,928'},
 {id:'TC202511280013',status:'overdue',statusText:'已到期',statusColor:'#FF4343',model:'乐迪SAA+天能72V20Ah',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193006',bModel:'天能72V20Ah',battNo:'TNX-72V-B2024111',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(武侯区磨子桥店)',plan:'日租×5天',created:'2025-11-28 10:30:00',payTime:'2025-11-28 10:36:00',pickupTime:'2025-11-28 10:42:00',amount:'Rp 212,320'},
 {id:'TC202511200014',status:'breach',statusText:'违约锁单',statusColor:'#FF4343',model:'乐迪SAA+天能72V20Ah',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193007',bModel:'天能72V20Ah',battNo:'TNX-72V-B2024112',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(高新区天府大道店)',plan:'时租×4小时',created:'2025-11-20 16:42:00',payTime:'2025-11-20 16:48:00',pickupTime:'2025-11-20 16:55:00',amount:'Rp 28,048'},
 {id:'TC202512030008',status:'complete',statusText:'已完成',statusColor:'#333333',model:'乐迪SAA+天能72V20Ah',vModel:'乐迪SAA',frame:'LSN9CA9A8L8193009',bModel:'天能72V20Ah',battNo:'TNX-72V-B2024114',desc:'整车+电池套餐·续航100km·智能防盗',store:'雅迪电动车(锦江区春熙路店)',plan:'日租×3天',created:'2025-12-03 08:45:00',payTime:'2025-12-03 08:50:00',pickupTime:'2025-12-03 08:58:00',finishTime:'2025-12-06 08:58:00',amount:'Rp 127,392'},
@@ -9862,7 +10202,7 @@ var ordersPtrInit=false;
 /* 我的订单入口：按业务模式进入全量列表（租赁订单 / 以租代购，不限产品类型） */
 function openOrderBizList(biz){orderListCategory.value='';orderFilter.value='all';orderBizFilter.value=biz||'lease';navOpen('orderList');showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600);nextTick(()=>{if(!ordersPtrInit){initPullToRefresh('sc-orders','ptr-orders',refreshOrders);ordersPtrInit=true}})}
 function setOrderFilter(v){orderFilter.value=v;showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600)}
-const orderInfo=ref({category:'车辆租赁',storeName:'雅迪电动车(双流区雅和北路店)',orderId:'YZ202512180001',createTime:'2025-12-18 10:30:00',payTime:'2025-12-18 10:35:00',payee:'2C2P',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'乐迪SAA',vModel:'乐迪SAA',frame:'',bModel:'',battNo:'',pickupTime:'',finishTime:'',cancelTime:'',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',plan:'月租×2月',amount:'Rp 117,272',deposit:'Rp 200.45',payStatus:'PAID',feeItems:[{name:'车辆租金',amount:112272},{name:'服务费',amount:5000}],renewOrders:[{renewNo:'RZ202602180001',parentOrderNo:'YZ202512180001',plan:'周租×1周',newRentStart:'2026-02-18 10:35:00',newRentEnd:'2026-02-25 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'2C2P',payTime:'2026-02-18 10:36:00',createTime:'2026-02-18 10:35:00',renewType:'manual'},{renewNo:'RZ202602250002',parentOrderNo:'YZ202512180001',plan:'周租×1周',newRentStart:'2026-02-25 10:35:00',newRentEnd:'2026-03-04 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'钱包',payTime:'2026-02-25 10:35:00',createTime:'2026-02-25 10:35:00',renewType:'auto'},{renewNo:'RZ202603040003',parentOrderNo:'YZ202512180001',plan:'周租×1周',newRentStart:'2026-03-04 10:35:00',newRentEnd:'2026-03-11 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'UNPAID',createTime:'2026-03-04 10:35:00',renewType:'manual'}]});
+const orderInfo=ref({category:'车辆租赁',storeName:'雅迪电动车(双流区雅和北路店)',orderId:'YZ202512180001',createTime:'2025-12-18 10:30:00',payTime:'2025-12-18 10:35:00',payee:'2C2P',status:'pickup',statusText:'待绑定',statusColor:'#FF8C1B',model:'乐迪SAA',vModel:'乐迪SAA',frame:'',bModel:'',battNo:'',pickupTime:'',finishTime:'',cancelTime:'',img:'#2B3F5F',desc:'72V32Ah锂电池·续航120km·智能防盗',plan:'月租×2月',amount:'Rp 117,272',deposit:'Rp 200.45',payStatus:'PAID',feeItems:[{name:'车辆租金',amount:112272},{name:'服务费',amount:5000}],renewOrders:[{renewNo:'RZ202602180001',parentOrderNo:'YZ202512180001',plan:'周租 × 1',newRentStart:'2026-02-18 10:35:00',newRentEnd:'2026-02-25 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'2C2P',payTime:'2026-02-18 10:36:00',createTime:'2026-02-18 10:35:00',renewType:'manual'},{renewNo:'RZ202602250002',parentOrderNo:'YZ202512180001',plan:'周租 × 1',newRentStart:'2026-02-25 10:35:00',newRentEnd:'2026-03-04 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'PAID',payMethod:'钱包',payTime:'2026-02-25 10:35:00',createTime:'2026-02-25 10:35:00',renewType:'auto'},{renewNo:'RZ202603040003',parentOrderNo:'YZ202512180001',plan:'周租 × 1',newRentStart:'2026-03-04 10:35:00',newRentEnd:'2026-03-11 10:35:00',renewRentFee:25000,renewDeposit:0,payStatus:'UNPAID',createTime:'2026-03-04 10:35:00',renewType:'manual'}]});
 function openOrderDetailFromList(o){openOrderDetailCore(o);navOpen('orderDetail')}
 /* ══ 订单卡片（C 端）回调：复制单号 / 取消订单；其余动作按钮统一进订单详情（支付、买断、归还入口在详情内） ══ */
 function ocUserCopyNo(o){
@@ -10203,7 +10543,15 @@ const feeStatAgg=computed(()=>{
 /* 以租代购账期进度（第 2.2 节）：进度 / 应收总额 / 已收 / 待收 / 尾款 / 付款日 / 逾期未收 / 逾期账期 */
 const rtoProg=computed(()=>{const p=rtoProgressOf(orderInfo.value);return p?Object.assign({},p,{payDayLabel:rtoPayDayLabel(orderInfo.value,t)}):p});
 /* ══ C端详情 v4.6：状态色映射（纯文字色，无底色无圆点） ══ */
-var OD_ST_COLOR={created:'#D96C0A',pickup:'#D96C0A',progress:'#0FA97E',return:'#1A82F4',overdue:'#E03131',breach:'#E03131',complete:'#333333',buyout:'#9C7112',cancelled:'#666666'};
+var OD_ST_COLOR=ORDER_ST_COLOR;
+/* 详情状态取实时订单（orderInfo 是打开瞬间的快照，列表操作后状态会变） */
+const odLiveOrder=computed(function(){
+  var id=(orderInfo.value&&orderInfo.value.orderId)||'';
+  if(!id)return null;
+  var list=orders.value||[];
+  for(var i=0;i<list.length;i++){if(String(list[i]&&(list[i].id||list[i].orderId))===String(id))return list[i]}
+  return null;
+});
 function odStatusColor(o){return OD_ST_COLOR[(o&&o.status)||'']||'#333333'}
 /* 头卡方案行：租赁「月租×1月」；RTO「月租×12期」（周期类型 + 数量，禁「月租方案」） */
 const odPlanLabel=computed(()=>{
@@ -10435,7 +10783,7 @@ if(showChargeList.value)return 'chargeList';
 
 onMounted(()=>{initPullToRefresh('sc-home','ptr-home',refreshHome);buildChargeDevices();setInterval(function(){goHomeBanner((homeBannerIdx.value+1)%homeBanners.length)},4000);if(!fbHistory.value.length)fbHistory.value.push({id:'fb-mock-1',tag:'issue',content:t('user.feedback.mockContent'),photos:[{id:'fb-mock-p1',time:'2026-10-20 09:12:35'},{id:'fb-mock-p2',time:'2026-10-20 09:12:36'}],status:'handled',handleTime:'2026-10-21 10:26:40',reply:t('user.feedback.mockHandledReply'),time:'2026-10-20 09:12:30'})});
 function setLoggedIn(v){loggedIn.value=v}
-return{fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,showDatePicker,rentTypeIdx,rentBizMode,rentTypeOptions,catOptLabels,dateOptions,rentDateLabel,datePickerTitle,rentDateSel,closeDatePicker,selectDate,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,rentNow,showConfirm,selectedVehicle,confRentDays,confTotal,confTotalDays,confDurationLabel,confFeeDetail,confFeePlans,confFeeUnit,confCycleUnit,confTab,confPayType,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confAddDays,confSubDays,confirmOrder,confTotal,confRtoPeriods,confRtoTotal,confDeposit,confGrandTotal,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,ocUserCancel,ocUserPickup,ocUserReturn,ocUserPay,ocUserBuyout,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressOf,odStatusColor,odPlanLabel,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
+return{fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,showDatePicker,rentTypeIdx,rentBizMode,rentTypeOptions,catOptLabels,dateOptions,rentDateLabel,datePickerTitle,rentDateSel,closeDatePicker,selectDate,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,cGroups,cActivePeriod,cActiveCards,cPickPeriod,cSelectedId,cSelected,cSelectedKey,cSelectedEntryId,cPeriods,cSelectEntry,cAddPeriod,cSubPeriod,cIsRto,cRent,cRtoPeriods,cTotalRent,cFinalPay,cDeposit,cGrand,cDurationText,cFeeItems,confFeeOpen,cFeeHidden,cFeeHiddenLabel,cEntryRent,cPriceSuffix,cEntrySuffix,cEntryPeriod,cEntries,rentNow,showConfirm,selectedVehicle,confTab,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confirmOrder,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,ocUserCancel,ocUserPickup,ocUserReturn,ocUserPay,ocUserBuyout,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressOf,odStatusColor,odLiveOrder,odPlanLabel,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
 });
 
 app.directive('swipe-close',{mounted(el,b){var sx=0,sy=0;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(sx<40&&dx>60&&Math.abs(dy)<Math.abs(dx)*0.5)b.value()},{passive:true})}});
@@ -12559,13 +12907,13 @@ function saveActivePricing(){
   else saveModelPrice();
 }
 function priceToast(key){toast(t(key),'success')}
-function openPriceEdit(e){priceTarget.value=e;priceDraft.value=JSON.parse(JSON.stringify(e));priceMode.value='edit';priceBiz.value=(activeEntries('rentToOwn').indexOf(e)>=0)?'rentToOwn':'lease';navOpen();profileSub.value='priceEntry'}
+function openPriceEdit(e){priceTarget.value=e;priceDraft.value=JSON.parse(JSON.stringify(e));priceEntrySnapshot.value=JSON.stringify(priceDraft.value);priceMode.value='edit';priceBiz.value=(activeEntries('rentToOwn').indexOf(e)>=0)?'rentToOwn':'lease';navOpen();profileSub.value='priceEntry'}
 function openPriceAdd(biz){
   if(typeof biz!=='string')biz='lease';
   priceBiz.value=biz||'lease';priceTarget.value=null;
   var e=priceBlankEntry(priceBiz.value,t);
   e.sort=activeEntries(priceBiz.value).length;
-  priceDraft.value=e;priceMode.value='add';navOpen();profileSub.value='priceEntry';
+  priceDraft.value=e;priceMode.value='add';navOpen();priceEntrySnapshot.value=JSON.stringify(priceDraft.value);profileSub.value='priceEntry';
 }
 function priceDraftPeriod(k){
   var d=priceDraft.value;if(!d)return;
@@ -12621,6 +12969,21 @@ function savePriceEntry(){
   navBack();profileSub.value=priceMode.value==='add'?'mPrice':'mPrice';
 }
 var priceEntryErrors=ref({});
+var priceEntrySnapshot=ref('');
+var priceDiscardConfirm=ref(false);
+function priceDraftDirty(){
+  if(!priceDraft.value)return false;
+  return JSON.stringify(priceDraft.value)!==priceEntrySnapshot.value;
+}
+function confirmDiscardPrice(){
+  priceDiscardConfirm.value=false;
+  navBack();
+  profileSub.value='mPrice';
+}
+function priceEntryBack(){
+  if(priceDraftDirty()){priceDiscardConfirm.value=true;return}
+  navBack();profileSub.value='mPrice';
+}
 var priceDelConfirm=ref(false);
 function askDeletePriceEntry(){priceDelConfirm.value=true}
 function deletePriceEntry(){
@@ -13606,20 +13969,29 @@ function initI18nData(){
     var NAME=['张伟','李娜','王强','赵敏','陈磊','刘洋','周芳','吴昊','孙丽'];
     var PHONE=['+86 13800001111','','+86 13800003333','+86 13800004444','','+86 13800006666','+86 13800007777','','+86 13800009999'];
     var STORE='雅迪电动车(双流区雅和北路店)',ITEM='乐迪SAA+天能72V20Ah';
+    /* 商品/周期轮换，避免 16 条订单全是同一个套餐同一个周期 */
+    var VAR=[
+      {t:'vehicle',item:'雅迪 E-Bike Pro',period:3,count:1,plan:'月租 × 1',amt:6200000,dep:500000},
+      {t:'vehicle',item:'雅迪 City Cruiser',period:1,count:2,plan:'日租 × 2',amt:400000,dep:400000},
+      {t:'battery',item:'天能锂电 72V20Ah',period:2,count:1,plan:'周租 × 1',amt:1200000,dep:200000},
+      {t:'package',item:'乐迪SAA+天能72V20Ah',period:0,count:3,plan:'时租 × 3',amt:150000,dep:500}
+    ];
     orders.value=ST.map(function(x,i){
-      var rto=x.m==='rentToOwn',amount=rto?350:(480+i*20),dep=500;
+      var V=VAR[i%VAR.length];
+      var rto=x.m==='rentToOwn',amount=rto?350:(V.amt||480),dep=V.dep;
+      var vPeriod=V.period,vCount=V.count,vPlan=V.plan,vItem=V.item,vType=V.t;
       var method='2C2P',pay='2c2p';
       var id='YD20260901'+String(i+1).padStart(4,'0');
       var paid=(x.s==='created')?'pending':'paid';
       var o={
         id:id,vin:'',battNo:'',customer:NAME[i%NAME.length],phone:PHONE[i%PHONE.length],email:'',
         account:'user'+String(i+1).padStart(3,'0'),
-        status:x.s,type:'package',item:ITEM,store:STORE,
-        plan:'月租×1月',planPeriod:3,planCount:1,amount:amount,deposit:dep,
+        status:x.s,type:vType,item:vItem,store:STORE,
+        plan:vPlan,planPeriod:vPeriod,planCount:vCount,amount:amount,deposit:dep,
         paySt:paid,payTime:(paid==='paid'?'2026-11-10 10:05:00':''),payment:pay,
         paymentSplit:{rentSplit:[{method:method,amount:amount}],depositSplit:[{method:method,amount:dep}]},
         created:'2026-11-10 10:00:00',rentStart:'2026-11-10 10:30:00',rentEnd:'2026-12-10 10:30:00',
-        feeItems:[{name:'套餐租金',amount:amount}],renewOrders:[],paySplitAudits:[],
+        feeItems:[{name:(vType==='battery'?'电池租金':(vType==='package'?'套餐租金':'租车费')),amount:amount}],renewOrders:[],paySplitAudits:[],
         businessMode:x.m,totalPeriods:rto?6:0,periodRent:rto?amount:0,installmentBills:[]
       };
       if(rto){
@@ -13740,7 +14112,7 @@ sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,ocMcCall,ocMcCancel,ocMcEnd,
   profileOV,profileSub,profileMod,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,homeVersionBanner,protoForceUpdate,appExited,brandLoading,checkVersion,goUpdate,exitApp,relaunchApp,goBack,navOpen,hdrTitle,hdrAction,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,pwdErr,
   curStore,menuGroups,openMenu,stores,doSwitch,orderStoreNameOf,orderPaidAmountOf,orderUnpaidAmountOf,shopPickTarget,shopPickQ,shopPickList,shopPickCurId,shopPickSelId,openShopPick,closeShopPick,pickShop,confirmShopPick,
 appLang,appLangLabel,intlLocale,demoSetLang,langOptions,selectLang,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,closeLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,loginErr,doLogout,demoLogin,demoLogout,
-fmtRp,mQ,profileModels,mFilter,fm,modelPlanOpts,modelPriceKey,modelDepositKey,openModelEdit,openModelPrice,saveModelPrice,priceTarget,priceDraft,priceMode,priceBiz,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceEdit,openPriceAdd,priceDraftPeriod,priceDraftItems,priceDraftAddItem,priceDraftDelItem,priceDraftAmount,savePriceEntry,deletePriceEntry,saveModelSort,mPlanText,priceOf,modelSaving,bmQ,profileBattModels,bmFilter,fbm,openBattModelEdit,openBattModelPrice,saveBattModelPrice,saveBattModelSort,battModelSaving,pkgQ,profilePackages,pkgFilter,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerConfirm,closePkgPicker,
+fmtRp,mQ,profileModels,mFilter,fm,modelPlanOpts,modelPriceKey,modelDepositKey,openModelEdit,openModelPrice,saveModelPrice,priceTarget,priceDraft,priceMode,priceBiz,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceDiscardConfirm,priceEntryBack,priceDraftDirty,confirmDiscardPrice,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceEdit,openPriceAdd,priceDraftPeriod,priceDraftItems,priceDraftAddItem,priceDraftDelItem,priceDraftAmount,savePriceEntry,deletePriceEntry,saveModelSort,mPlanText,priceOf,modelSaving,bmQ,profileBattModels,bmFilter,fbm,openBattModelEdit,openBattModelPrice,saveBattModelPrice,saveBattModelSort,battModelSaving,pkgQ,profilePackages,pkgFilter,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerConfirm,closePkgPicker,
 aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,uWallet,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletOps,openUWalletOps,opsPick,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
 pQ,positions,pFilter,dp,pdRows,fp,pTreeP,pTreeM,gCb,togG,selAll,openPosDetail,openPosEdit,openPosAdd,savePos,posSaving,delPos,
 csList,csIdx,fc,openCsEdit,saveCs,csSaving,delCs,csReceptionEnabled,cfg,saveCfg,msgCfg,msgCatOpts,msgEventOpts,msgChannelOpts,msgSaving,saveMsgCfg,toggleMsgChannel,mcNotifyMsgs,mcNotifyMsgsShow,mcNotifyUnread,mcReadOne,markAllMcRead,openMsgSettings,mcNotifyPrefs,mcSwCls,mcOsSwEnabled,mcEmailSwEnabled,mcCenterSwEnabled,toggleMcOsPerm,toggleMcEmail,toggleMcMaster,toggleMcOs,toggleMcEmailCat,toggleMcCenterCat,openMcNotifyOs,openMcNotifyEmail,openMcNotifyCenter,notifyBodySample,cfgSaving,cfgErr,renewTypeOpts,renewStatusOpts,toggleCfgArr,rechargeEnabled,rechargeCustom,rechargeList,rechargeIdx,rfc,openRechargeEdit,saveRecharge,rechargeSaving,rfcErr,delRecharge,p2,

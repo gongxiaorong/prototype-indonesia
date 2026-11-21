@@ -311,7 +311,7 @@
       "voided": "ยกเลิกแล้ว",
       "notPayable": "ไม่สามารถชำระได้",
       "financeSummary": "สรุปการเงิน",
-      "financeDetail": "รายละเอียดการเงิน",
+      "financeDetail": "รายละเอียดคำสั่งซื้อ",
       "buyoutTime": "เวลาซื้อขาด",
       "periodUnit": "งวด",
       "minutesAfter": "นาทีถัดไป",
@@ -1026,14 +1026,19 @@
       "enabledToast": "เปิดใช้งานราคาแล้ว",
       "disabledToast": "ปิดใช้งานราคาแล้ว",
       "deleteConfirmTitle": "ลบราคา",
-      "deleteConfirmDesc": "ยืนยันลบราคานี้หรือไม่? เมื่อลบแล้วจะไม่สามารถกู้คืนได้"
+      "deleteConfirmDesc": "ยืนยันลบราคานี้หรือไม่? เมื่อลบแล้วจะไม่สามารถกู้คืนได้",
+      "discardTitle": "ยกเลิกการแก้ไข?",
+      "discardDesc": "การแก้ไขจะไม่ถูกบันทึก",
+      "serviceFee": "ค่าบริการ"
     }
   },
   "user": {
     "orders": {
       "leaseOrders": "รายการเช่า",
       "rtoOrders": "เช่าซื้อ",
-      "periodUnit": "งวด"
+      "periodUnit": "งวด",
+      "rentPeriodLabel": "ระยะเวลาเช่า",
+      "entryTotal": "{n} รายการ"
     }
   },
   "orderCard": {

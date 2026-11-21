@@ -311,7 +311,7 @@
       "voided": "Voided",
       "notPayable": "Not payable",
       "financeSummary": "Payment summary",
-      "financeDetail": "Payment details",
+      "financeDetail": "Order details",
       "buyoutTime": "Buyout time",
       "periodUnit": "period(s)",
       "minutesAfter": "minutes later",
@@ -1026,14 +1026,19 @@
       "enabledToast": "Pricing enabled",
       "disabledToast": "Pricing disabled",
       "deleteConfirmTitle": "Delete pricing",
-      "deleteConfirmDesc": "Delete this pricing? This cannot be undone."
+      "deleteConfirmDesc": "Delete this pricing? This cannot be undone.",
+      "discardTitle": "Discard changes?",
+      "discardDesc": "Your changes will not be saved.",
+      "serviceFee": "Service fee"
     }
   },
   "user": {
     "orders": {
       "leaseOrders": "Lease orders",
       "rtoOrders": "Rent to own",
-      "periodUnit": "period(s)"
+      "periodUnit": "period(s)",
+      "rentPeriodLabel": "Lease term",
+      "entryTotal": "{n} records"
     }
   },
   "orderCard": {
