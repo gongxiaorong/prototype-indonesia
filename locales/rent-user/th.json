@@ -654,7 +654,9 @@
       "navTitle": "นำทาง",
       "mapAmap": "Amap",
       "mapBaidu": "Baidu Maps",
-      "mapGoogle": "Google Maps"
+      "mapGoogle": "Google Maps",
+      "viewMore": "ดูเพิ่มเติม",
+      "collapse": "ย่อ"
     },
     "tab": {
       "vehicles": "ยานพาหนะของฉัน"

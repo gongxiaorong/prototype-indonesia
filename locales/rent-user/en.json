@@ -654,7 +654,9 @@
       "navTitle": "Navigate",
       "mapAmap": "Amap",
       "mapBaidu": "Baidu Maps",
-      "mapGoogle": "Google Maps"
+      "mapGoogle": "Google Maps",
+      "viewMore": "View more",
+      "collapse": "Collapse"
     },
     "tab": {
       "vehicles": "Vehicles"

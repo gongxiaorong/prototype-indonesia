@@ -654,7 +654,9 @@
       "navTitle": "Navigasi",
       "mapAmap": "Amap",
       "mapBaidu": "Baidu Maps",
-      "mapGoogle": "Google Maps"
+      "mapGoogle": "Google Maps",
+      "viewMore": "Lihat semua",
+      "collapse": "Tutup"
     },
     "tab": {
       "vehicles": "Kendaraan"

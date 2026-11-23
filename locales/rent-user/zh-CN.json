@@ -654,7 +654,9 @@
       "navTitle": "导航",
       "mapAmap": "高德地图",
       "mapBaidu": "百度地图",
-      "mapGoogle": "谷歌地图"
+      "mapGoogle": "谷歌地图",
+      "viewMore": "查看更多",
+      "collapse": "收起"
     },
     "tab": {
       "vehicles": "我的爱车"
