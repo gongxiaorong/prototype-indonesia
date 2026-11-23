@@ -330,7 +330,8 @@
       "autoUnlock": "งวดเกินกำหนดชำระครบแล้ว ปลดล็อกคำสั่งซื้ออัตโนมัติ",
       "payDayOnStart": "ต้นงวด",
       "payDayBefore": "ก่อนถึงกำหนด {n} วัน",
-      "payDayAfter": "หลังถึงกำหนด {n} วัน"
+      "payDayAfter": "หลังถึงกำหนด {n} วัน",
+      "colBill": "รอบบิล"
     }
   },
   "merchant": {
@@ -1038,7 +1039,18 @@
       "rtoOrders": "เช่าซื้อ",
       "periodUnit": "งวด",
       "rentPeriodLabel": "ระยะเวลาเช่า",
-      "entryTotal": "{n} รายการ"
+      "entryTotal": "{n} รายการ",
+      "entryUnpaid": "ค้างชำระ {n} รายการ",
+      "currentDue": "ครบกำหนดงวดนี้",
+      "paid": "ชำระแล้ว",
+      "dueToPay": "รอชำระ",
+      "overdue": "เกินกำหนด",
+      "overdueUnpaid": "ค้างชำระเกินกำหนด"
+    },
+    "charge": {
+      "payChannel": "ช่องทางการชำระเงิน",
+      "payStatus": "สถานะการชำระเงิน",
+      "payTime": "เวลาชำระเงิน"
     }
   },
   "orderCard": {

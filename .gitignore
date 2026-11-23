@@ -1,3 +1,8 @@
+# 依赖与工具链产物（可重新安装/生成）
+node_modules/
+.npm/
+npm-debug.log*
+
 # 可重建的中间产物（由脚本从 user.html / merchant.html 重新生成）
 .merge-tmp/
 locales1/

@@ -330,7 +330,8 @@
       "autoUnlock": "Semua periode lewat tempo lunas, pesanan dibuka otomatis",
       "payDayOnStart": "Pada awal periode",
       "payDayBefore": "{n} hari sebelum jatuh tempo",
-      "payDayAfter": "{n} hari setelah jatuh tempo"
+      "payDayAfter": "{n} hari setelah jatuh tempo",
+      "colBill": "Periode tagihan"
     }
   },
   "merchant": {
@@ -1038,7 +1039,18 @@
       "rtoOrders": "Sewa beli",
       "periodUnit": "periode",
       "rentPeriodLabel": "Masa sewa",
-      "entryTotal": "{n} catatan"
+      "entryTotal": "{n} catatan",
+      "entryUnpaid": "{n} belum dibayar",
+      "currentDue": "Jatuh tempo periode ini",
+      "paid": "Dibayar",
+      "dueToPay": "Belum Dibayar",
+      "overdue": "Terlambat",
+      "overdueUnpaid": "Tunggakan lewat tempo"
+    },
+    "charge": {
+      "payChannel": "Saluran Pembayaran",
+      "payStatus": "Status Pembayaran",
+      "payTime": "Waktu Pembayaran"
     }
   },
   "orderCard": {

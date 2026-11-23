@@ -330,7 +330,8 @@
       "autoUnlock": "All overdue periods cleared, order unlocked automatically",
       "payDayOnStart": "On period start",
       "payDayBefore": "{n} days before due",
-      "payDayAfter": "{n} days after due"
+      "payDayAfter": "{n} days after due",
+      "colBill": "Billing period"
     }
   },
   "merchant": {
@@ -1038,7 +1039,18 @@
       "rtoOrders": "Rent to own",
       "periodUnit": "period(s)",
       "rentPeriodLabel": "Lease term",
-      "entryTotal": "{n} records"
+      "entryTotal": "{n} records",
+      "entryUnpaid": "{n} unpaid",
+      "currentDue": "Due this period",
+      "paid": "Paid",
+      "dueToPay": "To Pay",
+      "overdue": "Overdue",
+      "overdueUnpaid": "Overdue unpaid"
+    },
+    "charge": {
+      "payChannel": "Payment Channel",
+      "payStatus": "Payment Status",
+      "payTime": "Payment Time"
     }
   },
   "orderCard": {

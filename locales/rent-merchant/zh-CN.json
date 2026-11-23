@@ -330,7 +330,8 @@
       "autoUnlock": "逾期账期已全部结清，订单已自动解锁",
       "payDayOnStart": "期初当天",
       "payDayBefore": "到期前{n}天",
-      "payDayAfter": "到期后{n}天"
+      "payDayAfter": "到期后{n}天",
+      "colBill": "账期"
     }
   },
   "merchant": {
@@ -1038,7 +1039,18 @@
       "rtoOrders": "以租代购",
       "periodUnit": "期",
       "rentPeriodLabel": "租期",
-      "entryTotal": "共{n}笔"
+      "entryTotal": "共{n}笔",
+      "entryUnpaid": "{n}笔待付",
+      "currentDue": "本期应付",
+      "paid": "已付",
+      "dueToPay": "待付",
+      "overdue": "逾期",
+      "overdueUnpaid": "逾期未付"
+    },
+    "charge": {
+      "payChannel": "支付渠道",
+      "payStatus": "支付状态",
+      "payTime": "支付时间"
     }
   },
   "orderCard": {

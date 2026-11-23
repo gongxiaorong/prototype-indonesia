@@ -116,6 +116,8 @@ ui(user): 搜索框文案「搜索目的地」改为「搜索地点」（首页�
 
 - props：`open/z(Number)/bg/trans('sl'|'fd')/swipeClose(Function)/oid`；未传 `swipe-close` 时下滑 emit `close`。
 - **全屏子页一律用 `<page>`**（手写 `transition name="sl"` 壳已清零）；动态层级写成 `:z` 表达式（如 `:z="idSelectMode?1910:600"`）。
+- **页面左右留白一律 16px（`px-4`）**：与 `nav-bar` 自带的 `px-4` 同一基线，内容滚动区、列表筛选/搜索条、手写页面头、底部固定操作条都取 16px；`kv-card`（`px-4`）/`order-card`（`p-4`）/`form-field` 内距同为 16px，页 gutter 与之同值。**弹窗内部保持 `px-5`**（`sheet-body`、footer 按钮行属弹窗自身语义，不随页面留白归一）。
+- **列表页筛选胶囊一律用共享类 `.filter-pill`（双端同名）**：容器 `bg-white px-4 pt-3 pb-2` + 10px 间距（`gap-2.5` 或 `.filter-tabs`）；选中态 inline `{background:'var(--accent)',color:'#fff',border:'1px solid var(--accent)'}`、未选 `{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}`。**禁止再手写 `px-3 py-1.5 rounded-full` 胶囊**（历史写法已全部收编）。
 
 ### bottom-sheet / option-sheet — 底部弹窗
 
@@ -167,6 +169,7 @@ ui(user): 搜索框文案「搜索目的地」改为「搜索地点」（首页�
 ```
 
 - `root-class/circle-class/icon-class/text-class/sub-class` 覆盖样式：`root-class` 默认 `flex flex-col items-center justify-center py-16`，各页 padding 不同时用它覆盖（如 `root-class="flex flex-col items-center justify-center text-center pt-24"`，或 `pt-[150px]` 走根节点透传的 `style`）；图标无圆底时 `circle-class="contents"`（`display:contents` 让图标 span 直接成为 flex 项，等价于原「裸图标 + 文案」形态）。
+- 默认视觉（双端同规格，**不要再逐处写覆盖**）：图标圆 `width:56px;height:56px`（`w-14 h-14`）+ `border-radius:9999px` + 底色 `#EBF1FD` + `margin-bottom:12px`；图标 `w-8 h-8 text-[var(--accent)]`；标题 `15px semibold #111`；副文案 `13px #999`。沿用旧 64px 灰圆（`w-16 h-16` + `#F0F0F0`）的手写空态已全部收编，**新增空态禁止手写同形态标记**。
 - **`icon=""` 隐藏图标圆**（一行文字空态：`icon="" text="未找到匹配地区" text-class="text-[14px] font-normal text-[#999]"`）；根节点普通 div，支持 v-if/v-else、`data-od-id` 与 `style` 透传；默认 slot 渲染在 sub 之后（可用于按钮，如「暂无可用仓位 + 我知道了」）。
 - 例外（保留手写）：`swap.html` 的「暂无相关数据」（110px 渐变色方框图标，非圆底）与「暂无套餐」（图标右下带角标圆点）。
 
@@ -196,7 +199,7 @@ ui(user): 搜索框文案「搜索目的地」改为「搜索地点」（首页�
   - `align="top"` 用于多行 value；value 默认 `truncate`，要换行须 `value-class="whitespace-normal break-words"`。
 - 分隔线只在**相邻两行之间**（首行上方、末行下方天然不画）。
 - 行高恒 **32px**（`py-2` + 16px 内容，13px 文字行框）→ 行内图标/元素高度 ≤16px；多行 value 行除外（`align="top"`）。
-- 视觉基线：壳 `bg-white rounded-2xl px-4 py-3.5` + `1px solid #E5E5E5` + `0 1px 3px rgba(0,0,0,.04)`；标题 15px `semibold` `#333333`；label 13px `#999`（**宽度为「最小宽度」**：默认 4rem、长标签传 `label-width="5rem"`，内容更宽时自动放宽至 `max-width:60%` 后折行，**label 永不截断**——多语言下必须完整显示）；value 13px `#333333` 右对齐、单行 `truncate`（**超长省略号，不折行**）（组件默认色）。
+- 视觉基线：壳 `bg-white rounded-2xl px-4 py-3.5` + `1px solid #E5E5E5` + `0 1px 3px rgba(0,0,0,.04)`；标题 15px `semibold` `#333333`；label 13px `#666666`（**宽度为「最小宽度」**：默认 4rem、长标签传 `label-width="5rem"`，内容更宽时自动放宽至 `max-width:60%` 后折行，**label 永不截断**——多语言下必须完整显示）；value 13px `#333333` 右对齐、单行 `truncate`（**超长省略号，不折行**）（组件默认色）。label 取 `#666666` 与订单详情手写行（租期 `#666`）及 `.od-amt-row .od-amt-label` 同色，双端统一。
 - 间距（组件负责）：标题栏→首块 **14px**、行↔行 **16px**、行/自定义内容→footer **16px**；内容方**不要再自带顶距**。
 - **非 KV 结构**（费用/退款渠道明细树、可展开行等）：外壳仍用 `kv-card`，内容原样放默认插槽（**不经 `kv-row`、不开 `divider`**）。
 - 保留手写（例外）：自动续租开关卡、钱包余额卡等**非行式卡**；`newAccCred`（账号创建成功单按钮结果页）。

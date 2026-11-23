@@ -330,7 +330,8 @@
       "autoUnlock": "逾期賬期已全部結清，訂單已自動解鎖",
       "payDayOnStart": "期初當天",
       "payDayBefore": "到期前{n}天",
-      "payDayAfter": "到期後{n}天"
+      "payDayAfter": "到期後{n}天",
+      "colBill": "帳期"
     }
   },
   "merchant": {
@@ -1038,7 +1039,18 @@
       "rtoOrders": "以租代購",
       "periodUnit": "期",
       "rentPeriodLabel": "租期",
-      "entryTotal": "共{n}筆"
+      "entryTotal": "共{n}筆",
+      "entryUnpaid": "{n}筆待付",
+      "currentDue": "本期應付",
+      "paid": "已付",
+      "dueToPay": "待付",
+      "overdue": "逾期",
+      "overdueUnpaid": "逾期未付"
+    },
+    "charge": {
+      "payChannel": "付款渠道",
+      "payStatus": "付款狀態",
+      "payTime": "付款時間"
     }
   },
   "orderCard": {
