@@ -657,7 +657,20 @@
       "mapBaidu": "Baidu Maps",
       "mapGoogle": "Google Maps",
       "viewMore": "View more",
-      "collapse": "Collapse"
+      "collapse": "Collapse",
+      "filterSort": "Sort",
+      "filterDist": "Distance",
+      "filterBiz": "Service",
+      "filterType": "Product",
+      "filterPlan": "Plan",
+      "sortNear": "Nearest",
+      "sortFar": "Farthest",
+      "distWithin": "{n} km",
+      "distUnlimited": "Any",
+      "stockOnly": "Available",
+      "reset": "Reset",
+      "filterMore": "Filter",
+      "resultCount": "{n} stores"
     },
     "tab": {
       "vehicles": "Vehicles"

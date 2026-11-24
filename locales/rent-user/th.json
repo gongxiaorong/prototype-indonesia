@@ -657,7 +657,20 @@
       "mapBaidu": "Baidu Maps",
       "mapGoogle": "Google Maps",
       "viewMore": "ดูเพิ่มเติม",
-      "collapse": "ย่อ"
+      "collapse": "ย่อ",
+      "filterSort": "เรียงตาม",
+      "filterDist": "ระยะทาง",
+      "filterBiz": "บริการ",
+      "filterType": "สินค้า",
+      "filterPlan": "แพ็กเกจ",
+      "sortNear": "ใกล้ที่สุด",
+      "sortFar": "ไกลที่สุด",
+      "distWithin": "{n} กม.",
+      "distUnlimited": "ไม่จำกัด",
+      "stockOnly": "มีรถให้เช่า",
+      "reset": "รีเซ็ต",
+      "filterMore": "ตัวกรอง",
+      "resultCount": "{n} สาขา"
     },
     "tab": {
       "vehicles": "ยานพาหนะของฉัน"

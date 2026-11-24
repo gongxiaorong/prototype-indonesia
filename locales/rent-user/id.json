@@ -657,7 +657,20 @@
       "mapBaidu": "Baidu Maps",
       "mapGoogle": "Google Maps",
       "viewMore": "Lihat semua",
-      "collapse": "Tutup"
+      "collapse": "Tutup",
+      "filterSort": "Urutkan",
+      "filterDist": "Jarak",
+      "filterBiz": "Layanan",
+      "filterType": "Produk",
+      "filterPlan": "Paket",
+      "sortNear": "Terdekat",
+      "sortFar": "Terjauh",
+      "distWithin": "{n} km",
+      "distUnlimited": "Semua jarak",
+      "stockOnly": "Tersedia",
+      "reset": "Atur ulang",
+      "filterMore": "Filter",
+      "resultCount": "{n} toko"
     },
     "tab": {
       "vehicles": "Kendaraan"

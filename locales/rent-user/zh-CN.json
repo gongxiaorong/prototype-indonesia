@@ -657,7 +657,20 @@
       "mapBaidu": "百度地图",
       "mapGoogle": "谷歌地图",
       "viewMore": "查看更多",
-      "collapse": "收起"
+      "collapse": "收起",
+      "filterSort": "综合",
+      "filterDist": "距离",
+      "filterBiz": "业务",
+      "filterType": "产品",
+      "filterPlan": "方案",
+      "sortNear": "距离最近",
+      "sortFar": "距离最远",
+      "distWithin": "{n}km 内",
+      "distUnlimited": "不限",
+      "stockOnly": "有车可租",
+      "reset": "重置",
+      "filterMore": "筛选",
+      "resultCount": "{n} 家门店"
     },
     "tab": {
       "vehicles": "我的爱车"
