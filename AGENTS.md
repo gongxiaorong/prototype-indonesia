@@ -378,4 +378,5 @@ ui(user): 搜索框文案「搜索目的地」改为「搜索地点」（首页�
 | 文件 | 内容 |
 | --- | --- |
 | `notify-events-timing.md` | 消息通知事件清单与时序（用户端，商户端配置页复用同名事件） |
+| `docs/store-filter-interaction.md` | 用户端「选择门店」筛选交互规范（维度定义、多选规则、进店初始化、代码与文案索引） |
 | `skills/prototype-sop-authoring/` | SOP 撰写与驱动原型的技能（含 `references/drive-prototype.md`、`references/handbook-conventions.md`） |
