@@ -316,7 +316,8 @@
       "autoUnlock": "Semua periode lewat tempo lunas, pesanan dibuka otomatis",
       "payDayOnStart": "Pada awal periode",
       "payDayBefore": "{n} hari sebelum jatuh tempo",
-      "payDayAfter": "{n} hari setelah jatuh tempo"
+      "payDayAfter": "{n} hari setelah jatuh tempo",
+      "progressTitle": "Rincian angsuran"
     }
   },
   "user": {

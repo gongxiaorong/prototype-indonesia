@@ -316,7 +316,8 @@
       "autoUnlock": "逾期賬期已全部結清，訂單已自動解鎖",
       "payDayOnStart": "期初當天",
       "payDayBefore": "到期前{n}天",
-      "payDayAfter": "到期後{n}天"
+      "payDayAfter": "到期後{n}天",
+      "progressTitle": "賬期明細"
     }
   },
   "user": {

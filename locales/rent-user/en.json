@@ -316,7 +316,8 @@
       "autoUnlock": "All overdue periods cleared, order unlocked automatically",
       "payDayOnStart": "On period start",
       "payDayBefore": "{n} days before due",
-      "payDayAfter": "{n} days after due"
+      "payDayAfter": "{n} days after due",
+      "progressTitle": "Installment details"
     }
   },
   "user": {

@@ -79,7 +79,7 @@
       "payPaid": "已付款",
       "payPending": "待付款",
       "payTime": "付款時間",
-      "plan": "租賃週期",
+      "plan": "租賃方案",
       "refund": "退款",
       "refundDetail": "退款明細",
       "refundEmptyTitle": "暫無退款記錄",
@@ -318,7 +318,7 @@
       "daysAfter": "天後",
       "finalPayment": "尾款",
       "colDueDate": "付款日",
-      "progressTitle": "账期進度",
+      "progressTitle": "賬期明細",
       "progress": "進度",
       "receivable": "應收總額",
       "received": "已收",
@@ -587,7 +587,7 @@
         "payDayNext": "下一期期末",
         "payDayHint": "希望先付款再使用請滑到期初；希望先使用再付款請選擇對應時刻。",
         "syncToOthers": "同步其它方案",
-        "noPeriodEnabled": "請至少開放一個租賃週期"
+        "noPeriodEnabled": "請至少開放一個租賃方案"
       }
     },
     "home": {
@@ -1001,7 +1001,7 @@
       "sectionItems": "租金明細",
       "compositionLabel": "定價方式",
       "statusLabel": "啟用狀態",
-      "periodLabel": "租賃週期",
+      "periodLabel": "租賃方案",
       "durationLabel": "每期天數",
       "durationError": "每期天數須為 1–365 的整數",
       "priceRequired": "租金不能為空",

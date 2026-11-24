@@ -316,7 +316,8 @@
       "autoUnlock": "逾期账期已全部结清，订单已自动解锁",
       "payDayOnStart": "期初当天",
       "payDayBefore": "到期前{n}天",
-      "payDayAfter": "到期后{n}天"
+      "payDayAfter": "到期后{n}天",
+      "progressTitle": "账期明细"
     }
   },
   "user": {
