@@ -712,13 +712,6 @@ body.host-single-m #root-user{display:none}
 </div>
 
 <div class="flex gap-3 px-4 pt-1 pb-4" data-page-node-id="MNVBbN1PZDVobaz4mtVaow">
-<div class="flex-1" data-page-node-id="P69LlQJUd11QOh9KhQoXsn">
-<div class="text-[12px] font-semibold text-[#6B6B6B] mb-2" data-page-node-id="owckM5I4kqMnT6IP7qAG5i">{{ $t('user.plan.rentalType') }}</div>
-<div data-cp @click="showDatePicker=true" class="sheet-trigger" data-od-id="rent-date-trigger" data-page-node-id="RrflcvtW8GapOlhy9ycPor">
-<span class="text-[15px] font-semibold text-[#111]" data-page-node-id="VcEhKfkDkbKl7c8Ckgi6DN">{{ rentDateLabel }}</span>
-<span v-html="luci('chevron-down','w-4 h-4 text-[#999]')" data-page-node-id="dsWn8xiIbwCMfKZvcMDqpD"></span>
-</div>
-</div>
 <div class="flex-1" data-page-node-id="NFAx9wQYLmcjd7Fh84NLCD">
 <div class="text-[12px] font-semibold text-[#6B6B6B] mb-2" data-page-node-id="iEOuwItLUWP9fBTtDQNmEH">{{ $t('common.orders.plan') }}</div>
 <div data-cp @click="showPeriodPicker=true" class="sheet-trigger" data-od-id="rent-period-trigger" data-page-node-id="EeSGBHtn6wa4GTRL0qTE30">
@@ -955,13 +948,6 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="flex gap-3" data-page-node-id="U6wtHkfcKFfxMLJkGQPEB9">
-<div class="flex-1" data-page-node-id="I00ZcKyFY0WS6o6a4R6Srh">
-<div class="text-[12px] font-semibold text-[#6B6B6B] mb-2" data-page-node-id="AdEDIGtkuz4ByAvzuBbDdX">{{ $t('user.plan.rentalType') }}</div>
-<div data-cp @click="showDatePicker=true" class="sheet-trigger" data-od-id="rent-date-trigger-detail" data-page-node-id="ov59FDmmlT7k8GuxH4Ar6A">
-<span class="text-[15px] font-semibold text-[#111]" data-page-node-id="5h1dbOl9M6Bj3shQTg42oM">{{ rentDateLabel }}</span>
-<span v-html="luci('chevron-down','w-4 h-4 text-[#999]')" data-page-node-id="Y1fNXpJyhDsDjEmFgnh4bc"></span>
-</div>
-</div>
 <div class="flex-1" data-page-node-id="i5oGONAGEGNozyvw6ceGtW">
 <div class="text-[12px] font-semibold text-[#6B6B6B] mb-2" data-page-node-id="qXIbxcJH1O4rKu8anz8FqQ">{{ $t('common.orders.plan') }}</div>
 <div data-cp @click="showPeriodPicker=true" class="sheet-trigger" data-od-id="rent-period-trigger-detail" data-page-node-id="kdGVmla9Du73vglHJvKsg3">
@@ -3281,8 +3267,6 @@ body.host-single-m #root-user{display:none}
 <tab-bar :items="[{key:'home',icon:'home',label:$t('common.tab.home'),activeWhen:tab==='home'},{key:'vehicles',icon:'bike',label:$t('user.tab.vehicles'),activeWhen:tab==='vehicles'},{key:'profile',icon:'user',label:$t('common.tab.profile'),activeWhen:tab==='profile'}]" active-color="#FF6A00" @select="setTab"></tab-bar>
 <div class="absolute bottom-[8px] left-1/2 -translate-x-1/2 w-[135px] h-[5px] bg-black/30 rounded-full z-[2001]" data-page-node-id="c6SZMPOBu6tTqh4JnTAMYt"></div>
 
-<!-- 产品类型（OptionSheet：统一单选列表；in-DOM 模板必须 kebab-case + 显式闭合） -->
-<option-sheet :open="showDatePicker" :title="datePickerTitle" :options="pickerMode==='renew'?catOptLabels:rentTypeOptions" :model-value="pickerMode==='renew'?renewDateIdx:rentTypeIdx" :mask-z="2030" oid="rent-date-mask" panel-oid="rent-date-picker" @select="selectDate" @close="closeDatePicker"></option-sheet>
 <!-- 租赁方案（OptionSheet：统一单选列表；用户端含「全部」） -->
 <option-sheet :open="showPeriodPicker" :title="periodPickerTitle" :options="pickerMode==='renew'?periodOptions:rentPlanOptions" :model-value="pickerMode==='renew'?renewPeriodIdx:rentPlanIdx" :mask-z="2030" oid="rent-period-mask" panel-oid="rent-period-picker" @select="selectPeriod" @close="closePeriodPicker"></option-sheet>
 <!-- 联系门店（BottomSheet：号码列表） -->
@@ -3434,7 +3418,6 @@ body.host-single-m #root-user{display:none}
 <template v-for="o in currentRechargeList" :key="o.orderNo" data-page-node-id="Mbl0DMDdGLyRHhhJEWscEx">
 <kv-card :title="o.orderNo" class="mb-3 cursor-pointer active:bg-[#F6F7F9]" label-width="5rem" data-cp @click="openRechargeOrderFromList(o)" data-page-node-id="cxVUFNN1TlaHfKO5SWO2le">
 <template #extra><span class="text-[13px]" :style="{color:rechargeStatusTag(o.payStatus).color}" data-page-node-id="GujuqiijIR10E4Cu3g5Bbj">{{ rechargeStatusTag(o.payStatus).text }}</span></template>
-<kv-row :label="$t('user.charge.store')" :value="o.storeName||'-'"></kv-row>
 <kv-row :label="$t('common.wallet.topupAmount')" :value="fmtRp(o.amount)" data-page-node-id="HxMZCNsMHLEw39jVyk6XkD"></kv-row>
 <kv-row v-if="o.giftAmount" :label="$t('user.wallet.giftAmount')" :value="fmtRp(o.giftAmount)" data-page-node-id="tNsN2Eyhivev9kDvntzJRh"></kv-row>
 <kv-row :label="$t('user.charge.payChannel')" :value="rechargeChannelText(o.payChannel)" data-page-node-id="1fk9GDjb0YU34UqrhWHDDE"></kv-row>
@@ -3454,7 +3437,6 @@ body.host-single-m #root-user{display:none}
 <kv-card :title="$t('user.charge.basicInfo')" class="mb-3" label-width="5rem" data-od-id="ro-basic" data-page-node-id="PeVEKKgHtSjAHQS0r5rfGU">
 <template #extra><span class="font-medium shrink-0" :style="{color:rechargeStatusTag(rechargeOrder.payStatus).color}" data-page-node-id="oMBmfHBiMBFVDJbZNs3yrB">{{ rechargeStatusTag(rechargeOrder.payStatus).text }}</span></template>
 <kv-row :label="$t('common.orders.orderId')" :value="rechargeOrder.orderNo || '-'"></kv-row>
-<kv-row :label="$t('user.charge.store')" :value="rechargeOrder.storeName || '-'"></kv-row>
 <kv-row :label="$t('common.createTime')" :value="rechargeOrder.createTime || '-'"></kv-row>
 <kv-row :label="$t('user.charge.payChannel')" :value="rechargeChannelText(rechargeOrder.payChannel)"></kv-row>
 <kv-row v-if="['PAID','REFUNDING','PARTIAL_REFUND','FULL_REFUND'].includes(rechargeOrder.payStatus)" :label="$t('user.charge.payTime')" :value="rechargeOrder.payTime"></kv-row>
@@ -4815,7 +4797,8 @@ body.host-single-m #root-user{display:none}
 <div v-for="(o,i) in oFiltered" :key="o.id">
 <order-card :order="o" :store-name="orderStoreNameOf(o)" side="merchant"
 @open="ordersOpenDetail(o)"
-@copy="ocMcCopyNo(o)"></order-card>
+@copy="ocMcCopyNo(o)"
+@call="ocMcCall(o)"></order-card>
 </div>
 </template>
 <empty-state icon="file-text" :text="$t('common.orders.noOrders')" v-else></empty-state>
@@ -6528,7 +6511,6 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
-<div v-if="can('model.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openModelPrice(m)" data-od-id="model-price-btn">{{ $t('merchant.profile.pricing') }}</div>
 <div v-if="can('model.edit')" class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openModelEdit(m)">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
@@ -6557,7 +6539,6 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="flex items-center justify-end gap-2 mt-3">
-<div class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openBattModelPrice(m)" data-od-id="batt-price-btn">{{ $t('merchant.profile.pricing') }}</div>
 <div class="h-7 px-3.5 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openBattModelEdit(m)">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
@@ -6607,15 +6588,6 @@ body.host-single-m #root-user{display:none}
 <div class="absolute bottom-7 left-5 right-5"><button data-cp @click="saveModelSort" :disabled="modelSaving" class="w-full h-[50px] flex items-center justify-center rounded-xl text-lg font-bold text-white border-none cursor-pointer disabled:opacity-50 transition-colors" style="background:var(--accent)">{{ $t('common.action.save') }}</button></div>
 </page>
 
-<page :open="profileSub==='mPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="" @back="goBack"><template #right><span v-if="can('model.edit')" class="text-sm font-medium cursor-pointer shrink-0" style="color:var(--link)" data-cp @click="openPriceAdd('lease')" data-od-id="pe-add">{{ $t('common.action.add') }}</span></template></nav-bar>
-<div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
-<pricing-board :form="fm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
-</div>
-</page>
-
-
-
 <page :open="profileSub==='bmEdit'" :z="510" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.vehicles.batteryModelEdit')" border-color="#F0F0F0" @back="goBack"></nav-bar>
 <div class="flex-1 overflow-y-auto px-4 pt-4 pb-24 hid">
@@ -6628,15 +6600,6 @@ body.host-single-m #root-user{display:none}
 </div>
 <div class="absolute bottom-7 left-5 right-5"><button data-cp @click="saveBattModelSort" :disabled="battModelSaving" class="w-full h-[50px] flex items-center justify-center rounded-xl text-lg font-bold text-white border-none cursor-pointer disabled:opacity-50 transition-colors" style="background:var(--accent)">{{ $t('common.action.save') }}</button></div>
 </page>
-
-<page :open="profileSub==='bmPrice'" :z="510" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.pricing')" border-color="" @back="goBack"><template #right><span v-if="can('batt_model.edit')" class="text-sm font-medium cursor-pointer shrink-0" style="color:var(--link)" data-cp @click="openPriceAdd('lease')" data-od-id="pe-add">{{ $t('common.action.add') }}</span></template></nav-bar>
-<div class="flex-1 overflow-y-auto hid" style="touch-action:pan-y">
-<pricing-board :form="fbm" @save="saveActivePricing" @detail="openPriceDetail" @edit="openPriceEdit" @add="openPriceAdd" @toast="priceToast"></pricing-board>
-</div>
-</page>
-
-
 
 <page :open="profileSub==='pkgEdit'" :z="510" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.profile.packageEdit')" border-color="#F0F0F0" @back="goBack"></nav-bar>
@@ -8596,14 +8559,14 @@ const profileModels=Vue.ref([]);
 const profileBattModels=Vue.ref([]);
 const profilePackages=Vue.ref([]);
 profileModels.value=[
-    {name:'雅迪 E-Bike Pro',count:15,mainImg:true,plans:{hour:true,day:true,week:true,month:true},priceHour:82000,priceDay:320000,priceWeek:1900000,priceMonth:6200000,deposit:500000,depositHour:500000,depositDay:500000,depositWeek:500000,depositMonth:500000,baseWeekDays:7,baseMonthDays:30,sort:1,time:'2025-01-20 09:00:00'},
-    {name:'雅迪 City Cruiser',count:8,mainImg:true,plans:{hour:true,day:true,week:true,month:true},priceHour:50000,priceDay:200000,priceWeek:1200000,priceMonth:3800000,deposit:400000,depositHour:400000,depositDay:400000,depositWeek:400000,depositMonth:400000,baseWeekDays:7,baseMonthDays:30,sort:2,time:'2025-01-19 16:30:00'},
-    {name:'雅迪 Mountain X',count:22,mainImg:true,plans:{hour:true,day:true,week:true,month:true},priceHour:150000,priceDay:580000,priceWeek:3400000,priceMonth:10800000,deposit:600000,depositHour:600000,depositDay:600000,depositWeek:600000,depositMonth:600000,baseWeekDays:7,baseMonthDays:30,sort:3,time:'2025-01-18 14:00:00'}
+    {name:'雅迪 E-Bike Pro',count:15,mainImg:true,sort:1,time:'2025-01-20 09:00:00'},
+    {name:'雅迪 City Cruiser',count:8,mainImg:true,sort:2,time:'2025-01-19 16:30:00'},
+    {name:'雅迪 Mountain X',count:22,mainImg:true,sort:3,time:'2025-01-18 14:00:00'}
   ];
 profileBattModels.value=[
-    {name:'天能锂电 72V20Ah',count:26,mainImg:true,plans:{hour:true,day:true,week:true,month:true},priceHour:56000,priceDay:220000,priceWeek:1380000,priceMonth:3800000,deposit:200000,depositHour:200000,depositDay:200000,depositWeek:200000,depositMonth:200000,baseWeekDays:7,baseMonthDays:30,sort:1,time:'2025-01-20 09:00:00'},
-    {name:'超威黑金 72V32Ah',count:18,mainImg:true,plans:{hour:true,day:true,week:true,month:true},priceHour:130000,priceDay:520000,priceWeek:3100000,priceMonth:9000000,deposit:250000,depositHour:250000,depositDay:250000,depositWeek:250000,depositMonth:250000,baseWeekDays:7,baseMonthDays:30,sort:2,time:'2025-01-19 16:30:00'},
-    {name:'天能锂电 48V20Ah',count:12,mainImg:true,plans:{hour:true,day:true,week:true,month:true},priceHour:40000,priceDay:160000,priceWeek:980000,priceMonth:2800000,deposit:180000,depositHour:180000,depositDay:180000,depositWeek:180000,depositMonth:180000,baseWeekDays:7,baseMonthDays:30,sort:3,time:'2025-01-18 14:00:00'}
+    {name:'天能锂电 72V20Ah',count:26,mainImg:true,sort:1,time:'2025-01-20 09:00:00'},
+    {name:'超威黑金 72V32Ah',count:18,mainImg:true,sort:2,time:'2025-01-19 16:30:00'},
+    {name:'天能锂电 48V20Ah',count:12,mainImg:true,sort:3,time:'2025-01-18 14:00:00'}
   ];
 profilePackages.value=[
     {name:'乐迪SAA+天能72V20Ah',vehicleModels:['雅迪乐跑版'],batteryModels:['天能锂电 72V20Ah'],mainImg:true,count:14,plans:{hour:false,day:false,week:false,month:true},priceHour:0,priceDay:0,priceWeek:0,priceMonth:1800000,deposit:600000,depositMonth:600000,sort:1,remark:'热销组合套餐，含车辆与电池',status:'上架',time:'2025-01-20 09:00:00'},
@@ -8799,7 +8762,7 @@ function registerSheetKit(app){
   app.component('order-card',{
     name:'order-card',
     props:{order:{type:Object,required:true},side:{type:String,default:'user'},storeName:{type:String,default:''}},
-    emits:['open','copy'],
+    emits:['open','copy','call'],
     computed:{
       storeText(){return this.order.store||this.storeName||''},
       stText(){return this.$t(ocStatusKey(this.order))},
@@ -8840,7 +8803,7 @@ function registerSheetKit(app){
       +'<div class="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style="background:#F6F7F9" data-od-id="oc-thumb"><span v-html="luci(icon,\'w-7 h-7 text-[#6B7280]\')"></span></div>'
       +'<div class="flex-1 min-w-0 flex flex-col justify-center" style="min-height:58px">'
       +'<div class="text-[15px] font-semibold truncate leading-[1.4]" style="color:#1F2937" data-od-id="oc-item">{{ order.item||\'\' }}</div>'
-      +'<div v-if="subLine" class="text-[13px] mt-0.5 truncate leading-[1.4]" style="color:#6B7280" data-od-id="oc-user">{{ subLine }}</div>'
+      +'<div v-if="subLine" class="text-[13px] mt-0.5 truncate leading-[1.4] cursor-pointer active:opacity-70" style="color:#6B7280" data-cp data-od-id="oc-user" @click.stop="$emit(\'call\',order)">{{ subLine }}</div>'
       +'<div v-if="range" class="text-[12px] mt-0.5 leading-[1.5] break-words" style="color:#9CA3AF" data-od-id="oc-range"><span>{{ rangeStart }}</span><template v-if="rangeTail"><span> ~ </span><span>{{ rangeTail }}</span></template></div>'
       +'</div>'
       +'</div>'
@@ -9710,23 +9673,13 @@ const homeBanners=[
   {title:'TTFAR石墨烯锂电 · 百公里续航',icon:'battery-charging',iconColor:'text-[#2B3F5F]',textColor:'text-[#333]',bg:'linear-gradient(135deg,#EBF1FD 0%,#DBEAFE 100%)'},
   {title:'5年质保 · 品质保障出行无忧',icon:'shield-check',iconColor:'text-[#17A34A]',textColor:'text-[#17A34A]',bg:'linear-gradient(135deg,#F0FDF4 0%,#DCFCE7 100%)'}
 ];
-const showDatePicker=ref(false);
-/* 用户端产品类型筛选：0=全部（默认） */
-/* 业务模式：租赁 / 以租代购（方案页与确认页共用；以租代购仅切换价格口径，不额外收费） */
+/* 业务模式：租赁 / 以租代购（方案页与确认页共用；以租代购仅切换价格口径，不额外收费）
+   列表筛选只保留「业务模式 + 租赁方案」，产品类型筛选已移除（商品即 SKU）。 */
 const rentBizMode=ref('lease');
-const rentTypeIdx=ref(0);
-/* 产品类型：值为数据键（中文，用于分类比较），显示走 catLbls() 本地化 */
+/* 续租类型历史数据键（待续租选卡层改造后移除） */
 const dateOptions=['车辆租赁','电池租赁','车电套餐'];
 function catLbls(){return [t('common.orders.typeVehicle'),t('common.orders.typeBattery'),t('common.orders.typePackage')]}
 const catOptLabels=computed(catLbls);
-const rentTypeOptions=computed(()=>[t('common.label.all')].concat(catLbls()));
-const rentDateLabel=computed(()=>rentTypeOptions.value[rentTypeIdx.value]||rentTypeOptions.value[0]);
-const datePickerTitle=computed(()=>pickerMode.value==='renew'?t('user.plan.renewalType'):t('user.plan.rentalType'));
-/* 选中判定唯一出口：模板里不重复书写三元表达式 */
-function rentDateSel(i){return (pickerMode.value==='renew'?renewDateIdx.value:rentTypeIdx.value)===i}
-/* 统一关闭出口：遮罩 / 右上角 X / 选中 都走同一函数，保证 pickerMode 复位一致 */
-function closeDatePicker(){showDatePicker.value=false;pickerMode.value='order'}
-function selectDate(i){if(pickerMode.value==='renew'){renewDateIdx.value=i}else{rentTypeIdx.value=i}closeDatePicker();if(showVehicle.value){showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600)}}
 const showPeriodPicker=ref(false);
 /* 用户端租赁方案筛选：0=全部（默认） */
 const rentPlanIdx=ref(0);
@@ -9802,8 +9755,8 @@ const selectedStore=ref(null);
 var storePtrInit=false;/* 进门店页：把上一页的产品/方案筛选翻译成本页多选——选「全部」即全选，选具体项即只选该项 */
 const STORE_TYPE_KEYS=['vehicle','battery','package'];
 function openStore(){
-  var ti=Number(rentTypeIdx.value)||0;
-  storeTypeFilter.value = ti===0 ? STORE_TYPE_KEYS.slice() : [STORE_TYPE_KEYS[ti-1]];
+  /* 列表已无产品类型筛选：进门店页默认全选商品类型 */
+  storeTypeFilter.value = STORE_TYPE_KEYS.slice();
   var pi=Number(rentPlanIdx.value)||0;
   storePlanSel.value = pi===0 ? (C_PERIOD_KEYS||[]).slice() : [C_PERIOD_KEYS[pi-1]];
   storeBizFilter.value=[];
@@ -9997,27 +9950,24 @@ const showVehicle=ref(false);
 /* 商品列表 = SKU：一张定价卡一行（主图 + 商品名 + 周期 + 明确价格），不聚合、不出现「起」（c-app-pricing-spec §3.1） */
 const vehicleList=computed(function(){
   if(demoListEmpty.value)return[];
-  var ti=rentTypeIdx.value===0?[0,1,2]:[rentTypeIdx.value-1];
   var periodKey=rentPlanIdx.value===0?null:C_PERIOD_KEYS[rentPlanIdx.value-1];
   var out=[];
-  ti.forEach(function(ty){
-    cProductNames(ty).forEach(function(nm){
-      var list=cEntriesOf(nm);
-      if(periodKey)list=list.filter(function(e){return e.basePeriod===periodKey});
-      if(!list.length)return;
-      var M=(typeof RENT_META!=='undefined'&&RENT_META[nm])||{};
-      list.forEach(function(e){
-        out.push({
-          name:nm,
-          desc:M.desc||'',
-          img:M.img||'#2B3F5F',
-          type:ty===0?'vehicle':(ty===1?'battery':'package'),
-          entryId:e.id,
-          basePeriod:e.basePeriod,
-          sort:Number(e.sort)||0,
-          priceValue:fmtRp(cEntryRent(e)),
-          priceSuffix:cPriceSuffix(e),
-        });
+  cProductNames().forEach(function(nm){
+    var list=cEntriesOf(nm);
+    if(periodKey)list=list.filter(function(e){return e.basePeriod===periodKey});
+    if(!list.length)return;
+    var M=(typeof RENT_META!=='undefined'&&RENT_META[nm])||{};
+    list.forEach(function(e){
+      out.push({
+        name:nm,
+        desc:M.desc||'',
+        img:M.img||'#2B3F5F',
+        type:'package',
+        entryId:e.id,
+        basePeriod:e.basePeriod,
+        sort:Number(e.sort)||0,
+        priceValue:fmtRp(cEntryRent(e)),
+        priceSuffix:cPriceSuffix(e),
       });
     });
   });
@@ -10046,7 +9996,8 @@ const C_PERIOD_LABEL={hour:'common.profile.planHour',day:'common.profile.planDay
 /* 商品名 → pricing（与 B 端同一份数据） */
 function cPricingOf(name){
   if(!name)return null;
-  var pool=[].concat((profileModels&&profileModels.value)||[],(profileBattModels&&profileBattModels.value)||[],(profilePackages&&profilePackages.value)||[]);
+  /* 定价只挂在商品上：C 端只读商品定价，不再从车型 / 电池型号取价 */
+  var pool=(profilePackages&&profilePackages.value)||[];
   var m=pool.filter(function(x){return x&&x.name===name})[0]||null;
   if(!m){
     /* 套餐名由「车型 + 电池」拼接，与配置里的写法可能差空格，去空白后再匹配一次 */
@@ -10092,14 +10043,11 @@ function cPriceSuffix(e){
 }
 /* 列表价：当前模式启用卡最低每期租金 + 时长 + 起 */
 /* 商品名集合：车辆/电池取实体 model 去重，套餐为「车+电池」组合名 */
-function cProductNames(ty){
-  var vm=[],bm=[],seen1={},seen2={};
-  ((SYS_VEHICLES&&SYS_VEHICLES.value)||[]).forEach(function(v){if(v&&v.model&&!seen1['v'+v.model]){seen1['v'+v.model]=1;vm.push(v.model)}});
-  ((SYS_BATTERIES&&SYS_BATTERIES.value)||[]).forEach(function(b){if(b&&b.model&&!seen2['b'+b.model]){seen2['b'+b.model]=1;bm.push(b.model)}});
-  /* 演示数据收敛：车辆 / 电池各只保留一个型号，避免列表被同规格条目刷屏 */
-  if(ty===0)return vm.slice(0,1);
-  if(ty===1)return bm.slice(0,1);
-  return (vm[0]&&bm[0])?[vm[0]+' + '+bm[0]]:[];
+/* 商品名集合：可售单元只有商品（profilePackages），下架商品不进列表 */
+function cProductNames(){
+  return ((profilePackages&&profilePackages.value)||[])
+    .filter(function(m){return m&&m.status!=='下架'})
+    .map(function(m){return m.name});
 }
 /* 当前商品（详情页） */
 const cEntries=computed(function(){
@@ -11024,7 +10972,7 @@ if(showChargeList.value)return 'chargeList';
 
 onMounted(()=>{initPullToRefresh('sc-home','ptr-home',refreshHome);buildChargeDevices();setInterval(function(){goHomeBanner((homeBannerIdx.value+1)%homeBanners.length)},4000);if(!fbHistory.value.length)fbHistory.value.push({id:'fb-mock-1',tag:'issue',content:t('user.feedback.mockContent'),photos:[{id:'fb-mock-p1',time:'2026-10-20 09:12:35'},{id:'fb-mock-p2',time:'2026-10-20 09:12:36'}],status:'handled',handleTime:'2026-10-21 10:26:40',reply:t('user.feedback.mockHandledReply'),time:'2026-10-20 09:12:30'})});
 function setLoggedIn(v){loggedIn.value=v}
-return{pcNorm,pcOf,pcConfirmable,pcUserPayable,fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,showDatePicker,rentTypeIdx,rentBizMode,rentTypeOptions,catOptLabels,dateOptions,rentDateLabel,datePickerTitle,rentDateSel,closeDatePicker,selectDate,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,curStoreBiz,storeSupports,setStoreBiz,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,openStorePlan,storeGoodsOpen,storeSortMode,storeDistLimit,storeBizFilter,storeTypeFilter,storeStockOnly,storeStockChips,storeHasStock,storeFilterActiveCount,resetStoreFilters,storeBizChips,storePlanSel,toggleStoreSel,storeFilterDim,storeFilterDims,storeTypeChips,storePlanChips,setBizChip,setTypeChip,setPlanChip,storeFilterMoreCount,storeFilterSheet,storeFilterOpts,storeFilterTitle,storeFilterModelIdx,setStoreFilterIdx,storeChipSort,storeChipBizText,storeChipPlanText,storeChipDist,storeChipBiz,storeChipType,storeChipPlan,storePlanSheet,setStorePlan,storePlanLabel,storeGoods,storeGoodsMore,toggleStoreGoods,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,cGroups,cActivePeriod,cActiveCards,cPickPeriod,cSelectedId,cSelected,cSelectedKey,cSelectedEntryId,cPeriods,cSelectEntry,cAddPeriod,cSubPeriod,cIsRto,cRent,cRtoPeriods,cTotalRent,cFinalPay,cDeposit,cGrand,cDurationText,cFeeItems,confFeeOpen,cFeeHidden,cFeeHiddenLabel,cEntryRent,cPriceSuffix,cEntrySuffix,cEntryPeriod,cEntries,rentNow,showConfirm,selectedVehicle,confTab,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confirmOrder,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressOf,odStatusColor,odLiveOrder,odItemDesc,odPlanLabel,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,showOrderBottomBar,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
+return{pcNorm,pcOf,pcConfirmable,pcUserPayable,fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,rentBizMode,catOptLabels,dateOptions,showPeriodPicker,rentPlanIdx,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,curStoreBiz,storeSupports,setStoreBiz,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,openStorePlan,storeGoodsOpen,storeSortMode,storeDistLimit,storeBizFilter,storeTypeFilter,storeStockOnly,storeStockChips,storeHasStock,storeFilterActiveCount,resetStoreFilters,storeBizChips,storePlanSel,toggleStoreSel,storeFilterDim,storeFilterDims,storeTypeChips,storePlanChips,setBizChip,setTypeChip,setPlanChip,storeFilterMoreCount,storeFilterSheet,storeFilterOpts,storeFilterTitle,storeFilterModelIdx,setStoreFilterIdx,storeChipSort,storeChipBizText,storeChipPlanText,storeChipDist,storeChipBiz,storeChipType,storeChipPlan,storePlanSheet,setStorePlan,storePlanLabel,storeGoods,storeGoodsMore,toggleStoreGoods,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,cGroups,cActivePeriod,cActiveCards,cPickPeriod,cSelectedId,cSelected,cSelectedKey,cSelectedEntryId,cPeriods,cSelectEntry,cAddPeriod,cSubPeriod,cIsRto,cRent,cRtoPeriods,cTotalRent,cFinalPay,cDeposit,cGrand,cDurationText,cFeeItems,confFeeOpen,cFeeHidden,cFeeHiddenLabel,cEntryRent,cPriceSuffix,cEntrySuffix,cEntryPeriod,cEntries,rentNow,showConfirm,selectedVehicle,confTab,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confirmOrder,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,confirmRenew,renewDateIdx,renewPeriodIdx,renewDateLabel,renewPeriodLabel,renewRentFee,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,rtoProgressOf,odStatusColor,odLiveOrder,odItemDesc,odPlanLabel,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,pickerMode,renewDays,renewDetail,renewDurationLabel,renewPlanDisplay,renewAddDays,renewSubDays,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,showOrderBottomBar,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
 });
 
 app.directive('swipe-close',{mounted(el,b){var sx=0,sy=0;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(sx<40&&dx>60&&Math.abs(dy)<Math.abs(dx)*0.5)b.value()},{passive:true})}});
@@ -11613,7 +11561,7 @@ const permGroups=[
   {id:'ordBatt',name:'电池订单',codes:['order.battery.list','order.battery.detail'],items:[
     {c:'order.battery.list',n:'订单列表'},{c:'order.battery.detail',n:'订单详情'}
   ]},
-  {id:'ordPkg',name:'套餐订单',codes:['order.package.list','order.package.detail'],items:[
+  {id:'ordPkg',name:'商品订单',codes:['order.package.list','order.package.detail'],items:[
     {c:'order.package.list',n:'订单列表'},{c:'order.package.detail',n:'订单详情'}
   ]},
   {id:'ro',name:'充值订单',codes:['recharge_order.list','recharge_order.detail'],items:[
@@ -11626,7 +11574,7 @@ const permGroups=[
     {c:'user.list',n:'用户列表'},{c:'user.detail',n:'用户详情'}
   ]},
   {id:'sys',name:'我的',codes:['model.list','model.edit','batt_model.list','batt_model.edit','package.list','package.add','package.edit','account.list','account.detail','account.add','account.edit','account.status.disable','account.status.enable','position.list','position.detail','position.add','position.edit','position.delete','order_config.detail','order_config.edit','msg_notice.detail','msg_notice.edit','cs_info.list','cs_info.add','cs_info.edit','cs_info.delete','recharge.list','recharge.add','recharge.edit','recharge.delete'],items:[
-    {c:'model.list',n:'车型列表'},{c:'model.edit',n:'编辑车型'},{c:'batt_model.list',n:'电池型号列表'},{c:'batt_model.edit',n:'编辑电池型号'},{c:'package.list',n:'套餐列表'},{c:'package.add',n:'新增套餐'},{c:'package.edit',n:'编辑套餐'},
+    {c:'model.list',n:'车型列表'},{c:'model.edit',n:'编辑车型'},{c:'batt_model.list',n:'电池型号列表'},{c:'batt_model.edit',n:'编辑电池型号'},{c:'package.list',n:'商品列表'},{c:'package.add',n:'新增商品'},{c:'package.edit',n:'编辑商品'},
     {c:'account.list',n:'账号列表'},{c:'account.detail',n:'账号详情'},{c:'account.add',n:'新增账号'},{c:'account.edit',n:'编辑账号'},{c:'account.status.disable',n:'禁用账号'},{c:'account.status.enable',n:'启用账号'},
     {c:'position.list',n:'职位列表'},{c:'position.detail',n:'职位详情'},{c:'position.add',n:'新增职位'},{c:'position.edit',n:'编辑职位'},{c:'position.delete',n:'删除职位'},
     {c:'order_config.detail',n:'订单配置'},{c:'order_config.edit',n:'编辑配置'},
@@ -11711,7 +11659,7 @@ const demoPagePermCtx=computed(()=>{
     /* 电池型号管理 */
     if(sub==='bmEdit'||ov==='battModel')return{title:sub==='bmEdit'?'编辑电池型号':'电池型号管理',groups:[pickPermGroup('sys',sub==='bmEdit'?['batt_model.edit']:['batt_model.edit'])].filter(Boolean)};
     /* 套餐管理 */
-    if(sub==='pkgEdit'||sub==='pkgAdd'||ov==='package')return{title:sub==='pkgEdit'?'编辑套餐':sub==='pkgAdd'?'新增套餐':'套餐管理',groups:[pickPermGroup('sys',sub==='pkgEdit'?['package.edit']:sub==='pkgAdd'?['package.add']:['package.add','package.edit'])].filter(Boolean)};
+    if(sub==='pkgEdit'||sub==='pkgAdd'||ov==='package')return{title:sub==='pkgEdit'?'编辑商品':sub==='pkgAdd'?'新增商品':'商品管理',groups:[pickPermGroup('sys',sub==='pkgEdit'?['package.edit']:sub==='pkgAdd'?['package.add']:['package.add','package.edit'])].filter(Boolean)};
     /* 客服列表页不露 cs_info.list */
     if(sub==='csEdit'||ov==='cs')return{title:sub==='csEdit'?(csIdx.value===-1?'新增客服':'编辑客服'):'客服信息',groups:[pickPermGroup('sys',sub==='csEdit'?(csIdx.value===-1?['cs_info.add']:['cs_info.edit','cs_info.delete']):['cs_info.add','cs_info.edit','cs_info.delete'])].filter(Boolean)};
     /* 已在配置页：不露 order_config.detail（入口在「我的」） */
@@ -11731,7 +11679,7 @@ const demoPagePermCtx=computed(()=>{
       if(ov)return{title:'',groups:[]};
       /* 我的根页：10 个菜单入口码按页面菜单顺序展示（经营管理→员工与用户→运营配置） */
       return{title:'我的',groups:[{id:'profileRoot',name:'我的',codes:['model.list','batt_model.list','package.list','account.list','position.list','user.list','order_config.detail','msg_notice.detail','cs_info.list','recharge.list'],items:[
-      {c:'model.list',n:'车型管理'},{c:'batt_model.list',n:'电池型号管理'},{c:'package.list',n:'套餐管理'},
+      {c:'model.list',n:'车型管理'},{c:'batt_model.list',n:'电池型号管理'},{c:'package.list',n:'商品管理'},
       {c:'account.list',n:'账号管理'},{c:'position.list',n:'职位管理'},{c:'user.list',n:'用户管理'},
       {c:'order_config.detail',n:'订单配置'},{c:'msg_notice.detail',n:'消息推送'},{c:'cs_info.list',n:'客服信息'},{c:'recharge.list',n:'充值配置'}
     ]}].filter(Boolean)};
@@ -12170,7 +12118,8 @@ var showActions=computed(()=>dSt.value!=='cancelled');
 var primaryLabel=computed(()=>{var _end=isRto(do_.value)?t('merchant.rto.terminate'):t('merchant.orders.endOrder');var m={created:t('common.orders.cancelOrder'),pickup:t('common.orders.cancelOrder'),progress:_end,'return':_end,overdue:_end,breach:_end};var lbl=m[dSt.value]||'';if(!lbl&&refundable.value)return t('common.orders.refund');return lbl;});
 var primaryDanger=computed(()=>['created','pickup','progress','return','overdue','breach'].indexOf(dSt.value)!==-1);
 function ordersOpenDetail(o){navOpen();const detailCode=o.type==='battery'?'order.battery.detail':o.type==='package'?'order.package.detail':'order.detail';if(!can(detailCode)){deny();return}do_.value=o;dSt.value=o.status;dPaySt.value=o.paySt||(o.status==='created'?'pending':'paid');dPm.value=(pcOf(o)==='OFFLINE'?'offline':'online');dCanceledPaid.value=(o.paySt==='unpaid')?'unpaid':'paid';autoRenew.value=!!(o&&o.autoRenew);ordersOV.value='detail'}
-/* ══ 订单卡片（B 端）回调：仅复制单号；业务操作一律进订单详情（卡片不设操作行） ══ */
+/* ══ 订单卡片（B 端）回调：复制单号 / 用户信息拨号；业务操作一律进订单详情（卡片不设操作行） ══ */
+function ocMcCall(o){var ph=String((o&&o.phone)||'').trim();if(!ph)return;callPhone(ph)}
 function ocMcCopyNo(o){
   var no=String((o&&(o.id||o.orderId))||'');
   if(!no)return;
@@ -13164,11 +13113,12 @@ function doSwitch(n){if(n===curStore.value){navDrop();profileOV.value=null;retur
 const mQ=ref('');
 
 const mFilter=computed(()=>demoListEmpty.value?[]:mQ.value?profileModels.value.filter(m=>m.name.toLowerCase().includes(mQ.value.toLowerCase())):profileModels.value);
-const fm=ref({name:'',plans:{hour:false,day:false,week:false,month:false},priceHour:0,priceDay:0,priceWeek:0,priceMonth:0,depositHour:0,depositDay:0,depositWeek:0,depositMonth:0,baseWeekDays:7,baseMonthDays:30,deposit:0,sort:0,pricing:normalizePricing({},t)});
+/* 车型 / 电池型号编辑态：纯基础数据，只保留名称与排序（无定价字段） */
+const fm=ref({name:'',sort:0});
 const modelPlanOpts=[{v:'hour',l:'planHour'},{v:'day',l:'planDay'},{v:'week',l:'planWeek'},{v:'month',l:'planMonth'}];
 const modelPriceKey={hour:'priceHour',day:'priceDay',week:'priceWeek',month:'priceMonth'};
 const modelDepositKey={hour:'depositHour',day:'depositDay',week:'depositWeek',month:'depositMonth'};
-function fmOf(m){return {name:m.name,plans:Object.assign({hour:false,day:false,week:false,month:false},m.plans||{}),priceHour:m.priceHour||0,priceDay:m.priceDay||0,priceWeek:m.priceWeek||0,priceMonth:m.priceMonth||0,depositHour:m.depositHour==null?(m.deposit||0):m.depositHour,depositDay:m.depositDay==null?(m.deposit||0):m.depositDay,depositWeek:m.depositWeek==null?(m.deposit||0):m.depositWeek,depositMonth:m.depositMonth==null?(m.deposit||0):m.depositMonth,baseWeekDays:m.baseWeekDays==null?7:m.baseWeekDays,baseMonthDays:m.baseMonthDays==null?30:m.baseMonthDays,deposit:m.deposit||0,sort:m.sort||0,pricing:normalizePricing(m,t)}}
+function fmOf(m){return {name:m.name,sort:m.sort||0}}
 var priceDetailTarget=ref(null);
 function openPriceDetail(e){
   priceTarget.value=e||null;
@@ -13178,13 +13128,10 @@ function openPriceDetail(e){
 function openModelEdit(m){navOpen();if(!can('model.edit')){deny();return}fm.value=fmOf(m);profileSub.value='mEdit'}
 /* ══ 定价卡片页（b-app-pricing-spec）状态与动作 ══ */
 var priceTarget=ref(null),priceDraft=ref(null),priceMode=ref('add'),priceBiz=ref('lease');
-function activePricingForm(){return profileSub.value==='bmPrice'?fbm.value:(profileSub.value==='pkgPrice'?fpk.value:fm.value)}
+/* 定价只挂在商品（package）上：车型 / 电池型号为纯基础数据，不再承载定价 */
+function activePricingForm(){return fpk.value}
 function activeEntries(biz){var f=activePricingForm();return ((f&&f.pricing&&f.pricing[biz]&&f.pricing[biz].entries)||[])}
-function saveActivePricing(){
-  if(profileSub.value==='bmPrice')saveBattModelPrice();
-  else if(profileSub.value==='pkgPrice')savePackagePrice();
-  else saveModelPrice();
-}
+function saveActivePricing(){savePackagePrice()}
 function priceToast(key){toast(t(key),'success')}
 function openPriceEdit(e){priceTarget.value=e;priceDraft.value=JSON.parse(JSON.stringify(e));priceEntrySnapshot.value=JSON.stringify(priceDraft.value);priceMode.value='edit';priceBiz.value=(activeEntries('rentToOwn').indexOf(e)>=0)?'rentToOwn':'lease';navOpen();profileSub.value='priceEntry'}
 function openPriceAdd(biz){
@@ -13245,7 +13192,7 @@ function savePriceEntry(){
   f.pricing[priceBiz.value].entries.push(d);
   saveActivePricing();
   toast(t(priceMode.value==='add'?'merchant.pricingEntry.added':'merchant.pricingEntry.updated'),'success');
-  navBack();profileSub.value=priceMode.value==='add'?'mPrice':'mPrice';
+  navBack();profileSub.value='pkgPrice';
 }
 var priceEntryErrors=ref({});
 var priceEntrySnapshot=ref('');
@@ -13257,11 +13204,11 @@ function priceDraftDirty(){
 function confirmDiscardPrice(){
   priceDiscardConfirm.value=false;
   navBack();
-  profileSub.value='mPrice';
+  profileSub.value='pkgPrice';
 }
 function priceEntryBack(){
   if(priceDraftDirty()){priceDiscardConfirm.value=true;return}
-  navBack();profileSub.value='mPrice';
+  navBack();profileSub.value='pkgPrice';
 }
 var priceDelConfirm=ref(false);
 function askDeletePriceEntry(){priceDelConfirm.value=true}
@@ -13271,7 +13218,6 @@ function deletePriceEntry(){
   toast(t('merchant.pricingEntry.deleted'),'success');navBack();
 }
 /* 详情页排序：已改为卡片长按拖拽 */
-function openModelPrice(m){navOpen();if(!can('model.edit')){deny();return}fm.value=fmOf(m);fE.value={};priceDetailTarget.value=m;profileSub.value='mPrice'}
 var modelSaving=ref(false);
 /* 定价校验：新结构为准，覆盖 P0 校验表 */
 function validatePricing(p,tr){
@@ -13309,41 +13255,15 @@ function validatePricing(p,tr){
   });
   return e;
 }
-function saveModelPrice(){if(modelSaving.value)return;var e=validatePricing(fm.value.pricing,t);if(Object.keys(e).length){fE.value=e;return}fE.value={};doSaveModelPrice()}
-function doSaveModelPrice(){if(modelSaving.value)return;modelSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;const i=profileModels.value.findIndex(m=>m.name===fm.value.name);if(i>=0){var t0=Object.assign({},profileModels.value[i]);Object.assign(profileModels.value[i],pricingToLegacy(t0,fm.value.pricing))}navDrop();profileSub.value=null;fE.value={};toast(t('merchant.profile.modelSaved'),'success');modelSaving.value=false},400)}
 function saveModelSort(){if(modelSaving.value)return;var e={};if(fm.value.sort!==''&&!(Number.isInteger(fm.value.sort)&&fm.value.sort>=1&&fm.value.sort<=99)){e.sort=t('merchant.profile.sortNotNegative')}if(Object.keys(e).length){fE.value=e;return}fE.value={};modelSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;const i=profileModels.value.findIndex(m=>m.name===fm.value.name);if(i>=0){Object.assign(profileModels.value[i],{sort:fm.value.sort,time:now()})}navDrop();profileSub.value=null;fE.value={};toast(t('merchant.profile.modelSaved'),'success');modelSaving.value=false},400)}
 function planText(v){if(v&&typeof v==='object'){var sp=planSpanOf(v);if(sp){var L=[t('common.profile.planHour'),t('common.profile.planDay'),t('common.label.periodWeek'),t('common.label.planMonth')],U=[t('merchant.orders.unitHour'),t('merchant.orders.unitDay'),t('merchant.orders.unitWeek'),t('merchant.orders.unitMonth')];return L[sp.period]+'×'+sp.count+U[sp.period]}v=v.plan}var s=String(v||'');if(!s)return s;var m={'时租':t('common.profile.planHour'),'日租':t('common.profile.planDay'),'周租':t('common.label.periodWeek'),'月租':t('common.label.planMonth'),'小时':t('merchant.orders.unitHour'),'天':t('merchant.orders.unitDay'),'周':t('merchant.orders.unitWeek'),'月':t('merchant.orders.unitMonth')};return s.replace(/时租|日租|周租|月租|小时|天|周|月/g,function(k){return m[k]})}function mPlanText(m){var PLANS={hour:t('common.profile.planHour'),day:t('common.profile.planDay'),week:t('common.label.periodWeek'),month:t('common.label.planMonth')};var s=[];['hour','day','week','month'].forEach(function(p){if(m.plans&&m.plans[p])s.push(PLANS[p])});return s.length?s.join('、'):'-'}
-function mPlanPrices(m){
-  var P=normalizePricing(m,t),L=P.lease,R=P.rentToOwn,out={lease:'',rto:''};
-  var LABEL={hour:t('common.profile.planHour'),day:t('common.profile.planDay'),week:t('common.label.periodWeek'),month:t('common.label.planMonth')};
-  var line=function(data,biz){
-    var a=(data.rentalPeriod||[]).map(function(k){var c=(data.periods||{})[k];return c?(LABEL[k]+' Rp '+fmtRp(priceSum(c,true))):''}).filter(Boolean);
-    if(!a.length)return '';
-    if(biz==='rentToOwn'){var first=data.periods[a.length?(data.rentalPeriod||[])[0]:'day']||{};var n=Number(first.totalPeriods)||0;a.push(n+' '+t('common.rto.periodUnit'));a.push(t('merchant.profile.pricingForm.finalPayment')+' Rp '+fmtRp(Number(first.finalPayment)||0,2))}
-    return a.join(' · ');
-  };
-  out.lease=line(L,'lease');out.rto=line(R,'rentToOwn');
-  return out;
-}
-/* 列表价格摘要缓存：每个对象只跑一次 normalizePricing，模板通过 priceOf 读取 */
-const priceSummaries=computed(function(){
-  var map=new Map();
-  [profileModels.value,profileBattModels.value,profilePackages.value].forEach(function(list){
-    (list||[]).forEach(function(m){if(m&&!map.has(m))map.set(m,mPlanPrices(m))});
-  });
-  return map;
-});
-function priceOf(m){return priceSummaries.value.get(m)||{lease:'',rto:''}}
 const bmQ=ref('');
 
 const bmFilter=computed(()=>demoListEmpty.value?[]:bmQ.value?profileBattModels.value.filter(m=>m.name.toLowerCase().includes(bmQ.value.toLowerCase())):profileBattModels.value);
-const fbm=ref({name:'',plans:{hour:false,day:false,week:false,month:false},priceHour:0,priceDay:0,priceWeek:0,priceMonth:0,depositHour:0,depositDay:0,depositWeek:0,depositMonth:0,baseWeekDays:7,baseMonthDays:30,deposit:0,sort:0,pricing:normalizePricing({},t)});
-function fbmOf(m){return {name:m.name,plans:Object.assign({hour:false,day:false,week:false,month:false},m.plans||{}),priceHour:m.priceHour||0,priceDay:m.priceDay||0,priceWeek:m.priceWeek||0,priceMonth:m.priceMonth||0,depositHour:m.depositHour==null?(m.deposit||0):m.depositHour,depositDay:m.depositDay==null?(m.deposit||0):m.depositDay,depositWeek:m.depositWeek==null?(m.deposit||0):m.depositWeek,depositMonth:m.depositMonth==null?(m.deposit||0):m.depositMonth,baseWeekDays:m.baseWeekDays==null?7:m.baseWeekDays,baseMonthDays:m.baseMonthDays==null?30:m.baseMonthDays,deposit:m.deposit||0,sort:m.sort||0,pricing:normalizePricing(m,t)}}
+const fbm=ref({name:'',sort:0});
+function fbmOf(m){return {name:m.name,sort:m.sort||0}}
 function openBattModelEdit(m){if(!can('batt_model.edit')){deny();return}navOpen();fbm.value=fbmOf(m);profileSub.value='bmEdit'}
-function openBattModelPrice(m){if(!can('batt_model.edit')){deny();return}navOpen();fbm.value=fbmOf(m);fE.value={};priceDetailTarget.value=m;profileSub.value='bmPrice'}
 var battModelSaving=ref(false);
-function saveBattModelPrice(){if(battModelSaving.value)return;var e=validatePricing(fbm.value.pricing,t);if(Object.keys(e).length){fE.value=e;return}fE.value={};doSaveBattModelPrice()}
-function doSaveBattModelPrice(){if(battModelSaving.value)return;battModelSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;const i=profileBattModels.value.findIndex(m=>m.name===fbm.value.name);if(i>=0){var t0=Object.assign({},profileBattModels.value[i]);Object.assign(profileBattModels.value[i],pricingToLegacy(t0,fbm.value.pricing))}navDrop();profileSub.value=null;fE.value={};toast(t('merchant.vehicles.battModelSaved'),'success');battModelSaving.value=false},400)}
 function saveBattModelSort(){if(battModelSaving.value)return;var e={};if(fbm.value.sort!==''&&!(Number.isInteger(fbm.value.sort)&&fbm.value.sort>=1&&fbm.value.sort<=99)){e.sort=t('merchant.profile.sortNotNegative')}if(Object.keys(e).length){fE.value=e;return}fE.value={};battModelSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;const i=profileBattModels.value.findIndex(m=>m.name===fbm.value.name);if(i>=0){Object.assign(profileBattModels.value[i],{sort:fbm.value.sort,time:now()})}navDrop();profileSub.value=null;fE.value={};toast(t('merchant.vehicles.battModelSaved'),'success');battModelSaving.value=false},400)}
 const pkgQ=ref('');
 
@@ -14284,7 +14204,7 @@ function initI18nData(){
         paySt:paid,payTime:(paid==='paid'?'2026-11-10 10:05:00':''),payChannel:pay,
         paymentSplit:{rentSplit:[{method:method,amount:amount}],depositSplit:[{method:method,amount:dep}]},
         created:'2026-11-10 10:00:00',rentStart:'2026-11-10 10:30:00',rentEnd:'2026-12-10 10:30:00',
-        feeItems:[{name:(vType==='battery'?'电池租金':(vType==='package'?'套餐租金':'租车费')),amount:amount}],renewOrders:[],paySplitAudits:[],
+        feeItems:[{name:(vType==='battery'?'电池租金':(vType==='package'?'商品租金':'租车费')),amount:amount}],renewOrders:[],paySplitAudits:[],
         businessMode:x.m,totalPeriods:rto?6:0,periodRent:rto?amount:0,installmentBills:[]
       };
       if(rto){
@@ -14397,7 +14317,7 @@ do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,refundable,sho
 primaryLabel,primaryDanger,
 ordersModTitle,ordersModDesc,ordersModDanger,orderPickActive,orderPickIsBatt,pkgScopeText,orderPickQ,orderPickSel,orderPickList,orderPickEmpty,openOrderPick,closeOrderPick,confirmOrderPick,orderPickScan,users,userPickActive,userPickQ,userPickSel,userPickList,userPickEmpty,openUserPick,closeUserPick,confirmUserPick,
 refundMode,rTab,rReason,rRent2c2p,rRentWallet,rRentOffline,rDep2c2p,rDepWallet,rDepOffline,refundTotal,refundValid,refundRentCapCh,refundDepCapCh,orderRefundAgg,refundChannelBreakdown,refundRentOpen,refundDepOpen,refundTotalOpen,rActiveChannel,
-sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,demoSetChannel,copyId,copyText,goVehicleDetail,goBatteryDetail,ordersDoSearch,ordersDoPrimary,ordersDoConfirmPay,ordersConfirmMod,orderPerm,
+sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,ocMcCall,demoSetChannel,copyId,copyText,goVehicleDetail,goBatteryDetail,ordersDoSearch,ordersDoPrimary,ordersDoConfirmPay,ordersConfirmMod,orderPerm,
  openRefund,refundChClamp,refundChBlur,submitRefund,refundSaving,
   autoRenew,toggleAutoRenew,dHasRealName,demoSetRealName,demoRenewScenes,demoRenewSceneK,demoRenewSceneKey,demoSetRenewScene,openRefundRecords,curRefunds,refundStLabel,refundStg,refundSourceLabel,refundRecordsOpenable,refRecOpen,
   depositOf,chLabel,rentPlanText,rentEndOf,psAllocText,buildSplit,showPaySplit,psTab,showMoreActions,psConfirmMod,psDoSubmit,psRent2c2p,psRentWallet,psRentOffline,psDep2c2p,psDepWallet,psDepOffline,psReason,applySplit,openPaySplit,submitPaySplit,psRentPart,psDepPart,psRentSum,psDepSum,psRentValid,psDepValid,psValid,psRentErr,psDepErr,psRentDiff,psDepDiff,canPriceOperate,psActiveChannel,splitPartView,splitPartText,
@@ -14406,7 +14326,7 @@ sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,demoSetChannel,copyId,copyTe
   profileOV,profileSub,profileMod,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,homeVersionBanner,protoForceUpdate,appExited,brandLoading,checkVersion,goUpdate,exitApp,relaunchApp,goBack,navOpen,hdrTitle,hdrAction,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,pwdErr,
   curStore,menuGroups,openMenu,stores,doSwitch,orderStoreNameOf,orderPaidAmountOf,orderUnpaidAmountOf,shopPickTarget,shopPickQ,shopPickList,shopPickCurId,shopPickSelId,openShopPick,closeShopPick,pickShop,confirmShopPick,
 appLang,appLangLabel,intlLocale,demoSetLang,langOptions,selectLang,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,closeLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,loginErr,doLogout,demoLogin,demoLogout,
-fmtRp,pcNorm,pcOf,pcConfirmable,pcUserPayable,mQ,profileModels,mFilter,fm,modelPlanOpts,modelPriceKey,modelDepositKey,openModelEdit,openModelPrice,saveModelPrice,priceTarget,priceDraft,priceMode,priceBiz,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceDiscardConfirm,priceEntryBack,priceDraftDirty,confirmDiscardPrice,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceEdit,openPriceAdd,priceDraftPeriod,priceDraftItems,priceDraftAddItem,priceDraftDelItem,priceDraftAmount,savePriceEntry,deletePriceEntry,saveModelSort,mPlanText,priceOf,modelSaving,bmQ,profileBattModels,bmFilter,fbm,openBattModelEdit,openBattModelPrice,saveBattModelPrice,saveBattModelSort,battModelSaving,pkgQ,profilePackages,pkgFilter,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerConfirm,closePkgPicker,
+fmtRp,pcNorm,pcOf,pcConfirmable,pcUserPayable,mQ,profileModels,mFilter,fm,modelPlanOpts,modelPriceKey,modelDepositKey,openModelEdit,priceTarget,priceDraft,priceMode,priceBiz,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceDiscardConfirm,priceEntryBack,priceDraftDirty,confirmDiscardPrice,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceEdit,openPriceAdd,priceDraftPeriod,priceDraftItems,priceDraftAddItem,priceDraftDelItem,priceDraftAmount,savePriceEntry,deletePriceEntry,saveModelSort,mPlanText,modelSaving,bmQ,profileBattModels,bmFilter,fbm,openBattModelEdit,saveBattModelSort,battModelSaving,pkgQ,profilePackages,pkgFilter,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerConfirm,closePkgPicker,
 aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,uWallet,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletOps,openUWalletOps,opsPick,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
 pQ,positions,pFilter,dp,pdRows,fp,pTreeP,pTreeM,gCb,togG,selAll,openPosDetail,openPosEdit,openPosAdd,savePos,posSaving,delPos,
 csList,csIdx,fc,openCsEdit,saveCs,csSaving,delCs,csReceptionEnabled,cfg,saveCfg,msgCfg,msgCatOpts,msgEventOpts,msgChannelOpts,msgSaving,saveMsgCfg,toggleMsgChannel,mcNotifyMsgs,mcNotifyMsgsShow,mcNotifyUnread,mcReadOne,markAllMcRead,openMsgSettings,mcNotifyPrefs,mcSwCls,mcOsSwEnabled,mcEmailSwEnabled,mcCenterSwEnabled,toggleMcOsPerm,toggleMcEmail,toggleMcMaster,toggleMcOs,toggleMcEmailCat,toggleMcCenterCat,openMcNotifyOs,openMcNotifyEmail,openMcNotifyCenter,notifyBodySample,cfgSaving,cfgErr,renewTypeOpts,renewStatusOpts,toggleCfgArr,rechargeEnabled,rechargeCustom,rechargeList,rechargeIdx,rfc,openRechargeEdit,saveRecharge,rechargeSaving,rfcErr,delRecharge,p2,
