@@ -438,6 +438,7 @@
         "orderOverdueBodyTpl": "您的订单{orderNo}已到期，请及时前往门店归还，以免产生额外费用；如仍需使用，可前往订单详情办理续租。",
         "orderBreachTitle": "车辆/电池已远程锁定",
         "orderBreachBodyTpl": "您的订单{orderNo}已逾期{days}天，车辆与电池已被远程锁定。请立即联系门店处理。",
+        "orderBreachNoLockBodyTpl": "您的订单{orderNo}已逾期{days}天，请立即联系门店处理。",
         "orderRefundingTitle": "退款处理中",
         "orderRefundingBodyTpl": "您的订单{orderNo}退款中，退款金额{amount}，预计1–7个工作日原路退回。",
         "orderRefundedTitle": "退款成功",

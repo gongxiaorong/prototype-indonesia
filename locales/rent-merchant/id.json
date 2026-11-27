@@ -971,6 +971,7 @@
       "renewFailedBody": "Perpanjangan otomatis gagal pada percobaan {n}/{total} karena {failReason}. Mohon pantau pesanan ini.",
       "orderOverdueBody": "Pesanan {orderNo} telah jatuh tempo. Ingatkan pengguna segera mengembalikan.",
       "orderBreachBody": "Pesanan {orderNo} terlambat {days} hari. Perangkat dikunci jarak jauh; mohon tindak lanjuti.",
+      "orderBreachNoLockBody": "Pesanan {orderNo} telah terlambat {days} hari. Mohon segera ditindaklanjuti.",
       "installmentPaidTitle": "Pembayaran periode berhasil",
       "installmentFailedTitle": "Pembayaran periode gagal",
       "installmentOverdueTitle": "Periode terlambat",

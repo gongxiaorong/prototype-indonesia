@@ -971,6 +971,7 @@
       "renewFailedBody": "訂單自動續租第{n}/{total}次扣款失敗，原因為{failReason}，請關注該訂單後續狀態。",
       "orderOverdueBody": "訂單{orderNo}已到期，提醒用戶盡快歸還，避免產生逾期費用。",
       "orderBreachBody": "訂單{orderNo}已逾期{days}天，設備已執行遠端鎖定，請及時跟進處理。",
+      "orderBreachNoLockBody": "訂單{orderNo}已逾期{days}天，請及時跟進處理。",
       "installmentPaidTitle": "帳期扣款成功",
       "installmentFailedTitle": "帳期扣款失敗",
       "installmentOverdueTitle": "帳期已逾期",

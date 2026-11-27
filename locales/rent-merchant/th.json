@@ -971,6 +971,7 @@
       "renewFailedBody": "ต่ออายุอัตโนมัติล้มเหลวครั้งที่ {n}/{total} เนื่องจาก {failReason} โปรดติดตามคำสั่งซื้อนี้",
       "orderOverdueBody": "คำสั่งซื้อ {orderNo} หมดอายุแล้ว โปรดเตือนผู้ใช้คืนโดยเร็ว",
       "orderBreachBody": "คำสั่งซื้อ {orderNo} เกินกำหนด {days} วัน อุปกรณ์ถูกล็อกระยะไกล โปรดติดตาม",
+      "orderBreachNoLockBody": "คำสั่งซื้อ {orderNo} เกินกำหนด {days} วัน โปรดติดตามดำเนินการโดยเร็ว",
       "installmentPaidTitle": "ชำระงวดสำเร็จ",
       "installmentFailedTitle": "ชำระงวดไม่สำเร็จ",
       "installmentOverdueTitle": "งวดเกินกำหนด",

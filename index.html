@@ -9039,7 +9039,12 @@ renewSuccess:{title:()=>t('user.home.pushNotify.renewSuccessTitle'),body:d=>t('u
 renewFailed:{title:()=>t('user.home.pushNotify.renewFailedTitle'),body:d=>t('user.home.pushNotify.renewFailedBodyTpl',{failCount:d.failCount,threshold:d.threshold})},
 orderOverdue:{title:()=>t('user.home.pushNotify.orderOverdueTitle'),body:d=>t('user.home.pushNotify.orderOverdueBodyTpl',{orderNo:d.orderNo})},
 orderRtoOverdue:{title:()=>t('user.home.pushNotify.orderRtoOverdueTitle'),body:d=>t('user.home.pushNotify.orderRtoOverdueBodyTpl',{orderNo:d.orderNo})},
-orderBreach:{title:()=>t('user.home.pushNotify.orderBreachTitle'),body:d=>t('user.home.pushNotify.orderBreachBodyTpl',{orderNo:d.orderNo,days:d.days})},
+/* 锁单：门店「自动锁车 / 自动锁电池」至少勾选一项才带「已被远程锁定」正文，两项都关时为纯提醒版 */
+orderBreach:{title:()=>t('user.home.pushNotify.orderBreachTitle'),body:d=>{
+  var lk=true;
+  try{var c=(typeof cfg!=='undefined'&&cfg&&cfg.value)?cfg.value:null;if(c)lk=(c.autoLockVehicle!==false)||(c.autoLockBattery!==false)}catch(e){lk=true}
+  return t(lk?'user.home.pushNotify.orderBreachBodyTpl':'user.home.pushNotify.orderBreachNoLockBodyTpl',{orderNo:d.orderNo,days:d.days})
+}},
 /* ── 订单账期（以租代购专属） ── */
 installmentPaid:{title:()=>t('user.home.pushNotify.installmentPaidTitle'),body:d=>t('user.home.pushNotify.installmentPaidBodyTpl',{k:d.k,n:d.n,amount:d.amount,nextDate:d.nextDate})},
 installmentFailed:{title:()=>t('user.home.pushNotify.installmentFailedTitle'),body:d=>t('user.home.pushNotify.installmentFailedBodyTpl',{k:d.k,n:d.n,failReason:d.failReason})},

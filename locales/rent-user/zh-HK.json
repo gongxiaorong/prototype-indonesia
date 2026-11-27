@@ -438,6 +438,7 @@
         "orderOverdueBodyTpl": "您的訂單{orderNo}已到期，請及時前往門店歸還，以免產生額外費用；如仍需使用，可前往訂單詳情辦理續租。",
         "orderBreachTitle": "車輛/電池已遠程鎖定",
         "orderBreachBodyTpl": "您的訂單{orderNo}已逾期{days}天，車輛與電池已被遠程鎖定。請立即聯繫門店處理。",
+        "orderBreachNoLockBodyTpl": "您的訂單{orderNo}已逾期{days}天，請立即聯絡門店處理。",
         "orderRefundingTitle": "退款處理中",
         "orderRefundingBodyTpl": "您的訂單{orderNo}退款中，退款金額{amount}，預計1–7個工作日原路退回。",
         "orderRefundedTitle": "退款成功",

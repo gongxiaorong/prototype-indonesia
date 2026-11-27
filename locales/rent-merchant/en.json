@@ -971,6 +971,7 @@
       "renewFailedBody": "Auto renewal failed on attempt {n}/{total} due to {failReason}. Please follow up on this order.",
       "orderOverdueBody": "Order {orderNo} is overdue. Please remind the user to return it to avoid extra fees.",
       "orderBreachBody": "Order {orderNo} is {days} days overdue. The device has been remotely locked; please follow up.",
+      "orderBreachNoLockBody": "Order {orderNo} is {days} days overdue. Please follow up promptly.",
       "installmentPaidTitle": "Period payment succeeded",
       "installmentFailedTitle": "Period payment failed",
       "installmentOverdueTitle": "Period overdue",

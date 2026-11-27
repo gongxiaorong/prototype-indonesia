@@ -438,6 +438,7 @@
         "orderOverdueBodyTpl": "Pesanan Anda {orderNo} telah berakhir. Harap segera kembalikan di toko agar tidak dikenakan biaya tambahan; jika masih memerlukan, Anda dapat memperpanjang melalui detail pesanan.",
         "orderBreachTitle": "Kendaraan/Baterai Dikunci Jarak Jauh",
         "orderBreachBodyTpl": "Pesanan Anda {orderNo} telah terlambat {days} hari dan kendaraan serta baterai telah dikunci jarak jauh. Harap segera hubungi toko.",
+        "orderBreachNoLockBodyTpl": "Pesanan {orderNo} Anda telah terlambat {days} hari. Segera hubungi toko.",
         "orderRefundingTitle": "Pengembalian Dana Diproses",
         "orderRefundingBodyTpl": "Pesanan Anda {orderNo} sedang dalam proses pengembalian dana. Jumlah pengembalian {amount}, diperkirakan kembali ke metode pembayaran asal dalam 1–7 hari kerja.",
         "orderRefundedTitle": "Pengembalian Dana Berhasil",

@@ -438,6 +438,7 @@
         "orderOverdueBodyTpl": "Your order {orderNo} has expired. Please return it at the store as soon as possible to avoid extra charges; if you still need it, you can renew it from the order details.",
         "orderBreachTitle": "Vehicle/Battery Remotely Locked",
         "orderBreachBodyTpl": "Your order {orderNo} is {days} days overdue and the vehicle and battery have been remotely locked. Please contact the store immediately.",
+        "orderBreachNoLockBodyTpl": "Your order {orderNo} is {days} days overdue. Please contact the store immediately.",
         "orderRefundingTitle": "Refund in Progress",
         "orderRefundingBodyTpl": "Your order {orderNo} is being refunded. Refund amount: {amount}, expected to be returned to the original payment method within 1–7 business days.",
         "orderRefundedTitle": "Refund successful",
