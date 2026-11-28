@@ -13,17 +13,17 @@
 
 | # | 分组 | 事件 ID | 事件（标题） | 正文（zh-CN，示例值直写） | 触发时机 | 跳转 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 订单状态 | `orderExpiring` | 订单即将到期 | 您的订单YZ202512180001将于2026-10-01 10:30:00到期，请按时前往门店归还，或前往订单详情办理续租。 | 租赁订单状态变更为「即将到期」 | 订单详情 |
-| 2 | 订单状态 | `orderOverdue` | 订单已到期 | 您的订单YZ202512180001已到期，请及时前往门店归还，以免产生额外费用；如仍需使用，可前往订单详情办理续租。 | 租赁订单状态为「已到期」，**每日定时**：按该单到期时刻逐日推（10:20 到期每天 10:20；15:40 到期每天 15:40），直到订单结束（完成 / 取消 / 买断） | 订单详情 |
-| 3 | 订单状态 | `orderLeaseBreach` | ① 车辆/电池已被锁定<br>② 订单超期待处理 | ① 至少勾选「自动锁车 / 自动锁电池」之一：您的订单YZ202512180001已超期7天，车辆与电池已被锁定。请立即联系门店处理。<br>② 两项都未勾选：您的订单YZ202512180001已超期7天，请立即联系门店处理。 | 租赁订单状态为「超期锁单」，**每日定时**：沿用该单到期时刻逐日推，直到订单结束；标题与正文按门店锁车配置分两支（勾选≥1 项用①，两项都关用②，改配置下一次推送生效） | 订单详情 |
+| 1 | 订单状态 | `orderExpiring` | 订单即将到期 | 您的订单YZ202512180001将于2026-10-01 10:30:00到期，请及时前往门店归还，或前往订单详情办理续租。 | 租赁订单状态变更为「即将到期」 | 订单详情 |
+| 2 | 订单状态 | `orderOverdue` | 订单已到期 | 您的订单YZ202512180001已到期，请及时前往门店归还，或前往订单详情办理续租。 | 租赁订单状态为「已到期」，**每日定时**：按该单到期时刻逐日推（10:20 到期每天 10:20；15:40 到期每天 15:40），直到订单结束（完成 / 取消 / 买断） | 订单详情 |
+| 3 | 订单状态 | `orderLeaseBreach` | ① 车辆/电池已被锁定<br>② 订单超期待处理 | ① 至少勾选「自动锁车 / 自动锁电池」之一：您的订单YZ202512180001已超期7天，车辆与电池已被锁定，请立即联系门店处理。<br>② 两项都未勾选：您的订单YZ202512180001已超期7天，请立即联系门店处理。 | 租赁订单状态为「超期锁单」，**每日定时**：沿用该单到期时刻逐日推，直到订单结束；标题与正文按门店锁车配置分两支（勾选≥1 项用①，两项都关用②，改配置下一次推送生效） | 订单详情 |
 | 4 | 订单状态 | `orderRtoOverdue` | 订单已逾期 | 您的订单YZ202512180001第3/12期已逾期7天，请尽快完成支付，以免影响履约。 | 以租代购订单状态为「已逾期」（付款日一过、任一期未支付）；**每日定时推送**至逾期结清或订单结束；正文取最早未付的逾期期次与逾期天数 | 订单详情 |
-| 5 | 订单状态 | `orderRtoBreach` | ① 车辆/电池已被锁定<br>② 订单逾期待处理 | ① 至少勾选「自动锁车 / 自动锁电池」之一：您的订单YZ202512180001已逾期7天，车辆与电池已被锁定。请立即联系门店处理。<br>② 两项都未勾选：您的订单YZ202512180001已逾期7天，请立即联系门店处理。 | 以租代购订单状态为「逾期锁单」，**每日定时**：沿用该单到期时刻逐日推，直到订单结束；标题与正文按门店锁车配置分两支 | 订单详情 |
+| 5 | 订单状态 | `orderRtoBreach` | ① 车辆/电池已被锁定<br>② 订单逾期待处理 | ① 至少勾选「自动锁车 / 自动锁电池」之一：您的订单YZ202512180001第3/12期已逾期7天，车辆与电池已被锁定，请立即完成支付处理。<br>② 两项都未勾选：您的订单YZ202512180001第3/12期已逾期7天，请立即完成支付处理。 | 以租代购订单状态为「逾期锁单」，**每日定时**：沿用该单到期时刻逐日推，直到订单结束；标题与正文按门店锁车配置分两支 | 订单详情 |
 | 6 | 订单续租与账期 | `renewSuccess` | 订单自动续租成功 | 您的订单已自动续租成功，扣款Rp150.000，订单有效期已延长至2026-09-11 12:00:00。 | 租赁订单自动续租扣款成功时（仅纯租赁） | 订单详情 |
-| 7 | 订单续租与账期 | `renewFailed` | 订单自动续租失败 | 您的订单自动续租失败（第2/3次），余额不足。请尽快充值，以免续租失败次数过多导致自动续租功能关闭。 | 租赁订单自动续租扣款失败时（仅纯租赁） | 订单详情 |
+| 7 | 订单续租与账期 | `renewFailed` | 订单自动续租失败 | 您的订单自动续租失败（第2/3次），余额不足，请尽快充值。 | 租赁订单自动续租扣款失败时（仅纯租赁） | 订单详情 |
 | 8 | 订单续租与账期 | `installmentPaid` | 账期扣款成功 | 您的订单第3/12期扣款成功，扣款Rp150.000，下期扣款日2026-10-30。 | 以租代购订单账期扣款成功时（RTO 专属） | 订单详情‑账期明细 |
-| 9 | 订单续租与账期 | `installmentFailed` | 账期扣款失败 | 您的订单第3/12期扣款失败，请尽快处理以免逾期。 | 以租代购订单账期扣款失败时（RTO 专属） | 订单详情‑账期明细 |
-| 10 | 费用与退款 | `orderRefunding` | 退款处理中 | 您的订单YZ202512180001退款中，退款金额Rp150.000，预计1–7个工作日原路退回。 | 退款创建时 | 订单详情‑退款记录 |
-| 11 | 费用与退款 | `orderRefunded` | 退款成功 | 您的订单YZ202512180001退款Rp150.000已退回原支付渠道，请注意查收。 | 退款成功 | 订单详情‑退款记录 |
+| 9 | 订单续租与账期 | `installmentFailed` | 账期扣款失败 | 您的订单第3/12期扣款失败，请尽快处理，以免影响履约。 | 以租代购订单账期扣款失败时（RTO 专属） | 订单详情‑账期明细 |
+| 10 | 费用与退款 | `orderRefunding` | 退款处理中 | 您的订单YZ202512180001退款中，退款金额Rp150.000，预计1–7个工作日原路退回至原支付渠道。 | 退款创建时 | 订单详情‑退款记录 |
+| 11 | 费用与退款 | `orderRefunded` | 退款成功 | 您的订单YZ202512180001退款Rp150.000已原路退回至原支付渠道，请注意查收。 | 退款成功 | 订单详情‑退款记录 |
 
 ---
 
@@ -59,10 +59,10 @@
 | `renewSuccess` | `renewSuccessBodyTpl`（`{amount}` `{newDueDate}`） | `renewSuccessBody`（`{amount}` `{time}`） | 用户端含「您的订单」；商户端「租期延长至…」 |
 | `renewFailed` | `renewFailedBodyTpl`（`{failCount}` `{threshold}` `{failReason}`） | `renewFailedBody`（`{n}` `{total}` `{failReason}`） | 变量名不同，语义一致 |
 | `orderOverdue` | `orderOverdueBodyTpl` | `orderOverdueBody` | 用户端「请及时归还…可办理续租」；商户端「提醒用户尽快归还」 |
-| `orderLeaseBreach`（锁车开启） | `orderLeaseBreachLockTitleTpl` / `orderLeaseBreachBodyTpl` | `orderLeaseBreachLockTitle` / `orderLeaseBreachBody` | 标题「车辆/电池已被锁定」；用户端正文「已超期…车辆与电池已被锁定…联系门店」，商户端「设备已执行远程锁定…及时跟进」 |
-| `orderLeaseBreach`（未锁车） | `orderLeaseBreachPendingTitleTpl` / `orderLeaseBreachNoLockBodyTpl` | `orderLeaseBreachPendingTitle` / `orderLeaseBreachNoLockBody` | 标题「订单超期待处理」；正文为纯提醒版，措辞分别为「联系门店」/「跟进处理」 |
-| `orderRtoBreach`（锁车开启） | `orderRtoBreachLockTitleTpl` / `orderRtoBreachBodyTpl` | `orderRtoBreachLockTitle` / `orderRtoBreachBody` | 标题「车辆/电池已被锁定」；以租代购版用「已逾期」，用户端「已被锁定…联系门店」，商户端「设备已执行远程锁定…及时跟进」 |
-| `orderRtoBreach`（未锁车） | `orderRtoBreachPendingTitleTpl` / `orderRtoBreachNoLockBodyTpl` | `orderRtoBreachPendingTitle` / `orderRtoBreachNoLockBody` | 标题「订单逾期待处理」；以租代购纯提醒版 |
+| `orderLeaseBreach`（锁车开启） | `orderLeaseBreachLockTitle` / `orderLeaseBreachBodyTpl` | `orderLeaseBreachLockTitle` / `orderLeaseBreachBody` | 标题「车辆/电池已被锁定」；用户端正文「已超期…车辆与电池已被锁定…联系门店」，商户端「设备已执行远程锁定…及时跟进」 |
+| `orderLeaseBreach`（未锁车） | `orderLeaseBreachPendingTitle` / `orderLeaseBreachNoLockBodyTpl` | `orderLeaseBreachPendingTitle` / `orderLeaseBreachNoLockBody` | 标题「订单超期待处理」；正文为纯提醒版，措辞分别为「联系门店」/「跟进处理」 |
+| `orderRtoBreach`（锁车开启） | `orderRtoBreachLockTitle` / `orderRtoBreachBodyTpl` | `orderRtoBreachLockTitle` / `orderRtoBreachBody` | 标题「车辆/电池已被锁定」；以租代购版用「已逾期」，用户端「已被锁定…联系门店」，商户端「设备已执行远程锁定…及时跟进」 |
+| `orderRtoBreach`（未锁车） | `orderRtoBreachPendingTitle` / `orderRtoBreachNoLockBodyTpl` | `orderRtoBreachPendingTitle` / `orderRtoBreachNoLockBody` | 标题「订单逾期待处理」；以租代购纯提醒版 |
 | `orderRefunding` | `orderRefundingBodyTpl` | `orderRefundingBody` | 用户端含「退款金额 Rp…原路退回」；商户端「发起退款…处理中」 |
 | `orderRefunded` | `orderRefundedBodyTpl` | `orderRefundedBody` | 用户端「请注意查收」；商户端「已成功退回至用户原支付渠道」 |
 
@@ -128,3 +128,4 @@
   - `orderLeaseBreach` / `orderRtoBreach` 标题随门店锁车配置切换：「车辆/电池已被锁定」/「订单超期待处理」「订单逾期待处理」，不再固定为「车辆/电池已远程锁定」；正文同步去掉「远程」二字；
   - `installmentFailed` 正文去掉「原因余额不足」，改为「请尽快处理以免逾期」；
   - 触发时机补业务类型前缀（租赁 / 以租代购）。
+- **2026-11-28 用户端定稿**：按最终稿同步 11 条正文（即将到期/已到期去掉冗余条件句、锁单两分支统一「，请立即…」句式、逾期锁单带期次、续租失败与账期失败去掉原因与二次解释、退款两条补「至原支付渠道」）；锁单标题键去掉多余的 `Tpl` 后缀（静态标题无插值）；五语同步生成，删除 `orderBreach*` 与 `installmentOverdue*` 旧键。

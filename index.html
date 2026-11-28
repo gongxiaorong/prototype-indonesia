@@ -9032,6 +9032,8 @@ function toast(msg,type='info'){toastPush(toasts.value,_tt,msg,type)}
    title 恒为无参函数（返回静态短句＝商户端事件名，逐字同句；动态值不进标题），body 恒为 d=>字符串
    （时间/金额/天数等动态值经 vue-i18n 占位符注入，随语言切换重算）。
    事件清单与触发时机见 notify-events-timing.md；大类两分：订单状态 / 费用与退款 */
+/* 锁单通知取哪一支：门店「自动锁车 / 自动锁电池」至少勾选一项 → 已锁定版；两项都关 → 待处理版 */
+function notifyLockedOn(){var lk=true;try{var c=(typeof cfg!=='undefined'&&cfg&&cfg.value)?cfg.value:null;if(c)lk=(c.autoLockVehicle!==false)||(c.autoLockBattery!==false)}catch(e){lk=true}return lk}
 const notifyTemplates={
 /* ── 订单状态 ── */
 orderExpiring:{title:()=>t('user.home.pushNotify.orderExpiringTitle'),body:d=>t('user.home.pushNotify.orderExpiringBodyTpl',{orderNo:d.orderNo,rentEnd:d.rentEnd})},
@@ -9039,16 +9041,12 @@ renewSuccess:{title:()=>t('user.home.pushNotify.renewSuccessTitle'),body:d=>t('u
 renewFailed:{title:()=>t('user.home.pushNotify.renewFailedTitle'),body:d=>t('user.home.pushNotify.renewFailedBodyTpl',{failCount:d.failCount,threshold:d.threshold})},
 orderOverdue:{title:()=>t('user.home.pushNotify.orderOverdueTitle'),body:d=>t('user.home.pushNotify.orderOverdueBodyTpl',{orderNo:d.orderNo})},
 orderRtoOverdue:{title:()=>t('user.home.pushNotify.orderRtoOverdueTitle'),body:d=>t('user.home.pushNotify.orderRtoOverdueBodyTpl',{orderNo:d.orderNo})},
-/* 锁单：门店「自动锁车 / 自动锁电池」至少勾选一项才带「已被远程锁定」正文，两项都关时为纯提醒版 */
-orderBreach:{title:()=>t('user.home.pushNotify.orderBreachTitle'),body:d=>{
-  var lk=true;
-  try{var c=(typeof cfg!=='undefined'&&cfg&&cfg.value)?cfg.value:null;if(c)lk=(c.autoLockVehicle!==false)||(c.autoLockBattery!==false)}catch(e){lk=true}
-  return t(lk?'user.home.pushNotify.orderBreachBodyTpl':'user.home.pushNotify.orderBreachNoLockBodyTpl',{orderNo:d.orderNo,days:d.days})
-}},
+/* 锁单按业务类型拆两条：租赁=超期锁单（用「超期」），以租代购=逾期锁单（带期次）；各自再按锁车配置分已锁定 / 待处理 */
+orderLeaseBreach:{title:()=>t(notifyLockedOn()?'user.home.pushNotify.orderLeaseBreachLockTitle':'user.home.pushNotify.orderLeaseBreachPendingTitle'),body:d=>t(notifyLockedOn()?'user.home.pushNotify.orderLeaseBreachBodyTpl':'user.home.pushNotify.orderLeaseBreachNoLockBodyTpl',{orderNo:d.orderNo,days:d.days})},
+orderRtoBreach:{title:()=>t(notifyLockedOn()?'user.home.pushNotify.orderRtoBreachLockTitle':'user.home.pushNotify.orderRtoBreachPendingTitle'),body:d=>t(notifyLockedOn()?'user.home.pushNotify.orderRtoBreachBodyTpl':'user.home.pushNotify.orderRtoBreachNoLockBodyTpl',{orderNo:d.orderNo,k:d.k,n:d.n,days:d.days})},
 /* ── 订单账期（以租代购专属） ── */
 installmentPaid:{title:()=>t('user.home.pushNotify.installmentPaidTitle'),body:d=>t('user.home.pushNotify.installmentPaidBodyTpl',{k:d.k,n:d.n,amount:d.amount,nextDate:d.nextDate})},
 installmentFailed:{title:()=>t('user.home.pushNotify.installmentFailedTitle'),body:d=>t('user.home.pushNotify.installmentFailedBodyTpl',{k:d.k,n:d.n,failReason:d.failReason})},
-installmentOverdue:{title:()=>t('user.home.pushNotify.installmentOverdueTitle'),body:d=>t('user.home.pushNotify.installmentOverdueBodyTpl',{k:d.k,n:d.n,days:d.days})},
 /* ── 费用与退款 ── */
 orderRefunding:{title:()=>t('user.home.pushNotify.orderRefundingTitle'),body:d=>t('user.home.pushNotify.orderRefundingBodyTpl',{orderNo:d.orderNo,amount:d.amount})},
 orderRefunded:{title:()=>t('user.home.pushNotify.orderRefundedTitle'),body:d=>t('user.home.pushNotify.orderRefundedBodyTpl',{orderNo:d.orderNo,amount:d.amount})}
@@ -9104,14 +9102,14 @@ function toggleNotifyEmail(k){const p=notifyPrefs.value;if(!p.master||!p.email)r
 const notifyList=ref([
 {id:'msg01',eventId:'orderRefunded',daysAgo:6,hhmm:'16:30',read:false,orderId:'YZ202511100005'},
 {id:'msg02',eventId:'orderRefunding',daysAgo:6,hhmm:'15:00',read:true,orderId:'YZ202511100005'},
-{id:'msg06',eventId:'orderBreach',daysAgo:4,hhmm:'10:00',read:false,orderId:'YZ202511200008'},
+{id:'msg06',eventId:'orderLeaseBreach',daysAgo:4,hhmm:'10:00',read:false,orderId:'YZ202511200008'},
 {id:'msg07',eventId:'orderOverdue',daysAgo:3,hhmm:'10:00',read:false,orderId:'YZ202511280003'},
 {id:'msg08',eventId:'renewFailed',daysAgo:2,hhmm:'09:30',read:false,orderId:'YZ202512180001'},
 {id:'msg09',eventId:'renewSuccess',daysAgo:1,hhmm:'12:00',read:true,orderId:'YZ202512180001'},
 {id:'msg11',eventId:'orderExpiring',daysAgo:1,hhmm:'09:00',read:false,orderId:'YZ202512080003'},
 {id:'msg15',eventId:'installmentPaid',daysAgo:2,hhmm:'10:05',read:true,orderId:'YD202609010101'},
 {id:'msg16',eventId:'installmentFailed',daysAgo:3,hhmm:'09:10',read:false,orderId:'YD202609010101'},
-{id:'msg17',eventId:'installmentOverdue',daysAgo:1,hhmm:'08:40',read:false,orderId:'YD202609010101'}
+{id:'msg17',eventId:'orderRtoBreach',daysAgo:1,hhmm:'08:40',read:false,orderId:'YD202609010101'}
 ]);
 const notifyUnread=computed(()=>notifyList.value.filter(m=>!m.read).length);
 /* 卡片：标题＝消息类型、内容＝消息内容、extra＝通知时间（当天只显示时分，其它显示年月日）
