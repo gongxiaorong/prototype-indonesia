@@ -7399,20 +7399,29 @@ body.host-single-m #root-user{display:none}
  </div>
 </page>
 
-<!-- 消息通知配置（商户端）：总开关即卡头行本身——标题「消息通知」（＝common.label.messageNotify，
-     与顶栏标题 /「我的」菜单项同句）+ 右侧开关；开启后才显示各「消息类型」的开关与推送渠道（手机通知 / 消息中心）。
-     分组标题与用户端同句（「消息类型」，键 settingsCategoryHead）；事件名与用户端消息标题同句（user.home.pushNotify.*Title），
-     仅「租用设备」组例外（商户端独有，标题复用 merchant.home.alertType*）。
-     每个大类各占一张独立卡（od-cat-card，卡间距 8px，与用户端消息中心页 / 手机系统通知页同形）；大类关闭时
-     其下小类整块隐藏，卡头成为卡内唯一内容，靠 .od-card>.od-sec:last-child 收掉分隔线与多余下距，故小类块用 v-if。
+<!-- 消息通知配置（商户端）：按受众端拆分——顶部「用户端 | 商户端」分段切换，两端各自一份配置、按当前端保存；
+     用户端 3 组 11 条（无「租用设备」），商户端 4 组 12 条（含「租用设备」，本期仅车辆离线）。
+     总开关即卡头行本身——标题「消息通知」（＝common.label.messageNotify）+ 右侧开关；开启后才显示各「消息类型」的开关与推送渠道。
+     分组标题与用户端同句（「消息类型」，键 settingsCategoryHead）；事件名与用户端消息标题同句（user.home.pushNotify.*Title）。
+     每个大类各占一张独立卡（od-cat-card）；大类关闭时其下小类整块隐藏（v-if）。
+     切端 / 返回时有未保存修改 → 二次确认；保存按钮固定在底部操作栏。
      事件的触发规则（到期前提前多久、连续失败几次）不在本页配置——统一由「订单配置」页管理
      （cfg.renewAdvanceMinutes / renewAdvanceDays / renewFailThreshold），本页不再重复设置，故无 timing 状态与校验 -->
-<page :open="profileOV==='msg'" :z="500" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.menuMessage')" border-color="#F0F0F0" @back="goBack"><template #right><span v-if="can('msg_notice.edit')" class="text-sm font-medium cursor-pointer shrink-0" :style="msgSaving?{color:'#999',pointerEvents:'none'}:{color:'var(--link)'}" data-cp @click="saveMsgCfg">{{ $t('common.action.save') }}</span></template></nav-bar>
-<div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid">
+<page :open="profileOV==='msg'" :z="500" :swipe-close="msgTryClose">
+<nav-bar :title="$t('merchant.profile.menuMessage')" border-color="#F0F0F0" @back="msgTryClose"></nav-bar>
+<!-- 受众端分段：与用户端「我的设备」页签同形（等分 + 选中下划线）；切换后整页内容（总开关 / 分组 / 事件）替换为对应端配置 -->
+<div class="flex items-stretch bg-white shrink-0" style="border-bottom:1px solid #F0F0F0" data-od-id="msg-audience-seg">
+<div v-for="a in msgAudOpts" :key="a.k" class="flex-1 flex items-center justify-center pt-4 cursor-pointer select-none" data-cp @click="switchMsgAud(a.k)" :data-od-id="'msg-aud-'+a.k">
+<span class="inline-flex flex-col items-center">
+<span class="text-[15px] leading-none transition-colors" :style="msgAud===a.k?{color:'#111',fontWeight:'600'}:{color:'#999',fontWeight:'400'}">{{ a.l }}</span>
+<span class="mt-2.5 h-[3px] w-full rounded-full transition-opacity" :style="msgAud===a.k?{background:'#2B3F5F',opacity:'1'}:{opacity:'0'}"></span>
+</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-6 hid">
 <div class="form-plain" data-od-id="msg-config-form">
 <div class="od-card">
-<div class="od-sec flex items-center justify-between"><span>{{ $t('common.label.messageNotify') }}</span><div class="od-switch" :class="msgCfg.enabled?'on':''" data-cp @click="msgCfg.enabled=!msgCfg.enabled" data-od-id="msg-enable-switch"><i></i></div></div>
+<div class="od-sec flex items-center justify-between"><span>{{ $t('common.label.messageNotify') }}</span><div class="od-switch" :class="msgCfg.enabled?'on':''" data-cp @click="toggleMsgEnabled" data-od-id="msg-enable-switch"><i></i></div></div>
 </div>
 <template v-if="msgCfg.enabled">
 <div class="od-sec-sub">{{ $t('merchant.message.settingsCategoryHead') }}</div>
@@ -7420,24 +7429,25 @@ body.host-single-m #root-user{display:none}
      大类关闭时卡内无后续控件，卡头自动命中 .od-card>.od-sec:last-child 收掉分隔线与多余下距，故小类块用 v-if -->
 <div class="od-card od-cat-card" v-for="cat in msgCatOpts" :key="cat.k">
 <div class="od-sec flex items-center justify-between">
-<div class="flex-1 min-w-0 pr-3">
-<div>{{ cat.l }}</div>
-<div class="text-[12px] font-normal mt-1 leading-relaxed" style="color:#999">{{ cat.d }}</div>
-</div>
-<div class="od-switch" :class="msgCfg.cats[cat.k]?'on':''" data-cp @click="msgCfg.cats[cat.k]=!msgCfg.cats[cat.k]"><i></i></div>
+<div class="flex-1 min-w-0 pr-3">{{ cat.l }}</div>
+<div class="od-switch" :class="msgCfg.cats[cat.k]?'on':''" data-cp @click="toggleMsgCat(cat.k)"><i></i></div>
 </div>
 <div class="od-indent" v-if="msgCfg.cats[cat.k]">
 <!-- 推送渠道：分组级配置（该大类下所有事件共用），不再逐事件设置 -->
 <div class="form-row"><div class="form-label mb-2">{{ $t('merchant.message.channel') }}</div><div class="flex flex-wrap gap-2"><div v-for="c in msgChannelOpts" :key="c.v" class="od-chip" :class="msgCfg.channel[cat.k].indexOf(c.v)>=0?'on':''" data-cp @click="toggleMsgChannel(cat.k,c.v)">{{ c.l }}</div></div></div>
 <div v-for="ev in msgEventOpts" :key="ev.k" v-show="ev.cat===cat.k">
-<div class="form-row"><div class="flex items-center justify-between"><span class="text-sm font-semibold pr-3 leading-snug">{{ ev.l }}</span><div class="od-switch" :class="msgCfg.events[ev.k]?'on':''" data-cp @click="msgCfg.events[ev.k]=!msgCfg.events[ev.k]"><i></i></div></div></div>
+<div class="form-row"><div class="flex items-center justify-between"><span class="text-sm font-semibold pr-3 leading-snug">{{ ev.l }}</span><div class="od-switch" :class="msgCfg.events[ev.k]?'on':''" data-cp @click="toggleMsgEv(ev.k)"><i></i></div></div></div>
 </div>
 </div>
 </div>
 </template>
 </div>
 </div>
+<div v-if="can('msg_notice.edit')" class="shrink-0 bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))]" style="border-top:1px solid #E5E5E5;box-shadow:0 -4px 16px rgba(0,0,0,.08)" data-od-id="msg-save-bar">
+<button data-cp @click="saveMsgCfg" class="w-full py-3.5 rounded-xl text-white text-[15px] font-semibold cursor-pointer border-none transition-colors" :style="msgSaving?{background:'#9AA6B8',pointerEvents:'none'}:{background:'var(--accent)'}" data-od-id="msg-save-btn">{{ $t('common.action.save') }}</button>
+</div>
 </page>
+<confirm-dialog :open="msgLeaveConfirm" :title="$t('merchant.message.discardTitle')" :desc="$t('merchant.message.discardDesc')" z="520" oid="msg-discard-confirm" @close="cancelMsgLeave" @confirm="confirmMsgLeave"></confirm-dialog>
 
 <page :open="profileOV==='recharge'" :z="500" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.wallet.rechargeConfig')" border-color="#F0F0F0" @back="goBack"><template #right><span v-if="can('recharge.add')" class="text-sm font-medium cursor-pointer shrink-0" :style="{color:'var(--link)'}" data-cp @click="openRechargeEdit(-1)">{{ $t('common.action.add') }}</span></template></nav-bar>
@@ -7590,7 +7600,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="text-[13px] font-medium text-[#999] mb-2 mt-5 px-1">{{ $t('merchant.message.settingsCategoryHead') }}</div>
-<div v-for="c in msgCatOpts" :key="c.k" class="bg-white rounded-xl overflow-hidden mb-2" style="border:1px solid #E5E5E5">
+<div v-for="c in msgPrefsCatOpts" :key="c.k" class="bg-white rounded-xl overflow-hidden mb-2" style="border:1px solid #E5E5E5">
 <div class="flex items-center px-4 py-3.5">
 <div class="flex-1 min-w-0 pr-3">
 <div class="text-[15px] font-medium">{{ c.l }}</div>
@@ -7612,7 +7622,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="text-[13px] font-medium text-[#999] mb-2 mt-5 px-1">{{ $t('merchant.message.settingsCategoryHead') }}</div>
-<div v-for="c in msgCatOpts" :key="c.k" class="bg-white rounded-xl overflow-hidden mb-2" style="border:1px solid #E5E5E5">
+<div v-for="c in msgPrefsCatOpts" :key="c.k" class="bg-white rounded-xl overflow-hidden mb-2" style="border:1px solid #E5E5E5">
 <div class="flex items-center px-4 py-3.5">
 <div class="flex-1 min-w-0 pr-3">
 <div class="text-[15px] font-medium">{{ c.l }}</div>
@@ -7634,7 +7644,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="text-[13px] font-medium text-[#999] mb-2 mt-5 px-1">{{ $t('merchant.message.settingsCategoryHead') }}</div>
-<div v-for="c in msgCatOpts" :key="c.k" class="bg-white rounded-xl overflow-hidden mb-2" style="border:1px solid #E5E5E5">
+<div v-for="c in msgPrefsCatOpts" :key="c.k" class="bg-white rounded-xl overflow-hidden mb-2" style="border:1px solid #E5E5E5">
 <div class="flex items-center px-4 py-3.5">
 <div class="flex-1 min-w-0 pr-3">
 <div class="text-[15px] font-medium">{{ c.l }}</div>
@@ -13142,7 +13152,7 @@ function doResetPwd(){
 
 function goBack(){navBack()}
 const hdrTitle=computed(()=>{const m={info:t('common.profile.personalInfo'),store:t('merchant.profile.storeList'),model:t('merchant.profile.menuModel'),battModel:t('merchant.vehicles.batteryModelManage'),package:t('merchant.package.manage'),account:t('merchant.profile.menuAccount'),pos:t('merchant.profile.menuPosition'),cs:t('merchant.profile.csInfo'),config:t('merchant.profile.menuConfig'),recharge:t('merchant.wallet.rechargeConfig'),user:t('merchant.profile.userManage'),settings:t('common.profile.settings')};const s={mEdit:t('merchant.profile.modelEdit'),bmEdit:t('merchant.vehicles.batteryModelEdit'),pkgEdit:t('merchant.profile.packageEdit'),pkgAdd:t('merchant.profile.packageAdd'),aDetail:t('merchant.profile.accountDetail'),aAdd:t('merchant.profile.accountAdd'),aEdit:t('merchant.profile.accountEdit'),pDetail:t('merchant.profile.positionDetail'),pAdd:t('merchant.profile.positionAdd'),pEdit:t('merchant.profile.positionEdit'),csEdit:csIdx.value===-1?t('merchant.profile.csAdd'):t('merchant.profile.csEdit'),lang:t('common.action.switchLang'),bindPhone:t('common.profile.bindPhone'),bindEmail:t('common.profile.bindEmail'),pwdVerify:t('common.profile.changePassword'),pwdReset:t('common.profile.resetPassword'),userDetail:t('merchant.profile.userDetail')};return profileSub.value?(s[profileSub.value]||''):(m[profileOV.value]||'')});
-const hdrAction=computed(()=>{if(profileOV.value==='account'&&can('account.add'))return{label:t('common.action.add'),fn:()=>openAccAdd()};if(profileOV.value==='cs'&&can('cs_info.add'))return{label:t('common.action.add'),fn:()=>openCsEdit(-1)};if(profileOV.value==='recharge'&&can('recharge.add'))return{label:t('common.action.add'),fn:()=>openRechargeEdit(-1)};if(profileSub.value==='pDetail'&&can('position.add'))return{label:t('common.action.add'),fn:()=>openPosAdd(dp.value.name)};if(profileOV.value==='config'&&can('order_config.edit'))return{label:t('common.action.save'),fn:saveCfg};if(profileOV.value==='msg'&&can('msg_notice.edit'))return{label:t('common.action.save'),fn:saveMsgCfg};return null});
+const hdrAction=computed(()=>{if(profileOV.value==='account'&&can('account.add'))return{label:t('common.action.add'),fn:()=>openAccAdd()};if(profileOV.value==='cs'&&can('cs_info.add'))return{label:t('common.action.add'),fn:()=>openCsEdit(-1)};if(profileOV.value==='recharge'&&can('recharge.add'))return{label:t('common.action.add'),fn:()=>openRechargeEdit(-1)};if(profileSub.value==='pDetail'&&can('position.add'))return{label:t('common.action.add'),fn:()=>openPosAdd(dp.value.name)};if(profileOV.value==='config'&&can('order_config.edit'))return{label:t('common.action.save'),fn:saveCfg};return null});
 const curStore=ref('');
 /* 「我的」菜单按业务域分四组：分组即卡片（每组一张白卡、组内最多 4 列）；
    整组无权限项时该组整卡不渲染 */
@@ -13797,22 +13807,28 @@ function toggleCfgArr(k,v){var a=cfg.value[k];var i=a.indexOf(v);if(i>=0)a.splic
 /* 消息类型＝两级：大类（msgCatOpts）→ 小类（msgEventOpts，cat 指向所属大类）；
    大类各占一张独立卡（od-cat-card），关闭时其下小类整块隐藏（v-if → 卡头成为卡内唯一内容并自动收边），
    并保留逻辑守卫拦截程序化触发 */
-/* 大类四分（2026-11-28 续租并入账期）：订单状态 / 订单续租与账期 / 费用与退款 / 租用设备；
-   每个大类带一行灰色副标题（d＝该类通知范围），卡头＝类目名 + 副标题 + 开关（与用户端「消息类型」行同形）；
-   租用设备本期只上线「车辆离线」，其余告警后续版本开放；
-   事件名直接复用 merchant.home.alertType* 键（与告警类型逐字同句，不另建重名标题键）；
-   租用设备类为商户端运营事件，用户端通知偏好无对应大类。事件清单与触发时机见 notify-events-timing.md */
-const msgCatOpts=computed(()=>[
+/* 配置按受众端拆分（与 Web 运营端「消息推送」页签口径一致）：
+   用户端＝订单状态 / 订单续租与账期 / 费用与退款（3 组 11 条，无「租用设备」）；
+   商户端＝上述 3 组 + 租用设备（4 组 12 条，设备本期仅车辆离线）；
+   两端各自一份配置，页面顶部分段切换、按当前端保存；用户端事件清单由商户端剔除 device 组推导，避免两处漂移。
+   事件清单与触发时机见 notify-events-timing.md */
+const msgAud=ref('user');
+const msgAudOpts=computed(()=>[
+{k:'user',l:t('merchant.message.audienceUser')},
+{k:'merchant',l:t('merchant.message.audienceMerchant')}
+]);
+const msgCatMerchantOpts=computed(()=>[
 {k:'orderStatus',l:t('common.orders.status'),d:t('merchant.message.categoryOrderStatusDesc')},
 {k:'orderRenew',l:t('merchant.message.groupOrderRenew'),d:t('merchant.message.categoryOrderRenewDesc')},
 {k:'feeRefund',l:t('merchant.message.categoryFeeRefund'),d:t('merchant.message.categoryFeeRefundDesc')},
 {k:'device',l:t('merchant.message.groupDevice'),d:t('merchant.message.categoryDeviceDesc')}
 ]);
-const msgEventOpts=computed(()=>[
+const msgCatUserOpts=computed(()=>msgCatMerchantOpts.value.filter(function(c){return c.k!=='device'}));
+const msgEventMerchantOpts=computed(()=>[
 {k:'orderExpiring',l:t('merchant.notify.orderExpiringTitle'),cat:'orderStatus'},
 {k:'orderOverdue',l:t('merchant.notify.orderOverdueTitle'),cat:'orderStatus'},
-{k:'orderRtoOverdue',l:t('merchant.notify.orderRtoOverdueTitle'),cat:'orderStatus'},
 {k:'orderLeaseBreach',l:t('merchant.notify.orderLeaseBreachTitle'),cat:'orderStatus'},
+{k:'orderRtoOverdue',l:t('merchant.notify.orderRtoOverdueTitle'),cat:'orderStatus'},
 {k:'orderRtoBreach',l:t('merchant.notify.orderRtoBreachTitle'),cat:'orderStatus'},
 {k:'renewSuccess',l:t('merchant.notify.renewSuccessTitle'),cat:'orderRenew'},
 {k:'renewFailed',l:t('merchant.notify.renewFailedTitle'),cat:'orderRenew'},
@@ -13823,6 +13839,11 @@ const msgEventOpts=computed(()=>[
 /* ── 设备（本期仅车辆离线，标题与 merchant.home.alertTypeOffline 同句） ── */
 {k:'deviceOffline',l:t('merchant.home.alertTypeOffline'),cat:'device'}
 ]);
+const msgEventUserOpts=computed(()=>msgEventMerchantOpts.value.filter(function(e){return e.cat!=='device'}));
+const msgCatOpts=computed(()=>msgAud.value==='user'?msgCatUserOpts.value:msgCatMerchantOpts.value);
+const msgEventOpts=computed(()=>msgAud.value==='user'?msgEventUserOpts.value:msgEventMerchantOpts.value);
+/* 账号级通知偏好（消息中心页 / 手机系统通知 / 邮件通知）固定展示商户端 4 类，不随配置页签切换 */
+const msgPrefsCatOpts=computed(()=>msgCatMerchantOpts.value);
 /* 通知正文示例参数：配置页与消息中心共用同一套占位值 */
 const NOTIFY_SAMPLE={orderNo:'YZ202512180001',k:3,n:12,failCount:2,threshold:3,start:'2026-09-01 10:30:00',end:'2026-10-01 10:30:00',time:'2026-10-01 10:30:00',amount:'Rp150.000',total:3,failReason:'余额不足',days:7,oldAmount:'Rp150.000',newAmount:'Rp200.000',vin:'LSVAU2Z0A00888000'};
 function notifyBodySample(k,over){const p=Object.assign({},NOTIFY_SAMPLE,over||{});return t('merchant.notify.'+k+'Body',p)}
@@ -13836,8 +13857,9 @@ const mcNotifyMsgs=ref([
 {id:8,k:'orderLeaseBreach',titleKey:'merchant.notify.orderLeaseBreachLockTitle',orderNo:'YD202608150007',time:'2026-11-06 20:16',read:true},
 {id:11,k:'orderRtoBreach',titleKey:'merchant.notify.orderRtoBreachLockTitle',orderNo:'YD202609010101',time:'2026-11-08 09:40',read:false}
 ]);
-/* 列表数据（原型面板）：空数据时消息列表为空、铃铛红点同步隐藏 */
-const mcNotifyMsgsShow=computed(()=>demoListEmpty.value?[]:mcNotifyMsgs.value);
+/* 列表数据（原型面板）：空数据时消息列表为空、铃铛红点同步隐藏；
+   展示顺序按通知时间倒序（最新在上），与用户端消息中心一致（notify-events-timing.md §展示顺序） */
+const mcNotifyMsgsShow=computed(()=>{if(demoListEmpty.value)return[];return mcNotifyMsgs.value.slice().sort((a,b)=>String(b.time).localeCompare(String(a.time)))});
 const mcNotifyUnread=computed(()=>mcNotifyMsgsShow.value.filter(m=>!m.read).length);
 function mcReadOne(id){const it=mcNotifyMsgs.value.find(x=>x.id===id);if(it)it.read=true}
 /* 一键已读：未读清零并提示；设置：跳到「消息推送」配置页 */
@@ -13871,24 +13893,56 @@ const msgChannelOpts=computed(()=>[
 {v:'OS',l:t('merchant.message.channelPhone')},
 {v:'EMAIL',l:t('merchant.message.channelEmail')}
 ]);
-const msgCfg=ref({
-enabled:true,
-cats:{orderStatus:true,orderRenew:true,feeRefund:true,device:true},
-events:msgEventOpts.value.reduce(function(m,e){m[e.k]=true;return m},{}),
-channel:msgCatOpts.value.reduce(function(m,c){m[c.k]=['OS','EMAIL'];return m},{})
-});
+/* 两端各自一份配置：默认总开关开、分组全开、事件全开、渠道全选 */
+function buildMsgCfg(cats,events){
+var c={enabled:true,cats:{},events:{},channel:{}};
+cats.forEach(function(x){c.cats[x.k]=true;c.channel[x.k]=['OS','EMAIL']});
+events.forEach(function(e){c.events[e.k]=true});
+return c;
+}
+const msgCfgUser=ref(buildMsgCfg(msgCatUserOpts.value,msgEventUserOpts.value));
+const msgCfgMerchant=ref(buildMsgCfg(msgCatMerchantOpts.value,msgEventMerchantOpts.value));
+const msgCfg=computed(()=>msgAud.value==='user'?msgCfgUser.value:msgCfgMerchant.value);
+/* 已保存快照：按端记录，用于切端 / 返回的未保存判断 */
+const msgSnap={user:JSON.stringify(msgCfgUser.value),merchant:JSON.stringify(msgCfgMerchant.value)};
+function msgDirty(){return JSON.stringify(msgCfg.value)!==msgSnap[msgAud.value]}
+function toggleMsgEnabled(){const c=msgCfg.value;c.enabled=!c.enabled}
+function toggleMsgCat(k){const c=msgCfg.value;if(!(k in c.cats))return;c.cats[k]=!c.cats[k]}
+function toggleMsgEv(k){const c=msgCfg.value;if(!(k in c.events))return;c.events[k]=!c.events[k]}
+/* 切端 / 返回：当前端有未保存修改时先二次确认（msgPending 记录待执行动作） */
+const msgLeaveConfirm=ref(false);
+const msgPending=ref(null);
+function switchMsgAud(k){if(k===msgAud.value)return;if(msgDirty()){msgPending.value=k;msgLeaveConfirm.value=true;return}msgAud.value=k}
+function msgTryClose(){if(msgDirty()){msgPending.value='close';msgLeaveConfirm.value=true;return}goBack()}
+function cancelMsgLeave(){msgLeaveConfirm.value=false;msgPending.value=null}
+/* 确认丢弃：把当前端草稿回滚到上次保存快照，再执行切端 / 返回 */
+function msgResetCur(){var o=JSON.parse(msgSnap[msgAud.value]);if(msgAud.value==='user')msgCfgUser.value=o;else msgCfgMerchant.value=o}
+function confirmMsgLeave(){var p=msgPending.value;msgLeaveConfirm.value=false;msgPending.value=null;if(!p)return;msgResetCur();if(p==='close'){goBack();return}msgAud.value=p}
 const msgSaving=ref(false);
 /* 渠道开关（分组级）：该大类开启时可改；大类关闭时拦截程序化触发。
    分组开启时至少保留一个渠道 —— 取消最后一个渠道时提示并拦截 */
 function toggleMsgChannel(cat,v){
-  if(!msgCfg.value.cats[cat])return;
-  const a=msgCfg.value.channel[cat];
+  const c=msgCfg.value;
+  if(!c.cats[cat])return;
+  const a=c.channel[cat];
   const i=a.indexOf(v);
   if(i>=0&&a.length<=1){toast(t('merchant.message.channelRequired'),'warn');return}
   if(i>=0)a.splice(i,1);else a.push(v);
 }
-/* 保存：本页已无触发时机等可非法输入项（触发规则由订单配置管理），仅走权限校验 + 保存反馈 */
-function saveMsgCfg(){if(!can('msg_notice.edit')){deny();return}if(msgSaving.value)return;msgSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;msgSaving.value=false;toast(t('merchant.profile.configSaved'),'success')},400)}
+/* 保存：只保存当前端；开启的分组且存在开启事件时至少保留一个推送渠道（触发规则由订单配置管理） */
+function saveMsgCfg(){
+  if(!can('msg_notice.edit')){deny();return}
+  if(msgSaving.value)return;
+  var c=msgCfg.value,ok=true;
+  msgCatOpts.value.forEach(function(cat){
+    if(!c.cats[cat.k])return;
+    var hasEv=msgEventOpts.value.some(function(ev){return ev.cat===cat.k&&c.events[ev.k]});
+    if(hasEv&&!(c.channel[cat.k]||[]).length){toast(t('merchant.message.channelRequired'),'warn');ok=false}
+  });
+  if(!ok)return;
+  msgSnap[msgAud.value]=JSON.stringify(c);
+  msgSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;msgSaving.value=false;toast(t('merchant.profile.configSaved'),'success')},400);
+}
 
 function saveCfg(){if(!can('order_config.edit')){deny();return}if(cfgSaving.value)return;var e={};if(!Number.isInteger(cfg.value.hourPre)||cfg.value.hourPre<0||cfg.value.hourPre>60)e.hourPre=t('merchant.profile.rangeInteger',{min:0,max:60});if(!Number.isInteger(cfg.value.hourBreach)||cfg.value.hourBreach<0||cfg.value.hourBreach>60)e.hourBreach=t('merchant.profile.rangeInteger',{min:0,max:60});if(!Number.isInteger(cfg.value.pre)||cfg.value.pre<0||cfg.value.pre>365)e.pre=t('merchant.profile.rangeInteger',{min:0,max:365});if(!Number.isInteger(cfg.value.breach)||cfg.value.breach<0||cfg.value.breach>365)e.breach=t('merchant.profile.rangeInteger',{min:0,max:365});if(cfg.value.renewAuto&&cfg.value.renewAutoHourly&&(!Number.isInteger(cfg.value.renewAdvanceMinutes)||cfg.value.renewAdvanceMinutes<0||cfg.value.renewAdvanceMinutes>60))e.renewAdvanceMinutes=t('merchant.profile.rangeInteger',{min:0,max:60});if(cfg.value.renewAuto&&cfg.value.renewAutoOther&&(!Number.isInteger(cfg.value.renewAdvanceDays)||cfg.value.renewAdvanceDays<0||cfg.value.renewAdvanceDays>30))e.renewAdvanceDays=t('merchant.profile.rangeInteger',{min:0,max:30});if(cfg.value.renewAuto&&(!Number.isInteger(cfg.value.renewFailThreshold)||cfg.value.renewFailThreshold<0||cfg.value.renewFailThreshold>10))e.renewFailThreshold=t('merchant.profile.rangeInteger',{min:0,max:10});cfgErr.value=e;if(e.hourPre||e.hourBreach||e.pre||e.breach||e.renewAdvanceMinutes||e.renewAdvanceDays||e.renewFailThreshold)return;if(cfg.value.renewAuto&&!cfg.value.renewTypes.length){toast(t('merchant.renewal.needOrderType'),'warn');return}if(cfg.value.renewEnabled&&!cfg.value.renewStatuses.length){toast(t('merchant.renewal.needOrderStatus'),'warn');return}cfgSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;toast(t('merchant.profile.configSaved'),'success');cfgSaving.value=false},400)}
 /* ══ 充值配置 ══ */
@@ -14587,7 +14641,7 @@ appLang,appLangLabel,intlLocale,demoSetLang,langOptions,selectLang,showLogin,log
 fmtRp,pcNorm,pcOf,pcConfirmable,pcUserPayable,mQ,profileModels,mFilter,fm,modelPlanOpts,modelPriceKey,modelDepositKey,openModelEdit,priceTarget,priceDraft,priceMode,priceBiz,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceDiscardConfirm,priceEntryBack,priceDraftDirty,confirmDiscardPrice,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceEdit,openPriceAdd,priceDraftPeriod,priceDraftItems,priceDraftAddItem,priceDraftDelItem,priceDraftAmount,savePriceEntry,deletePriceEntry,saveModelSort,mPlanText,modelSaving,bmQ,profileBattModels,bmFilter,fbm,openBattModelEdit,saveBattModelSort,battModelSaving,pkgQ,profilePackages,pkgFilter,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,displayOrder,gsRows,gsDrag,gsIdx,gsDown,gsReset,peShopsOpen,peShopsQ,peShopsSel,peShopsList,openPeShops,closePeShops,peShopsToggle,peShopsAll,peShopsClear,peShopsText,peShopNamesText,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerConfirm,closePkgPicker,
 aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,uWallet,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletOps,openUWalletOps,opsPick,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
 pQ,positions,pFilter,dp,pdRows,fp,pTreeP,pTreeM,gCb,togG,selAll,openPosDetail,openPosEdit,openPosAdd,savePos,posSaving,delPos,
-csList,csIdx,fc,openCsEdit,saveCs,csSaving,delCs,csReceptionEnabled,cfg,saveCfg,msgCfg,msgCatOpts,msgEventOpts,msgChannelOpts,msgSaving,saveMsgCfg,toggleMsgChannel,mcNotifyMsgs,mcNotifyMsgsShow,mcNotifyUnread,mcReadOne,markAllMcRead,openMsgSettings,mcNotifyPrefs,mcSwCls,mcOsSwEnabled,mcEmailSwEnabled,mcCenterSwEnabled,toggleMcOsPerm,toggleMcEmail,toggleMcMaster,toggleMcOs,toggleMcEmailCat,toggleMcCenterCat,openMcNotifyOs,openMcNotifyEmail,openMcNotifyCenter,notifyBodySample,cfgSaving,cfgErr,renewTypeOpts,renewStatusOpts,toggleCfgArr,rechargeEnabled,rechargeCustom,rechargeList,rechargeIdx,rfc,openRechargeEdit,saveRecharge,rechargeSaving,rfcErr,delRecharge,p2,
+csList,csIdx,fc,openCsEdit,saveCs,csSaving,delCs,csReceptionEnabled,cfg,saveCfg,msgCfg,msgCatOpts,msgEventOpts,msgPrefsCatOpts,msgChannelOpts,msgSaving,saveMsgCfg,toggleMsgChannel,msgAud,msgAudOpts,switchMsgAud,msgTryClose,msgLeaveConfirm,cancelMsgLeave,confirmMsgLeave,toggleMsgEnabled,toggleMsgCat,toggleMsgEv,mcNotifyMsgs,mcNotifyMsgsShow,mcNotifyUnread,mcReadOne,markAllMcRead,openMsgSettings,mcNotifyPrefs,mcSwCls,mcOsSwEnabled,mcEmailSwEnabled,mcCenterSwEnabled,toggleMcOsPerm,toggleMcEmail,toggleMcMaster,toggleMcOs,toggleMcEmailCat,toggleMcCenterCat,openMcNotifyOs,openMcNotifyEmail,openMcNotifyCenter,notifyBodySample,cfgSaving,cfgErr,renewTypeOpts,renewStatusOpts,toggleCfgArr,rechargeEnabled,rechargeCustom,rechargeList,rechargeIdx,rfc,openRechargeEdit,saveRecharge,rechargeSaving,rfcErr,delRecharge,p2,
 hmPicker,hmDraft,hmMins,hmWheelHour,hmWheelMin,openHmPicker,setHmHour,setHmMin,cancelHmPicker,confirmHmPicker,onHmWheelScroll,
 profileMdT,profileMdD,profileMdDanger,profileMdOk,
 fE,vErr,vClr,tip,tipShow,tipToggle,tipHide,stage,

@@ -721,9 +721,9 @@
     "message": {
       "title": "ศูนย์ข้อความ",
       "empty": "ยังไม่มีข้อความ",
-      "categoryOrderStatusDesc": "สถานะคำสั่งซื้อ การตัดเงินต่ออายุ ฯลฯ",
+      "categoryOrderStatusDesc": "แจ้งเตือนคำสั่งซื้อใกล้หมดอายุ หมดอายุ เกินกำหนด และถูกล็อก",
       "categoryFeeRefund": "ค่าใช้จ่ายและการคืนเงิน",
-      "categoryFeeRefundDesc": "การปรับราคา การคืนเงิน ฯลฯ",
+      "categoryFeeRefundDesc": "แจ้งเตือนการคืนเงินระหว่างดำเนินการและการคืนเงินสำเร็จ",
       "settingsMaster": "รับการแจ้งเตือน",
       "settingsCategoryHead": "ประเภทข้อความ",
       "settingsGroupOuter": "นอกแอป",

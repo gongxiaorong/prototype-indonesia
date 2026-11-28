@@ -721,9 +721,9 @@
     "message": {
       "title": "Message Center",
       "empty": "No messages yet",
-      "categoryOrderStatusDesc": "Order status, renewal charges, etc.",
+      "categoryOrderStatusDesc": "Order expiring, due, overdue and lock notices",
       "categoryFeeRefund": "Fees & Refunds",
-      "categoryFeeRefundDesc": "Price adjustments, refunds, etc.",
+      "categoryFeeRefundDesc": "Refund in progress and refund completed notices",
       "settingsMaster": "Receive Notifications",
       "settingsCategoryHead": "Message Types",
       "settingsGroupOuter": "Outside App",

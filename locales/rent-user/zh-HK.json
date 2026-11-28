@@ -721,9 +721,9 @@
     "message": {
       "title": "訊息中心",
       "empty": "暫無訊息",
-      "categoryOrderStatusDesc": "訂單狀態、續租扣款等通知",
+      "categoryOrderStatusDesc": "訂單即將到期、到期、逾期與鎖單通知",
       "categoryFeeRefund": "費用與退款",
-      "categoryFeeRefundDesc": "訂單改價、退款等通知",
+      "categoryFeeRefundDesc": "退款處理中與退款成功通知",
       "settingsMaster": "接收訊息通知",
       "settingsCategoryHead": "訊息類型",
       "settingsGroupOuter": "應用外",

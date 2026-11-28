@@ -721,9 +721,9 @@
     "message": {
       "title": "Pusat Pesan",
       "empty": "Belum ada pesan",
-      "categoryOrderStatusDesc": "Status pesanan, penagihan perpanjangan, dll.",
+      "categoryOrderStatusDesc": "Notifikasi pesanan hampir berakhir, jatuh tempo, lewat jatuh tempo, dan penguncian",
       "categoryFeeRefund": "Biaya & Pengembalian Dana",
-      "categoryFeeRefundDesc": "Penyesuaian harga, pengembalian dana, dll.",
+      "categoryFeeRefundDesc": "Notifikasi pengembalian dana sedang diproses dan berhasil",
       "settingsMaster": "Terima Notifikasi",
       "settingsCategoryHead": "Jenis Pesan",
       "settingsGroupOuter": "Di Luar Aplikasi",
