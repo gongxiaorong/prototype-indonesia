@@ -13797,12 +13797,12 @@ const msgEventOpts=computed(()=>[
 {k:'orderExpiring',l:t('merchant.notify.orderExpiringTitle'),cat:'orderStatus'},
 {k:'orderOverdue',l:t('merchant.notify.orderOverdueTitle'),cat:'orderStatus'},
 {k:'orderRtoOverdue',l:t('merchant.notify.orderRtoOverdueTitle'),cat:'orderStatus'},
-{k:'orderBreach',l:t('merchant.notify.orderBreachTitle'),cat:'orderStatus'},
+{k:'orderLeaseBreach',l:t('merchant.notify.orderLeaseBreachTitle'),cat:'orderStatus'},
+{k:'orderRtoBreach',l:t('merchant.notify.orderRtoBreachTitle'),cat:'orderStatus'},
 {k:'renewSuccess',l:t('merchant.notify.renewSuccessTitle'),cat:'orderRenew'},
 {k:'renewFailed',l:t('merchant.notify.renewFailedTitle'),cat:'orderRenew'},
 {k:'installmentPaid',l:t('merchant.notify.installmentPaidTitle'),cat:'installment'},
 {k:'installmentFailed',l:t('merchant.notify.installmentFailedTitle'),cat:'installment'},
-{k:'installmentOverdue',l:t('merchant.notify.installmentOverdueTitle'),cat:'installment'},
 {k:'orderRefunding',l:t('merchant.notify.orderRefundingTitle'),cat:'feeRefund'},
 {k:'orderRefunded',l:t('merchant.notify.orderRefundedTitle'),cat:'feeRefund'},
 /* ── 设备（告警中心四类告警，标题与 merchant.home.alertType* 同句） ── */
@@ -13812,7 +13812,7 @@ const msgEventOpts=computed(()=>[
 {k:'devicePowerOff',l:t('merchant.home.alertTypePowerOff'),cat:'device'}
 ]);
 /* 通知正文示例参数：配置页与消息中心共用同一套占位值 */
-const NOTIFY_SAMPLE={orderNo:'YZ202512180001',n:30,start:'2026-09-01 10:30:00',end:'2026-10-01 10:30:00',time:'2026-10-01 10:30:00',amount:'Rp150.000',total:3,failReason:'余额不足',days:7,oldAmount:'Rp150.000',newAmount:'Rp200.000',vin:'LSVAU2Z0A00888000'};
+const NOTIFY_SAMPLE={orderNo:'YZ202512180001',k:3,n:12,failCount:2,threshold:3,start:'2026-09-01 10:30:00',end:'2026-10-01 10:30:00',time:'2026-10-01 10:30:00',amount:'Rp150.000',total:3,failReason:'余额不足',days:7,oldAmount:'Rp150.000',newAmount:'Rp200.000',vin:'LSVAU2Z0A00888000'};
 function notifyBodySample(k,over){const p=Object.assign({},NOTIFY_SAMPLE,over||{});return t('merchant.notify.'+k+'Body',p)}
 /* 商户端消息中心：入口在「我的」页头部铃铛，列表由商户通知模板生成（未读红点） */
 const mcNotifyMsgs=ref([
@@ -13822,7 +13822,8 @@ const mcNotifyMsgs=ref([
 {id:4,k:'renewSuccess',titleKey:'merchant.notify.renewSuccessTitle',orderNo:'YD202608170006',time:'2026-11-08 15:05',read:true},
 {id:5,k:'orderOverdue',titleKey:'merchant.notify.orderOverdueTitle',orderNo:'YD202608150007',time:'2026-11-07 11:30',read:true},
 {id:7,k:'renewFailed',titleKey:'merchant.notify.renewFailedTitle',orderNo:'YD202608160005',time:'2026-11-07 09:10',read:true},
-{id:8,k:'orderBreach',titleKey:'merchant.notify.orderBreachTitle',orderNo:'YD202608150007',time:'2026-11-06 20:16',read:true}
+{id:8,k:'orderLeaseBreach',titleKey:'merchant.notify.orderLeaseBreachLockTitle',orderNo:'YD202608150007',time:'2026-11-06 20:16',read:true},
+{id:11,k:'orderRtoBreach',titleKey:'merchant.notify.orderRtoBreachLockTitle',orderNo:'YD202609010101',time:'2026-11-08 09:40',read:false}
 ]);
 /* 列表数据（原型面板）：空数据时消息列表为空、铃铛红点同步隐藏 */
 const mcNotifyMsgsShow=computed(()=>demoListEmpty.value?[]:mcNotifyMsgs.value);
