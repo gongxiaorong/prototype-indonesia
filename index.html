@@ -2103,12 +2103,6 @@ body.host-single-m #root-user{display:none}
 </div>
 <span class="text-[15px] font-semibold text-[#1A1A1A] text-center">{{ $t('user.orders.rtoOrders') }}</span>
 </div>
-<div class="bg-white rounded-2xl p-4 flex flex-col items-center gap-3 cursor-pointer active:bg-[#F6F7F9]" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-cp @click="openChargeOrderList()" data-od-id="order-cat-charge">
-<div class="relative w-12 h-12 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">
-<span v-html="luci('plug-zap','w-6 h-6 text-[#F59E0B]')"></span>
-</div>
-<span class="text-[15px] font-semibold text-[#1A1A1A] text-center">{{ $t('user.charge.orderList') }}</span>
-</div>
 <div class="bg-white rounded-2xl p-4 flex flex-col items-center gap-3 cursor-pointer active:bg-[#F6F7F9]" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-cp @click="openRechargeList()" data-od-id="order-cat-recharge" data-page-node-id="hHpLVoUmeK2WAipZLuMDuV">
 <div class="relative w-12 h-12 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#E6FAF0,#C7F0DC)" data-page-node-id="9nuR2fiXUAuO4PqE85M5Dk">
 <span v-html="luci('credit-card','w-6 h-6 text-[#17A34A]')" data-page-node-id="53TJGSs33LD8n3zSqz74Nz"></span>
@@ -4049,10 +4043,6 @@ body.host-single-m #root-user{display:none}
 <div v-for="e in orderEntries" :key="e.v" data-cp @click="homeOpenOrders(e.v)" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" :data-od-id="'home-order-entry-'+e.v">
 <div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci(e.icon,'w-5 h-5')"></span></div>
 <span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ e.l }}</span>
-</div>
-<div v-if="can('charge_device.list')" data-cp @click="coOpenList" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" data-od-id="home-charge-order-entry">
-<div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci('plug-zap','w-5 h-5')"></span></div>
-<span class="w-full text-[11px] leading-tight font-medium text-center break-words" style="color:#333">{{ $t('merchant.chargingOrder.title') }}</span>
 </div>
 <div v-if="can('recharge_order.list')" data-cp @click="roOpenList" class="flex flex-col items-center gap-1.5 cursor-pointer select-none active:opacity-70 transition-opacity" data-od-id="home-recharge-order-entry">
 <div class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0" style="background:#EBF1FD;color:var(--accent)"><span v-html="luci('wallet','w-5 h-5')"></span></div>
@@ -9070,19 +9060,21 @@ k:3,n:12,nextDate:'2026-10-30',failReason:'余额不足'
 }}
 /* ══ 消息通知偏好（用户端）：全项目唯一持久化键，见 AGENTS.md §1 特例 ══ */
 const NOTIFY_PREFS_KEY='yadea:notify-prefs';
-/* 用户端「消息类型」分类：与商户端配置页大类同句（msgCatOpts 同 k），四类；
-   每类都带一行灰色副标题（d）说明通知范围；「租用设备」为商户端独有类目，用户端不提供 */
+/* 用户端「消息类型」分类：与商户端配置页大类同句（msgCatOpts 同 k），三类；
+   每类都带一行灰色副标题（d）说明通知范围；「租用设备」为商户端独有类目，用户端不提供；
+   「订单续租」与「订单账期」已合并为「订单续租与账期」（沿用 orderRenew 键与既有偏好） */
 const notifyCatOpts=computed(()=>[
 {k:'orderStatus',l:t('common.orders.status'),d:t('user.message.categoryOrderStatusDesc')},
 {k:'orderRenew',l:t('user.message.categoryOrderRenew'),d:t('user.message.categoryOrderRenewDesc')},
-{k:'installment',l:t('user.message.categoryInstallment'),d:t('user.message.categoryInstallmentDesc')},
 {k:'feeRefund',l:t('user.message.categoryFeeRefund'),d:t('user.message.categoryFeeRefundDesc')}
 ]);
-const notifyPrefs=ref({master:true,email:true,cats:{orderStatus:{os:true,center:true,email:true},orderRenew:{os:true,center:true,email:true},installment:{os:true,center:true,email:true},feeRefund:{os:true,center:true,email:true}},osDenied:true});
+const notifyPrefs=ref({master:true,email:true,cats:{orderStatus:{os:true,center:true,email:true},orderRenew:{os:true,center:true,email:true},feeRefund:{os:true,center:true,email:true}},osDenied:true});
 /* 兼容旧结构 {orderRenew:{os}}：原「订单与续租」大类已拆为三类，旧值并入 orderStatus */
 function loadNotifyPrefs(){try{const s=localStorage.getItem(NOTIFY_PREFS_KEY);if(!s)return;const o=JSON.parse(s);if(o&&typeof o==='object'){if(typeof o.master==='boolean')notifyPrefs.value.master=o.master;if(typeof o.email==='boolean')notifyPrefs.value.email=o.email;if(o.orderRenew&&typeof o.orderRenew==='object'){notifyPrefs.value.cats.orderStatus.os=o.orderRenew.os!==false}if(o.cats&&typeof o.cats==='object'){Object.keys(notifyPrefs.value.cats).forEach(function(k){const c=o.cats[k];if(!c||typeof c!=='object')return;if(typeof c.os==='boolean')notifyPrefs.value.cats[k].os=c.os;if(typeof c.center==='boolean')notifyPrefs.value.cats[k].center=c.center;if(typeof c.email==='boolean')notifyPrefs.value.cats[k].email=c.email})}}}catch(e){}}
 function saveNotifyPrefs(){try{const cats={};Object.keys(notifyPrefs.value.cats).forEach(function(k){cats[k]={os:notifyPrefs.value.cats[k].os,center:notifyPrefs.value.cats[k].center,email:notifyPrefs.value.cats[k].email}});localStorage.setItem(NOTIFY_PREFS_KEY,JSON.stringify({master:notifyPrefs.value.master,email:notifyPrefs.value.email,cats:cats}))}catch(e){}}
 loadNotifyPrefs();
+/* 旧结构迁移：原「订单账期」分类并入「订单续租与账期」，任一渠道关闭即视为合并后关闭 */
+(function(){try{const s=localStorage.getItem(NOTIFY_PREFS_KEY);if(!s)return;const o=JSON.parse(s);const oi=o&&o.cats&&o.cats.installment;if(!oi)return;['os','center','email'].forEach(function(ch){if(oi[ch]===false)notifyPrefs.value.cats.orderRenew[ch]=false})}catch(e){}})();
 /* 投递：站内（消息中心）必达；系统通知受总开关与各分类开关控制（无免打扰时段） */
 /* 开关一律静默：切换只改状态并落盘，不弹任何提示（状态由开关本身回显） */
 function toggleNotifyMaster(){notifyPrefs.value.master=!notifyPrefs.value.master;saveNotifyPrefs()}
@@ -13805,15 +13797,14 @@ function toggleCfgArr(k,v){var a=cfg.value[k];var i=a.indexOf(v);if(i>=0)a.splic
 /* 消息类型＝两级：大类（msgCatOpts）→ 小类（msgEventOpts，cat 指向所属大类）；
    大类各占一张独立卡（od-cat-card），关闭时其下小类整块隐藏（v-if → 卡头成为卡内唯一内容并自动收边），
    并保留逻辑守卫拦截程序化触发 */
-/* 大类五分（2026-11-26 新增「租用设备」）：订单状态 / 订单续租 / 订单账期 / 费用与退款 / 租用设备；
+/* 大类四分（2026-11-28 续租并入账期）：订单状态 / 订单续租与账期 / 费用与退款 / 租用设备；
    每个大类带一行灰色副标题（d＝该类通知范围），卡头＝类目名 + 副标题 + 开关（与用户端「消息类型」行同形）；
-   租用设备 4 条与「告警中心」四个告警类型一一对应（车辆离线 / GPS信号丢失 / GPS定位过时 / 疑似断电），
+   租用设备本期只上线「车辆离线」，其余告警后续版本开放；
    事件名直接复用 merchant.home.alertType* 键（与告警类型逐字同句，不另建重名标题键）；
    租用设备类为商户端运营事件，用户端通知偏好无对应大类。事件清单与触发时机见 notify-events-timing.md */
 const msgCatOpts=computed(()=>[
 {k:'orderStatus',l:t('common.orders.status'),d:t('merchant.message.categoryOrderStatusDesc')},
 {k:'orderRenew',l:t('merchant.message.groupOrderRenew'),d:t('merchant.message.categoryOrderRenewDesc')},
-{k:'installment',l:t('merchant.message.groupInstallment'),d:t('merchant.message.categoryInstallmentDesc')},
 {k:'feeRefund',l:t('merchant.message.categoryFeeRefund'),d:t('merchant.message.categoryFeeRefundDesc')},
 {k:'device',l:t('merchant.message.groupDevice'),d:t('merchant.message.categoryDeviceDesc')}
 ]);
@@ -13825,15 +13816,12 @@ const msgEventOpts=computed(()=>[
 {k:'orderRtoBreach',l:t('merchant.notify.orderRtoBreachTitle'),cat:'orderStatus'},
 {k:'renewSuccess',l:t('merchant.notify.renewSuccessTitle'),cat:'orderRenew'},
 {k:'renewFailed',l:t('merchant.notify.renewFailedTitle'),cat:'orderRenew'},
-{k:'installmentPaid',l:t('merchant.notify.installmentPaidTitle'),cat:'installment'},
-{k:'installmentFailed',l:t('merchant.notify.installmentFailedTitle'),cat:'installment'},
+{k:'installmentPaid',l:t('merchant.notify.installmentPaidTitle'),cat:'orderRenew'},
+{k:'installmentFailed',l:t('merchant.notify.installmentFailedTitle'),cat:'orderRenew'},
 {k:'orderRefunding',l:t('merchant.notify.orderRefundingTitle'),cat:'feeRefund'},
 {k:'orderRefunded',l:t('merchant.notify.orderRefundedTitle'),cat:'feeRefund'},
-/* ── 设备（告警中心四类告警，标题与 merchant.home.alertType* 同句） ── */
-{k:'deviceOffline',l:t('merchant.home.alertTypeOffline'),cat:'device'},
-{k:'deviceGpsLost',l:t('merchant.home.alertTypeGpsLost'),cat:'device'},
-{k:'deviceGpsStale',l:t('merchant.home.alertTypeGpsStale'),cat:'device'},
-{k:'devicePowerOff',l:t('merchant.home.alertTypePowerOff'),cat:'device'}
+/* ── 设备（本期仅车辆离线，标题与 merchant.home.alertTypeOffline 同句） ── */
+{k:'deviceOffline',l:t('merchant.home.alertTypeOffline'),cat:'device'}
 ]);
 /* 通知正文示例参数：配置页与消息中心共用同一套占位值 */
 const NOTIFY_SAMPLE={orderNo:'YZ202512180001',k:3,n:12,failCount:2,threshold:3,start:'2026-09-01 10:30:00',end:'2026-10-01 10:30:00',time:'2026-10-01 10:30:00',amount:'Rp150.000',total:3,failReason:'余额不足',days:7,oldAmount:'Rp150.000',newAmount:'Rp200.000',vin:'LSVAU2Z0A00888000'};
