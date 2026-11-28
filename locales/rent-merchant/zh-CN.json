@@ -301,6 +301,7 @@
       "processing": "处理中"
     },
     "businessMode": {
+      "lease": "租赁",
       "rentToOwn": "以租代购"
     },
     "rto": {
@@ -1049,9 +1050,11 @@
       "itemRequired": "请至少添加一条租金明细",
       "itemNameRequired": "明细名称不能为空",
       "itemAmountRequired": "明细金额不能为空",
-      "depositRequired": "押金不能为空",
-      "periodsRequired": "总期数须为不小于 1 的整数",
-      "duplicate": "已存在「{name}」，不能重复添加",
+      "periodsError": "总期数须为 1–10000 的整数",
+      "nameLabel": "定价名称",
+      "namePlaceholder": "选填，用于区分同价不同卡",
+      "itemCount": "共 {n} 项",
+      "limitReached": "每个业务模式最多 50 张定价，请先删除不用的卡片",
       "added": "定价已新增",
       "updated": "定价已更新",
       "deleted": "定价已删除",

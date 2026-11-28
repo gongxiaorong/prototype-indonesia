@@ -301,6 +301,7 @@
       "processing": "Diproses"
     },
     "businessMode": {
+      "lease": "Sewa",
       "rentToOwn": "Sewa beli"
     },
     "rto": {
@@ -1049,9 +1050,11 @@
       "itemRequired": "Tambahkan minimal satu rincian",
       "itemNameRequired": "Nama rincian wajib diisi",
       "itemAmountRequired": "Jumlah rincian wajib diisi",
-      "depositRequired": "Deposit wajib diisi",
-      "periodsRequired": "Total periode minimal 1",
-      "duplicate": "\"{name}\" sudah ada",
+      "periodsError": "Total periode harus bilangan bulat 1–10000",
+      "nameLabel": "Nama harga",
+      "namePlaceholder": "Opsional, untuk membedakan kartu dengan harga sama",
+      "itemCount": "{n} item",
+      "limitReached": "Maksimal 50 kartu harga per mode bisnis. Hapus kartu yang tidak terpakai",
       "added": "Harga ditambahkan",
       "updated": "Harga diperbarui",
       "deleted": "Harga dihapus",

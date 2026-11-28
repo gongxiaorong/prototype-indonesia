@@ -301,6 +301,7 @@
       "processing": "Processing"
     },
     "businessMode": {
+      "lease": "Lease",
       "rentToOwn": "Rent to own"
     },
     "rto": {
@@ -1049,9 +1050,11 @@
       "itemRequired": "Add at least one rent item",
       "itemNameRequired": "Item name is required",
       "itemAmountRequired": "Item amount is required",
-      "depositRequired": "Deposit is required",
-      "periodsRequired": "Total periods must be an integer of at least 1",
-      "duplicate": "\"{name}\" already exists",
+      "periodsError": "Total periods must be an integer between 1 and 10000",
+      "nameLabel": "Pricing name",
+      "namePlaceholder": "Optional, to tell apart cards with the same price",
+      "itemCount": "{n} items",
+      "limitReached": "Up to 50 pricing cards per business mode. Delete unused cards first",
       "added": "Pricing added",
       "updated": "Pricing updated",
       "deleted": "Pricing deleted",

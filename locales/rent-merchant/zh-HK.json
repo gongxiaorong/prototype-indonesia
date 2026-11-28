@@ -301,6 +301,7 @@
       "processing": "處理中"
     },
     "businessMode": {
+      "lease": "租賃",
       "rentToOwn": "以租代購"
     },
     "rto": {
@@ -1049,9 +1050,11 @@
       "itemRequired": "請至少新增一條租金明細",
       "itemNameRequired": "明細名稱不能為空",
       "itemAmountRequired": "明細金額不能為空",
-      "depositRequired": "押金不能為空",
-      "periodsRequired": "總期數須為不小於 1 的整數",
-      "duplicate": "已存在「{name}」，不能重複新增",
+      "periodsError": "總期數須為 1–10000 的整數",
+      "nameLabel": "定價名稱",
+      "namePlaceholder": "選填，用於區分同價不同卡",
+      "itemCount": "共 {n} 項",
+      "limitReached": "每個業務模式最多 50 張定價，請先刪除不用的卡片",
       "added": "定價已新增",
       "updated": "定價已更新",
       "deleted": "定價已刪除",
