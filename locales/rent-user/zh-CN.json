@@ -731,8 +731,8 @@
       "settingsOsRow": "手机系统通知",
       "settingsPageRow": "消息中心页",
       "settingsEmailRow": "邮件通知",
-      "categoryOrderRenew": "订单续租",
-      "categoryOrderRenewDesc": "自动续租成功与失败通知",
+      "categoryOrderRenew": "订单续租与账期",
+      "categoryOrderRenewDesc": "自动续租与账期扣款结果通知",
       "categoryInstallment": "订单账期",
       "categoryInstallmentDesc": "账期扣款成功、失败与逾期通知（以租代购）"
     },

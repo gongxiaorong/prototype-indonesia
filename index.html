@@ -13828,7 +13828,6 @@ const NOTIFY_SAMPLE={orderNo:'YZ202512180001',k:3,n:12,failCount:2,threshold:3,s
 function notifyBodySample(k,over){const p=Object.assign({},NOTIFY_SAMPLE,over||{});return t('merchant.notify.'+k+'Body',p)}
 /* 商户端消息中心：入口在「我的」页头部铃铛，列表由商户通知模板生成（未读红点） */
 const mcNotifyMsgs=ref([
-{id:9,k:'devicePowerOff',titleKey:'merchant.home.alertTypePowerOff',vin:'LSVAU2Z0A00015000',time:'2026-11-09 08:50',read:false},
 {id:10,k:'deviceOffline',titleKey:'merchant.home.alertTypeOffline',vin:'LSVAU2Z0A00888000',time:'2026-11-09 08:12',read:false},
 {id:3,k:'orderExpiring',titleKey:'merchant.notify.orderExpiringTitle',orderNo:'YD202608180004',time:'2026-11-08 18:20',read:false},
 {id:4,k:'renewSuccess',titleKey:'merchant.notify.renewSuccessTitle',orderNo:'YD202608170006',time:'2026-11-08 15:05',read:true},
@@ -13845,12 +13844,15 @@ function mcReadOne(id){const it=mcNotifyMsgs.value.find(x=>x.id===id);if(it)it.r
 function markAllMcRead(){mcNotifyMsgs.value.forEach(m=>{m.read=true});toast(t('merchant.message.markAllRead'),'success')}
 /* 设置入口：进账号级通知偏好（与用户端同构），商户级「消息推送」配置仍在常用功能菜单里 */
 function openMsgSettings(){navOpen();profileOV.value='mcNotify'}
-/* ══ 账号级消息通知偏好（商户端）：应用外（手机系统通知 / 邮件）+ 应用内（消息中心页）══ */
+/* ══ 账号级消息通知偏好（商户端）：应用外（手机系统通知 / 邮件）+ 应用内（消息中心页）
+   分类与商户端配置页同口径（四分：订单状态 / 订单续租与账期 / 费用与退款 / 租用设备）══ */
 const MC_NOTIFY_KEY='mc_notify_prefs_v1';
-const mcNotifyPrefs=ref({master:true,email:true,osDenied:true,cats:{orderStatus:{os:true,center:true,email:true},orderRenew:{os:true,center:true,email:true},installment:{os:true,center:true,email:true},feeRefund:{os:true,center:true,email:true},device:{os:true,center:true,email:true}}});
+const mcNotifyPrefs=ref({master:true,email:true,osDenied:true,cats:{orderStatus:{os:true,center:true,email:true},orderRenew:{os:true,center:true,email:true},feeRefund:{os:true,center:true,email:true},device:{os:true,center:true,email:true}}});
 function loadMcNotifyPrefs(){try{const s=localStorage.getItem(MC_NOTIFY_KEY);if(!s)return;const o=JSON.parse(s);if(o&&typeof o==='object'){if(typeof o.master==='boolean')mcNotifyPrefs.value.master=o.master;if(typeof o.email==='boolean')mcNotifyPrefs.value.email=o.email;if(typeof o.osDenied==='boolean')mcNotifyPrefs.value.osDenied=o.osDenied;if(o.cats&&typeof o.cats==='object'){Object.keys(mcNotifyPrefs.value.cats).forEach(function(k){const c=o.cats[k];if(!c||typeof c!=='object')return;if(typeof c.os==='boolean')mcNotifyPrefs.value.cats[k].os=c.os;if(typeof c.center==='boolean')mcNotifyPrefs.value.cats[k].center=c.center;if(typeof c.email==='boolean')mcNotifyPrefs.value.cats[k].email=c.email})}}}catch(e){}}
 function saveMcNotifyPrefs(){try{localStorage.setItem(MC_NOTIFY_KEY,JSON.stringify(mcNotifyPrefs.value))}catch(e){}}
 loadMcNotifyPrefs();
+/* 旧结构迁移：原「订单账期」分类并入「订单续租与账期」，任一渠道关闭即视为合并后关闭 */
+(function(){try{const s=localStorage.getItem(MC_NOTIFY_KEY);if(!s)return;const o=JSON.parse(s);const oi=o&&o.cats&&o.cats.installment;if(!oi)return;['os','center','email'].forEach(function(ch){if(oi[ch]===false)mcNotifyPrefs.value.cats.orderRenew[ch]=false})}catch(e){}})();
 function mcSwCls(on,enabled){return enabled?(on?'bg-[#2B3F5F] cursor-pointer':'bg-[#E5E5E5] cursor-pointer'):'bg-[#E5E5E5] opacity-50 cursor-not-allowed'}
 const mcOsSwEnabled=computed(()=>mcNotifyPrefs.value.master&&!mcNotifyPrefs.value.osDenied);
 const mcEmailSwEnabled=computed(()=>mcNotifyPrefs.value.master&&mcNotifyPrefs.value.email);
@@ -13871,7 +13873,7 @@ const msgChannelOpts=computed(()=>[
 ]);
 const msgCfg=ref({
 enabled:true,
-cats:{orderStatus:true,orderRenew:true,installment:true,feeRefund:true,device:true},
+cats:{orderStatus:true,orderRenew:true,feeRefund:true,device:true},
 events:msgEventOpts.value.reduce(function(m,e){m[e.k]=true;return m},{}),
 channel:msgCatOpts.value.reduce(function(m,c){m[c.k]=['OS','EMAIL'];return m},{})
 });

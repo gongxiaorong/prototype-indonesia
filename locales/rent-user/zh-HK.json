@@ -731,8 +731,8 @@
       "settingsOsRow": "手機系統通知",
       "settingsPageRow": "訊息中心頁",
       "settingsEmailRow": "郵件通知",
-      "categoryOrderRenew": "訂單續租",
-      "categoryOrderRenewDesc": "自動續租成功與失敗通知",
+      "categoryOrderRenew": "訂單續租與帳期",
+      "categoryOrderRenewDesc": "自動續租與帳期扣款結果通知",
       "categoryInstallment": "訂單帳期",
       "categoryInstallmentDesc": "帳期扣款成功、失敗與逾期通知（以租代購）"
     },

@@ -731,8 +731,8 @@
       "settingsOsRow": "การแจ้งเตือนระบบมือถือ",
       "settingsPageRow": "หน้าศูนย์ข้อความ",
       "settingsEmailRow": "การแจ้งเตือนทางอีเมล",
-      "categoryOrderRenew": "ต่ออายุคำสั่งซื้อ",
-      "categoryOrderRenewDesc": "แจ้งเตือนการต่ออายุอัตโนมัติสำเร็จและล้มเหลว",
+      "categoryOrderRenew": "ต่ออายุและงวดคำสั่งซื้อ",
+      "categoryOrderRenewDesc": "แจ้งเตือนการต่ออายุอัตโนมัติและการเรียกเก็บงวด",
       "categoryInstallment": "งวดคำสั่งซื้อ",
       "categoryInstallmentDesc": "แจ้งเตือนการเรียกเก็บงวดสำเร็จ ล้มเหลว และเกินกำหนด (เช่าซื้อ)"
     },

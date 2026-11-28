@@ -731,8 +731,8 @@
       "settingsOsRow": "Notifikasi Sistem Ponsel",
       "settingsPageRow": "Halaman Pusat Pesan",
       "settingsEmailRow": "Notifikasi Email",
-      "categoryOrderRenew": "Perpanjangan pesanan",
-      "categoryOrderRenewDesc": "Notifikasi perpanjangan otomatis berhasil dan gagal",
+      "categoryOrderRenew": "Perpanjangan & periode pesanan",
+      "categoryOrderRenewDesc": "Notifikasi perpanjangan otomatis dan penagihan periode",
       "categoryInstallment": "Periode pesanan",
       "categoryInstallmentDesc": "Notifikasi penagihan periode berhasil, gagal dan terlambat (sewa beli)"
     },

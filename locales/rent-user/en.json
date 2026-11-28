@@ -731,8 +731,8 @@
       "settingsOsRow": "Phone System Notifications",
       "settingsPageRow": "Message Center Page",
       "settingsEmailRow": "Email Notification",
-      "categoryOrderRenew": "Order renewal",
-      "categoryOrderRenewDesc": "Auto renewal success and failure notices",
+      "categoryOrderRenew": "Order renewal and installments",
+      "categoryOrderRenewDesc": "Auto renewal and period charge notices",
       "categoryInstallment": "Order periods",
       "categoryInstallmentDesc": "Period charge success, failure and overdue notices (rent to own)"
     },
