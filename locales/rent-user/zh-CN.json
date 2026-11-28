@@ -425,6 +425,7 @@
       "noMatchRegion": "未找到匹配地区",
       "relocate": "重新定位",
       "buyNow": "立即选购",
+      "rentType": "商品类型",
       "rentalIntro": "租车介绍",
       "currentLocation": "当前定位",
       "pushNotify": {

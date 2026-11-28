@@ -425,6 +425,7 @@
       "noMatchRegion": "ไม่พบภูมิภาคที่ตรงกัน",
       "relocate": "ระบุตำแหน่งใหม่",
       "buyNow": "ช้อปเลย",
+      "rentType": "ประเภทสินค้า",
       "rentalIntro": "บทนำการเช่า",
       "currentLocation": "ตำแหน่งปัจจุบัน",
       "pushNotify": {

@@ -425,6 +425,7 @@
       "noMatchRegion": "No matching region found",
       "relocate": "Relocate",
       "buyNow": "Shop Now",
+      "rentType": "Product Type",
       "rentalIntro": "Rental Intro",
       "currentLocation": "Current Location",
       "pushNotify": {
