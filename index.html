@@ -12102,7 +12102,7 @@ const demoPagePermCtx=computed(()=>{
       return{title:sub==='pAdd'?'新增职位':sub==='pEdit'?'编辑职位':sub==='pDetail'?'职位详情':'职位管理',groups:[pickPermGroup('sys',codes)].filter(Boolean)};
     }
     /* 车型列表页不露 model.list */
-    if(ov==='model')return{title:'车型管理',groups:[pickPermGroup('sys',['model.edit'])].filter(Boolean)};
+    if(ov==='model')return{title:'车型',groups:[pickPermGroup('sys',['model.edit'])].filter(Boolean)};
     /* 电池型号管理 */
     if(ov==='battModel')return{title:'电池型号管理',groups:[pickPermGroup('sys',['batt_model.edit'])].filter(Boolean)};
     /* 套餐管理 */
@@ -12126,7 +12126,7 @@ const demoPagePermCtx=computed(()=>{
       if(ov)return{title:'',groups:[]};
       /* 我的根页：10 个菜单入口码按页面菜单顺序展示（经营管理→员工与用户→运营配置） */
       return{title:'我的',groups:[{id:'profileRoot',name:'我的',codes:['model.list','batt_model.list','package.list','account.list','position.list','user.list','order_config.detail','msg_notice.detail','cs_info.list','recharge.list'],items:[
-      {c:'model.list',n:'车型管理'},{c:'batt_model.list',n:'电池型号管理'},{c:'package.list',n:'商品管理'},
+      {c:'model.list',n:'车型'},{c:'batt_model.list',n:'电池型号'},{c:'package.list',n:'商品管理'},
       {c:'account.list',n:'账号管理'},{c:'position.list',n:'职位管理'},{c:'user.list',n:'用户管理'},
       {c:'order_config.detail',n:'订单配置'},{c:'msg_notice.detail',n:'消息推送'},{c:'cs_info.list',n:'客服信息'},{c:'recharge.list',n:'充值配置'}
     ]}].filter(Boolean)};
@@ -13526,16 +13526,16 @@ const curStore=ref('');
 const menuGroups=computed(()=>{
   const all=[
     {id:'store',label:t('merchant.profile.menuStore'),icon:'building-2',code:null},
-    {id:'user',label:t('merchant.profile.userManage'),icon:'users',code:'user.list'},
-    {id:'model',label:t('merchant.profile.menuModel'),icon:'bike',code:'model.list'},
-    {id:'battModel',label:t('merchant.vehicles.batteryModelManage'),icon:'battery-charging',code:'batt_model.list'},
+    {id:'user',label:t('merchant.profile.menuUserEntry'),icon:'users',code:'user.list'},
+    {id:'model',label:t('merchant.profile.menuModelEntry'),icon:'bike',code:'model.list'},
+    {id:'battModel',label:t('merchant.profile.menuBattEntry'),icon:'battery-charging',code:'batt_model.list'},
     {id:'package',label:t('merchant.profile.rentalGoods'),icon:'package',code:'package.list'},
     {id:'config',label:t('merchant.profile.menuConfig'),icon:'settings',code:'order_config.detail'},
     {id:'msg',label:t('merchant.profile.menuMessage'),icon:'bell',code:'msg_notice.detail'},
     {id:'cs',label:t('merchant.profile.csInfo'),icon:'headset',code:'cs_info.list'},
     {id:'recharge',label:t('merchant.wallet.rechargeConfig'),icon:'wallet',code:'recharge.list'},
-    {id:'account',label:t('merchant.profile.menuAccount'),icon:'users',code:'account.list'},
-    {id:'pos',label:t('merchant.profile.menuPosition'),icon:'clock',code:'position.list'}
+    {id:'account',label:t('merchant.profile.menuAccountEntry'),icon:'users',code:'account.list'},
+    {id:'pos',label:t('merchant.profile.menuPositionEntry'),icon:'clock',code:'position.list'}
   ];
   const defs=[
     {name:t('merchant.profile.commonFunctions'),ids:['store','user']},
