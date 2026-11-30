@@ -258,7 +258,8 @@
       "sceneOfficeBuilding": "Gedung Perkantoran",
       "sceneOffice": "Kantor",
       "sceneParking": "Tempat Parkir",
-      "rechargeOrder": "Isi Ulang",
+      "rechargeOrder": "Pesanan Isi Ulang",
+      "rechargeEntry": "Isi Ulang",
       "balanceFlow": "Mutasi Saldo",
       "beforeDue": "Sebelum Jatuh Tempo",
       "periodWeek": "Mingguan",
@@ -1151,8 +1152,10 @@
   },
   "user": {
     "orders": {
-      "leaseOrders": "Sewa",
-      "rtoOrders": "Sewa Beli",
+      "leaseOrders": "Pesanan Sewa",
+      "leaseOrdersEntry": "Sewa",
+      "rtoOrders": "Pesanan Sewa Beli",
+      "rtoOrdersEntry": "Sewa Beli",
       "periodUnit": "periode",
       "rentPeriodLabel": "Masa sewa",
       "entryTotal": "{n} catatan",

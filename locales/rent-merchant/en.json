@@ -258,7 +258,8 @@
       "sceneOfficeBuilding": "Office Building",
       "sceneOffice": "Office",
       "sceneParking": "Parking Lot",
-      "rechargeOrder": "Top-up",
+      "rechargeOrder": "Top-up Orders",
+      "rechargeEntry": "Top-up",
       "balanceFlow": "Balance Statement",
       "beforeDue": "Before Due",
       "periodWeek": "Weekly",
@@ -1151,8 +1152,10 @@
   },
   "user": {
     "orders": {
-      "leaseOrders": "Rental",
-      "rtoOrders": "Rent-to-Own",
+      "leaseOrders": "Rental Orders",
+      "leaseOrdersEntry": "Rental",
+      "rtoOrders": "Rent-to-Own Orders",
+      "rtoOrdersEntry": "Rent to Own",
       "periodUnit": "period(s)",
       "rentPeriodLabel": "Lease term",
       "entryTotal": "{n} records",

@@ -258,7 +258,8 @@
       "sceneOfficeBuilding": "อาคารสำนักงาน",
       "sceneOffice": "ออฟฟิศ",
       "sceneParking": "ที่จอดรถ",
-      "rechargeOrder": "เติมเงิน",
+      "rechargeOrder": "รายการเติมเงิน",
+      "rechargeEntry": "เติมเงิน",
       "balanceFlow": "รายการยอดคงเหลือ",
       "beforeDue": "ก่อนครบกำหนด",
       "periodWeek": "รายสัปดาห์",
@@ -1151,8 +1152,10 @@
   },
   "user": {
     "orders": {
-      "leaseOrders": "เช่า",
-      "rtoOrders": "เช่าซื้อ",
+      "leaseOrders": "รายการเช่า",
+      "leaseOrdersEntry": "เช่า",
+      "rtoOrders": "รายการเช่าซื้อ",
+      "rtoOrdersEntry": "เช่าซื้อ",
       "periodUnit": "งวด",
       "rentPeriodLabel": "ระยะเวลาเช่า",
       "entryTotal": "{n} รายการ",

@@ -258,7 +258,8 @@
       "sceneOfficeBuilding": "商业楼宇",
       "sceneOffice": "写字楼",
       "sceneParking": "停车场",
-      "rechargeOrder": "充值",
+      "rechargeOrder": "充值订单",
+      "rechargeEntry": "充值",
       "balanceFlow": "余额流水",
       "beforeDue": "到期前",
       "periodWeek": "周租",
@@ -1151,8 +1152,10 @@
   },
   "user": {
     "orders": {
-      "leaseOrders": "租赁",
-      "rtoOrders": "以租代购",
+      "leaseOrders": "租赁订单",
+      "leaseOrdersEntry": "租赁",
+      "rtoOrders": "以租代购订单",
+      "rtoOrdersEntry": "以租代购",
       "periodUnit": "期",
       "rentPeriodLabel": "租期",
       "entryTotal": "共{n}笔",
