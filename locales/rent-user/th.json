@@ -317,6 +317,13 @@
       "payDayOnStart": "ต้นงวด",
       "payDayBefore": "ก่อนถึงกำหนด {n} วัน",
       "payDayAfter": "หลังถึงกำหนด {n} วัน",
+      "progress": "ความคืบหน้า",
+      "receivable": "ยอดค้างรับรวม",
+      "received": "รับแล้ว",
+      "outstanding": "ยังไม่ได้รับ",
+      "overdueUnreceived": "เกินกำหนดยังไม่ได้รับ",
+      "overduePeriods": "งวดเกินกำหนด",
+      "financeSummary": "สรุปการเงิน",
       "progressTitle": "รายละเอียดงวด"
     }
   },

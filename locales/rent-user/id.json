@@ -317,6 +317,13 @@
       "payDayOnStart": "Pada awal periode",
       "payDayBefore": "{n} hari sebelum jatuh tempo",
       "payDayAfter": "{n} hari setelah jatuh tempo",
+      "progress": "Progres",
+      "receivable": "Total piutang",
+      "received": "Diterima",
+      "outstanding": "Belum diterima",
+      "overdueUnreceived": "Lewat tempo belum diterima",
+      "overduePeriods": "Periode lewat tempo",
+      "financeSummary": "Ringkasan dana",
       "progressTitle": "Rincian angsuran"
     }
   },

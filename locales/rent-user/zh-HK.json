@@ -317,6 +317,13 @@
       "payDayOnStart": "期初當天",
       "payDayBefore": "到期前{n}天",
       "payDayAfter": "到期後{n}天",
+      "progress": "進度",
+      "receivable": "應收總額",
+      "received": "已收",
+      "outstanding": "待收",
+      "overdueUnreceived": "逾期未收",
+      "overduePeriods": "逾期賬期",
+      "financeSummary": "資金彙總",
       "progressTitle": "賬期明細"
     }
   },

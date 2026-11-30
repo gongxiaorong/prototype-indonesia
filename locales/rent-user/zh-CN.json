@@ -317,6 +317,13 @@
       "payDayOnStart": "期初当天",
       "payDayBefore": "到期前{n}天",
       "payDayAfter": "到期后{n}天",
+      "progress": "进度",
+      "receivable": "应收总额",
+      "received": "已收",
+      "outstanding": "待收",
+      "overdueUnreceived": "逾期未收",
+      "overduePeriods": "逾期账期",
+      "financeSummary": "资金汇总",
       "progressTitle": "账期明细"
     }
   },
