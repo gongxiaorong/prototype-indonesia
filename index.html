@@ -2301,7 +2301,7 @@ body.host-single-m #root-user{display:none}
 </span>
 </div>
 </kv-card>
-<kv-card v-if="isRto(orderInfo)" :title="$t('common.rto.financeSummary')" class="mb-3" data-od-id="od-funds-summary-card">
+<kv-card v-if="isRto(orderInfo)" :title="$t('common.orders.fundsTitle')" class="mb-3" data-od-id="od-funds-summary-card">
 <kv-row :label="$t('common.orders.rent')" :value="fmtRp(feeStatAgg.rent,2)"></kv-row>
 <kv-row :label="$t('common.orders.deposit')" :value="fmtRp(feeStatAgg.deposit,2)"></kv-row>
 <kv-row v-if="feeStatAgg.final>0" :label="$t('common.rto.finalPayment')" :value="fmtRp(feeStatAgg.final,2)"></kv-row>
@@ -5196,7 +5196,7 @@ body.host-single-m #root-user{display:none}
 </span>
 </div>
 </kv-card>
-<kv-card :title="$t('common.rto.financeSummary')" class="mb-3" data-od-id="mc-od-funds-summary-card">
+<kv-card :title="$t('common.orders.fundsTitle')" class="mb-3" data-od-id="mc-od-funds-summary-card">
 <div data-od-id="mc-od-funds-summary">
 <kv-row :label="$t('common.orders.rent')" :value="mcFeeStat.rent"></kv-row>
 <kv-row :label="$t('common.orders.deposit')" :value="mcFeeStat.deposit"></kv-row>
