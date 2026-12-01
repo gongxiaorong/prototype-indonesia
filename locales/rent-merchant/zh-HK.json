@@ -831,8 +831,6 @@
       "confirmRefundTotal": "確認執行退款？合計退款 Rp{amount}",
       "payConfirmed": "付款確認成功",
       "noIdleVehicle": "暫無空閒車輛可選",
-      "anyVehicle": "不限制",
-      "anyBatteryModel": "不限制",
       "noIdleBattery": "暫無空閒電池可選",
       "datePickerStart": "選擇開始日期",
       "orderEnded": "訂單已結束",

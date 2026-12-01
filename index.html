@@ -10785,7 +10785,7 @@ function orderScopeText(o,kind){
   var raw=kind==='vehicle'?o.carModelList:o.batteryModelList;
   if(!Array.isArray(raw))return '';
   var list=raw.filter(Boolean);
-  if(!list.length)return t(kind==='vehicle'?'common.orders.anyVehicle':'common.orders.anyBatteryModel');
+  if(!list.length)return t('common.label.all');
   if(list.length<=2)return list.join('、');
   return t('user.orders.scopeCount',{n:list.length});
 }
@@ -12643,7 +12643,7 @@ function pkgScopeText(o,kind){
   var raw=kind==='vehicle'?o.carModelList:o.batteryModelList;
   if(!Array.isArray(raw))return '';
   var list=raw.filter(Boolean);
-  if(!list.length)return t(kind==='vehicle'?'merchant.orders.anyVehicle':'merchant.orders.anyBatteryModel');
+  if(!list.length)return t('common.label.all');
   if(list.length<=2)return list.join('、');
   return t('merchant.goods.scopeCount',{n:list.length});
 }

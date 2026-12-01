@@ -831,8 +831,6 @@
       "confirmRefundTotal": "Confirm the refund? Total refund Rp{amount}",
       "payConfirmed": "Payment confirmed",
       "noIdleVehicle": "No idle vehicle available",
-      "anyVehicle": "No Restriction",
-      "anyBatteryModel": "No Restriction",
       "noIdleBattery": "No idle battery available",
       "datePickerStart": "Select start date",
       "orderEnded": "Order ended",

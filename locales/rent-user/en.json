@@ -60,8 +60,6 @@
     },
     "orders": {
       "cancelOrder": "Cancel Order",
-      "anyVehicle": "No Restriction",
-      "anyBatteryModel": "No Restriction",
       "cancelTime": "Cancelled Time",
       "confirmCancelDesc": "Cancel this order? This cannot be undone.",
       "deposit": "Deposit",

@@ -60,8 +60,6 @@
     },
     "orders": {
       "cancelOrder": "ยกเลิกคำสั่งซื้อ",
-      "anyVehicle": "ไม่จำกัด",
-      "anyBatteryModel": "ไม่จำกัด",
       "cancelTime": "เวลายกเลิก",
       "confirmCancelDesc": "ยกเลิกคำสั่งซื้อนี้หรือไม่? ไม่สามารถย้อนกลับได้",
       "deposit": "เงินมัดจำ",

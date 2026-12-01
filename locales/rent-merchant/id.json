@@ -831,8 +831,6 @@
       "confirmRefundTotal": "Konfirmasi pengembalian dana? Total pengembalian Rp{amount}",
       "payConfirmed": "Konfirmasi pembayaran berhasil",
       "noIdleVehicle": "Tidak ada kendaraan kosong tersedia",
-      "anyVehicle": "Tanpa Batasan",
-      "anyBatteryModel": "Tanpa Batasan",
       "noIdleBattery": "Tidak ada baterai kosong tersedia",
       "datePickerStart": "Pilih tanggal mulai",
       "orderEnded": "Pesanan telah berakhir",

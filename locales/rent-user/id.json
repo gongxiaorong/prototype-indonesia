@@ -60,8 +60,6 @@
     },
     "orders": {
       "cancelOrder": "Batalkan Pesanan",
-      "anyVehicle": "Tanpa Batasan",
-      "anyBatteryModel": "Tanpa Batasan",
       "cancelTime": "Waktu Pembatalan",
       "confirmCancelDesc": "Batalkan pesanan ini? Tindakan ini tidak dapat diurungkan.",
       "deposit": "Deposit",

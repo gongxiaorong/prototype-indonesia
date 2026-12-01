@@ -60,8 +60,6 @@
     },
     "orders": {
       "cancelOrder": "取消訂單",
-      "anyVehicle": "不限制",
-      "anyBatteryModel": "不限制",
       "cancelTime": "取消時間",
       "confirmCancelDesc": "取消此訂單？取消後無法復原。",
       "deposit": "按金",

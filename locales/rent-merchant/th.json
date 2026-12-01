@@ -831,8 +831,6 @@
       "confirmRefundTotal": "ยืนยันการคืนเงินหรือไม่? รวมการคืนเงิน Rp{amount}",
       "payConfirmed": "ยืนยันการชำระเงินสำเร็จ",
       "noIdleVehicle": "ไม่มียานพาหนะว่าง",
-      "anyVehicle": "ไม่จำกัด",
-      "anyBatteryModel": "ไม่จำกัด",
       "noIdleBattery": "ไม่มีแบตเตอรี่ว่าง",
       "datePickerStart": "เลือกวันเริ่มต้น",
       "orderEnded": "คำสั่งซื้อสิ้นสุดแล้ว",
