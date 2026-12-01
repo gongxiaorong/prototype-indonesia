@@ -5566,41 +5566,36 @@ body.host-single-m #root-user{display:none}
  <!-- ═══ ORDER FEE DETAIL SUB-PAGE ═══ -->
  <page :open="ordersOV==='feedetail'" :z="510" :swipe-close="()=>goBack()" oid="order-fee-detail">
    <nav-bar :title="isRto(do_) ? $t('common.orders.periodList') : $t('common.rto.financeDetail')" border-color="#F0F0F0" @back="goBack"></nav-bar>
-   <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid" style="touch-action:pan-y">
-     <div class="flex flex-col gap-3">
-       <div class="-mx-4 bg-white flex items-center" style="border-bottom:1px solid #F0F0F0" data-od-id="mc-fee-toolbar">
+   <div class="bg-white shrink-0 flex items-center relative" style="border-bottom:1px solid #F0F0F0" data-od-id="mc-fee-toolbar">
          <div class="flex-1 min-w-0 overflow-x-auto hide-scroll">
            <div class="flex items-center gap-5 pl-4 pr-2 py-2.5" style="min-width:max-content">
-             <div v-if="!isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsType.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-type">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('common.label.type') }}</span>
-               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
-             </div>
-             <div v-if="!isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPlan.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-plan">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.feeChipPlan') }}</span>
-               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
-             </div>
-             <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPay.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-pay">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('common.label.status') }}</span>
-               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
-             </div>
-             <div v-if="isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPerf.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-perf">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.feeChipPerf') }}</span>
-               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
-             </div>
-             <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsCh.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-channel">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.feeChipChannel') }}</span>
-               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
+             <div data-cp @click="mcFeeToggleSortPanel" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeSortPanel||!mcFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-sort">
+               <span class="text-[13px] whitespace-nowrap">{{ mcFeeSortAsc ? $t('user.orders.rentPeriodLabel') : $t('merchant.orders.rentPeriodDesc') }}</span>
+               <span v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
              </div>
            </div>
          </div>
-         <div class="shrink-0 flex items-center pl-1.5 pr-3 py-2.5" data-od-id="mc-fee-filter-actions">
+         <div class="shrink-0 flex items-center pl-1.5 pr-3 py-1" data-od-id="mc-fee-filter-actions">
            <div style="width:1px;height:16px;background:#F0F1F4;margin-right:8px"></div>
-           <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-1 cursor-pointer active:opacity-60 relative" :style="mcFeeFsCount?{color:'var(--accent)'}:{color:'#666666'}" data-od-id="mc-fee-filter">
-             <span v-html="luci('sliders-horizontal','w-[18px] h-[18px]')"></span>
-             <span v-if="mcFeeFsCount" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full" style="background:var(--accent)" data-od-id="mc-fee-filter-badge"></span>
+           <div data-cp @click="mcFeeOpenFs" class="relative w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="mcFeeFsCount?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}" data-od-id="mc-fee-filter">
+             <span v-html="luci('sliders-horizontal','w-4 h-4')"></span>
+             <span v-if="mcFeeFsCount" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold text-white leading-none" style="background:var(--accent-2)" data-od-id="mc-fee-filter-badge">{{ mcFeeFsCount }}</span>
            </div>
          </div>
-       </div>
+         <div v-if="mcFeeSortPanel" class="absolute left-0 right-0 z-20" style="top:100%;height:160vh;background:rgba(0,0,0,.08)" data-cp @click="mcFeeSortPanel=false" data-od-id="mc-fee-sort-mask"></div>
+         <div v-if="mcFeeSortPanel" class="absolute left-0 right-0 z-30 bg-white flex flex-col" style="top:100%;box-shadow:0 3px 10px rgba(0,0,0,.06);border-bottom:1px solid #F0F1F4" data-od-id="mc-fee-sort-panel">
+           <div data-cp @click="mcFeeSetSort(true)" class="px-4 py-3 text-[14px] flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" :style="mcFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-sort-asc">
+             <span class="truncate">{{ $t('merchant.orders.rentPeriodAsc') }}</span>
+             <span v-if="mcFeeSortAsc" class="shrink-0" v-html="luci('check','w-4 h-4')"></span>
+           </div>
+           <div data-cp @click="mcFeeSetSort(false)" class="px-4 py-3 text-[14px] flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" :style="!mcFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-sort-desc">
+             <span class="truncate">{{ $t('merchant.orders.rentPeriodDesc') }}</span>
+             <span v-if="!mcFeeSortAsc" class="shrink-0" v-html="luci('check','w-4 h-4')"></span>
+           </div>
+         </div>
+   </div>
+   <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid" style="touch-action:pan-y">
+     <div class="flex flex-col gap-3">
        <div v-if="!mcFeeRowsView.length" class="pt-16 flex flex-col items-center justify-center" data-od-id="mc-fee-empty">
          <span v-html="luci('file-text','w-12 h-12 text-[#CCC]')" class="mb-4"></span>
          <span class="text-[14px] text-[#999]">{{ $t('common.label.emptyFeeDetail') }}</span>
@@ -5613,9 +5608,9 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.orders.rent')" :value="fmtRp(r.rent,2)"></kv-row>
 <kv-row v-if="r.periodNo===1&&!r.isFinalRow" :label="$t('common.orders.deposit')" :value="fmtRp(r.deposit,2)"></kv-row>
 <kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total,2)"></kv-row>
-<kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus"></kv-row>
 <kv-row :label="$t('common.rto.perfStatus')" :value="r.perfStatus" :value-style="{color:(r.voided?'#8A94A6':(r.perfColor||'#333333'))}"></kv-row>
 <kv-row :label="$t('user.charge.payChannel')" :value="r.payCode==='pending' ? '-' : chLabel(r.payChannel)"></kv-row>
+<kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus"></kv-row>
 <kv-row v-if="r.payTime&&r.payTime!=='-'" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
 <div v-if="r.voided" class="mt-2 text-[12px]" style="color:#999" data-od-id="mc-fee-rto-voided">{{ $t('common.rto.voided') }} · {{ $t('common.rto.notPayable') }}</div>
 <div v-else class="mt-2 flex items-center justify-between gap-2">
@@ -5670,13 +5665,6 @@ body.host-single-m #root-user{display:none}
  <!-- ═══ 账单明细筛选（支付状态 / 履约状态 / 支付渠道） ═══ -->
  <bottom-sheet :open="mcFeeFsOpen" :title="$t('merchant.vehicles.vehicleFilter')" :mask-z="600" max-h="70%" @close="mcFeeFsOpen=false">
   <div class="sheet-body px-5 pb-3" style="min-height:0">
-   <div style="margin-bottom:20px" data-od-id="mc-fee-fs-sort">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.action.sort') }}</div></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px">
-     <div data-cp @click="mcFeeSortAscD=true" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeSortAscD?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ $t('merchant.orders.sortAsc') }}</div>
-     <div data-cp @click="mcFeeSortAscD=false" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="!mcFeeSortAscD?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ $t('merchant.orders.sortDesc') }}</div>
-    </div>
-   </div>
    <div v-if="!isRto(do_)" style="margin-bottom:20px" data-od-id="mc-fee-fs-type">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('merchant.orders.orderTypeLabel') }}</div><div v-if="mcFeeFsTypeD.length" data-cp @click="mcFeeClearType" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -5696,7 +5684,7 @@ body.host-single-m #root-user{display:none}
     </div>
    </div>
    <div v-if="isRto(do_)" style="margin-bottom:20px" data-od-id="mc-fee-fs-perf">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.rto.perfStatus') }}</div><div v-if="mcFeeFsPerfD.length" data-cp @click="mcFeeClearPerf" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.rto.perfStatus') }}</div></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
      <div v-for="o in mcFeePerfOpts" :key="'mfr-'+o.v" data-cp @click="mcFeeTogglePerf(o.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeFsPerfD.indexOf(o.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ o.l }}</div>
     </div>
@@ -5845,31 +5833,22 @@ body.host-single-m #root-user{display:none}
 <div v-if="refundMode==='return'" class="flex mx-5 mb-3 shrink-0 rounded-full p-0.5 relative" style="background:#F6F7F9;border:1px solid #E5E5E5"><div class="flex-1 py-2 rounded-full text-[13px] font-medium text-center select-none" style="background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.06)">{{ $t('common.orders.deposit') }}</div></div>
 <div class="sheet-body px-5" style="max-height:52vh">
 <template v-if="refundMode!=='return'&&rTab==='rent'">
-<form-field v-if="rActiveChannel==='2C2P'" label="2C2P" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundRentCapCh['2C2P'],2)})">
+<!-- 租金按项累加：逐项填写退款金额，租金合计自动汇总 -->
+<template v-if="refundHasItems">
+<form-field v-for="(it,idx) in rRentItems" :key="'rtitem'+idx" :label="it.name" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(it.cap,2)})">
 <span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="rRent2c2p" type="number" min="0" :max="refundRentCapCh['2C2P']" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rRent2c2p,refundRentCapCh['2C2P'])" @blur="refundChBlur(rRent2c2p,refundRentCapCh['2C2P'])">
+<input v-model.number="it.amount" type="number" min="0" :max="it.cap" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundItemClamp(it)" @blur="refundItemClamp(it)" :data-od-id="'refund-item-'+idx">
 </form-field>
-<form-field v-if="rActiveChannel==='WALLET'" :label="$t('merchant.wallet.title')" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundRentCapCh['WALLET'],2)})">
+</template>
+<form-field v-else :label="$t('common.orders.rent')" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundRentCap,2)})">
 <span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="rRentWallet" type="number" min="0" :max="refundRentCapCh['WALLET']" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rRentWallet,refundRentCapCh['WALLET'])" @blur="refundChBlur(rRentWallet,refundRentCapCh['WALLET'])">
-</form-field>
-<form-field v-if="rActiveChannel==='OFFLINE'" :label="$t('common.orders.offlinePayment')" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundRentCapCh['OFFLINE'],2)})">
-<span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="rRentOffline" type="number" min="0" :max="refundRentCapCh['OFFLINE']" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rRentOffline,refundRentCapCh['OFFLINE'])" @blur="refundChBlur(rRentOffline,refundRentCapCh['OFFLINE'])">
+<input v-model.number="rRent" type="number" min="0" :max="refundRentCap" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rRent,refundRentCap)" @blur="refundChBlur(rRent,refundRentCap)">
 </form-field>
 </template>
 <template v-else>
-<form-field v-if="rActiveChannel==='2C2P'" label="2C2P" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundDepCapCh['2C2P'],2)})">
+<form-field :label="$t('common.orders.deposit')" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundDepCap,2)})">
 <span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="rDep2c2p" type="number" min="0" :max="refundDepCapCh['2C2P']" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rDep2c2p,refundDepCapCh['2C2P'])" @blur="refundChBlur(rDep2c2p,refundDepCapCh['2C2P'])">
-</form-field>
-<form-field v-if="rActiveChannel==='WALLET'" :label="$t('merchant.wallet.title')" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundDepCapCh['WALLET'],2)})">
-<span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="rDepWallet" type="number" min="0" :max="refundDepCapCh['WALLET']" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rDepWallet,refundDepCapCh['WALLET'])" @blur="refundChBlur(rDepWallet,refundDepCapCh['WALLET'])">
-</form-field>
-<form-field v-if="rActiveChannel==='OFFLINE'" :label="$t('common.orders.offlinePayment')" box-class="ff-box-gray" :hint="$t('merchant.orders.refundModalRentLimit',{amount:fmtRp(refundDepCapCh['OFFLINE'],2)})">
-<span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="rDepOffline" type="number" min="0" :max="refundDepCapCh['OFFLINE']" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rDepOffline,refundDepCapCh['OFFLINE'])">
+<input v-model.number="rDep" type="number" min="0" :max="refundDepCap" class="flex-1 px-2 py-3.5 text-[16px] font-medium" @input="refundChClamp(rDep,refundDepCap)" @blur="refundChBlur(rDep,refundDepCap)">
 </form-field>
 </template>
 <form-field :label="$t('merchant.orders.refundReason')" box-class="ff-box-gray is-area" :counter="(rReason||'').length" counter-max="255">
@@ -5911,32 +5890,23 @@ body.host-single-m #root-user{display:none}
 <!-- 租金 -->
 <template v-if="psTab==='rent'">
 <div v-if="psRentDiff" class="text-[12px] mb-2" :style="psRentDiff.cls">{{ psRentDiff.text }}</div>
-<form-field v-if="psActiveChannel==='2C2P'" label="2C2P" box-class="ff-box-gray" :error="psRentErr">
+<!-- 租金按项累加：逐项直改，租金合计自动汇总 -->
+<template v-if="psHasItems">
+<form-field v-for="(it,idx) in psItems" :key="'psitem'+idx" :label="it.name" box-class="ff-box-gray" :hint="$t('merchant.price.originAmount',{amount:fmtRp((psItemsOrig[idx]||{}).amount)})">
 <span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="psRent2c2p" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
+<input v-model.number="it.amount" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium" :data-od-id="'ps-item-'+idx">
 </form-field>
-<form-field v-if="psActiveChannel==='WALLET'" :label="$t('merchant.wallet.title')" box-class="ff-box-gray" :error="psRentErr">
+</template>
+<form-field v-else :label="$t('common.orders.rent')" box-class="ff-box-gray" :error="psRentErr" :hint="$t('merchant.price.originAmount',{amount:fmtRp(psRentPart)})">
 <span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="psRentWallet" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
-</form-field>
-<form-field v-if="psActiveChannel==='OFFLINE'" :label="$t('common.orders.offlinePayment')" box-class="ff-box-gray" :error="psRentErr">
-<span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="psRentOffline" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
+<input v-model.number="psRent" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
 </form-field>
 </template>
 <template v-else>
 <div v-if="psDepDiff" class="text-[12px] mb-2" :style="psDepDiff.cls">{{ psDepDiff.text }}</div>
-<form-field v-if="psActiveChannel==='2C2P'" label="2C2P" box-class="ff-box-gray" :error="psDepErr">
+<form-field :label="$t('common.orders.deposit')" box-class="ff-box-gray" :error="psDepErr" :hint="$t('merchant.price.originAmount',{amount:fmtRp(psDepPart)})">
 <span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="psDep2c2p" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
-</form-field>
-<form-field v-if="psActiveChannel==='WALLET'" :label="$t('merchant.wallet.title')" box-class="ff-box-gray" :error="psDepErr">
-<span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="psDepWallet" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
-</form-field>
-<form-field v-if="psActiveChannel==='OFFLINE'" :label="$t('common.orders.offlinePayment')" box-class="ff-box-gray" :error="psDepErr">
-<span class="pl-3.5 text-[16px] font-semibold shrink-0">Rp</span>
-<input v-model.number="psDepOffline" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
+<input v-model.number="psDep" type="number" min="0" step="1" class="flex-1 px-2 py-3.5 text-[16px] font-medium">
 </form-field>
 </template>
 <form-field :label="$t('merchant.profile.remark')" box-class="ff-box-gray is-area" :counter="(psReason||'').length" counter-max="255">
@@ -10388,7 +10358,7 @@ function cSkuRowsFor(shopId){
     list.forEach(function(e){
       out.push({
         name:nm,
-        desc:M.desc||'',
+        desc:(G&&G.remark)||M.desc||'',
         img:M.img||'#2B3F5F',
         type:gtype,
         entryId:e.id,
@@ -12672,6 +12642,7 @@ var do_=ref({id:'',model:'',vin:'',customer:'',phone:'',plan:'',amount:0,status:
 var dSt=ref(''),dPm=ref('online'),dCanceledPaid=ref('paid'),dPaySt=ref('paid');
 /* 演示面板：切换订单支付渠道（payChannel 三值），同步派生 dPm 与拆分明细，供退款/改价默认渠道使用 */
 function demoSetChannel(k){var ch=pcNorm(k)||'2C2P';dPm.value=ch==='OFFLINE'?'offline':'online';var o=do_.value;if(!o||!o.id)return;o.payChannel=ch;if(ch==='OFFLINE'){o.paymentSplit=null}else{var rent=Number(o.amount)||0,dep=depositOf(o);o.paymentSplit={rentSplit:[{method:ch,amount:rent}],depositSplit:[{method:ch,amount:dep}]}}}
+
 var filteredDemoPaySts=computed(()=>{if(dSt.value==='created')return[{v:'pending',l:'待支付'}];if(dSt.value==='complete')return[{v:'paid',l:'已支付'},{v:'partialRefund',l:'部分退款'},{v:'fullRefund',l:'全部退款'}];return demoPayStsFixed});
 var payStatus=computed(()=>{var m={pending:t('common.orders.payPending'),paid:t('common.orders.payPaid'),refunding:t('common.orders.refundProcessing'),partialRefund:t('merchant.orders.payPartialRefund'),fullRefund:t('merchant.orders.payFullRefund')};return m[dPaySt.value]||t('common.orders.payPaid')});
 var showPaid=computed(()=>vehSts.concat(['pickup']).indexOf(dSt.value)!==-1||(dSt.value==='cancelled'&&dCanceledPaid.value==='paid'));
@@ -12774,7 +12745,13 @@ function openUserPick(type){var code=type==='battery'?'battery.edit':'vehicle.ed
 function closeUserPick(){userPickActive.value='';userPickSel.value=null;userPickQ.value=''}
 function confirmUserPick(){var u=userPickSel.value;if(!u){toast(t('merchant.common.pleaseSelectUser'),'warn');return}if(userPickActive.value==='vehicle'){if(dv.value){dv.value.account=u.account;dv.value.phone=u.phone;dv.value.email=u.email;dv.value.status='占用中'}var mv=vehicles.value.find(function(x){return x.vin===dv.value.vin});if(mv){mv.account=u.account;mv.phone=u.phone;mv.email=u.email;mv.status='占用中'}}else if(userPickActive.value==='battery'){if(curBatt.value){curBatt.value.account=u.account;curBatt.value.phone=u.phone;curBatt.value.email=u.email;curBatt.value.status='占用中';var mb=batteries.value.find(function(b){return b.battNo===curBatt.value.battNo});if(mb){mb.account=u.account;mb.phone=u.phone;mb.email=u.email;mb.status='占用中'}}}vehUnboundFromOrder.value=false;battUnboundFromOrder.value=false;toast(t('merchant.profile.bindSuccess'),'success');userPickActive.value='';userPickSel.value=null;userPickQ.value=''}
 var refundMode=ref('return'),rTab=ref('rent'),rReason=ref('');
-var rRent2c2p=ref(0),rRentWallet=ref(0),rRentOffline=ref(0),rDep2c2p=ref(0),rDepWallet=ref(0),rDepOffline=ref(0),rActiveChannel=ref('2C2P');
+/* 退款金额：不再按渠道区分，直接填租金 / 押金退款额 */
+var rRent=ref(0),rDep=ref(0);
+/* 退款租金明细（按项累加）：主订单带多条费用项时逐项填写退款额，租金合计自动汇总 */
+var rRentItems=ref([]);
+var refundHasItems=computed(function(){ return refundMode.value!=='return'&&!rfRow.value&&rRentItems.value.length>0 });
+var rRentSum=computed(function(){ return refundHasItems.value?rRentItems.value.reduce(function(s,it){return s+(Number(it.amount)||0)},0):(Number(rRent.value)||0) });
+function refundItemClamp(it){var v=Number(it.amount);if(isNaN(v)||v<0)v=0;if(v>it.cap)v=it.cap;it.amount=v;}
 function refundDefSplit(amount,channel){var m=pcNorm(channel)||'2C2P';return Number(amount)>0?[{method:m,amount:Number(amount)}]:[];}
 function addSplitTo(map,list){(list||[]).forEach(function(c){if(!c||!c.method)return;var v=Number(c.amount)||0;if(v<=0)return;map[c.method]=(map[c.method]||0)+v;});}
 function renewDepOf(t,o){var v=Number(t&&t.deposit);return (v&&v>0)?v:0;}
@@ -12796,21 +12773,25 @@ var refundDepCapCh=computed(function(){
   if(sp&&sp.depositSplit&&sp.depositSplit.length)addSplitTo(m,sp.depositSplit);else addSplitTo(m,refundDefSplit(depositOf(d),pcOf(d)));
   return m;
 });
-var refundTotal=computed(function(){return (rRent2c2p.value||0)+(rRentWallet.value||0)+(rRentOffline.value||0)+(rDep2c2p.value||0)+(rDepWallet.value||0)+(rDepOffline.value||0);});
+/* 可退额度（金额口径）：原租金 / 押金按当前行取，不再按渠道拆分 */
+var refundRentCap=computed(function(){var m=refundRentCapCh.value||{};return (Number(m['2C2P'])||0)+(Number(m.WALLET)||0)+(Number(m.OFFLINE)||0)});
+var refundDepCap=computed(function(){var m=refundDepCapCh.value||{};return (Number(m['2C2P'])||0)+(Number(m.WALLET)||0)+(Number(m.OFFLINE)||0)});
+var refundTotal=computed(function(){return rRentSum.value+(Number(rDep.value)||0);});
 var refundValid=computed(function(){return refundMode.value==='return'||refundTotal.value>0;});
 function refundChClamp(refv,cap){var v=Number(refv.value);if(isNaN(v)||v<0)v=0;if(v>cap)v=cap;refv.value=v;}
 function refundChBlur(refv,cap){var v=Number(refv.value);if(isNaN(v)||v<0)v=0;if(v>cap)v=cap;if(Number(refv.value)!==v)refv.value=v;}
-function openRefund(mode,row){if(!orderPerm('order.detail')){deny();return}refundMode.value=mode;rfRow.value=(row&&row.isRenew)?row:null;rTab.value=mode==='return'?'deposit':'rent';rRent2c2p.value=0;rRentWallet.value=0;rRentOffline.value=0;rDep2c2p.value=0;rDepWallet.value=0;rDepOffline.value=0;rReason.value='';
-  // 单渠道默认：依据订单支付渠道，将可退金额预填到对应单一渠道，其余为 0（buildSplit / pushRefundRecord 内部 if 多渠道分支保留，方便后续扩展）
-  var _capR=refundRentCapCh.value||{}, _capD=refundDepCapCh.value||{};
-  var _ch=pcOf(do_.value);
-  if(_ch==='OFFLINE'){ rRentOffline.value=_capR.OFFLINE||0; rDepOffline.value=_capD.OFFLINE||0; }
-  else if(_ch==='WALLET'){ rRentWallet.value=_capR.WALLET||0; rDepWallet.value=_capD.WALLET||0; }
-  else { rRent2c2p.value=_capR['2C2P']||0; rDep2c2p.value=_capD['2C2P']||0; }
-  rActiveChannel.value=_ch;
+function openRefund(mode,row){if(!orderPerm('order.detail')){deny();return}refundMode.value=mode;rfRow.value=(row&&row.isRenew)?row:null;rTab.value=mode==='return'?'deposit':'rent';rReason.value='';
+  // 默认预填可退额度（退货模式只退押金），金额不再区分渠道；租金按项累加时逐项带出明细
+  var o=do_.value;
+  /* 租金按项累加仅用于租赁主订单（RTO 账期 / 续租单按单一金额退款） */
+  var mainRow=!row||row.kind==='主订单';
+  var its=(mode!=='return'&&mainRow&&o&&!isRto(o)&&o.feeItems)?o.feeItems.filter(function(it){return (Number(it.amount)||0)>0}):[];
+  rRentItems.value=its.length>1?its.map(function(it){return {name:it.name,amount:Number(it.amount)||0,cap:Number(it.amount)||0}}):[];
+  rRent.value=(mode==='return'||rRentItems.value.length)?0:(Number(refundRentCap.value)||0);
+  rDep.value=Number(refundDepCap.value)||0;
   showRefund.value=true;}
 var refundSaving=ref(false);
-function submitRefund(){if(refundSaving.value)return;if(refundMode.value!=='return'&&refundTotal.value<=0){toast(t('common.toast.fillRefundAmount'),'warn');return}refundSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;refundSaving.value=false;ordersMod.value='refundConfirm'},600)}
+function submitRefund(){if(refundSaving.value)return;if(refundMode.value!=='return'&&refundTotal.value<=0){toast(t('common.toast.fillRefundAmount'),'warn');return}if(refundHasItems.value&&rRentSum.value>refundRentCap.value+0.001){toast(t('merchant.chargingOrder.refundExceed'),'warn');return}refundSaving.value=true;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;refundSaving.value=false;ordersMod.value='refundConfirm'},600)}
  /* ══ Order Refund Records ══ */
   const orderRefunds=ref({
 'YD202608100007':[
@@ -12850,12 +12831,13 @@ function submitRefund(){if(refundSaving.value)return;if(refundMode.value!=='retu
   function pushRefundRecord(){
    var oid=do_.value&&do_.value.id;if(!oid)return;
    var row=rfRow.value;var sub=(row&&row.isRenew)?((do_.value.renewSubOrders||[]).find(function(s){return s&&s.subOrderNo===row.subOrderNo})||null):null;
-   var r2=Number(rRent2c2p.value)||0,rw=Number(rRentWallet.value)||0,ro=Number(rRentOffline.value)||0;
-   var d2=Number(rDep2c2p.value)||0,dw=Number(rDepWallet.value)||0,dor=Number(rDepOffline.value)||0;
-   var rentSplit=[],depositSplit=[];
-   if(r2>0)rentSplit.push({method:'2C2P',amount:r2});if(rw>0)rentSplit.push({method:'WALLET',amount:rw});if(ro>0)rentSplit.push({method:'OFFLINE',amount:ro});
-   if(d2>0)depositSplit.push({method:'2C2P',amount:d2});if(dw>0)depositSplit.push({method:'WALLET',amount:dw});if(dor>0)depositSplit.push({method:'OFFLINE',amount:dor});
-   var rent=r2+rw+ro,dep=d2+dw+dor;
+   var rent=rRentSum.value,dep=Number(rDep.value)||0;
+   /* 退款金额不再区分渠道：退款记录按原支付渠道记一条；按项累加时租金按明细逐条记录 */
+   var ch=pcNorm(pcOf(do_.value))||'OFFLINE';
+   var items=[];
+   if(refundHasItems.value){rRentItems.value.forEach(function(it){var v=Number(it.amount)||0;if(v>0)items.push({part:'rent',itemName:it.name,method:ch,amount:v})})}
+   else if(rent>0)items.push({part:'rent',method:ch,amount:rent});
+   if(dep>0)items.push({part:'deposit',method:ch,amount:dep});
    if(!orderRefunds.value[oid])orderRefunds.value[oid]=[];
    var rec={
     refundNo:'TK'+Date.now(),
@@ -12867,7 +12849,7 @@ function submitRefund(){if(refundSaving.value)return;if(refundMode.value!=='retu
     targetNo:sub?sub.subOrderNo:oid,
     refundSource:'',
     refundStatus:'REFUNDING',
-    items:[].concat(rentSplit.map(function(c){return {part:'rent',method:c.method,amount:c.amount}})).concat(depositSplit.map(function(c){return {part:'deposit',method:c.method,amount:c.amount}}))
+    items:items
    };
    orderRefunds.value[oid].unshift(rec);
    if(sub)sub.subPayStatus='退款中';
@@ -12882,9 +12864,10 @@ function submitRefund(){if(refundSaving.value)return;if(refundMode.value!=='retu
 function depositOf(o){ return (o&&o.deposit!=null)?o.deposit:500 }
 function chLabel(m){ return ({ '2C2P':'2C2P', WALLET:t('merchant.wallet.title'), OFFLINE:t('common.orders.offlinePayment') })[m]||m }
 function psAllocText(list){ return ((list||[]).filter(function(c){return c&&Number(c.amount)>0})).map(function(c){return chLabel(c.method)+' '+fmtRp(c.amount)}).join('、')||'-' }
-function buildSplit(a,b,c){ var r=[]; a=Number(a)||0;b=Number(b)||0;c=Number(c)||0; if(a>0)r.push({method:'2C2P',amount:a}); if(b>0)r.push({method:'WALLET',amount:b}); if(c>0)r.push({method:'OFFLINE',amount:c}); return r }
-var showPaySplit=ref(false), psRent2c2p=ref(0), psRentWallet=ref(0), psRentOffline=ref(0), psDep2c2p=ref(0), psDepWallet=ref(0), psDepOffline=ref(0), psReason=ref(''), psTab=ref('rent'), showMoreActions=ref(false), psConfirmMod=ref(null), psActiveChannel=ref('2C2P');
-function applySplit(list,refs){ (list||[]).forEach(function(c){ if(!c)return; var v=Number(c.amount)||0; if(c.method==='2C2P')refs[0].value=v; else if(c.method==='WALLET')refs[1].value=v; else if(c.method==='OFFLINE')refs[2].value=v }) }
+var showPaySplit=ref(false), psRent=ref(0), psDep=ref(0), psReason=ref(''), psTab=ref('rent'), showMoreActions=ref(false), psConfirmMod=ref(null);
+/* 租金明细（按项累加）：主订单带多条费用项时逐项直改，租金合计自动汇总；无明细则改单一租金 */
+var psItems=ref([]), psItemsOrig=ref([]);
+var psHasItems=computed(function(){ return psItems.value.length>0 });
 function psDefaultSplit(amount){ var m=pcOf(do_.value); return Number(amount)>0?[{method:m,amount:Number(amount)}]:[] }
 /* ══ 改价目标：psTarget=null 表示主订单；否则为续租子单对象（续租无独立押金，仅可改租金） ══ */
 var psTarget=ref(null);
@@ -12901,29 +12884,25 @@ function openPaySplit(row){
   if(!orderPerm('order.detail')){deny();return}
   var o=do_.value; if(!o)return;
   psTarget.value=(row&&row.isRenew)?((o.renewSubOrders||[]).find(function(s){return s&&s.subOrderNo===row.subOrderNo})||null):null;
-  var t=psTarget.value; var sp=t?(t.paymentSplit||null):(o.paymentSplit||null);
-  psRent2c2p.value=0;psRentWallet.value=0;psRentOffline.value=0;psDep2c2p.value=0;psDepWallet.value=0;psDepOffline.value=0;psReason.value=''; psTab.value='rent';
-  if(sp&&((sp.rentSplit&&sp.rentSplit.length)||(sp.depositSplit&&sp.depositSplit.length))){
-    applySplit(sp.rentSplit,[psRent2c2p,psRentWallet,psRentOffline]);
-    applySplit(sp.depositSplit,[psDep2c2p,psDepWallet,psDepOffline]);
-  } else {
-    var rb=psRentBase(), db=psDepBase();
-    var m=pcOf(t||o);
-    if(m==='OFFLINE'){ psRentOffline.value=rb; psDepOffline.value=db; }
-    else if(m==='WALLET'){ psRentWallet.value=rb; psDepWallet.value=db; }
-    else { psRent2c2p.value=rb; psDep2c2p.value=db; }
-  }
-  psActiveChannel.value=pcOf(psTarget.value||do_.value);
+  psReason.value=''; psTab.value='rent';
+  /* 金额口径：直接带出当前租金 / 押金，不分渠道；租金按项累加的单据逐项带出明细 */
+  var its=(!psTarget.value&&o.feeItems)?o.feeItems.filter(function(it){return (Number(it.amount)||0)>0}):[];
+  psItems.value=its.length>1?its.map(function(it){return {name:it.name,amount:Number(it.amount)||0}}):[];
+  psItemsOrig.value=its.length>1?its.map(function(it){return {name:it.name,amount:Number(it.amount)||0}}):[];
+  psRent.value=psRentBase();
+  psDep.value=psDepBase();
   showPaySplit.value=true;
 }
 function submitPaySplit(){
   if(!psValid.value)return;
-  var o=do_.value,t=psTarget.value;
-  var rentSplit=buildSplit(psRent2c2p.value,psRentWallet.value,psRentOffline.value);
-  var depositSplit=buildSplit(psDep2c2p.value,psDepWallet.value,psDepOffline.value);
+  var o=do_.value,tg=psTarget.value;
+  var ch=pcNorm(pcOf(tg||o))||'OFFLINE';
   var newRent=psRentSum.value;
   var newDeposit=psDepSum.value;
-  var before=t?psRenewSnap(t):buildBeforeSnapshot(o);
+  /* 改价不再按渠道拆分金额：租金 / 押金各记到原支付渠道一条 */
+  var rentSplit=Number(newRent)>0?[{method:ch,amount:newRent}]:[];
+  var depositSplit=Number(newDeposit)>0?[{method:ch,amount:newDeposit}]:[];
+  var before=tg?psRenewSnap(tg):buildBeforeSnapshot(o);
   var after={ rentFee:newRent, deposit:newDeposit, rentSplit:rentSplit, depositSplit:depositSplit };
   // 显示二次确认弹窗
   psConfirmMod.value={ 
@@ -12939,15 +12918,17 @@ function submitPaySplit(){
 }
 const psDoLoading=ref(false); function psDoSubmit(){if(psDoLoading.value)return;psDoLoading.value=true;setTimeout(()=>{psDoLoading.value=false;
   var m=psConfirmMod.value; if(!m) return;
-  var o=do_.value,t=psTarget.value;
-  if(t){
-    t.renewRentFee=m.newRent;
-    t.deposit=m.newDeposit;
-    t.paymentSplit={ rentSplit:m.rentSplit, depositSplit:m.depositSplit };
-    if(!t.paySplitAudits)t.paySplitAudits=[];
-    t.paySplitAudits.push({ splitNo:'CF'+Date.now(), operatorAccount:'zhang.wei', createTime:now(), reason:psReason.value||'', before:m.before, after:m.after });
+  var o=do_.value,tg=psTarget.value;
+  if(tg){
+    tg.renewRentFee=m.newRent;
+    tg.deposit=m.newDeposit;
+    tg.paymentSplit={ rentSplit:m.rentSplit, depositSplit:m.depositSplit };
+    if(!tg.paySplitAudits)tg.paySplitAudits=[];
+    tg.paySplitAudits.push({ splitNo:'CF'+Date.now(), operatorAccount:'zhang.wei', createTime:now(), reason:psReason.value||'', before:m.before, after:m.after });
   } else {
     o.amount=m.newRent; o.deposit=m.newDeposit;
+    /* 按项累加：改价后的费用项一并写回，保证订单明细合计 = 改后租金 */
+    if(psItems.value.length)o.feeItems=psItems.value.map(function(it){return {name:it.name,amount:psRound(it.amount)}});
     o.paymentSplit={ rentSplit:m.rentSplit, depositSplit:m.depositSplit };
     if(!o.paySplitAudits)o.paySplitAudits=[];
     o.paySplitAudits.push({ splitNo:'CF'+Date.now(), operatorAccount:'zhang.wei', createTime:now(), reason:psReason.value||'', before:m.before, after:m.after });
@@ -12959,14 +12940,14 @@ const psDoLoading=ref(false); function psDoSubmit(){if(psDoLoading.value)return;
 var psRound=function(n){ return Math.round((Number(n)||0)*100)/100 };
 var psRentPart=computed(function(){ return psRentBase() });
 var psDepPart=computed(function(){ return psDepBase() });
-var psRentSum=computed(function(){ return psRound(psRent2c2p.value+psRentWallet.value+psRentOffline.value) });
-var psDepSum=computed(function(){ return psRound(psDep2c2p.value+psDepWallet.value+psDepOffline.value) });
-// 改价：各渠道合计即新金额，金额允许为 0（整部分清零合法），但不能为空
+var psRentSum=computed(function(){ return psItems.value.length?psRound(psItems.value.reduce(function(s,it){return s+(Number(it.amount)||0)},0)):psRound(psRent.value) });
+var psDepSum=computed(function(){ return psRound(psDep.value) });
+// 改价：金额允许为 0（整部分清零合法），但不能为空
 function psBlank(v){ return v===''||v==null||(typeof v==='number'&&isNaN(v)) }
-var psRentInput=computed(function(){ return psActiveChannel.value==='WALLET'?psRentWallet:psActiveChannel.value==='OFFLINE'?psRentOffline:psRent2c2p });
-var psDepInput=computed(function(){ return psActiveChannel.value==='WALLET'?psDepWallet:psActiveChannel.value==='OFFLINE'?psDepOffline:psDep2c2p });
-var psRentValid=computed(function(){ return !psBlank(psRentInput.value.value) });
-var psDepValid=computed(function(){ return !psBlank(psDepInput.value.value) });
+var psRentInput=psRent;
+var psDepInput=psDep;
+var psRentValid=computed(function(){ if(psItems.value.length)return psItems.value.every(function(it){return !psBlank(it.amount)}); return !psBlank(psRentInput.value) });
+var psDepValid=computed(function(){ return !psBlank(psDepInput.value) });
 var psRentErr=computed(function(){ return psRentValid.value?'':t('merchant.price.amountRequired') });
 var psDepErr=computed(function(){ return psDepValid.value?'':t('merchant.price.amountRequired') });
 var psValid=computed(function(){ return psRentValid.value&&psDepValid.value });
@@ -13219,7 +13200,7 @@ var feeRows=computed(function(){
   if(isRto(d)) return mcRtoFeeRows(d);
   var main={ kind:'主订单', kindLabel:t('merchant.orders.mainOrder'), renew:'-', plan:planText(d)||rentPlanText(d), period:(d.rentStart||'-')+' ~ '+rentEndOf(d), periodStart:d.rentStart||'', periodEnd:rentEndOf(d)||'', rent:Number(d.amount)||0, deposit:depositOf(d), total:(Number(d.amount)||0)+depositOf(d), payStatus:feePayStatus(), payCode:(dSt.value==='created'?'pending':(dPaySt.value||'paid')),payKey:(dSt.value==='created'?'pending':(dPaySt.value||'paid')), payChannel:pcOf(d), payTime:(d.payTime||(showPaid.value?'2025-01-18 13:30:00':'-')), createTime:(d.created||'-'), orderTypeKey:'main', planKey:feePlanKeyOf(d) };
   var rows=[main];
-  (d.renewSubOrders||[]).forEach(function(r){ var _rd=renewDepOf(r,d); rows.push({ kind:renewKindLabel(r), isRenew:true, subOrderNo:r.subOrderNo, payChannel:(pcNorm(r.payChannel)||pcOf(d)), renew:renewKindLabel(r), paymentSplit:(r.paymentSplit||null), plan:planText(r)||rentPlanText(r), period:(r.newRentStart||'-')+' ~ '+(r.newRentEnd||'-'), rent:Number(r.renewRentFee)||0, deposit:_rd, total:(Number(r.renewRentFee)||0)+_rd, payStatus:(r.subPayStatus||'-'),payStatusLabel:renewPayStatusLabel(r.subPayStatus),payCode:renewPayStatusCode(r.subPayStatus),payKey:(renewPayStatusCode(r.subPayStatus)||'pending'),payTime:(r.payTime||r.subPayTime||'-'), createTime:(r.createTime||'-'), orderTypeKey:(/auto/i.test(String(r.renewType||''))?'auto':'manual'), planKey:feePlanKeyOf(r) }); });
+  (d.renewSubOrders||[]).forEach(function(r){ var _rd=renewDepOf(r,d); rows.push({ kind:renewKindLabel(r), isRenew:true, subOrderNo:r.subOrderNo, payChannel:(pcNorm(r.payChannel)||pcOf(d)), renew:renewKindLabel(r), paymentSplit:(r.paymentSplit||null), plan:planText(r)||rentPlanText(r), period:(r.newRentStart||'-')+' ~ '+(r.newRentEnd||'-'), periodStart:(r.newRentStart||''), periodEnd:(r.newRentEnd||''), rent:Number(r.renewRentFee)||0, deposit:_rd, total:(Number(r.renewRentFee)||0)+_rd, payStatus:(r.subPayStatus||'-'),payStatusLabel:renewPayStatusLabel(r.subPayStatus),payCode:renewPayStatusCode(r.subPayStatus),payKey:(renewPayStatusCode(r.subPayStatus)||'pending'),payTime:(r.payTime||r.subPayTime||'-'), createTime:(r.createTime||'-'), orderTypeKey:(/auto/i.test(String(r.renewType||''))?'auto':'manual'), planKey:feePlanKeyOf(r) }); });
   return rows;
 });
 /* 账期卡片展示顺序：RTO 按第 1 期 → 第 N 期 → 尾款正序；租赁主订单在前、续租单由新到旧 */
@@ -13244,26 +13225,27 @@ var mcFeeFsPay=ref([]),mcFeeFsPerf=ref([]),mcFeeFsCh=ref([]),mcFeeFsType=ref([])
 /* 弹层草稿：点「确定」才写回生效值，关闭 / 重置不改变已生效条件 */
 var mcFeeFsPayD=ref([]),mcFeeFsPerfD=ref([]),mcFeeFsChD=ref([]),mcFeeFsTypeD=ref([]),mcFeeFsPlanD=ref([]);
 var mcFeeSortAsc=ref(true);
-var mcFeeSortAscD=ref(true);
 var mcFeePage=ref(1);
 function mcFeeResetPage(){mcFeePage.value=1}
 function mcFeeToggle(listRef,v){var arr=listRef.value.slice();var i=arr.indexOf(v);if(i===-1)arr.push(v);else arr.splice(i,1);listRef.value=arr}
 function mcFeeTogglePay(v){mcFeeToggle(mcFeeFsPayD,v)}
-function mcFeeTogglePerf(v){mcFeeToggle(mcFeeFsPerfD,v)}
+function mcFeeTogglePerf(v){mcFeeFsPerfD.value=mcFeeFsPerfD.value.indexOf(v)!==-1?[]:[v]}
 function mcFeeToggleCh(v){mcFeeToggle(mcFeeFsChD,v)}
 function mcFeeToggleType(v){mcFeeToggle(mcFeeFsTypeD,v)}
 function mcFeeTogglePlan(v){mcFeeToggle(mcFeeFsPlanD,v)}
 function mcFeeClearPay(){mcFeeFsPayD.value=[]}
-function mcFeeClearPerf(){mcFeeFsPerfD.value=[]}
 function mcFeeClearCh(){mcFeeFsChD.value=[]}
 function mcFeeClearType(){mcFeeFsTypeD.value=[]}
 function mcFeeClearPlan(){mcFeeFsPlanD.value=[]}
-function mcFeeOpenFs(){mcFeeFsPayD.value=mcFeeFsPay.value.slice();mcFeeFsPerfD.value=mcFeeFsPerf.value.slice();mcFeeFsChD.value=mcFeeFsCh.value.slice();mcFeeFsTypeD.value=mcFeeFsType.value.slice();mcFeeFsPlanD.value=mcFeeFsPlan.value.slice();mcFeeSortAscD.value=mcFeeSortAsc.value;mcFeeFsOpen.value=true}
-function mcFeeResetDraft(){mcFeeFsPayD.value=[];mcFeeFsPerfD.value=[];mcFeeFsChD.value=[];mcFeeFsTypeD.value=[];mcFeeFsPlanD.value=[];mcFeeSortAscD.value=true}
-function mcFeeApplyFs(){mcFeeFsPay.value=mcFeeFsPayD.value.slice();mcFeeFsPerf.value=mcFeeFsPerfD.value.slice();mcFeeFsCh.value=mcFeeFsChD.value.slice();mcFeeFsType.value=mcFeeFsTypeD.value.slice();mcFeeFsPlan.value=mcFeeFsPlanD.value.slice();mcFeeSortAsc.value=mcFeeSortAscD.value;mcFeeResetPage();mcFeeFsOpen.value=false}
+var mcFeeSortPanel=ref(false);
+function mcFeeToggleSortPanel(){mcFeeSortPanel.value=!mcFeeSortPanel.value}
+function mcFeeSetSort(v){mcFeeSortAsc.value=!!v;mcFeeSortPanel.value=false;mcFeeResetPage()}
+function mcFeeOpenFs(){mcFeeSortPanel.value=false;mcFeeFsPayD.value=mcFeeFsPay.value.slice();mcFeeFsPerfD.value=mcFeeFsPerf.value.slice();mcFeeFsChD.value=mcFeeFsCh.value.slice();mcFeeFsTypeD.value=mcFeeFsType.value.slice();mcFeeFsPlanD.value=mcFeeFsPlan.value.slice();mcFeeFsOpen.value=true}
+function mcFeeResetDraft(){mcFeeFsPayD.value=[];mcFeeFsPerfD.value=[];mcFeeFsChD.value=[];mcFeeFsTypeD.value=[];mcFeeFsPlanD.value=[]}
+function mcFeeApplyFs(){mcFeeFsPay.value=mcFeeFsPayD.value.slice();mcFeeFsPerf.value=mcFeeFsPerfD.value.slice();mcFeeFsCh.value=mcFeeFsChD.value.slice();mcFeeFsType.value=mcFeeFsTypeD.value.slice();mcFeeFsPlan.value=mcFeeFsPlanD.value.slice();mcFeeResetPage();mcFeeFsOpen.value=false}
 function mcFeeResetFs(){mcFeeFsPay.value=[];mcFeeFsPerf.value=[];mcFeeFsCh.value=[];mcFeeFsType.value=[];mcFeeFsPlan.value=[];mcFeeSortAsc.value=true;mcFeeResetDraft();mcFeeResetPage()}
 function mcFeeLoadMore(){mcFeePage.value++}
-function mcOpenFeeDetail(){mcFeeResetFs();mcFeeSortAsc.value=true;mcFeeSortAscD.value=true;mcFeeResetPage();navOpen();ordersOV.value='feedetail'}
+function mcOpenFeeDetail(){mcFeeResetFs();mcFeeSortPanel.value=false;mcFeeResetPage();navOpen();ordersOV.value='feedetail'}
 var mcFeeFsCount=computed(function(){return mcFeeFsPay.value.length+mcFeeFsPerf.value.length+mcFeeFsCh.value.length+mcFeeFsType.value.length+mcFeeFsPlan.value.length});
 var mcFeeTypeOpts=computed(function(){return [{v:'main',l:t('merchant.orders.mainOrder')},{v:'manual',l:t('common.orders.manualRenew')},{v:'auto',l:t('common.orders.autoRenew')}]});
 var mcFeePlanOpts=computed(function(){return [{v:'hour',l:t('common.profile.planHour')},{v:'day',l:t('common.profile.planDay')},{v:'week',l:t('common.label.periodWeek')},{v:'month',l:t('common.label.planMonth')}]});
@@ -13288,7 +13270,9 @@ var mcFeeRowsFiltered=computed(function(){
   }else{
     var main=rows.filter(function(r){return r&&!r.isRenew});
     var renew=rows.filter(function(r){return r&&r.isRenew});
-    renew.sort(function(a,b){var x=String(a.createTime||''),y=String(b.createTime||'');return asc?x.localeCompare(y):y.localeCompare(x)});
+    /* 租期排序：按续租租期起始时间（'YYYY-MM-DD ~ …' 前缀），缺失时回退创建时间 */
+    var key=function(r){var p=String((r&&r.period)||'').split('~')[0].trim();return p&&p!=='-'?p:String((r&&r.createTime)||'')};
+    renew.sort(function(a,b){var x=key(a),y=key(b);return asc?x.localeCompare(y):y.localeCompare(x)});
     rows=main.concat(renew);
   }
   return rows;
@@ -15300,6 +15284,28 @@ function initI18nData(){
       if(x.s==='cancelled')o.cancelTime='2026-11-12 10:00:00';
       return o;
     });
+    /* 演示「租金按项累加」订单：租金由多条费用项累加（明细合计 = 订单租金 6.200.000） */
+    orders.value.push({
+      id:'YD202609010099',vin:'',battNo:'',customer:'陈嘉',phone:'+86 13800008888',email:'',
+      account:'user099',status:'created',type:'package',item:ITEM,desc:ITEM_DESC,store:STORE,
+      plan:'月租 × 1',planPeriod:3,planCount:1,amount:6200000,deposit:500000,
+      paySt:'pending',payTime:'',payChannel:'2C2P',
+      paymentSplit:{rentSplit:[{method:'2C2P',amount:6200000}],depositSplit:[{method:'2C2P',amount:500000}]},
+      created:'2026-11-10 10:00:00',rentStart:'2026-11-10 10:30:00',rentEnd:'2026-12-10 10:30:00',
+      feeItems:[{name:'车辆租金',amount:3600000},{name:'电池租金',amount:2000000},{name:'服务费',amount:600000}],
+      renewOrders:[],paySplitAudits:[],businessMode:'lease'
+    });
+    /* 同上，租赁中（已支付）版本：用于走查租金按项累加订单的退款 / 结束订单 */
+    orders.value.push({
+      id:'YD202609010098',vin:'',battNo:'',customer:'林晓',phone:'+86 13800007777',email:'',
+      account:'user098',status:'progress',type:'package',item:ITEM,desc:ITEM_DESC,store:STORE,
+      plan:'月租 × 1',planPeriod:3,planCount:1,amount:6200000,deposit:500000,
+      paySt:'paid',payTime:'2026-11-10 10:05:00',payChannel:'2C2P',
+      paymentSplit:{rentSplit:[{method:'2C2P',amount:6200000}],depositSplit:[{method:'2C2P',amount:500000}]},
+      created:'2026-11-10 10:00:00',rentStart:'2026-11-10 10:30:00',rentEnd:'2026-12-10 10:30:00',
+      feeItems:[{name:'车辆租金',amount:3600000},{name:'电池租金',amount:2000000},{name:'服务费',amount:600000}],
+      renewOrders:[],paySplitAudits:[],businessMode:'lease'
+    });
     orders.value.sort(function(a,b){return (statusRank[a.status]??99)-(statusRank[b.status]??99)});
   })();
   orders.value.forEach((o,i)=>{o.account='user'+String(i+1).padStart(3,'0'); if(o.deposit==null)o.deposit=500; if(o.paymentSplit===undefined)o.paymentSplit=null; if(!o.paySplitAudits)o.paySplitAudits=[]; if(!o.email)o.email='user'+String(i+1).padStart(3,'0')+'@yadea.id';
@@ -15381,14 +15387,14 @@ batteries,battQ,battPill,battPills,battPillCnt,batterFiltered,curBatt,battUser,b
 ordersFsSt,ordersFsPlan,ordersFsPay,ordersFsPaySt,ordersFsStore,ordersFsStart,ordersFsEnd,ordersFsGoods,ordersFsAsset,ordersFsNo,ordersFsUser,ordersFsType,ordersFsStC,ordersFsPlanC,ordersFsPayC,ordersFsPayStC,ordersFsStoreC,ordersFsGoodsC,ordersFsAssetC,ordersFsNoC,ordersFsUserC,ordersFsTypeC,ordersFsPlanOpts,ordersStoreOpts,ordersTypeOpts,ordersPickStore,ordersPickType,ordersPayChannelOpts,ordersFsStartC,ordersFsEndC,ordersHasF,ordersActiveF,ordersFCount,
 ordersDatePicker,ordersDateDraft,ordersDateYears,ordersDateDays,ordersDateWheelYear,ordersDateWheelMonth,ordersDateWheelDay,
 openOrdersDatePicker,cancelOrdersDatePicker,confirmOrdersDatePicker,onOrdersDateWheelScroll,
-do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeeRowsView,mcFeeHasMoreRows,mcFeeSortAsc,mcFeeFsOpen,mcFeeFsPay,mcFeeFsPerf,mcFeeFsCh,mcFeeFsCount,mcFeePayOpts,mcFeePerfOpts,mcFeeChOpts,mcFeeTogglePay,mcFeeTogglePerf,mcFeeToggleCh,mcFeeToggleType,mcFeeTogglePlan,mcFeeResetFs,mcFeeClearPay,mcFeeClearPerf,mcFeeClearCh,mcFeeClearType,mcFeeClearPlan,mcFeeFsType,mcFeeFsPlan,mcFeeSortAscD,mcFeeFsPayD,mcFeeFsPerfD,mcFeeFsChD,mcFeeFsTypeD,mcFeeFsPlanD,mcFeeOpenFs,mcFeeApplyFs,mcFeeResetDraft,mcFeeTypeOpts,mcFeePlanOpts,mcFeeLoadMore,mcOpenFeeDetail,mcFeeConfirmRow,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
+do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeeRowsView,mcFeeHasMoreRows,mcFeeSortAsc,mcFeeFsOpen,mcFeeFsPay,mcFeeFsPerf,mcFeeFsCh,mcFeeFsCount,mcFeePayOpts,mcFeePerfOpts,mcFeeChOpts,mcFeeTogglePay,mcFeeTogglePerf,mcFeeToggleCh,mcFeeToggleType,mcFeeTogglePlan,mcFeeResetFs,mcFeeClearPay,mcFeeClearCh,mcFeeClearType,mcFeeClearPlan,mcFeeFsType,mcFeeFsPlan,mcFeeSortPanel,mcFeeToggleSortPanel,mcFeeSetSort,mcFeeFsPayD,mcFeeFsPerfD,mcFeeFsChD,mcFeeFsTypeD,mcFeeFsPlanD,mcFeeOpenFs,mcFeeApplyFs,mcFeeResetDraft,mcFeeTypeOpts,mcFeePlanOpts,mcFeeLoadMore,mcOpenFeeDetail,mcFeeConfirmRow,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
 primaryLabel,primaryDanger,
 ordersModTitle,ordersModDesc,ordersModDanger,orderPickActive,orderPickIsBatt,pkgScopeText,orderPickQ,orderPickSel,orderPickList,orderPickEmpty,openOrderPick,closeOrderPick,confirmOrderPick,orderPickScan,users,userPickActive,userPickQ,userPickSel,userPickList,userPickEmpty,openUserPick,closeUserPick,confirmUserPick,
-refundMode,rTab,rReason,rRent2c2p,rRentWallet,rRentOffline,rDep2c2p,rDepWallet,rDepOffline,refundTotal,refundValid,refundRentCapCh,refundDepCapCh,orderRefundAgg,refundChannelBreakdown,refundRentOpen,refundDepOpen,refundTotalOpen,rActiveChannel,
+refundMode,rTab,rReason,rRent,rDep,rRentItems,rRentSum,refundHasItems,refundItemClamp,refundTotal,refundValid,refundRentCap,refundDepCap,orderRefundAgg,refundChannelBreakdown,refundRentOpen,refundDepOpen,refundTotalOpen,
 sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,ocMcCall,demoSetChannel,copyId,copyText,goVehicleDetail,goBatteryDetail,ordersDoSearch,ordersDoPrimary,ordersDoConfirmPay,ordersConfirmMod,orderPerm,
  openRefund,refundChClamp,refundChBlur,submitRefund,refundSaving,
   autoRenew,toggleAutoRenew,dHasRealName,mcUserLine,mcOpenOrderUserDetail,openRealNameDetail,demoSetRealName,demoRenewScenes,demoRenewSceneK,demoRenewSceneKey,demoSetRenewScene,openRefundRecords,curRefunds,refundStLabel,refundStg,refundSourceLabel,refundRecordsOpenable,refRecOpen,
-  depositOf,chLabel,rentPlanText,rentEndOf,psAllocText,buildSplit,showPaySplit,psTab,showMoreActions,psConfirmMod,psDoSubmit,psRent2c2p,psRentWallet,psRentOffline,psDep2c2p,psDepWallet,psDepOffline,psReason,applySplit,openPaySplit,submitPaySplit,psRentPart,psDepPart,psRentSum,psDepSum,psRentValid,psDepValid,psValid,psRentErr,psDepErr,psRentDiff,psDepDiff,canPriceOperate,psActiveChannel,splitPartView,splitPartText,
+  depositOf,chLabel,rentPlanText,rentEndOf,psAllocText,showPaySplit,psTab,showMoreActions,psConfirmMod,psDoSubmit,psRent,psDep,psReason,psItems,psItemsOrig,psHasItems,openPaySplit,submitPaySplit,psRentPart,psDepPart,psRentSum,psDepSum,psRentValid,psDepValid,psValid,psRentErr,psDepErr,psRentDiff,psDepDiff,canPriceOperate,splitPartView,splitPartText,
  ordersOpenFS,ordersResetFS,ordersApplyFS,ordersSetPill,ordersPickSt,ordersPickPlan,ordersPickPay,ordersPickPaySt,ordersPillActive,ordersClearFilters,ordersSaving,
   showDocCard,canEditDocs,curDocs,showDocSheet,docSheetTab,docText,docImageTypes,openDocsPage,openDocSheet,addDocImage,addDocText,deleteDoc,confirmDeleteDoc,docDeleteMod,previewImage,
   profileOV,profileSub,profileMod,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,homeVersionBanner,protoForceUpdate,appExited,brandLoading,checkVersion,goUpdate,exitApp,relaunchApp,goBack,navOpen,hdrTitle,hdrAction,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,pwdErr,
