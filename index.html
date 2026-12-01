@@ -8432,7 +8432,7 @@ function rtoValidBills(o){return rtoBills(o).filter(function(b){return b&&!b.voi
 /* 已租期数：首期（订单已支付）+ 已支付账期数，封顶 totalPeriods */
 function rtoPaidPeriods(o){
   if(!o)return 0;
-  var n=(o.paySt==='pending'||o.paySt==='processing')?0:1;
+  var n=(o.paySt==='pending')?0:1;
   rtoBills(o).forEach(function(b){if(b&&!b.voided&&b.payStatus==='已支付')n++});
   var total=Number(o.totalPeriods)||0;
   return total?Math.min(n,total):n;
@@ -8478,7 +8478,7 @@ function rtoProgressOf(o){
   var fp=rtoFinalPayment(o);
   var rent=(o.amountRaw!=null?Number(o.amountRaw):Number(o.amount))||0;
   var deposit=(o.depositRaw!=null?Number(o.depositRaw):Number(o.deposit))||0;
-  var firstPaid=!(o.paySt==='pending'||o.paySt==='processing');
+  var firstPaid=!(o.paySt==='pending');
   var sum=function(list){return list.reduce(function(s,b){return s+(Number(b.rentAmount)||0)},0)};
   var paidBills=bills.filter(function(b){return b.payStatus==='已支付'});
   var dueBills=bills.filter(function(b){return b.payStatus==='待支付'});
@@ -8507,7 +8507,7 @@ function rtoProgressOf(o){
 /* 下一条待支付账期：优先逾期账期，其次按到期日最早；首期待支付时返回首期占位 */
 function rtoNextDue(o){
   if(!o)return null;
-  if(o.paySt==='pending'||o.paySt==='processing'){
+  if(o.paySt==='pending'){
     return {periodNo:1,amount:Number(o.amount)||0,dueDate:o.rentStart||o.created||'',overdue:false,first:true};
   }
   var list=rtoValidBills(o).filter(function(b){return b.payStatus!=='已支付'});
@@ -8523,7 +8523,7 @@ function rtoBuyoutInfo(o){
   var n=rtoUnbilledCount(o);
   var unbilled=n*rent;
   var unpaidAmount=0,unpaidCount=0;
-  if(o.paySt==='pending'||o.paySt==='processing'){unpaidAmount+=rent+(Number(o.deposit)||0);unpaidCount++}
+  if(o.paySt==='pending'){unpaidAmount+=rent+(Number(o.deposit)||0);unpaidCount++}
   rtoValidBills(o).forEach(function(b){if(b.payStatus!=='已支付'){unpaidAmount+=Number(b.rentAmount)||0;unpaidCount++}});
   /* 尾款随买断价结清（买断价 = 剩余未作废期数 × 期租金 + 未付账期 + 尾款） */
   var fp=rtoFinalPayment(o);
@@ -8535,7 +8535,7 @@ function rtoBuyoutInfo(o){
 function rtoAggOf(o){
   if(!o)return {rent:0,deposit:0,total:0,paid:0,unpaid:0};
   var rent=Number(o.amount)||0,deposit=Number(o.deposit)||0;
-  var paid=(o.paySt==='pending'||o.paySt==='processing')?0:rent+deposit;
+  var paid=(o.paySt==='pending')?0:rent+deposit;
   rtoValidBills(o).forEach(function(b){var r=Number(b.rentAmount)||0;rent+=r;if(b.payStatus==='已支付')paid+=r});
   var total=rent+deposit;
   return {rent:rent,deposit:deposit,total:total,paid:paid,unpaid:Math.max(0,total-paid)};
@@ -8553,12 +8553,12 @@ function unbindBlocked(status){return status!=='占用中'}
 function releaseOrderDevices(o){if(!o)return;var _vs=(typeof SYS_VEHICLES!=='undefined'&&SYS_VEHICLES&&SYS_VEHICLES.value)||[];var _bs=(typeof SYS_BATTERIES!=='undefined'&&SYS_BATTERIES&&SYS_BATTERIES.value)||[];if(o.vin){var _v=_vs.filter(function(v){return v.vin===o.vin})[0];if(_v){_v.status='空闲';_v.account='';_v.phone='';_v.email=''}}if(o.battNo){var _b=_bs.filter(function(b){return b.battNo===o.battNo})[0];if(_b){_b.status='空闲';_b.account='';_b.phone='';_b.email='';_b.vin=''}}if(typeof publishMerged==='function')publishMerged()}
 /* 订单金额口径（整单生命周期：主订单 + 续租单）
    应付 = 主订单(租金 + 押金) + Σ 未取消续租单租金；
-   已付 = 主订单（pending/processing 记 0，其余记全额）+ Σ 已支付续租单租金；
+   已付 = 主订单（pending 记 0，其余记全额）+ Σ 已支付续租单租金；
    待付 = 应付 − 已付 */
 function orderMainTotal(o){return (Number(o&&o.amount)||0)+((o&&o.deposit!=null)?Number(o.deposit):500)}
 /* RTO 金额口径与租赁分流：RTO 不聚合续租，聚合有效账期 */
 function orderPayTotal(o){if(!o)return 0;if(isRto(o))return rtoAggOf(o).total;var t=orderMainTotal(o);(o.renewSubOrders||[]).forEach(function(r){if(r&&!r.cancelRenew)t+=(Number(r.renewRentFee)||0)});return t}
-function orderPaidAmount(o){if(!o)return 0;if(isRto(o))return rtoAggOf(o).paid;var st=o.paySt;var main=(st==='pending'||st==='processing')?0:orderMainTotal(o);var sub=0;(o.renewSubOrders||[]).forEach(function(r){if(r&&!r.cancelRenew&&r.subPayStatus==='已支付')sub+=(Number(r.renewRentFee)||0)});return main+sub}
+function orderPaidAmount(o){if(!o)return 0;if(isRto(o))return rtoAggOf(o).paid;var st=o.paySt;var main=(st==='pending')?0:orderMainTotal(o);var sub=0;(o.renewSubOrders||[]).forEach(function(r){if(r&&!r.cancelRenew&&r.subPayStatus==='已支付')sub+=(Number(r.renewRentFee)||0)});return main+sub}
 function orderUnpaidAmount(o){return orderPayTotal(o)-orderPaidAmount(o)}
 /* ══ 订单卡片（OrderCard）共享工具：口径与格式见 prototype-web-admin/docs/car-rental/rto-mobile-handoff.md ══
    金额格式（第 9 节）：整数、千分位「.」、无小数；卡片内「Rp」与数字分开渲染，故此处只产出数字串。 */
@@ -8616,7 +8616,7 @@ function ocBills(o){
 function ocPaidAmount(o){
   if(!isRto(o))return Number((o&&o.amount)||0);
   var b=ocBills(o);
-  var firstPaid=!(o.paySt==='pending'||o.paySt==='processing');
+  var firstPaid=!(o.paySt==='pending');
   var first=(firstPaid?(Number(o.amountRaw!=null?o.amountRaw:o.amount)||0):0);
   var fp=rtoFinalPayment(o);
   return first+b.paidAmount+((fp&&fp.paid&&!fp.voided)?fp.amount:0);
@@ -10800,7 +10800,7 @@ function confirmBuyout(){
   setTimeout(function(){
     const stamp=fmtISO(new Date());
     /* 1) 未付账期一并支付（首期 + 已出账未付账期）；尾款随买断价结清 */
-    if(o.paySt==='pending'||o.paySt==='processing'){o.paySt='paid';o.payTime=stamp}
+    if(o.paySt==='pending'){o.paySt='paid';o.payTime=stamp}
     (o.installmentBills||[]).forEach(function(b){if(b&&!b.voided&&b.payStatus!=='已支付'){b.payStatus='已支付';b.payTime=stamp;b.performanceStatus='正常';b.overdueDays=0}});
     if(Number(o.finalPayment)>0&&!o.finalPaymentVoided&&o.finalPaymentPayStatus!=='已支付'){o.finalPaymentPayStatus='已支付';o.finalPaymentPayTime=stamp}
     /* 2) 转「已完成」 */
@@ -11057,7 +11057,7 @@ function rtoFeeRowsOf(o){
   const st=(o&&(o.rentStart||o.pickupTime||o.created))||'';
   const sp=(planSpanOf(o)||{}).period;
   const rows=[];
-  const paid1=!(o.paySt==='pending'||o.paySt==='processing');
+  const paid1=!(o.paySt==='pending');
   var _rent=(o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount))||0;
   var _dep=(o.depositRaw!=null?Number(o.depositRaw):parseRp(o.deposit))||0;
   if(!rtoBills(o).some(function(b){return b&&b.periodNo===1}))rows.push({kind:'period',kindLabel:periodLabelOf(t,o,1,N),isRtoRow:true,periodNo:1,periodCount:N,plan:planText(o),periodStart:st,periodEnd:planAddPeriod(st,sp||3,1),dueDate:(o.rentStart||o.created||'').slice(0,10),rent:_rent,deposit:_dep,total:_rent+_dep,payStatus:paid1?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:paid1?'paid':'pending',payChannel:pcOf(o),payTime:paid1?(o.payTime||''):'',perfStatus:t('common.rto.perfNormal'),perfColor:'#22D098',voided:false,createTime:o.createTime||'-'});
@@ -12213,7 +12213,7 @@ function orderPerm(suffix){const t=(do_.value&&do_.value.type)||'vehicle';const 
 const mcConfirmPayable=computed(()=>{
   if(!orderPerm('order.detail'))return false;
   if(['created','overdue','breach'].indexOf(dSt.value)===-1)return false;
-  if(dPaySt.value!=='pending'&&dPaySt.value!=='processing')return false;
+  if(dPaySt.value!=='pending')return false;
   return pcConfirmable(pcOf(do_.value));
 });
 const showPrimaryAction=computed(()=>{
@@ -12470,7 +12470,7 @@ const searchPH=computed(()=>t('merchant.orders.searchAllPlaceholder'));
 
 const allStatus=computed(()=>{const base=[{v:'created',l:t('common.orderStatus.created')},{v:'pickup',l:t('common.orderStatus.pickup')},{v:'progress',l:t('common.orderStatus.progress')}];if(mcOrderBiz.value==='rentToOwn')return base.concat([{v:'overdue',l:t('common.orderStatus.overdueRto')},{v:'breach',l:t('common.orderStatus.breachRto')},{v:'buyout',l:t('common.orderStatus.completed')},{v:'complete',l:t('common.orderStatus.terminated')},{v:'cancelled',l:t('common.orderStatus.cancelled')}]);return base.concat([{v:'return',l:t('common.orderStatus.return')},{v:'overdue',l:t('common.orderStatus.overdue')},{v:'breach',l:t('common.orderStatus.breachLease')},{v:'complete',l:t('common.orderStatus.completed')},{v:'cancelled',l:t('common.orderStatus.cancelled')}])});
 const demoAllStatus=[{v:'created',l:'已创建'},{v:'pickup',l:'待绑定'},{v:'progress',l:'租赁中'},{v:'return',l:'即将到期'},{v:'overdue',l:'已到期'},{v:'breach',l:'违约锁单'},{v:'complete',l:'已完成'},{v:'cancelled',l:'已取消'}];
-const paySts=computed(()=>[{v:'pending',l:t('common.orders.payPending')},{v:'processing',l:t('merchant.orders.payProcessing')},{v:'paid',l:t('common.orders.payPaid')},{v:'refunding',l:t('common.orders.refundProcessing')},{v:'partialRefund',l:t('merchant.orders.payPartialRefund')},{v:'fullRefund',l:t('merchant.orders.payFullRefund')}]);
+const paySts=computed(()=>[{v:'pending',l:t('common.orders.payPending')},{v:'paid',l:t('common.orders.payPaid')},{v:'refunding',l:t('common.orders.refundProcessing')},{v:'partialRefund',l:t('merchant.orders.payPartialRefund')},{v:'fullRefund',l:t('merchant.orders.payFullRefund')}]);
 const demoPayStsFixed=[{v:'pending',l:'待支付'},{v:'partialRefund',l:'部分退款'},{v:'fullRefund',l:'全部退款'}];
 const quickPills=computed(()=>{const base=[{l:t('common.label.all'),v:''},{v:'pickup',l:t('common.orderStatus.pickup')},{v:'progress',l:t('common.orderStatus.progress')}];if(mcOrderBiz.value==='rentToOwn')return base.concat([{v:'overdue',l:t('common.orderStatus.overdueRto')},{v:'breach',l:t('common.orderStatus.breachRto')}]);return base.concat([{v:'return',l:t('common.orderStatus.return')},{v:'overdue',l:t('common.orderStatus.overdue')},{v:'breach',l:t('common.orderStatus.breachLease')}])});
 /* 订单列表业务模式：由入口决定（租赁订单 / 以租代购），列表内不再切换 */
@@ -12580,7 +12580,7 @@ var dSt=ref(''),dPm=ref('online'),dCanceledPaid=ref('paid'),dPaySt=ref('paid');
 /* 演示面板：切换订单支付渠道（payChannel 三值），同步派生 dPm 与拆分明细，供退款/改价默认渠道使用 */
 function demoSetChannel(k){var ch=pcNorm(k)||'2C2P';dPm.value=ch==='OFFLINE'?'offline':'online';var o=do_.value;if(!o||!o.id)return;o.payChannel=ch;if(ch==='OFFLINE'){o.paymentSplit=null}else{var rent=Number(o.amount)||0,dep=depositOf(o);o.paymentSplit={rentSplit:[{method:ch,amount:rent}],depositSplit:[{method:ch,amount:dep}]}}}
 var filteredDemoPaySts=computed(()=>{if(dSt.value==='created')return[{v:'pending',l:'待支付'}];if(dSt.value==='complete')return[{v:'paid',l:'已支付'},{v:'partialRefund',l:'部分退款'},{v:'fullRefund',l:'全部退款'}];return demoPayStsFixed});
-var payStatus=computed(()=>{var m={pending:t('common.orders.payPending'),processing:t('merchant.orders.payProcessing'),paid:t('common.orders.payPaid'),refunding:t('common.orders.refundProcessing'),partialRefund:t('merchant.orders.payPartialRefund'),fullRefund:t('merchant.orders.payFullRefund')};return m[dPaySt.value]||t('common.orders.payPaid')});
+var payStatus=computed(()=>{var m={pending:t('common.orders.payPending'),paid:t('common.orders.payPaid'),refunding:t('common.orders.refundProcessing'),partialRefund:t('merchant.orders.payPartialRefund'),fullRefund:t('merchant.orders.payFullRefund')};return m[dPaySt.value]||t('common.orders.payPaid')});
 var showPaid=computed(()=>vehSts.concat(['pickup']).indexOf(dSt.value)!==-1||(dSt.value==='cancelled'&&dCanceledPaid.value==='paid'));
 var refundable=computed(function(){var pays=[dPaySt.value];var d=do_.value;if(d&&d.renewSubOrders)d.renewSubOrders.forEach(function(r){if(r&&r.subPayStatus&&!r.cancelRenew)pays.push(r.subPayStatus)});return pays.some(function(s){return s==='paid'||s==='partialRefund'||s==='已支付'||s==='部分退款'||s==='退款中'})});
 var showActions=computed(()=>dSt.value!=='cancelled');
@@ -12911,7 +12911,7 @@ function rentPlanText(o){ var m={hourly:t('common.profile.planHour'),daily:t('co
 function renewKindLabel(r){ if(!r)return t('merchant.renewal.order'); var rt=r.renewType; return (rt==='AGENT'||rt==='USER_APPLY')?t('common.orders.manualRenew'):(rt==='AUTO'?t('common.orders.autoRenew'):t('merchant.renewal.order')); }
 function renewPayStatusLabel(st){ var m={'待支付':t('common.orders.payPending'),'已支付':t('common.orders.payPaid'),'退款中':t('common.orders.refundProcessing'),'部分退款':t('merchant.orders.payPartialRefund'),'全部退款':t('merchant.orders.payFullRefund'),'已取消':t('common.orderStatus.cancelled')}; return m[st]||st||'-'; }
 function renewPayStatusCode(st){ var m={'待支付':'pending','未支付':'pending','已支付':'paid','退款中':'refunding','部分退款':'partialRefund','全部退款':'fullRefund','已取消':'cancelled'}; return m[st]||''; }
-function feePayStatus(){ var st=dSt.value; if(st==='created')return t('common.orders.payPending'); var m={pending:t('common.orders.payPending'),processing:t('merchant.orders.payProcessing'),paid:t('common.orders.payPaid'),refunding:t('common.orders.refundProcessing'),partialRefund:t('merchant.orders.payPartialRefund'),fullRefund:t('merchant.orders.payFullRefund')}; return m[dPaySt.value]||t('common.orders.payPaid'); }
+function feePayStatus(){ var st=dSt.value; if(st==='created')return t('common.orders.payPending'); var m={pending:t('common.orders.payPending'),paid:t('common.orders.payPaid'),refunding:t('common.orders.refundProcessing'),partialRefund:t('merchant.orders.payPartialRefund'),fullRefund:t('merchant.orders.payFullRefund')}; return m[dPaySt.value]||t('common.orders.payPaid'); }
 /* ══ 费用明细 · 续租场景演示（demo 面板切换 + 预置数据） ══ */
 var demoRenewScenes=[{v:'none',l:'无续租'},{v:'mp',l:'手动·待支付'},{v:'md',l:'手动·已支付'},{v:'au',l:'自动·已支付'},{v:'all',l:'全部'}];
 function demoRenewSceneKey(){ var arr=(do_.value&&do_.value.renewSubOrders)||[]; var mp=false,md=false,au=false; arr.forEach(function(r){ if(!r)return; if(r.renewType==='AUTO')au=true; else if((r.subPayStatus||'')==='待支付')mp=true; else md=true; }); if(!arr.length)return 'none'; if(mp&&md&&au)return 'all'; if(mp&&!md&&!au)return 'mp'; if(!mp&&md&&!au)return 'md'; if(!mp&&!md&&au)return 'au'; return 'none'; }
@@ -12943,7 +12943,7 @@ function mcRtoFeeRows(d){
   var st=d.rentStart||d.pickupTime||d.created||'';
   var sp=(planSpanOf(d)||{}).period;
   var rows=[];
-  var paid1=!(d.paySt==='pending'||d.paySt==='processing');
+  var paid1=!(d.paySt==='pending');
   if(!(d.installmentBills||[]).some(function(b){return b&&b.periodNo===1}))rows.push({kind:'period',isRtoRow:true,periodNo:1,periodCount:N,kindLabel:periodLabelOf(t,d,1,N),renew:'-',plan:planText(d)||rentPlanText(d),period:st+' ~ '+planAddPeriod(st,sp||3,1),periodStart:st,periodEnd:planAddPeriod(st,sp||3,1),dueDate:(d.rentStart||d.created||'').slice(0,10),rent:Number(d.amount)||0,deposit:depositOf(d),total:(Number(d.amount)||0)+depositOf(d),payStatus:feePayStatus(),payStatusLabel:paid1?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:paid1?'paid':'pending',payChannel:pcOf(d),payTime:d.payTime||'-',createTime:d.created||'-',perfStatus:t('common.rto.perfNormal'),perfColor:'#22D098',voided:false});
   (d.installmentBills||[]).forEach(function(b){
     var paid=b.payStatus==='已支付';
