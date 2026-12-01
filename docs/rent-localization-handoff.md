@@ -10,7 +10,7 @@
 
 | 展示场景 | 调整前中文 | 最终中文 | 繁体中文 | 英语 | 印尼语 | 泰语 |
 |---|---|---|---|---|---|---|
-| 寻车按钮 | 鸣笛寻车 | 寻车 | 尋車 | Ring | Dering | ส่งเสียง |
+| 寻车按钮 | 鸣笛寻车 | 寻车 | 尋車 | Ring | Bunyikan | ส่งเสียง |
 | 启动按钮 | 开锁 | 启动 | 啟動 | Start | Nyalakan | เปิดรถ |
 | 关闭按钮 | 关锁 | 关闭 | 關閉 | Stop | Matikan | ปิดรถ |
 | 锁车按钮 | 锁电机 | 锁车 | 鎖車 | Lock | Kunci | ล็อก |
@@ -94,11 +94,11 @@
 
 | 展示场景 | 调整前中文 | 最终中文 | 繁体中文 | 英语 | 印尼语 | 泰语 |
 |---|---|---|---|---|---|---|
-| 寻车按钮 | 寻车 | 寻车 | 尋車 | Ring | Dering | ส่งเสียง |
-| 寻车中提示 | 寻车中… | 寻车中... | 尋車中... | Ringing... | Mendering... | กำลังส่งเสียง... |
-| 寻车指令提示（用户端） | 鸣笛寻车指令已发送 | 鸣笛寻车指令已发送 | 鳴笛尋車指令已發送 | Ring command sent | Perintah dering terkirim | ส่งคำสั่งส่งเสียงแล้ว |
-| 寻车指令提示（商户端） | 寻车指令已发送 | 寻车指令已发送 | 尋車指令已發送 | Ring command sent | Perintah dering telah dikirim | ส่งคำสั่งส่งเสียงแล้ว |
-| 告警页一键寻车按钮 | 一键寻车 | 一键寻车 | 一鍵尋車 | One-tap Ring | Dering Sekali Ketuk | ส่งเสียงด่วน |
+| 寻车按钮 | 寻车 | 寻车 | 尋車 | Ring | Bunyikan | ส่งเสียง |
+| 寻车中提示 | 寻车中… | 寻车中... | 尋車中... | Ringing... | Membunyikan... | กำลังส่งเสียง... |
+| 寻车指令提示（用户端） | 鸣笛寻车指令已发送 | 鸣笛寻车指令已发送 | 鳴笛尋車指令已發送 | Ring command sent | Perintah bunyikan terkirim | ส่งคำสั่งส่งเสียงแล้ว |
+| 寻车指令提示（商户端） | 寻车指令已发送 | 寻车指令已发送 | 尋車指令已發送 | Ring command sent | Perintah bunyikan telah dikirim | ส่งคำสั่งส่งเสียงแล้ว |
+| 告警页一键寻车按钮 | 一键寻车 | 一键寻车 | 一鍵尋車 | One-tap Ring | Bunyikan Sekali Ketuk | ส่งเสียงด่วน |
 | 自动续租设置行数字前文案 | 到期前 | 到期前 | 到期前 | Auto-renew | Perpanjang otomatis | ต่ออายุอัตโนมัติ |
 | 自动续租设置行数字后文案 | 分钟自动续租 | 分钟自动续租 | 分鐘自動續租 | minutes before expiry | menit sebelum jatuh tempo | นาทีก่อนครบกำหนด |
 | 自动续租设置行数字后文案 | 天自动续租 | 天自动续租 | 天自動續租 | days before expiry | hari sebelum jatuh tempo | วันก่อนครบกำหนด |
