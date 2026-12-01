@@ -12216,12 +12216,17 @@ function triggerListLoading(t){if(loadedTabs.value[t])return;loadedTabs.value={.
 let listLoadTimer;
 function orderPerm(suffix){const t=(do_.value&&do_.value.type)||'vehicle';const prefix=t==='vehicle'?'order.':('order.'+t+'.');return can(prefix+suffix)}
 /* B 端订单详情底部操作栏：主操作（取消 / 结束 / 终止分期 / 退款）+「确认支付」（订单级）。
-   确认支付只在支付渠道为线下支付 / 钱包时出现；账期与尾款的确认支付在账期明细逐行确认。 */
+   确认支付只在支付渠道为线下支付 / 钱包时出现；RTO 仅「已创建」支持订单级确认支付（首期），
+   已逾期 / 逾期锁单的账期与尾款的确认支付在账期明细逐行确认。 */
 const mcConfirmPayable=computed(()=>{
   if(!orderPerm('order.detail'))return false;
   if(['created','overdue','breach'].indexOf(dSt.value)===-1)return false;
+  if(isRto(do_.value)){
+    if(dSt.value!=='created'||dPaySt.value!=='pending')return false;
+    return pcConfirmable(pcOf(do_.value));
+  }
   /* 租赁已到期 / 超期锁单：确认支付针对待支付续租单，不看主订单支付状态 */
-  if(!isRto(do_.value)&&['overdue','breach'].indexOf(dSt.value)!==-1){
+  if(['overdue','breach'].indexOf(dSt.value)!==-1){
     var subs=(do_.value&&do_.value.renewSubOrders)||[];
     return subs.some(function(r){return r&&!r.cancelRenew&&(r.subPayStatus==='待支付'||r.subPayStatus==='未支付')&&pcConfirmable(pcNorm(r.payChannel)||pcOf(do_.value))});
   }
