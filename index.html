@@ -15068,11 +15068,11 @@ function initI18nData(){
     var NAME=['张伟','李娜','王强','赵敏','陈磊','刘洋','周芳','吴昊','孙丽'];
     var PHONE=['+86 13800001111','','+86 13800003333','+86 13800004444','','+86 13800006666','+86 13800007777','','+86 13800009999'];
     var STORE='雅迪电动车(双流区雅和北路店)',ITEM='乐迪SAA+天能72V20Ah';
-    /* 商品/周期轮换，避免 16 条订单全是同一个套餐同一个周期 */
+    /* 商品统一为「车辆（含电池）」，保证订单详情同时展示车辆信息与电池信息；仅周期轮换 */
     var VAR=[
-      {t:'vehicle',item:'雅迪 E-Bike Pro',period:3,count:1,plan:'月租 × 1',amt:6200000,dep:500000},
-      {t:'vehicle',item:'雅迪 City Cruiser',period:1,count:2,plan:'日租 × 2',amt:400000,dep:400000},
-      {t:'battery',item:'天能锂电 72V20Ah',period:2,count:1,plan:'周租 × 1',amt:1200000,dep:200000},
+      {t:'package',item:'乐迪SAA+天能72V20Ah',period:3,count:1,plan:'月租 × 1',amt:6200000,dep:500000},
+      {t:'package',item:'乐迪SAA+天能72V20Ah',period:1,count:2,plan:'日租 × 2',amt:400000,dep:400000},
+      {t:'package',item:'乐迪SAA+天能72V20Ah',period:2,count:1,plan:'周租 × 1',amt:1200000,dep:200000},
       {t:'package',item:'乐迪SAA+天能72V20Ah',period:0,count:3,plan:'时租 × 3',amt:150000,dep:500}
     ];
     orders.value=ST.map(function(x,i){
