@@ -9115,10 +9115,7 @@ function registerSheetKit(app){
       rangeTail(){var r=this.range;var i=r.indexOf(' ~ ');return i>0?r.slice(i+3):''},
       icon(){return this.order.type==='battery'?'battery':(this.order.type==='package'?'package':'bike')},
       /* B 端主体第 2 行：用户信息按「手机号 > 邮箱 > 账号」优先级取一个有值的展示，仅显示一个 */
-      subLine(){if(this.side!=='merchant')return '';return String(this.order.phone||this.order.email||this.order.account||'').trim()},
-      /* B 端补充信息（用户端不变，模板均以 side==='merchant' 门控） */
-      renewN(){if(this.side!=='merchant')return 0;var a=this.order.renewOrders||this.order.renewSubOrders;return Array.isArray(a)?a.length:0},
-      renewText(){return this.$t('merchant.orders.renewCount',{n:this.renewN})}
+      subLine(){if(this.side!=='merchant')return '';return String(this.order.phone||this.order.email||this.order.account||'').trim()}
     },
     methods:{
       tapOpen(){this.$emit('open',this.order)}
@@ -9141,7 +9138,6 @@ function registerSheetKit(app){
       +'<div class="text-[15px] font-semibold truncate leading-[1.4]" style="color:#1F2937" data-od-id="oc-item">{{ order.item||\'\' }}</div>'
       +'<div v-if="subLine" class="text-[13px] mt-0.5 truncate leading-[1.4]" style="color:#6B7280" data-od-id="oc-user">{{ subLine }}</div>'
       +'<div v-if="range" class="text-[12px] mt-0.5 leading-[1.5] break-words" style="color:#9CA3AF" data-od-id="oc-range"><span>{{ rangeStart }}</span><template v-if="rangeTail"><span> ~ </span><span>{{ rangeTail }}</span></template></div>'
-      +'<div v-if="side===\'merchant\'&&!rto&&renewN" class="text-[11px] mt-0.5 leading-[1.4]" style="color:#999999" data-od-id="oc-renew">{{ renewText }}</div>'
       +'</div>'
       +'</div>'
       /* ④ 提示条：按产品要求整段移除（逾期/违约仅由标识行状态文字表达） */

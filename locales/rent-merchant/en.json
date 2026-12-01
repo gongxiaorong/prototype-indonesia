@@ -870,7 +870,6 @@
       "endReasonMax": "End reason must be within {n} characters",
       "searchAllPlaceholder": "Search orders",
       "filterStore": "Store",
-      "renewCount": "Incl. {n} renewals",
       "filterGoods": "Product Info",
       "filterAsset": "Device Number",
       "filterGoodsPlaceholder": "Product name / vehicle model / battery model",

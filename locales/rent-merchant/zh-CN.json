@@ -870,7 +870,6 @@
       "endReasonMax": "结束原因不超过 {n} 字",
       "searchAllPlaceholder": "搜索订单",
       "filterStore": "门店",
-      "renewCount": "含续租 {n} 单",
       "filterGoods": "商品信息",
       "filterAsset": "设备编号",
       "filterGoodsPlaceholder": "商品名称 / 车型 / 电池型号",

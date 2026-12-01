@@ -870,7 +870,6 @@
       "endReasonMax": "เหตุผลการสิ้นสุดไม่เกิน {n} ตัวอักษร",
       "searchAllPlaceholder": "ค้นหาคำสั่งซื้อ",
       "filterStore": "ร้านค้า",
-      "renewCount": "รวมต่ออายุ {n} รายการ",
       "filterGoods": "ข้อมูลสินค้า",
       "filterAsset": "หมายเลขอุปกรณ์",
       "filterGoodsPlaceholder": "ชื่อสินค้า / รุ่นรถ / รุ่นแบตเตอรี่",
