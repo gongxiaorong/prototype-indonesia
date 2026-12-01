@@ -139,3 +139,37 @@
 | 订单取消时间标签 | 取消时间 | 取消时间 | 取消時間 | Cancelled Time | Waktu Pembatalan | เวลายกเลิก |
 | 订单完成时间标签 | 完成时间 | 完成时间 | 完成時間 | Completed Time | Waktu Selesai | เวลาเสร็จสิ้น |
 | 添加资料类型标签 | 文本资料 | 文本资料 | 文本資料 | Text Details | Data Teks | ข้อมูลข้อความ |
+
+## 2026-12-01 入口短名 / 页标题完整（用户端 + 商户端）
+
+**规则**：入口（宫格、菜单，展示宽度有限）用短名；点进去的列表页 / 功能页标题保留完整名。两者拆成不同文案键，互不影响，后续改入口不会动到标题。
+
+**订单类同样适用**：入口「租赁 / 以租代购 / 充值」，列表标题「租赁订单 / 以租代购订单 / 充值订单」。
+
+**新增键（五语同步，已执行 node scripts/i18n_bundle.mjs）**：
+user.orders.leaseOrdersEntry、user.orders.rtoOrdersEntry、common.label.rechargeEntry、merchant.profile.menuUserEntry、merchant.profile.menuModelEntry、merchant.profile.menuBattEntry、merchant.profile.menuAccountEntry、merchant.profile.menuPositionEntry。
+
+| 展示场景 | 调整前中文 | 最终中文 | 繁体中文 | 英语 | 印尼语 | 泰语 |
+|---|---|---|---|---|---|---|
+| 用户端 · 我的订单宫格「租赁」 | 租赁订单 | 租赁 | 租賃 | Rental | Sewa | เช่า |
+| 用户端 · 我的订单宫格「以租代购」 | 以租代购订单 | 以租代购 | 以租代購 | Rent to Own | Sewa Beli | เช่าซื้อ |
+| 用户端 · 我的订单宫格「充值」 | 充值订单 | 充值 | 增值 | Top-up | Isi Ulang | เติมเงิน |
+| 用户端 · 租赁列表页标题 | 租赁订单 | 租赁订单（不变，解耦为标题键） | 租賃訂單 | Rental Orders | Pesanan Sewa | รายการเช่า |
+| 用户端 · 以租代购列表页标题 | 以租代购订单 | 以租代购订单（不变） | 以租代購訂單 | Rent-to-Own Orders | Pesanan Sewa Beli | รายการเช่าซื้อ |
+| 用户端 · 充值列表页标题 | 充值订单 | 充值订单（不变） | 增值訂單 | Top-up Orders | Pesanan Isi Ulang | รายการเติมเงิน |
+| 商户端 · 订单管理入口「租赁」 | 租赁订单 | 租赁 | 租賃 | Rental | Sewa | เช่า |
+| 商户端 · 订单管理入口「以租代购」 | 以租代购订单 | 以租代购 | 以租代購 | Rent to Own | Sewa Beli | เช่าซื้อ |
+| 商户端 · 订单管理入口「充值」 | 充值订单 | 充值 | 增值 | Top-up | Isi Ulang | เติมเงิน |
+| 商户端 · 租赁列表页标题 | 租赁订单 | 租赁订单（不变） | 租賃訂單 | Rental Orders | Pesanan Sewa | รายการเช่า |
+| 商户端 · 菜单入口「用户」 | 用户管理 | 用户 | 用戶 | User | Pengguna | ผู้ใช้ |
+| 商户端 · 菜单入口「账号」 | 账号管理 | 账号 | 賬號 | Account | Akun | บัญชี |
+| 商户端 · 菜单入口「职位」 | 职位管理 | 职位 | 職位 | Position | Jabatan | ตำแหน่ง |
+| 商户端 · 菜单入口「车型」 | 车型管理 | 车型 | 車型 | Vehicle Model | Model Kendaraan | รุ่นรถ |
+| 商户端 · 菜单入口「电池型号」 | 电池型号管理 | 电池型号 | 電池型號 | Battery Model | Model Baterai | รุ่นแบตเตอรี่ |
+| 商户端 · 页标题「用户管理」 | 用户管理 | 用户管理（不变，解耦为标题键） | 用戶管理 | User Management | Manajemen Pengguna | การจัดการผู้ใช้ |
+| 商户端 · 页标题「账号管理」 | 账号管理 | 账号管理（不变） | 帳號管理 | Account Management | Manajemen Akun | การจัดการบัญชี |
+| 商户端 · 页标题「职位管理」 | 职位管理 | 职位管理（不变） | 職位管理 | Position Management | Manajemen Posisi | การจัดการตำแหน่ง |
+| 商户端 · 页标题「车型管理」 | 车型管理 | 车型管理（不变） | 車型管理 | Vehicle Model Management | Manajemen Model Kendaraan | การจัดการรุ่นรถ |
+| 商户端 · 页标题「电池型号管理」 | 电池型号管理 | 电池型号管理（不变） | 電池型號管理 | Battery Model Management | Manajemen Model Baterai | การจัดการรุ่นแบตเตอรี่ |
+
+**命名规范**：见 docs/label-naming-spec.md（v0.4），核心为「入口可省略、标题必须完整」；L1 模块名（订单管理 / 型号管理 / 设备管理）与详情页「详情」保留。
