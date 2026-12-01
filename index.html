@@ -11240,10 +11240,11 @@ const RTO_SEG_MAX=12;
 const rtoSegments=computed(()=>{
   const p=rtoProg.value;const N=Number(p&&p.N)||0;
   if(!N)return [];
+  const MAX=N<=RTO_SEG_MAX?N:RTO_SEG_MAX;
   const paid=Math.max(0,Math.min(N,Number(p.paidPeriods)||0));
   const od=Math.max(0,Math.min(N-paid,Number(p.overdueCount)||0));
-  const pEnd=paid/N,oEnd=(paid+od)/N,step=1/RTO_SEG_MAX,out=[];
-  for(let i=0;i<RTO_SEG_MAX;i++){
+  const pEnd=paid/N,oEnd=(paid+od)/N,step=1/MAX,out=[];
+  for(let i=0;i<MAX;i++){
     const s=i*step,e=s+step;
     const g=Math.max(0,Math.min(e,pEnd)-s)/step;
     const r=Math.max(0,Math.min(e,oEnd)-Math.max(s,pEnd))/step;
@@ -13020,11 +13021,11 @@ var mcRtoDueAmount=computed(function(){
   var f=(feeRows.value||[]).filter(function(r){return r&&r.isRtoRow&&r.isFinalRow&&r.payCode==='pending'})[0];
   return f?(Number(f.total)||0):0;
 });
-/* 分段进度条：12 格，已付绿 / 逾期红 / 未付灰（与用户端 rtoSegments 同逻辑） */
+/* 分段进度条：期数 N≤12 时每期 1 格；N>12 时固定 12 格，按区间占比混色（已付绿 / 逾期红 / 未付灰，与用户端同逻辑） */
 var mcRtoSegments=computed(function(){
   var p=mcRtoProg.value, N=Number(p&&p.N)||0;
   if(!N)return [];
-  var MAX=12;
+  var MAX=N<=12?N:12;
   var paid=Math.max(0,Math.min(N,Number(p.paidPeriods)||0));
   var od=Math.max(0,Math.min(N-paid,Number(p.overdueCount)||0));
   var pEnd=paid/N,oEnd=(paid+od)/N,step=1/MAX,out=[];
