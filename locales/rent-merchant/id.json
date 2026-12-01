@@ -244,6 +244,7 @@
       "account": "Akun",
       "all": "Semua",
       "email": "Email",
+      "emptyFeeDetail": "Belum ada rincian biaya",
       "name": "Nama",
       "status": "Status",
       "amount": "Jumlah",

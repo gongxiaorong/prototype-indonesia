@@ -244,6 +244,7 @@
       "account": "Account",
       "all": "All",
       "email": "Email",
+      "emptyFeeDetail": "No fee details",
       "name": "Name",
       "status": "Status",
       "amount": "Amount",

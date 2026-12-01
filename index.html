@@ -5569,15 +5569,13 @@ body.host-single-m #root-user{display:none}
    <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid" style="touch-action:pan-y">
      <div class="flex flex-col gap-3">
        <div class="flex items-center justify-between gap-2" data-od-id="mc-fee-toolbar">
-         <div data-cp @click="mcFeeFsOpen=true" class="h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 cursor-pointer" :style="mcFeeFsCount?{border:'1px solid var(--link)',color:'var(--link)',background:'#EBF1FD'}:{border:'1px solid #E5E5E5',color:'#333',background:'#fff'}" data-od-id="mc-fee-filter">
-           <span>{{ $t('merchant.goods.filter') }}</span>
-           <span v-if="mcFeeFsCount" class="min-w-[16px] h-4 px-1 rounded-full text-[10px] text-white flex items-center justify-center" style="background:var(--link)">{{ mcFeeFsCount }}</span>
-           <span v-html="luci('chevron-down','w-3 h-3')"></span>
+         <div data-cp @click="mcFeeToggleSort" class="filter-pill flex items-center gap-1" style="background:#fff;color:#666;border:1px solid #E5E5E5" data-od-id="mc-fee-sort">
+           <span>{{ $t('common.action.sort') }} · {{ mcFeeSortAsc ? $t('merchant.orders.sortAsc') : $t('merchant.orders.sortDesc') }}</span>
+           <span class="shrink-0" v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
          </div>
-         <div data-cp @click="mcFeeToggleSort" class="h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 cursor-pointer" style="border:1px solid #E5E5E5;color:#333;background:#fff" data-od-id="mc-fee-sort">
-           <span>{{ $t('common.action.sort') }}</span>
-           <span style="color:#999">{{ mcFeeSortAsc ? $t('merchant.orders.sortAsc') : $t('merchant.orders.sortDesc') }}</span>
-           <span v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3 h-3 text-[#999]')"></span>
+         <div data-cp @click="mcFeeFsOpen=true" class="relative w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="mcFeeFsCount?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}" data-od-id="mc-fee-filter">
+           <span v-html="luci('sliders-horizontal','w-4 h-4')"></span>
+           <span v-if="mcFeeFsCount" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold text-white leading-none" style="background:var(--accent-2)" data-od-id="mc-fee-filter-badge">{{ mcFeeFsCount }}</span>
          </div>
        </div>
        <div v-if="!mcFeeRowsView.length" class="pt-16 flex flex-col items-center justify-center" data-od-id="mc-fee-empty">
@@ -5647,22 +5645,22 @@ body.host-single-m #root-user{display:none}
  </page>
 
  <!-- ═══ 账单明细筛选（支付状态 / 履约状态 / 支付渠道） ═══ -->
- <bottom-sheet :open="mcFeeFsOpen" :title="$t('merchant.goods.filter')" :mask-z="900" max-h="70%" @close="mcFeeFsOpen=false">
+ <bottom-sheet :open="mcFeeFsOpen" :title="$t('merchant.vehicles.vehicleFilter')" :mask-z="600" max-h="70%" @close="mcFeeFsOpen=false">
   <div class="sheet-body px-5 pb-3" style="min-height:0">
    <div style="margin-bottom:20px" data-od-id="mc-fee-fs-pay">
-    <div class="text-[14px] font-semibold" style="margin-bottom:8px">{{ $t('user.charge.payStatus') }}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('user.charge.payStatus') }}</div><div v-if="mcFeeFsPay.length" data-cp @click="mcFeeClearPay" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
      <div v-for="o in mcFeePayOpts" :key="'mfp-'+o.v" data-cp @click="mcFeeTogglePay(o.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeFsPay.indexOf(o.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ o.l }}</div>
     </div>
    </div>
    <div v-if="isRto(do_)" style="margin-bottom:20px" data-od-id="mc-fee-fs-perf">
-    <div class="text-[14px] font-semibold" style="margin-bottom:8px">{{ $t('common.rto.perfStatus') }}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.rto.perfStatus') }}</div><div v-if="mcFeeFsPerf.length" data-cp @click="mcFeeClearPerf" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
      <div v-for="o in mcFeePerfOpts" :key="'mfr-'+o.v" data-cp @click="mcFeeTogglePerf(o.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeFsPerf.indexOf(o.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ o.l }}</div>
     </div>
    </div>
    <div style="margin-bottom:16px" data-od-id="mc-fee-fs-channel">
-    <div class="text-[14px] font-semibold" style="margin-bottom:8px">{{ $t('user.charge.payChannel') }}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('user.charge.payChannel') }}</div><div v-if="mcFeeFsCh.length" data-cp @click="mcFeeClearCh" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
      <div v-for="o in mcFeeChOpts" :key="'mfc-'+o.v" data-cp @click="mcFeeToggleCh(o.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeFsCh.indexOf(o.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ o.l }}</div>
     </div>
@@ -13199,6 +13197,9 @@ function mcFeeTogglePay(v){mcFeeToggle(mcFeeFsPay,v)}
 function mcFeeTogglePerf(v){mcFeeToggle(mcFeeFsPerf,v)}
 function mcFeeToggleCh(v){mcFeeToggle(mcFeeFsCh,v)}
 function mcFeeResetFs(){mcFeeFsPay.value=[];mcFeeFsPerf.value=[];mcFeeFsCh.value=[];mcFeeResetPage()}
+function mcFeeClearPay(){mcFeeFsPay.value=[];mcFeeResetPage()}
+function mcFeeClearPerf(){mcFeeFsPerf.value=[];mcFeeResetPage()}
+function mcFeeClearCh(){mcFeeFsCh.value=[];mcFeeResetPage()}
 function mcFeeToggleSort(){mcFeeSortAsc.value=!mcFeeSortAsc.value;mcFeeResetPage()}
 function mcFeeLoadMore(){mcFeePage.value++}
 function mcOpenFeeDetail(){mcFeeResetFs();mcFeeSortAsc.value=true;mcFeeResetPage();navOpen();ordersOV.value='feedetail'}
@@ -15315,7 +15316,7 @@ batteries,battQ,battPill,battPills,battPillCnt,batterFiltered,curBatt,battUser,b
 ordersFsSt,ordersFsPlan,ordersFsPay,ordersFsPaySt,ordersFsStore,ordersFsStart,ordersFsEnd,ordersFsGoods,ordersFsAsset,ordersFsNo,ordersFsUser,ordersFsType,ordersFsStC,ordersFsPlanC,ordersFsPayC,ordersFsPayStC,ordersFsStoreC,ordersFsGoodsC,ordersFsAssetC,ordersFsNoC,ordersFsUserC,ordersFsTypeC,ordersFsPlanOpts,ordersStoreOpts,ordersTypeOpts,ordersPickStore,ordersPickType,ordersPayChannelOpts,ordersFsStartC,ordersFsEndC,ordersHasF,ordersActiveF,ordersFCount,
 ordersDatePicker,ordersDateDraft,ordersDateYears,ordersDateDays,ordersDateWheelYear,ordersDateWheelMonth,ordersDateWheelDay,
 openOrdersDatePicker,cancelOrdersDatePicker,confirmOrdersDatePicker,onOrdersDateWheelScroll,
-do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeeRowsView,mcFeeHasMoreRows,mcFeeSortAsc,mcFeeFsOpen,mcFeeFsPay,mcFeeFsPerf,mcFeeFsCh,mcFeeFsCount,mcFeePayOpts,mcFeePerfOpts,mcFeeChOpts,mcFeeTogglePay,mcFeeTogglePerf,mcFeeToggleCh,mcFeeResetFs,mcFeeToggleSort,mcFeeLoadMore,mcOpenFeeDetail,mcFeeConfirmRow,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
+do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeeRowsView,mcFeeHasMoreRows,mcFeeSortAsc,mcFeeFsOpen,mcFeeFsPay,mcFeeFsPerf,mcFeeFsCh,mcFeeFsCount,mcFeePayOpts,mcFeePerfOpts,mcFeeChOpts,mcFeeTogglePay,mcFeeTogglePerf,mcFeeToggleCh,mcFeeResetFs,mcFeeClearPay,mcFeeClearPerf,mcFeeClearCh,mcFeeToggleSort,mcFeeLoadMore,mcOpenFeeDetail,mcFeeConfirmRow,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
 primaryLabel,primaryDanger,
 ordersModTitle,ordersModDesc,ordersModDanger,orderPickActive,orderPickIsBatt,pkgScopeText,orderPickQ,orderPickSel,orderPickList,orderPickEmpty,openOrderPick,closeOrderPick,confirmOrderPick,orderPickScan,users,userPickActive,userPickQ,userPickSel,userPickList,userPickEmpty,openUserPick,closeUserPick,confirmUserPick,
 refundMode,rTab,rReason,rRent2c2p,rRentWallet,rRentOffline,rDep2c2p,rDepWallet,rDepOffline,refundTotal,refundValid,refundRentCapCh,refundDepCapCh,orderRefundAgg,refundChannelBreakdown,refundRentOpen,refundDepOpen,refundTotalOpen,rActiveChannel,
