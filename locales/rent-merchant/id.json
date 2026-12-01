@@ -835,6 +835,7 @@
       "sortAsc": "Naik",
       "sortDesc": "Turun",
       "loadMore": "Muat lebih banyak",
+      "orderTypeLabel": "Jenis Pesanan",
       "noIdleBattery": "Tidak ada baterai kosong tersedia",
       "datePickerStart": "Pilih tanggal mulai",
       "orderEnded": "Pesanan telah berakhir",

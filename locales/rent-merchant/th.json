@@ -835,6 +835,7 @@
       "sortAsc": "จากน้อยไปมาก",
       "sortDesc": "จากมากไปน้อย",
       "loadMore": "โหลดเพิ่มเติม",
+      "orderTypeLabel": "ประเภทคำสั่งซื้อ",
       "noIdleBattery": "ไม่มีแบตเตอรี่ว่าง",
       "datePickerStart": "เลือกวันเริ่มต้น",
       "orderEnded": "คำสั่งซื้อสิ้นสุดแล้ว",

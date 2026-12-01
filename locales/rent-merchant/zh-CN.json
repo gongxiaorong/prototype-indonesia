@@ -835,6 +835,7 @@
       "sortAsc": "正序",
       "sortDesc": "倒序",
       "loadMore": "加载更多",
+      "orderTypeLabel": "订单类型",
       "noIdleBattery": "暂无空闲电池可选",
       "datePickerStart": "选择开始日期",
       "orderEnded": "订单已结束",

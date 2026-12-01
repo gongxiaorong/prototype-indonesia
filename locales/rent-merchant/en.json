@@ -835,6 +835,7 @@
       "sortAsc": "Ascending",
       "sortDesc": "Descending",
       "loadMore": "Load more",
+      "orderTypeLabel": "Order Type",
       "noIdleBattery": "No idle battery available",
       "datePickerStart": "Select start date",
       "orderEnded": "Order ended",
