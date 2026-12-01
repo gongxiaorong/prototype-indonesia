@@ -639,7 +639,10 @@
       "priceFrom": "起",
       "noAvailable": "暂无可租方案",
       "includedOther": "已含其他费用",
-      "totalPeriodsN": "共 {n} 期"
+      "totalPeriodsN": "共 {n} 期",
+      "typePackage": "车辆（含电池）",
+      "typeVehicle": "仅车辆",
+      "typeBattery": "仅电池"
     },
     "wallet": {
       "topupCustom": "自定义金额",

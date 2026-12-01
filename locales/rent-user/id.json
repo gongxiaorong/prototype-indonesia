@@ -639,7 +639,10 @@
       "priceFrom": "mulai",
       "noAvailable": "Belum ada paket sewa",
       "includedOther": "Biaya lain sudah termasuk",
-      "totalPeriodsN": "total {n} periode"
+      "totalPeriodsN": "total {n} periode",
+      "typePackage": "Kendaraan (dengan baterai)",
+      "typeVehicle": "Hanya kendaraan",
+      "typeBattery": "Hanya baterai"
     },
     "wallet": {
       "topupCustom": "Jumlah Kustom",

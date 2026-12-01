@@ -639,7 +639,10 @@
       "priceFrom": "เริ่มต้น",
       "noAvailable": "ยังไม่มีแพ็กเกจให้เช่า",
       "includedOther": "รวมค่าใช้จ่ายอื่นแล้ว",
-      "totalPeriodsN": "รวม {n} งวด"
+      "totalPeriodsN": "รวม {n} งวด",
+      "typePackage": "ยานพาหนะ (พร้อมแบตเตอรี่)",
+      "typeVehicle": "เฉพาะยานพาหนะ",
+      "typeBattery": "เฉพาะแบตเตอรี่"
     },
     "wallet": {
       "topupCustom": "จำนวนเงินกำหนดเอง",

@@ -639,7 +639,10 @@
       "priceFrom": "from",
       "noAvailable": "No rental plans available",
       "includedOther": "Other fees included",
-      "totalPeriodsN": "{n} periods in total"
+      "totalPeriodsN": "{n} periods in total",
+      "typePackage": "Vehicle (with battery)",
+      "typeVehicle": "Vehicle only",
+      "typeBattery": "Battery only"
     },
     "wallet": {
       "topupCustom": "Custom Amount",

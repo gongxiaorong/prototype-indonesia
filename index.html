@@ -943,6 +943,13 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 <div class="flex gap-3" data-page-node-id="U6wtHkfcKFfxMLJkGQPEB9">
+<div class="flex-1" data-od-id="rent-type-field-detail">
+<div class="text-[12px] font-semibold text-[#6B6B6B] mb-2">{{ $t('user.home.rentType') }}</div>
+<div data-cp @click="showRentTypePicker=true" class="sheet-trigger" data-od-id="rent-type-trigger-detail">
+<span class="text-[15px] font-semibold text-[#111]">{{ rentTypeLabel }}</span>
+<span v-html="luci('chevron-down','w-4 h-4 text-[#999]')"></span>
+</div>
+</div>
 <div class="flex-1" data-page-node-id="i5oGONAGEGNozyvw6ceGtW">
 <div class="text-[12px] font-semibold text-[#6B6B6B] mb-2" data-page-node-id="qXIbxcJH1O4rKu8anz8FqQ">{{ $t('common.orders.plan') }}</div>
 <div data-cp @click="showPeriodPicker=true" class="sheet-trigger" data-od-id="rent-period-trigger-detail" data-page-node-id="kdGVmla9Du73vglHJvKsg3">
@@ -10011,10 +10018,10 @@ const rentBizMode=ref('lease');
 const showPeriodPicker=ref(false);
 /* 用户端租赁方案筛选：0=全部（默认） */
 const rentPlanIdx=ref(0);
-/* 商品类型筛选：0=全部 1=车辆租赁（纯车辆构成）2=电池租赁（纯电池构成）3=车电套餐（车+电池都有） */
+/* 商品类型筛选：0=全部 1=车辆（含电池）2=仅车辆 3=仅电池（与商户端商品类型同一枚举） */
 const rentTypeIdx=ref(0);
 const showRentTypePicker=ref(false);
-function catLbls(){return [t('common.orders.typeVehicle'),t('common.orders.typeBattery'),t('common.orders.typePackage')]}
+function catLbls(){return [t('user.plan.typePackage'),t('user.plan.typeVehicle'),t('user.plan.typeBattery')]}
 const rentTypeOptions=computed(()=>[t('common.label.all')].concat(catLbls()));
 const rentTypeLabel=computed(()=>rentTypeOptions.value[rentTypeIdx.value]||rentTypeOptions.value[0]);
 function selectRentType(i){rentTypeIdx.value=Number(i)||0;showRentTypePicker.value=false}
@@ -10234,9 +10241,9 @@ const storeBizChips=computed(function(){
 });
 const storeTypeChips=computed(function(){
   return [
-    {v:'vehicle',l:t('common.orders.typeVehicle')},
-    {v:'battery',l:t('common.orders.typeBattery')},
-    {v:'package',l:t('common.orders.typePackage')}
+    {v:'package',l:t('user.plan.typePackage')},
+    {v:'vehicle',l:t('user.plan.typeVehicle')},
+    {v:'battery',l:t('user.plan.typeBattery')}
   ];
 });
 const storeStockChips=computed(function(){
@@ -10411,9 +10418,9 @@ function cProductNames(){
       if(idx===0)return true;
       /* 有显式商品类型时优先按类型过滤 */
       if(m.goodsType){
-        if(idx===1)return m.goodsType==='vehicle';
-        if(idx===2)return m.goodsType==='battery';
-        return m.goodsType==='package';
+        if(idx===1)return m.goodsType==='package';
+        if(idx===2)return m.goodsType==='vehicle';
+        return m.goodsType==='battery';
       }
       /* 旧数据无类型：按商品构成判定（有车型 = 车，有电池 = 电池；两项都有即车电套餐） */
       var hasV=((m.vehicleModels||[]).length>0),hasB=((m.batteryModels||[]).length>0);
