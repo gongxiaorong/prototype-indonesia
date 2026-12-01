@@ -5186,7 +5186,7 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.rto.overdueUnreceived')" :value="fmtRp((mcRtoProg&&mcRtoProg.overdueAmount)||0)" :value-style="{color:(mcRtoProg&&mcRtoProg.overdueAmount>0)?'#E03131':'#333333'}" data-od-id="mc-od-funds-overdue-unpaid"></kv-row>
 </div>
 <div class="h-px bg-[#F0F1F4]"></div>
-<div class="fund-entry-row" data-cp @click="navOpen();ordersOV='feedetail'" style="padding:8px 0" data-od-id="mc-od-entry-periods">
+<div class="fund-entry-row" data-cp @click="mcOpenFeeDetail()" style="padding:8px 0" data-od-id="mc-od-entry-periods">
 <span class="flex items-center min-w-0">
 <span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.periodList') }}</span>
 </span>
@@ -5243,7 +5243,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </template>
 <div class="h-px bg-[#F0F1F4]"></div>
-<div class="fund-entry-row" data-cp @click="navOpen();ordersOV='feedetail'" style="padding:8px 0" data-od-id="mc-od-entry-feedetail">
+<div class="fund-entry-row" data-cp @click="mcOpenFeeDetail()" style="padding:8px 0" data-od-id="mc-od-entry-feedetail">
 <span class="flex items-center min-w-0">
 <span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.rto.financeDetail') }}</span>
 </span>
@@ -5568,7 +5568,23 @@ body.host-single-m #root-user{display:none}
    <nav-bar :title="isRto(do_) ? $t('common.orders.periodList') : $t('common.rto.financeDetail')" border-color="#F0F0F0" @back="goBack"></nav-bar>
    <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid" style="touch-action:pan-y">
      <div class="flex flex-col gap-3">
-       <kv-card v-for="(r,i) in mcFeeRowsOrdered" :key="i" :class="r.voided?'opacity-60':''" :data-od-id="'mc-fee-card-'+i">
+       <div class="flex items-center justify-between gap-2" data-od-id="mc-fee-toolbar">
+         <div data-cp @click="mcFeeFsOpen=true" class="h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 cursor-pointer" :style="mcFeeFsCount?{border:'1px solid var(--link)',color:'var(--link)',background:'#EBF1FD'}:{border:'1px solid #E5E5E5',color:'#333',background:'#fff'}" data-od-id="mc-fee-filter">
+           <span>{{ $t('merchant.goods.filter') }}</span>
+           <span v-if="mcFeeFsCount" class="min-w-[16px] h-4 px-1 rounded-full text-[10px] text-white flex items-center justify-center" style="background:var(--link)">{{ mcFeeFsCount }}</span>
+           <span v-html="luci('chevron-down','w-3 h-3')"></span>
+         </div>
+         <div data-cp @click="mcFeeToggleSort" class="h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1 cursor-pointer" style="border:1px solid #E5E5E5;color:#333;background:#fff" data-od-id="mc-fee-sort">
+           <span>{{ $t('common.action.sort') }}</span>
+           <span style="color:#999">{{ mcFeeSortAsc ? $t('merchant.orders.sortAsc') : $t('merchant.orders.sortDesc') }}</span>
+           <span v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3 h-3 text-[#999]')"></span>
+         </div>
+       </div>
+       <div v-if="!mcFeeRowsView.length" class="pt-16 flex flex-col items-center justify-center" data-od-id="mc-fee-empty">
+         <span v-html="luci('file-text','w-12 h-12 text-[#CCC]')" class="mb-4"></span>
+         <span class="text-[14px] text-[#999]">{{ $t('common.label.emptyFeeDetail') }}</span>
+       </div>
+       <kv-card v-for="(r,i) in mcFeeRowsView" :key="i" :class="r.voided?'opacity-60':''" :data-od-id="'mc-fee-card-'+i">
 <template #title><span data-od-id="mc-fee-rto-period">{{ r.isRtoRow ? (r.isFinalRow ? $t('common.rto.finalPayment') : (r.kindLabel||r.kind)) : (r.kindLabel||r.kind) }}</span></template>
 <template v-if="r.isRtoRow">
 <kv-row v-if="!r.isFinalRow" :label="$t('common.rto.colBill')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
@@ -5613,17 +5629,47 @@ body.host-single-m #root-user{display:none}
 <div v-if="orderPerm('order.detail')&&!r.canceled" class="mt-2 flex items-center justify-between gap-2">
 <div v-if="mcFeeHasMore(r)" data-cp @click="mcOpenFeeMore(r)" class="shrink-0 text-[12px] cursor-pointer active:opacity-70" style="color:#666" :data-od-id="'mc-fee-lease-more-'+i">{{ $t('common.action.more') }}</div>
 <div v-else class="shrink-0"></div>
-<div class="flex items-center justify-end gap-2 min-w-0">
+<div class="flex items-center justify-end gap-2 min-w-0 flex-wrap">
+<div v-if="r.payCode==='pending'&&pcConfirmable(r.payChannel)&&!r.paymentSplit" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap text-white" style="background:var(--accent)" data-cp @click="mcFeeConfirmRow(r)" :data-od-id="'mc-fee-lease-confirm-'+i">{{ $t('merchant.order.operate.confirm_payment') }}</div>
 <div v-if="r.payCode==='pending'" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openPaySplit(r)" :data-od-id="'mc-fee-lease-change-'+i">{{ $t('merchant.price.title') }}</div>
 <div v-if="['paid','partialRefund'].indexOf(r.payCode)!==-1" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="openRefund('refund',r)" :data-od-id="'mc-fee-lease-refund-'+i">{{ $t('common.orders.refund') }}</div>
+<div v-if="r.isRenew&&r.payCode==='pending'" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap" style="border:1px solid #F0C2C2;background:#fff;color:#DC2626" data-cp @click="feeAskAction('feeCancelRenew',r)" :data-od-id="'mc-fee-lease-cancel-'+i">{{ $t('user.orders.cancelRenew') }}</div>
 </div>
 </div>
 </template>
 </kv-card>
 
+       <div v-if="mcFeeHasMoreRows" class="flex justify-center pt-1" data-od-id="mc-fee-loadmore-wrap">
+         <button data-cp @click="mcFeeLoadMore" class="px-5 py-2 rounded-full text-[13px] font-medium cursor-pointer active:opacity-70" style="background:#fff;border:1px solid #E5E5E5;color:#333" data-od-id="mc-fee-loadmore">{{ $t('merchant.orders.loadMore') }}</button>
+       </div>
      </div>
    </div>
  </page>
+
+ <!-- ═══ 账单明细筛选（支付状态 / 履约状态 / 支付渠道） ═══ -->
+ <bottom-sheet :open="mcFeeFsOpen" :title="$t('merchant.goods.filter')" :mask-z="900" max-h="70%" @close="mcFeeFsOpen=false">
+  <div class="sheet-body px-5 pb-3" style="min-height:0">
+   <div style="margin-bottom:20px" data-od-id="mc-fee-fs-pay">
+    <div class="text-[14px] font-semibold" style="margin-bottom:8px">{{ $t('user.charge.payStatus') }}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+     <div v-for="o in mcFeePayOpts" :key="'mfp-'+o.v" data-cp @click="mcFeeTogglePay(o.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeFsPay.indexOf(o.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ o.l }}</div>
+    </div>
+   </div>
+   <div v-if="isRto(do_)" style="margin-bottom:20px" data-od-id="mc-fee-fs-perf">
+    <div class="text-[14px] font-semibold" style="margin-bottom:8px">{{ $t('common.rto.perfStatus') }}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+     <div v-for="o in mcFeePerfOpts" :key="'mfr-'+o.v" data-cp @click="mcFeeTogglePerf(o.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeFsPerf.indexOf(o.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ o.l }}</div>
+    </div>
+   </div>
+   <div style="margin-bottom:16px" data-od-id="mc-fee-fs-channel">
+    <div class="text-[14px] font-semibold" style="margin-bottom:8px">{{ $t('user.charge.payChannel') }}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+     <div v-for="o in mcFeeChOpts" :key="'mfc-'+o.v" data-cp @click="mcFeeToggleCh(o.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeFsCh.indexOf(o.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ o.l }}</div>
+    </div>
+   </div>
+  </div>
+  <template #footer><div class="flex gap-3 px-5"><button data-cp @click="mcFeeResetFs" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold cursor-pointer transition-colors" style="background:#fff;color:#111;border:1px solid #E5E5E5;box-shadow:none">{{ $t('common.reset') }}</button><button data-cp @click="mcFeeFsOpen=false" class="flex-1 py-3.5 rounded-xl text-white text-[15px] font-semibold cursor-pointer border-none transition-colors" style="background:var(--accent)">{{ $t('common.action.confirm') }}</button></div></template>
+ </bottom-sheet>
 
  <!-- ═══ RTO 修改付款日 ═══ -->
  <bottom-sheet :open="mcPayDaySheet" :title="$t('merchant.orders.editPayDay')" :mask-z="630" panel-oid="mc-payday-sheet" @close="mcPayDaySheet=false">
@@ -12924,6 +12970,8 @@ function rentPlanText(o){ var m={hourly:t('common.profile.planHour'),daily:t('co
 function renewKindLabel(r){ if(!r)return t('merchant.renewal.order'); var rt=r.renewType; return (rt==='AGENT'||rt==='USER_APPLY')?t('common.orders.manualRenew'):(rt==='AUTO'?t('common.orders.autoRenew'):t('merchant.renewal.order')); }
 function renewPayStatusLabel(st){ var m={'待支付':t('common.orders.payPending'),'已支付':t('common.orders.payPaid'),'退款中':t('common.orders.refundProcessing'),'部分退款':t('merchant.orders.payPartialRefund'),'全部退款':t('merchant.orders.payFullRefund'),'已取消':t('common.orderStatus.cancelled')}; return m[st]||st||'-'; }
 function renewPayStatusCode(st){ var m={'待支付':'pending','未支付':'pending','已支付':'paid','退款中':'refunding','部分退款':'partialRefund','全部退款':'fullRefund','已取消':'cancelled'}; return m[st]||''; }
+/* 支付状态 → 筛选码（兼容本地化展示文案与中文存储值） */
+function feePayKeyOf(status,fallback){ var s=status||''; if(s==='退款中')return'refunding'; if(s==='部分退款')return'partialRefund'; if(s==='全部退款')return'fullRefund'; if(s==='已支付')return'paid'; if(s==='已取消')return'cancelled'; if(s==='已作废')return'voided'; if(s==='待支付'||s==='未支付')return'pending'; return fallback||'pending'; }
 function feePayStatus(){ var st=dSt.value; if(st==='created')return t('common.orders.payPending'); var m={pending:t('common.orders.payPending'),paid:t('common.orders.payPaid'),refunding:t('common.orders.refundProcessing'),partialRefund:t('merchant.orders.payPartialRefund'),fullRefund:t('merchant.orders.payFullRefund')}; return m[dPaySt.value]||t('common.orders.payPaid'); }
 /* ══ 费用明细 · 续租场景演示（demo 面板切换 + 预置数据） ══ */
 var demoRenewScenes=[{v:'none',l:'无续租'},{v:'mp',l:'手动·待支付'},{v:'md',l:'手动·已支付'},{v:'au',l:'自动·已支付'},{v:'all',l:'全部'}];
@@ -12957,15 +13005,15 @@ function mcRtoFeeRows(d){
   var sp=(planSpanOf(d)||{}).period;
   var rows=[];
   var paid1=!(d.paySt==='pending');
-  if(!(d.installmentBills||[]).some(function(b){return b&&b.periodNo===1}))rows.push({kind:'period',isRtoRow:true,periodNo:1,periodCount:N,kindLabel:periodLabelOf(t,d,1,N),renew:'-',plan:planText(d)||rentPlanText(d),period:st+' ~ '+planAddPeriod(st,sp||3,1),periodStart:st,periodEnd:planAddPeriod(st,sp||3,1),dueDate:(d.rentStart||d.created||'').slice(0,10),rent:Number(d.amount)||0,deposit:depositOf(d),total:(Number(d.amount)||0)+depositOf(d),payStatus:feePayStatus(),payStatusLabel:paid1?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:paid1?'paid':'pending',payChannel:pcOf(d),payTime:d.payTime||'-',createTime:d.created||'-',perfStatus:t('common.rto.perfNormal'),perfColor:'#22D098',voided:false});
+  if(!(d.installmentBills||[]).some(function(b){return b&&b.periodNo===1}))rows.push({kind:'period',isRtoRow:true,periodNo:1,periodCount:N,kindLabel:periodLabelOf(t,d,1,N),renew:'-',plan:planText(d)||rentPlanText(d),period:st+' ~ '+planAddPeriod(st,sp||3,1),periodStart:st,periodEnd:planAddPeriod(st,sp||3,1),dueDate:(d.rentStart||d.created||'').slice(0,10),rent:Number(d.amount)||0,deposit:depositOf(d),total:(Number(d.amount)||0)+depositOf(d),payStatus:feePayStatus(),payStatusLabel:paid1?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:paid1?'paid':'pending',payKey:paid1?'paid':'pending',perfKey:'normal',payChannel:pcOf(d),payTime:d.payTime||'-',createTime:d.created||'-',perfStatus:t('common.rto.perfNormal'),perfColor:'#22D098',voided:false});
   (d.installmentBills||[]).forEach(function(b){
     var paid=b.payStatus==='已支付';
-    rows.push({kind:'period',isRtoRow:true,periodNo:b.periodNo,periodCount:N,billNo:b.billNo,kindLabel:periodLabelOf(t,d,b.periodNo,N),renew:'-',plan:planText(d)||rentPlanText(d),period:(b.startTime||'-')+' ~ '+(b.endTime||'-'),periodStart:b.startTime||'',periodEnd:b.endTime||'',dueDate:b.dueDate||'',rent:Number(b.rentAmount)||0,deposit:b.periodNo===1?depositOf(d):0,total:(Number(b.rentAmount)||0)+(b.periodNo===1?depositOf(d):0),payStatus:b.payStatus,payStatusLabel:paid?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:paid?'paid':(b.voided?'voided':'pending'),payChannel:pcNorm(b.payChannel)||pcOf(d),payTime:b.payTime||'-',createTime:'-',perfStatus:b.voided?t('common.rto.voided'):(b.performanceStatus==='逾期'?t('common.rto.perfOverdue'):t('common.rto.perfNormal')),perfColor:b.voided?'#999':(b.performanceStatus==='逾期'?'#FF4343':'#22D098'),voided:!!b.voided});
+    rows.push({kind:'period',isRtoRow:true,periodNo:b.periodNo,periodCount:N,billNo:b.billNo,kindLabel:periodLabelOf(t,d,b.periodNo,N),renew:'-',plan:planText(d)||rentPlanText(d),period:(b.startTime||'-')+' ~ '+(b.endTime||'-'),periodStart:b.startTime||'',periodEnd:b.endTime||'',dueDate:b.dueDate||'',rent:Number(b.rentAmount)||0,deposit:b.periodNo===1?depositOf(d):0,total:(Number(b.rentAmount)||0)+(b.periodNo===1?depositOf(d):0),payStatus:b.payStatus,payStatusLabel:paid?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:paid?'paid':(b.voided?'voided':'pending'),payKey:(b.voided?'voided':feePayKeyOf(b.payStatus,paid?'paid':'pending')),perfKey:(b.voided?'voided':(b.performanceStatus==='逾期'?'overdue':'normal')),payChannel:pcNorm(b.payChannel)||pcOf(d),payTime:b.payTime||'-',createTime:'-',perfStatus:b.voided?t('common.rto.voided'):(b.performanceStatus==='逾期'?t('common.rto.perfOverdue'):t('common.rto.perfNormal')),perfColor:b.voided?'#999':(b.performanceStatus==='逾期'?'#FF4343':'#22D098'),voided:!!b.voided});
   });
   /* 尾款：>0 才出独立一行（期次列显示「尾款」），应缴日 = 最后一期付款日，支持确认支付 / 退款记录 */
   var fp=rtoFinalPayment(d);
   if(fp){
-    rows.push({kind:'final',isRtoRow:true,isFinalRow:true,periodNo:0,periodCount:N,kindLabel:t('common.rto.finalPayment'),renew:'-',plan:planText(d)||rentPlanText(d),period:'-',dueDate:fp.dueDate||'',rent:fp.amount,deposit:0,total:fp.amount,payStatus:fp.paid?'已支付':'待支付',payStatusLabel:fp.paid?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:fp.paid?'paid':(fp.voided?'voided':'pending'),payChannel:pcNorm(fp.payChannel)||pcOf(d),payTime:fp.payTime||'-',createTime:'-',perfStatus:fp.voided?t('common.rto.voided'):(fp.overdue?t('common.rto.perfOverdue'):t('common.rto.perfNormal')),perfColor:fp.voided?'#999':(fp.overdue?'#FF4343':'#22D098'),voided:fp.voided});
+    rows.push({kind:'final',isRtoRow:true,isFinalRow:true,periodNo:0,periodCount:N,kindLabel:t('common.rto.finalPayment'),renew:'-',plan:planText(d)||rentPlanText(d),period:'-',dueDate:fp.dueDate||'',rent:fp.amount,deposit:0,total:fp.amount,payStatus:fp.paid?'已支付':'待支付',payStatusLabel:fp.paid?t('common.orders.payPaid'):t('common.orders.payPending'),payCode:fp.paid?'paid':(fp.voided?'voided':'pending'),payKey:(fp.voided?'voided':(fp.paid?'paid':'pending')),perfKey:(fp.voided?'voided':(fp.overdue?'overdue':'normal')),payChannel:pcNorm(fp.payChannel)||pcOf(d),payTime:fp.payTime||'-',createTime:'-',perfStatus:fp.voided?t('common.rto.voided'):(fp.overdue?t('common.rto.perfOverdue'):t('common.rto.perfNormal')),perfColor:fp.voided?'#999':(fp.overdue?'#FF4343':'#22D098'),voided:fp.voided});
   }
   return rows;
 }
@@ -13068,6 +13116,13 @@ function mcFeeRefundPeriod(r){
 var mcPayDaySheet=ref(false),mcPayDayDraft=ref(0),mcPayDayOld=ref(0);
 /* ══ 账单卡片「更多」：改价记录 / 退款记录 ══ */
 var mcFeeMoreSheet=ref(false),mcFeeMoreRow=ref(null);
+/* 订单明细行内确认支付：续租单走续租确认弹层，主订单按订单级确认支付（仅已创建 + 线下/钱包） */
+function mcFeeConfirmRow(r){
+  if(!r||!orderPerm('order.detail')){deny();return}
+  if(r.isRenew){feeAskAction('feePayRenew',r);return}
+  if(dSt.value!=='created')return;
+  ordersMod.value='confirmPay';
+}
 function mcFeeHasMore(r){
   if(!r)return false;
   var canRecords=r.isRtoRow?(r.periodNo===1):(!r.isRenew);
@@ -13111,9 +13166,9 @@ var feeRows=computed(function(){
   feeTick.value;
   var d=do_.value; if(!d) return [];
   if(isRto(d)) return mcRtoFeeRows(d);
-  var main={ kind:'主订单', kindLabel:t('merchant.orders.mainOrder'), renew:'-', plan:planText(d)||rentPlanText(d), period:(d.rentStart||'-')+' ~ '+rentEndOf(d), periodStart:d.rentStart||'', periodEnd:rentEndOf(d)||'', rent:Number(d.amount)||0, deposit:depositOf(d), total:(Number(d.amount)||0)+depositOf(d), payStatus:feePayStatus(), payCode:(dSt.value==='created'?'pending':(dPaySt.value||'paid')), payChannel:pcOf(d), payTime:(d.payTime||(showPaid.value?'2025-01-18 13:30:00':'-')), createTime:(d.created||'-') };
+  var main={ kind:'主订单', kindLabel:t('merchant.orders.mainOrder'), renew:'-', plan:planText(d)||rentPlanText(d), period:(d.rentStart||'-')+' ~ '+rentEndOf(d), periodStart:d.rentStart||'', periodEnd:rentEndOf(d)||'', rent:Number(d.amount)||0, deposit:depositOf(d), total:(Number(d.amount)||0)+depositOf(d), payStatus:feePayStatus(), payCode:(dSt.value==='created'?'pending':(dPaySt.value||'paid')),payKey:(dSt.value==='created'?'pending':(dPaySt.value||'paid')), payChannel:pcOf(d), payTime:(d.payTime||(showPaid.value?'2025-01-18 13:30:00':'-')), createTime:(d.created||'-') };
   var rows=[main];
-  (d.renewSubOrders||[]).forEach(function(r){ var _rd=renewDepOf(r,d); rows.push({ kind:renewKindLabel(r), isRenew:true, subOrderNo:r.subOrderNo, payChannel:(pcNorm(r.payChannel)||pcOf(d)), renew:renewKindLabel(r), paymentSplit:(r.paymentSplit||null), plan:planText(r)||rentPlanText(r), period:(r.newRentStart||'-')+' ~ '+(r.newRentEnd||'-'), rent:Number(r.renewRentFee)||0, deposit:_rd, total:(Number(r.renewRentFee)||0)+_rd, payStatus:(r.subPayStatus||'-'),payStatusLabel:renewPayStatusLabel(r.subPayStatus),payCode:renewPayStatusCode(r.subPayStatus),payTime:(r.payTime||r.subPayTime||'-'), createTime:(r.createTime||'-') }); });
+  (d.renewSubOrders||[]).forEach(function(r){ var _rd=renewDepOf(r,d); rows.push({ kind:renewKindLabel(r), isRenew:true, subOrderNo:r.subOrderNo, payChannel:(pcNorm(r.payChannel)||pcOf(d)), renew:renewKindLabel(r), paymentSplit:(r.paymentSplit||null), plan:planText(r)||rentPlanText(r), period:(r.newRentStart||'-')+' ~ '+(r.newRentEnd||'-'), rent:Number(r.renewRentFee)||0, deposit:_rd, total:(Number(r.renewRentFee)||0)+_rd, payStatus:(r.subPayStatus||'-'),payStatusLabel:renewPayStatusLabel(r.subPayStatus),payCode:renewPayStatusCode(r.subPayStatus),payKey:(renewPayStatusCode(r.subPayStatus)||'pending'),payTime:(r.payTime||r.subPayTime||'-'), createTime:(r.createTime||'-') }); });
   return rows;
 });
 /* 账期卡片展示顺序：RTO 按第 1 期 → 第 N 期 → 尾款正序；租赁主订单在前、续租单由新到旧 */
@@ -13130,6 +13185,50 @@ var mcFeeRowsOrdered=computed(function(){
   var renew=rows.filter(function(r){return r&&r.isRenew}).reverse();
   return main.concat(renew);
 });
+/* ══ 账单明细：筛选 / 排序 / 分页（对齐 WEB 表头筛选、账期排序与分页） ══ */
+var MC_FEE_PAGE_SIZE=10;
+var mcFeeFsOpen=ref(false);
+var mcFeeFsPay=ref([]);
+var mcFeeFsPerf=ref([]);
+var mcFeeFsCh=ref([]);
+var mcFeeSortAsc=ref(true);
+var mcFeePage=ref(1);
+function mcFeeResetPage(){mcFeePage.value=1}
+function mcFeeToggle(listRef,v){var arr=listRef.value.slice();var i=arr.indexOf(v);if(i===-1)arr.push(v);else arr.splice(i,1);listRef.value=arr;mcFeeResetPage()}
+function mcFeeTogglePay(v){mcFeeToggle(mcFeeFsPay,v)}
+function mcFeeTogglePerf(v){mcFeeToggle(mcFeeFsPerf,v)}
+function mcFeeToggleCh(v){mcFeeToggle(mcFeeFsCh,v)}
+function mcFeeResetFs(){mcFeeFsPay.value=[];mcFeeFsPerf.value=[];mcFeeFsCh.value=[];mcFeeResetPage()}
+function mcFeeToggleSort(){mcFeeSortAsc.value=!mcFeeSortAsc.value;mcFeeResetPage()}
+function mcFeeLoadMore(){mcFeePage.value++}
+function mcOpenFeeDetail(){mcFeeResetFs();mcFeeSortAsc.value=true;mcFeeResetPage();navOpen();ordersOV.value='feedetail'}
+var mcFeeFsCount=computed(function(){return mcFeeFsPay.value.length+mcFeeFsPerf.value.length+mcFeeFsCh.value.length});
+var mcFeePayOpts=computed(function(){return [{v:'pending',l:t('common.orders.payPending')},{v:'paid',l:t('common.orders.payPaid')},{v:'refunding',l:t('common.orders.refundProcessing')},{v:'partialRefund',l:t('merchant.orders.payPartialRefund')},{v:'fullRefund',l:t('merchant.orders.payFullRefund')},{v:'cancelled',l:t('common.orderStatus.cancelled')}]});
+var mcFeePerfOpts=computed(function(){return [{v:'normal',l:t('common.rto.perfNormal')},{v:'overdue',l:t('common.rto.perfOverdue')}]});
+var mcFeeChOpts=computed(function(){return [{v:'2C2P',l:chLabel('2C2P')},{v:'OFFLINE',l:chLabel('OFFLINE')},{v:'WALLET',l:chLabel('WALLET')}]});
+function mcFeeChannelKey(r){var k=r&&r.payKey;if(k==='pending'||k==='cancelled'||k==='voided')return '-';return pcNorm(r&&r.payChannel)||'-'}
+var mcFeeRowsFiltered=computed(function(){
+  var rows=(mcFeeRowsOrdered.value||[]).slice();
+  var pay=mcFeeFsPay.value,perf=mcFeeFsPerf.value,ch=mcFeeFsCh.value;
+  rows=rows.filter(function(r){
+    if(pay.length&&pay.indexOf(r.payKey||'pending')===-1)return false;
+    if(perf.length&&perf.indexOf(r.perfKey||'normal')===-1)return false;
+    if(ch.length&&ch.indexOf(mcFeeChannelKey(r))===-1)return false;
+    return true;
+  });
+  var asc=mcFeeSortAsc.value;
+  if(isRto(do_.value)){
+    rows.sort(function(a,b){var fa=a.isFinalRow?1:0,fb=b.isFinalRow?1:0;if(fa!==fb)return fa-fb;var d=(Number(a.periodNo)||0)-(Number(b.periodNo)||0);return asc?d:-d});
+  }else{
+    var main=rows.filter(function(r){return r&&!r.isRenew});
+    var renew=rows.filter(function(r){return r&&r.isRenew});
+    renew.sort(function(a,b){var x=String(a.createTime||''),y=String(b.createTime||'');return asc?x.localeCompare(y):y.localeCompare(x)});
+    rows=main.concat(renew);
+  }
+  return rows;
+});
+var mcFeeRowsView=computed(function(){return mcFeeRowsFiltered.value.slice(0,mcFeePage.value*MC_FEE_PAGE_SIZE)});
+var mcFeeHasMoreRows=computed(function(){return mcFeeRowsView.value.length<mcFeeRowsFiltered.value.length});
 /* ══ 费用卡片：当前展示行（默认最后一条 = 最近一笔续租单/主订单） ══ */
 var feeActiveIdx=ref(-1);
 function feeActiveRealIdx(){ var rows=feeRows.value; return (feeActiveIdx.value>=0&&feeActiveIdx.value<rows.length)?feeActiveIdx.value:0; }
@@ -15216,7 +15315,7 @@ batteries,battQ,battPill,battPills,battPillCnt,batterFiltered,curBatt,battUser,b
 ordersFsSt,ordersFsPlan,ordersFsPay,ordersFsPaySt,ordersFsStore,ordersFsStart,ordersFsEnd,ordersFsGoods,ordersFsAsset,ordersFsNo,ordersFsUser,ordersFsType,ordersFsStC,ordersFsPlanC,ordersFsPayC,ordersFsPayStC,ordersFsStoreC,ordersFsGoodsC,ordersFsAssetC,ordersFsNoC,ordersFsUserC,ordersFsTypeC,ordersFsPlanOpts,ordersStoreOpts,ordersTypeOpts,ordersPickStore,ordersPickType,ordersPayChannelOpts,ordersFsStartC,ordersFsEndC,ordersHasF,ordersActiveF,ordersFCount,
 ordersDatePicker,ordersDateDraft,ordersDateYears,ordersDateDays,ordersDateWheelYear,ordersDateWheelMonth,ordersDateWheelDay,
 openOrdersDatePicker,cancelOrdersDatePicker,confirmOrdersDatePicker,onOrdersDateWheelScroll,
-do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
+do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeeRowsView,mcFeeHasMoreRows,mcFeeSortAsc,mcFeeFsOpen,mcFeeFsPay,mcFeeFsPerf,mcFeeFsCh,mcFeeFsCount,mcFeePayOpts,mcFeePerfOpts,mcFeeChOpts,mcFeeTogglePay,mcFeeTogglePerf,mcFeeToggleCh,mcFeeResetFs,mcFeeToggleSort,mcFeeLoadMore,mcOpenFeeDetail,mcFeeConfirmRow,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
 primaryLabel,primaryDanger,
 ordersModTitle,ordersModDesc,ordersModDanger,orderPickActive,orderPickIsBatt,pkgScopeText,orderPickQ,orderPickSel,orderPickList,orderPickEmpty,openOrderPick,closeOrderPick,confirmOrderPick,orderPickScan,users,userPickActive,userPickQ,userPickSel,userPickList,userPickEmpty,openUserPick,closeUserPick,confirmUserPick,
 refundMode,rTab,rReason,rRent2c2p,rRentWallet,rRentOffline,rDep2c2p,rDepWallet,rDepOffline,refundTotal,refundValid,refundRentCapCh,refundDepCapCh,orderRefundAgg,refundChannelBreakdown,refundRentOpen,refundDepOpen,refundTotalOpen,rActiveChannel,
