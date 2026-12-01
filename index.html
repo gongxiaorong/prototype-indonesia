@@ -5873,6 +5873,7 @@ body.host-single-m #root-user{display:none}
 <!-- ═══ FILTER SHEET ═══ -->
 <bottom-sheet :open="ordersShowFS" :title="$t('merchant.vehicles.vehicleFilter')" :mask-z="600" max-h="70%" @close="ordersShowFS=false">
 <div class="sheet-body px-5 pb-3" style="min-height:0">
+<div style="margin-bottom:20px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.orders.status') }}</div><div v-if="ordersFsStC.length" data-cp @click="ordersFsStC=[]" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div><div style="display:flex;flex-wrap:wrap;gap:8px"><div v-for="s in allStatus" :key="'fs-'+s.v" data-cp @click="ordersPickSt(s.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="ordersFsStC.indexOf(s.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ s.l }}</div></div></div>
 <div style="margin-bottom:16px" data-od-id="orders-fs-type">
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
 <div class="text-[14px] font-semibold">{{ $t('merchant.goods.typeLabel') }}</div>
@@ -5880,7 +5881,6 @@ body.host-single-m #root-user{display:none}
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><div v-for="c in ordersTypeOpts" :key="'fty-'+c.v" data-cp @click="ordersPickType(c.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="ordersFsTypeC.indexOf(c.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ c.l }}</div></div>
 </div>
-<div style="margin-bottom:20px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.orders.status') }}</div><div v-if="ordersFsStC.length" data-cp @click="ordersFsStC=[]" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div><div style="display:flex;flex-wrap:wrap;gap:8px"><div v-for="s in allStatus" :key="'fs-'+s.v" data-cp @click="ordersPickSt(s.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="ordersFsStC.indexOf(s.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ s.l }}</div></div></div>
 <div style="margin-bottom:20px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.orders.plan') }}</div><div v-if="ordersFsPlanC.length" data-cp @click="ordersFsPlanC=[]" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div><div style="display:flex;flex-wrap:wrap;gap:8px"><div v-for="p in ordersFsPlanOpts" :key="'fpl-'+p.v" data-cp @click="ordersPickPlan(p.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="ordersFsPlanC.indexOf(p.v)!==-1?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ p.l }}</div></div></div>
  <div style="margin-bottom:16px" data-od-id="orders-fs-create-time">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
@@ -12481,7 +12481,7 @@ const quickPills=computed(()=>{const base=[{l:t('common.label.all'),v:''},{v:'pi
 const mcOrderBiz=ref('lease');
   /* 计数口径：仅按订单类型区分（本类型各状态订单总量），不受弹窗筛选、租赁时间与搜索词影响 */
   const qCnt=computed(()=>{const base=demoListEmpty.value?[]:(ordersType.value?orders.value.filter(o=>o.type===ordersType.value):orders.value);const m={};let n=0;base.filter(o=>ocListBizMatch(o,mcOrderBiz.value)).forEach(o=>{m[o.status]=(m[o.status]||0)+1;n++});return Object.assign({'':n},m)});
-const typePills=computed(()=>[{l:t('common.label.all'),v:''},{v:'vehicle',l:t('common.orders.typeVehicle')},{v:'battery',l:t('common.orders.typeBattery')},{v:'package',l:t('common.orders.typePackage')}]);
+const typePills=computed(()=>[{l:t('common.label.all'),v:''},{v:'package',l:t('merchant.goods.typePackage')},{v:'vehicle',l:t('merchant.goods.typeVehicle')},{v:'battery',l:t('merchant.goods.typeBattery')}]);
 const typeCnt=computed(()=>{const m={};orders.value.forEach(o=>{const ty=o.type||'vehicle';m[ty]=(m[ty]||0)+1});return{'':orders.value.length,vehicle:m['vehicle']||0,battery:m['battery']||0,package:m['package']||0}});
 function fmtYmd(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
 /* 默认创建时间区间：近一个月（与充电订单 coDefaultRange 同口径）；订单/充值订单数据由 SYS_recent(15) 归一在近 15 天内，该区间可完整覆盖 */
@@ -12514,7 +12514,7 @@ var _roDateDef=defaultRechargeDateRange();
 const ordersFsSt=ref([]),ordersFsPlan=ref([]),ordersFsPay=ref([]),ordersFsPaySt=ref([]),ordersFsStore=ref([]),ordersFsStart=ref(_ordDateDef.start),ordersFsEnd=ref(_ordDateDef.end),ordersFsGoods=ref(''),ordersFsAsset=ref(''),ordersFsNo=ref(''),ordersFsUser=ref(''),ordersFsType=ref([]);
 const ordersFsStC=ref([]),ordersFsPlanC=ref([]),ordersFsPayC=ref([]),ordersFsPayStC=ref([]),ordersFsStoreC=ref([]),ordersFsStartC=ref(_ordDateDef.start),ordersFsEndC=ref(_ordDateDef.end),ordersFsGoodsC=ref(''),ordersFsAssetC=ref(''),ordersFsNoC=ref(''),ordersFsUserC=ref(''),ordersFsTypeC=ref([]);
 /* 商品类型多选（与平台端订单筛选一致） */
-const ordersTypeOpts=computed(()=>[{v:'vehicle',l:t('common.orders.typeVehicle')},{v:'battery',l:t('common.orders.typeBattery')},{v:'package',l:t('common.orders.typePackage')}]);
+const ordersTypeOpts=computed(()=>[{v:'package',l:t('merchant.goods.typePackage')},{v:'vehicle',l:t('merchant.goods.typeVehicle')},{v:'battery',l:t('merchant.goods.typeBattery')}]);
 /* 租车方案 = 枚举（时租/日租/周租/月租）；订单 plan 文案形如「月租×2月」，按前缀取周期类型 */
 const ordersFsPlanOpts=computed(()=>[{v:'时租',l:t('common.profile.planHour')},{v:'日租',l:t('common.profile.planDay')},{v:'周租',l:t('common.label.periodWeek')},{v:'月租',l:t('common.label.planMonth')}]);
 /* 所属门店：取门店主数据名称（去重） */
