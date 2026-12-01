@@ -391,6 +391,7 @@
       "rtoOrders": "以租代購訂單",
       "rtoOrdersEntry": "以租代購",
       "docsUnit": "份",
+      "scopeCount": "共{n}款",
       "breachReminder": "已逾期 7 天，訂單已鎖定，請立即聯繫門店處理",
       "uploadNotSupported": "當前訂單狀態暫不支持上傳",
       "tabNotice": "租賃須知",

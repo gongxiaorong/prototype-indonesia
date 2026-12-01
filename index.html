@@ -10781,7 +10781,14 @@ function ocUserCopyNo(o){
 /* 订单对象 → 订单详情数据（列表进入 / 消息中心直达共用）；cat 缺省取当前列表分类 */
 function orderInfoOf(o,cat){var CAT={vehicle:'车辆租赁',battery:'电池租赁',package:'车电套餐'};return {category:cat||orderListCategory.value||CAT[o.type]||'车辆租赁',storeName:o.store||'',orderId:o.id||'',createTime:o.created||'',payTime:o.payTime||'',payChannel:pcOf(o),businessMode:o.businessMode||o.bizMode||'lease',totalPeriods:o.totalPeriods||0,periodRent:o.periodRent||0,installmentBills:o.installmentBills||[],buyoutTime:o.buyoutTime||'',finalPayment:o.finalPayment||0,finalPaymentPayStatus:o.finalPaymentPayStatus||'',finalPaymentVoided:!!o.finalPaymentVoided,finalPaymentPayTime:o.finalPaymentPayTime||'',paySt:o.paySt||'',status:o.status||'pickup',statusText:ORDER_ST_I18N.value[o.status||'pickup']||o.statusText||t('common.orderStatus.created'),statusColor:o.statusColor||'#FF6A00',model:o.item||o.model||'',vModel:o.vModel||'',frame:o.frame||'',bModel:o.bModel||'',battNo:o.battNo||'',carModelList:o.carModelList,batteryModelList:o.batteryModelList,pickupTime:o.pickupTime||'',rentStart:o.rentStart||'',rentEnd:o.rentEnd||'',finishTime:o.finishTime||'',cancelTime:o.cancelTime||'',desc:o.desc||(selectedVehicle.value?selectedVehicle.value.desc:''),plan:o.plan||'',planPeriod:o.planPeriod,planCount:o.planCount,amount:fmtRp(o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount)),amountRaw:(o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount)),deposit:(o.depositRaw!=null?fmtRp(o.depositRaw):fmtRp(parseRp(o.deposit))),depositRaw:(o.depositRaw!=null?Number(o.depositRaw):(o.deposit!=null?parseRp(o.deposit):500)),payStatus:o.payStatus||'PAID',feeItems:o.feeItems||[],renewOrders:o.renewOrders||[]}}
 /* 套餐订单适用车型/电池：无快照回退到详情模型字段；快照空数组=任意 */
-function orderScopeText(o,kind){var arr=kind==='vehicle'?o.carModelList:o.batteryModelList;if(!Array.isArray(arr))return'';return arr.length?arr.join('、'):t(kind==='vehicle'?'common.orders.anyVehicle':'common.orders.anyBatteryModel')}
+function orderScopeText(o,kind){
+  var raw=kind==='vehicle'?o.carModelList:o.batteryModelList;
+  if(!Array.isArray(raw))return '';
+  var list=raw.filter(Boolean);
+  if(!list.length)return t(kind==='vehicle'?'common.orders.anyVehicle':'common.orders.anyBatteryModel');
+  if(list.length<=2)return list.join('、');
+  return t('user.orders.scopeCount',{n:list.length});
+}
 function openOrderDetailCore(o){showRentLoading.value=true;payChannel.value='2C2P';cancelBeforePay.value='paid';const _oi=orderInfoOf(o);setTimeout(()=>{if(o.status==='pickup'||o.status==='created'){startOrderTimer()}else{stopOrderTimer()}orderInfo.value=_oi;showRentLoading.value=false},600)}
 /* ══ 以租代购（RTO）：详情派生值 + 自助买断（仅 C 端；后台无买断入口） ══ */
 const rtoNextDueInfo=computed(()=>rtoNextDue(orderInfo.value));
@@ -12632,7 +12639,14 @@ var ordersModDanger=computed(()=>ordersMod.value==='cancel');
 var orderPickActive=computed(()=>['assignVehicle','assignBattery','changeVehicle','changeBattery'].indexOf(ordersMod.value)!==-1);
 var orderPickIsBatt=computed(()=>ordersMod.value==='assignBattery'||ordersMod.value==='changeBattery');
 /* 套餐订单快照的适用范围：未快照（旧数据）返回空串，由调用方回退到套餐名拆分；快照为空数组=不限制 */
-function pkgScopeText(o,kind){var arr=kind==='vehicle'?o.carModelList:o.batteryModelList;if(!Array.isArray(arr))return'';return arr.length?arr.join('、'):t(kind==='vehicle'?'merchant.orders.anyVehicle':'merchant.orders.anyBatteryModel')}
+function pkgScopeText(o,kind){
+  var raw=kind==='vehicle'?o.carModelList:o.batteryModelList;
+  if(!Array.isArray(raw))return '';
+  var list=raw.filter(Boolean);
+  if(!list.length)return t(kind==='vehicle'?'merchant.orders.anyVehicle':'merchant.orders.anyBatteryModel');
+  if(list.length<=2)return list.join('、');
+  return t('merchant.goods.scopeCount',{n:list.length});
+}
 var orderPickSel=ref(null);
 var orderPickQ=ref('');
 var orderPickList=computed(function(){var idle=function(o){return o.status==='空闲'};var q=(orderPickQ.value||'').trim().toLowerCase();var hasQ=q.length>0;var match=function(no){return !hasQ||(no||'').toLowerCase().indexOf(q)!==-1};var scope=(function(){var o=do_.value;if(!o||o.type!=='package')return null;var arr=orderPickIsBatt.value?o.batteryModelList:o.carModelList;return Array.isArray(arr)&&arr.length?arr:null})();var hit=function(model){return !scope||scope.indexOf(model)!==-1};return orderPickIsBatt.value?batteries.value.filter(idle).filter(function(b){return hit(b.model)&&match(b.battNo)}).map(function(b){return{key:'b'+b.battNo,no:b.battNo,title:b.model,sub:(b.battNo||'')+' · '+(b.online?t('merchant.status.online'):t('merchant.status.offline')),online:b.online,meta:(b.level!=null?b.level:0)+'%'}}):vehicles.value.filter(idle).filter(function(v){return hit(v.model)&&match(v.vin)}).map(function(v){return{key:'v'+v.vin,no:v.vin,title:v.model,sub:(v.vin||'-')+' · '+(v.online?t('merchant.status.online'):t('merchant.status.offline')),online:v.online,meta:(v.batteryMain!=null?v.batteryMain:0)+'% / '+(v.batterySub!=null?v.batterySub:0)+'%'}})});

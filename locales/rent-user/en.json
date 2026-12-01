@@ -391,6 +391,7 @@
       "rtoOrders": "Rent-to-Own Orders",
       "rtoOrdersEntry": "Rent to Own",
       "docsUnit": "document(s)",
+      "scopeCount": "{n} models",
       "breachReminder": "Overdue by 7 days, order locked. Please contact the store immediately",
       "uploadNotSupported": "Upload not supported in the current order status",
       "tabNotice": "Rental Info",

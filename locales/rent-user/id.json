@@ -391,6 +391,7 @@
       "rtoOrders": "Pesanan Sewa Beli",
       "rtoOrdersEntry": "Sewa Beli",
       "docsUnit": "dokumen",
+      "scopeCount": "{n} model",
       "breachReminder": "Terlambat 7 hari, pesanan dikunci. Hubungi toko segera",
       "uploadNotSupported": "Unggahan tidak didukung pada status pesanan saat ini",
       "tabNotice": "Ketentuan Sewa",

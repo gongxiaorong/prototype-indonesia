@@ -391,6 +391,7 @@
       "rtoOrders": "以租代购订单",
       "rtoOrdersEntry": "以租代购",
       "docsUnit": "份",
+      "scopeCount": "共{n}款",
       "breachReminder": "已逾期 7 天，订单已锁定，请立即联系门店处理",
       "uploadNotSupported": "当前订单状态暂不支持上传",
       "tabNotice": "租赁须知",
