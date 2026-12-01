@@ -96,9 +96,10 @@
 |---|---|---|---|---|---|---|
 | 寻车按钮 | 寻车 | 寻车 | 尋車 | Ring | Bunyikan | ส่งเสียง |
 | 寻车中提示 | 寻车中… | 寻车中... | 尋車中... | Ringing... | Membunyikan... | กำลังส่งเสียง... |
-| 寻车指令提示（用户端） | 鸣笛寻车指令已发送 | 鸣笛寻车指令已发送 | 鳴笛尋車指令已發送 | Ring command sent | Perintah bunyikan terkirim | ส่งคำสั่งส่งเสียงแล้ว |
+| 寻车指令提示（用户端） | 鸣笛寻车指令已发送 | 寻车指令已发送 | 尋車指令已發送 | Ring command sent | Perintah bunyikan terkirim | ส่งคำสั่งส่งเสียงแล้ว |
 | 寻车指令提示（商户端） | 寻车指令已发送 | 寻车指令已发送 | 尋車指令已發送 | Ring command sent | Perintah bunyikan telah dikirim | ส่งคำสั่งส่งเสียงแล้ว |
 | 告警页一键寻车按钮 | 一键寻车 | 寻车 | 尋車 | Ring | Bunyikan | ส่งเสียง |
+| 告警页寻车按钮副标题 | 发送闪烁鸣笛指令 | 发送寻车指令 | 發送尋車指令 | Send ring command | Kirim perintah bunyikan | ส่งคำสั่งส่งเสียง |
 | 自动续租设置行数字前文案 | 到期前 | 到期前 | 到期前 | Auto-renew | Perpanjang otomatis | ต่ออายุอัตโนมัติ |
 | 自动续租设置行数字后文案 | 分钟自动续租 | 分钟自动续租 | 分鐘自動續租 | minutes before expiry | menit sebelum jatuh tempo | นาทีก่อนครบกำหนด |
 | 自动续租设置行数字后文案 | 天自动续租 | 天自动续租 | 天自動續租 | days before expiry | hari sebelum jatuh tempo | วันก่อนครบกำหนด |

@@ -732,7 +732,7 @@
       "timelineReopened": "重新打开为待处理",
       "closeSource": "关闭方式",
       "countSuffix": "次",
-      "findFromAlertSub": "发送闪烁鸣笛指令",
+      "findFromAlertSub": "发送寻车指令",
       "closeSourceManual": "人工处理",
       "ignoreTitle": "忽略告警",
       "noHistory": "暂无记录",

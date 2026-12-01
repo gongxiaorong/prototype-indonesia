@@ -732,7 +732,7 @@
       "timelineReopened": "Reopened as Pending",
       "closeSource": "Close Source",
       "countSuffix": "times",
-      "findFromAlertSub": "Send flash and honk command",
+      "findFromAlertSub": "Send ring command",
       "closeSourceManual": "Manual",
       "ignoreTitle": "Ignore Alert",
       "noHistory": "No records",
