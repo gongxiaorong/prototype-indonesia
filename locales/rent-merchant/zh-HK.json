@@ -765,7 +765,7 @@
       "ignoreReason": "忽略原因",
       "actionGoVehicle": "查看車輛",
       "startedProcess": "已開始處理",
-      "actionFindFromAlert": "一鍵尋車",
+      "actionFindFromAlert": "尋車",
       "lastTrigger": "最近觸發",
       "historyCount": "共{n}條"
     },

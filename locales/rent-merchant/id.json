@@ -765,7 +765,7 @@
       "ignoreReason": "Alasan Pengabaian",
       "actionGoVehicle": "Lihat Kendaraan",
       "startedProcess": "Mulai diproses",
-      "actionFindFromAlert": "Bunyikan Sekali Ketuk",
+      "actionFindFromAlert": "Bunyikan",
       "lastTrigger": "Pemicu Terakhir",
       "historyCount": "Total {n}"
     },

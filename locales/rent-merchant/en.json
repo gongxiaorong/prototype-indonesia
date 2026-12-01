@@ -765,7 +765,7 @@
       "ignoreReason": "Ignore Reason",
       "actionGoVehicle": "View Vehicle",
       "startedProcess": "Processing started",
-      "actionFindFromAlert": "One-tap Ring",
+      "actionFindFromAlert": "Ring",
       "lastTrigger": "Last Triggered",
       "historyCount": "Total {n}"
     },

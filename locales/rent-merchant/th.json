@@ -765,7 +765,7 @@
       "ignoreReason": "เหตุผลการเพิกเฉย",
       "actionGoVehicle": "ดูยานพาหนะ",
       "startedProcess": "เริ่มดำเนินการ",
-      "actionFindFromAlert": "ส่งเสียงด่วน",
+      "actionFindFromAlert": "ส่งเสียง",
       "lastTrigger": "ครั้งล่าสุดที่ถูกกระตุ้น",
       "historyCount": "ทั้งหมด {n} รายการ"
     },
