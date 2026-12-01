@@ -5571,28 +5571,24 @@ body.host-single-m #root-user{display:none}
        <div class="-mx-4 bg-white flex items-center" style="border-bottom:1px solid #F0F0F0" data-od-id="mc-fee-toolbar">
          <div class="flex-1 min-w-0 overflow-x-auto hide-scroll">
            <div class="flex items-center gap-5 pl-4 pr-2 py-2.5" style="min-width:max-content">
-             <div data-cp @click="mcFeeToggleSort" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="!mcFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-sort">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('common.action.sort') }} · {{ mcFeeSortAsc ? $t('merchant.orders.sortAsc') : $t('merchant.orders.sortDesc') }}</span>
-               <span v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
-             </div>
              <div v-if="!isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsType.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-type">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.orderTypeLabel') }}</span>
+               <span class="text-[13px] whitespace-nowrap">{{ $t('common.label.type') }}</span>
                <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
              </div>
              <div v-if="!isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPlan.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-plan">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('common.orders.plan') }}</span>
+               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.feeChipPlan') }}</span>
                <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
              </div>
              <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPay.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-pay">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('user.charge.payStatus') }}</span>
+               <span class="text-[13px] whitespace-nowrap">{{ $t('common.label.status') }}</span>
                <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
              </div>
              <div v-if="isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPerf.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-perf">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('common.rto.perfStatus') }}</span>
+               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.feeChipPerf') }}</span>
                <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
              </div>
              <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsCh.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-channel">
-               <span class="text-[13px] whitespace-nowrap">{{ $t('user.charge.payChannel') }}</span>
+               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.feeChipChannel') }}</span>
                <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
              </div>
            </div>
@@ -5674,6 +5670,13 @@ body.host-single-m #root-user{display:none}
  <!-- ═══ 账单明细筛选（支付状态 / 履约状态 / 支付渠道） ═══ -->
  <bottom-sheet :open="mcFeeFsOpen" :title="$t('merchant.vehicles.vehicleFilter')" :mask-z="600" max-h="70%" @close="mcFeeFsOpen=false">
   <div class="sheet-body px-5 pb-3" style="min-height:0">
+   <div style="margin-bottom:20px" data-od-id="mc-fee-fs-sort">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('common.action.sort') }}</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+     <div data-cp @click="mcFeeSortAscD=true" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="mcFeeSortAscD?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ $t('merchant.orders.sortAsc') }}</div>
+     <div data-cp @click="mcFeeSortAscD=false" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="!mcFeeSortAscD?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}">{{ $t('merchant.orders.sortDesc') }}</div>
+    </div>
+   </div>
    <div v-if="!isRto(do_)" style="margin-bottom:20px" data-od-id="mc-fee-fs-type">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="text-[14px] font-semibold">{{ $t('merchant.orders.orderTypeLabel') }}</div><div v-if="mcFeeFsTypeD.length" data-cp @click="mcFeeClearType" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -13241,6 +13244,7 @@ var mcFeeFsPay=ref([]),mcFeeFsPerf=ref([]),mcFeeFsCh=ref([]),mcFeeFsType=ref([])
 /* 弹层草稿：点「确定」才写回生效值，关闭 / 重置不改变已生效条件 */
 var mcFeeFsPayD=ref([]),mcFeeFsPerfD=ref([]),mcFeeFsChD=ref([]),mcFeeFsTypeD=ref([]),mcFeeFsPlanD=ref([]);
 var mcFeeSortAsc=ref(true);
+var mcFeeSortAscD=ref(true);
 var mcFeePage=ref(1);
 function mcFeeResetPage(){mcFeePage.value=1}
 function mcFeeToggle(listRef,v){var arr=listRef.value.slice();var i=arr.indexOf(v);if(i===-1)arr.push(v);else arr.splice(i,1);listRef.value=arr}
@@ -13254,13 +13258,12 @@ function mcFeeClearPerf(){mcFeeFsPerfD.value=[]}
 function mcFeeClearCh(){mcFeeFsChD.value=[]}
 function mcFeeClearType(){mcFeeFsTypeD.value=[]}
 function mcFeeClearPlan(){mcFeeFsPlanD.value=[]}
-function mcFeeOpenFs(){mcFeeFsPayD.value=mcFeeFsPay.value.slice();mcFeeFsPerfD.value=mcFeeFsPerf.value.slice();mcFeeFsChD.value=mcFeeFsCh.value.slice();mcFeeFsTypeD.value=mcFeeFsType.value.slice();mcFeeFsPlanD.value=mcFeeFsPlan.value.slice();mcFeeFsOpen.value=true}
-function mcFeeResetDraft(){mcFeeFsPayD.value=[];mcFeeFsPerfD.value=[];mcFeeFsChD.value=[];mcFeeFsTypeD.value=[];mcFeeFsPlanD.value=[]}
-function mcFeeApplyFs(){mcFeeFsPay.value=mcFeeFsPayD.value.slice();mcFeeFsPerf.value=mcFeeFsPerfD.value.slice();mcFeeFsCh.value=mcFeeFsChD.value.slice();mcFeeFsType.value=mcFeeFsTypeD.value.slice();mcFeeFsPlan.value=mcFeeFsPlanD.value.slice();mcFeeResetPage();mcFeeFsOpen.value=false}
-function mcFeeResetFs(){mcFeeFsPay.value=[];mcFeeFsPerf.value=[];mcFeeFsCh.value=[];mcFeeFsType.value=[];mcFeeFsPlan.value=[];mcFeeResetDraft();mcFeeResetPage()}
-function mcFeeToggleSort(){mcFeeSortAsc.value=!mcFeeSortAsc.value;mcFeeResetPage()}
+function mcFeeOpenFs(){mcFeeFsPayD.value=mcFeeFsPay.value.slice();mcFeeFsPerfD.value=mcFeeFsPerf.value.slice();mcFeeFsChD.value=mcFeeFsCh.value.slice();mcFeeFsTypeD.value=mcFeeFsType.value.slice();mcFeeFsPlanD.value=mcFeeFsPlan.value.slice();mcFeeSortAscD.value=mcFeeSortAsc.value;mcFeeFsOpen.value=true}
+function mcFeeResetDraft(){mcFeeFsPayD.value=[];mcFeeFsPerfD.value=[];mcFeeFsChD.value=[];mcFeeFsTypeD.value=[];mcFeeFsPlanD.value=[];mcFeeSortAscD.value=true}
+function mcFeeApplyFs(){mcFeeFsPay.value=mcFeeFsPayD.value.slice();mcFeeFsPerf.value=mcFeeFsPerfD.value.slice();mcFeeFsCh.value=mcFeeFsChD.value.slice();mcFeeFsType.value=mcFeeFsTypeD.value.slice();mcFeeFsPlan.value=mcFeeFsPlanD.value.slice();mcFeeSortAsc.value=mcFeeSortAscD.value;mcFeeResetPage();mcFeeFsOpen.value=false}
+function mcFeeResetFs(){mcFeeFsPay.value=[];mcFeeFsPerf.value=[];mcFeeFsCh.value=[];mcFeeFsType.value=[];mcFeeFsPlan.value=[];mcFeeSortAsc.value=true;mcFeeResetDraft();mcFeeResetPage()}
 function mcFeeLoadMore(){mcFeePage.value++}
-function mcOpenFeeDetail(){mcFeeResetFs();mcFeeSortAsc.value=true;mcFeeResetPage();navOpen();ordersOV.value='feedetail'}
+function mcOpenFeeDetail(){mcFeeResetFs();mcFeeSortAsc.value=true;mcFeeSortAscD.value=true;mcFeeResetPage();navOpen();ordersOV.value='feedetail'}
 var mcFeeFsCount=computed(function(){return mcFeeFsPay.value.length+mcFeeFsPerf.value.length+mcFeeFsCh.value.length+mcFeeFsType.value.length+mcFeeFsPlan.value.length});
 var mcFeeTypeOpts=computed(function(){return [{v:'main',l:t('merchant.orders.mainOrder')},{v:'manual',l:t('common.orders.manualRenew')},{v:'auto',l:t('common.orders.autoRenew')}]});
 var mcFeePlanOpts=computed(function(){return [{v:'hour',l:t('common.profile.planHour')},{v:'day',l:t('common.profile.planDay')},{v:'week',l:t('common.label.periodWeek')},{v:'month',l:t('common.label.planMonth')}]});
@@ -15378,7 +15381,7 @@ batteries,battQ,battPill,battPills,battPillCnt,batterFiltered,curBatt,battUser,b
 ordersFsSt,ordersFsPlan,ordersFsPay,ordersFsPaySt,ordersFsStore,ordersFsStart,ordersFsEnd,ordersFsGoods,ordersFsAsset,ordersFsNo,ordersFsUser,ordersFsType,ordersFsStC,ordersFsPlanC,ordersFsPayC,ordersFsPayStC,ordersFsStoreC,ordersFsGoodsC,ordersFsAssetC,ordersFsNoC,ordersFsUserC,ordersFsTypeC,ordersFsPlanOpts,ordersStoreOpts,ordersTypeOpts,ordersPickStore,ordersPickType,ordersPayChannelOpts,ordersFsStartC,ordersFsEndC,ordersHasF,ordersActiveF,ordersFCount,
 ordersDatePicker,ordersDateDraft,ordersDateYears,ordersDateDays,ordersDateWheelYear,ordersDateWheelMonth,ordersDateWheelDay,
 openOrdersDatePicker,cancelOrdersDatePicker,confirmOrdersDatePicker,onOrdersDateWheelScroll,
-do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeeRowsView,mcFeeHasMoreRows,mcFeeSortAsc,mcFeeFsOpen,mcFeeFsPay,mcFeeFsPerf,mcFeeFsCh,mcFeeFsCount,mcFeePayOpts,mcFeePerfOpts,mcFeeChOpts,mcFeeTogglePay,mcFeeTogglePerf,mcFeeToggleCh,mcFeeToggleType,mcFeeTogglePlan,mcFeeResetFs,mcFeeClearPay,mcFeeClearPerf,mcFeeClearCh,mcFeeClearType,mcFeeClearPlan,mcFeeFsType,mcFeeFsPlan,mcFeeFsPayD,mcFeeFsPerfD,mcFeeFsChD,mcFeeFsTypeD,mcFeeFsPlanD,mcFeeOpenFs,mcFeeApplyFs,mcFeeResetDraft,mcFeeTypeOpts,mcFeePlanOpts,mcFeeToggleSort,mcFeeLoadMore,mcOpenFeeDetail,mcFeeConfirmRow,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
+do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeeRowsView,mcFeeHasMoreRows,mcFeeSortAsc,mcFeeFsOpen,mcFeeFsPay,mcFeeFsPerf,mcFeeFsCh,mcFeeFsCount,mcFeePayOpts,mcFeePerfOpts,mcFeeChOpts,mcFeeTogglePay,mcFeeTogglePerf,mcFeeToggleCh,mcFeeToggleType,mcFeeTogglePlan,mcFeeResetFs,mcFeeClearPay,mcFeeClearPerf,mcFeeClearCh,mcFeeClearType,mcFeeClearPlan,mcFeeFsType,mcFeeFsPlan,mcFeeSortAscD,mcFeeFsPayD,mcFeeFsPerfD,mcFeeFsChD,mcFeeFsTypeD,mcFeeFsPlanD,mcFeeOpenFs,mcFeeApplyFs,mcFeeResetDraft,mcFeeTypeOpts,mcFeePlanOpts,mcFeeLoadMore,mcOpenFeeDetail,mcFeeConfirmRow,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
 primaryLabel,primaryDanger,
 ordersModTitle,ordersModDesc,ordersModDanger,orderPickActive,orderPickIsBatt,pkgScopeText,orderPickQ,orderPickSel,orderPickList,orderPickEmpty,openOrderPick,closeOrderPick,confirmOrderPick,orderPickScan,users,userPickActive,userPickQ,userPickSel,userPickList,userPickEmpty,openUserPick,closeUserPick,confirmUserPick,
 refundMode,rTab,rReason,rRent2c2p,rRentWallet,rRentOffline,rDep2c2p,rDepWallet,rDepOffline,refundTotal,refundValid,refundRentCapCh,refundDepCapCh,orderRefundAgg,refundChannelBreakdown,refundRentOpen,refundDepOpen,refundTotalOpen,rActiveChannel,
