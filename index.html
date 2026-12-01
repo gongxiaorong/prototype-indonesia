@@ -12531,8 +12531,8 @@ const ordersDateDays=computed(()=>{
   const last=new Date(y,m,0).getDate();
   return Array.from({length:last},(_,i)=>i+1);
 });
-/* 生效筛选条件（每个维度一条）：按钮角标计数 + 列表顶部可删除 chips 共用同一数据源。
-   租赁时间仅在偏离默认区间（近一月）或只剩一端时才算生效，避免默认值常驻点亮筛选按钮 */
+/* 生效筛选条件（每个维度一条）：按钮角标计数；默认租期区间（近一月）同样计入，
+   进入列表即显示角标 1，清空日期后消失。 */
 const ordersActiveF=computed(()=>{
   const out=[];
   const ty=ordersFsType.value;
@@ -12542,8 +12542,7 @@ const ordersActiveF=computed(()=>{
   const pl=ordersFsPlan.value;
   if(pl.length)out.push({k:'plan',label:pl.join('、'),clear:function(){ordersFsPlan.value=[]}});
   const s0=ordersFsStart.value,e0=ordersFsEnd.value;
-  const isDefault=(s0===_ordDateDef.start&&e0===_ordDateDef.end);
-  if((s0||e0)&&!isDefault)out.push({k:'date',label:(s0||'*')+' ~ '+(e0||'*'),clear:function(){ordersFsStart.value='';ordersFsEnd.value='';ordersFsStartC.value='';ordersFsEndC.value=''}});
+  if(s0||e0)out.push({k:'date',label:(s0||'*')+' ~ '+(e0||'*'),clear:function(){ordersFsStart.value='';ordersFsEnd.value='';ordersFsStartC.value='';ordersFsEndC.value=''}});
   return out;
 });
 const ordersFCount=computed(()=>ordersActiveF.value.length);
