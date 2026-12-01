@@ -5568,14 +5568,41 @@ body.host-single-m #root-user{display:none}
    <nav-bar :title="isRto(do_) ? $t('common.orders.periodList') : $t('common.rto.financeDetail')" border-color="#F0F0F0" @back="goBack"></nav-bar>
    <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid" style="touch-action:pan-y">
      <div class="flex flex-col gap-3">
-       <div class="flex items-center justify-between gap-2" data-od-id="mc-fee-toolbar">
-         <div data-cp @click="mcFeeToggleSort" class="filter-pill flex items-center gap-1" style="background:#fff;color:#666;border:1px solid #E5E5E5" data-od-id="mc-fee-sort">
-           <span>{{ $t('common.action.sort') }} · {{ mcFeeSortAsc ? $t('merchant.orders.sortAsc') : $t('merchant.orders.sortDesc') }}</span>
-           <span class="shrink-0" v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
+       <div class="-mx-4 bg-white flex items-center" style="border-bottom:1px solid #F0F0F0" data-od-id="mc-fee-toolbar">
+         <div class="flex-1 min-w-0 overflow-x-auto hide-scroll">
+           <div class="flex items-center gap-5 pl-4 pr-2 py-2.5" style="min-width:max-content">
+             <div data-cp @click="mcFeeToggleSort" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="!mcFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-sort">
+               <span class="text-[13px] whitespace-nowrap">{{ $t('common.action.sort') }} · {{ mcFeeSortAsc ? $t('merchant.orders.sortAsc') : $t('merchant.orders.sortDesc') }}</span>
+               <span v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
+             </div>
+             <div v-if="!isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsType.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-type">
+               <span class="text-[13px] whitespace-nowrap">{{ $t('merchant.orders.orderTypeLabel') }}</span>
+               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
+             </div>
+             <div v-if="!isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPlan.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-plan">
+               <span class="text-[13px] whitespace-nowrap">{{ $t('common.orders.plan') }}</span>
+               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
+             </div>
+             <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPay.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-pay">
+               <span class="text-[13px] whitespace-nowrap">{{ $t('user.charge.payStatus') }}</span>
+               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
+             </div>
+             <div v-if="isRto(do_)" data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsPerf.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-perf">
+               <span class="text-[13px] whitespace-nowrap">{{ $t('common.rto.perfStatus') }}</span>
+               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
+             </div>
+             <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeFsCh.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-chip-channel">
+               <span class="text-[13px] whitespace-nowrap">{{ $t('user.charge.payChannel') }}</span>
+               <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
+             </div>
+           </div>
          </div>
-         <div data-cp @click="mcFeeOpenFs" class="relative w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="mcFeeFsCount?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}" data-od-id="mc-fee-filter">
-           <span v-html="luci('sliders-horizontal','w-4 h-4')"></span>
-           <span v-if="mcFeeFsCount" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold text-white leading-none" style="background:var(--accent-2)" data-od-id="mc-fee-filter-badge">{{ mcFeeFsCount }}</span>
+         <div class="shrink-0 flex items-center pl-1.5 pr-3 py-2.5" data-od-id="mc-fee-filter-actions">
+           <div style="width:1px;height:16px;background:#F0F1F4;margin-right:8px"></div>
+           <div data-cp @click="mcFeeOpenFs" class="flex items-center gap-1 cursor-pointer active:opacity-60 relative" :style="mcFeeFsCount?{color:'var(--accent)'}:{color:'#666666'}" data-od-id="mc-fee-filter">
+             <span v-html="luci('sliders-horizontal','w-[18px] h-[18px]')"></span>
+             <span v-if="mcFeeFsCount" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full" style="background:var(--accent)" data-od-id="mc-fee-filter-badge"></span>
+           </div>
          </div>
        </div>
        <div v-if="!mcFeeRowsView.length" class="pt-16 flex flex-col items-center justify-center" data-od-id="mc-fee-empty">
