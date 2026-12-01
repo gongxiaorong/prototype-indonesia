@@ -41,9 +41,9 @@
 | 充电 | 充电 | 充電 | Charging | Pengisian | การชาร์จ |
 | 商品 | 商品 | 商品 | Product | Produk | สินค้า |
 | 定价 | 定价 | 定價 | Pricing | Harga | ราคา |
-| 车型 | 车型 | 車型 | Vehicle Model | Model Kendaraan | รุ่นรถ |
+| 车型 | 车型 | 車型 | Motor Model | Model Motor | รุ่นมอเตอร์ |
 | 电池型号 | 电池型号 | 電池型號 | Battery Model | Model Baterai | รุ่นแบตเตอรี่ |
-| 车辆 | 车辆 | 車輛 | Vehicle | Kendaraan | ยานพาหนะ |
+| 车辆 | 车辆 | 車輛 | Motor | Motor | มอเตอร์ |
 | 电池 | 电池 | 電池 | Battery | Baterai | แบตเตอรี่ |
 | 门店 | 门店 | 門店 | Store | Toko | ร้านค้า |
 | 订单 | 订单 | 訂單 | Order | Pesanan | คำสั่งซื้อ |
@@ -91,7 +91,7 @@
 
 | 页标题键（值保持完整） | 新增入口键 | 入口 zh-CN | 入口 zh-HK / en / id / th |
 |---|---|---|---|
-| `merchant.profile.menuModel` = 车型管理 | `merchant.profile.menuModelEntry` | 车型 | 車型 / Vehicle Model / Model Kendaraan / รุ่นรถ |
+| `merchant.profile.menuModel` = 车型管理 | `merchant.profile.menuModelEntry` | 车型 | 車型 / Motor Model / Model Motor / รุ่นมอเตอร์ |
 | `merchant.vehicles.batteryModelManage` = 电池型号管理 | `merchant.profile.menuBattEntry` | 电池型号 | 電池型號 / Battery Model / Model Baterai / รุ่นแบตเตอรี่ |
 | `merchant.profile.userManage` = 用户管理 | `merchant.profile.menuUserEntry` | 用户 | 用戶 / User / Pengguna / ผู้ใช้ |
 | `merchant.profile.menuAccount` = 账号管理 | `merchant.profile.menuAccountEntry` | 账号 | 賬號 / Account / Akun / บัญชี |

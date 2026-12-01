@@ -178,3 +178,21 @@ user.orders.leaseOrdersEntry、user.orders.rtoOrdersEntry、common.label.recharg
 | 商户端 · 页标题「电池型号管理」 | 电池型号管理 | 电池型号管理（不变） | 電池型號管理 | Battery Model Management | Manajemen Model Baterai | การจัดการรุ่นแบตเตอรี่ |
 
 **命名规范**：见 docs/label-naming-spec.md（v0.4），核心为「入口可省略、标题必须完整」；L1 模块名（订单管理 / 型号管理 / 设备管理）与详情页「详情」保留。
+
+## 2026-12-01 术语统一：车 → Motor（en / id / th）
+
+**背景**：两端统一把「车」的口语词换成 Motor 语义（当地把电动车 / 踏板车称作 motor）。
+
+| 概念 | zh-CN | zh-HK | en | id | th |
+|---|---|---|---|---|---|
+| 车 / 车辆 | 车辆 | 車輛 | **Motor** | **Motor** | **มอเตอร์** |
+| 车型 | 车型 | 車型 | **Motor Model** | **Model Motor** | **รุ่นมอเตอร์** |
+| 车辆租赁（商品类型） | 车辆租赁 | 車輛租賃 | **Motor Rental** | **Sewa Motor** | **เช่ามอเตอร์** |
+| 车型管理（页标题） | 车型管理 | 車型管理 | **Motor Model Management** | **Manajemen Model Motor** | **การจัดการรุ่นมอเตอร์** |
+
+**替换范围**：只改文案值，不改键名；两端同步。
+- en：Vehicle / vehicle / Vehicles / vehicles → Motor / motor / Motors / motors（111 条）
+- id：Kendaraan / kendaraan → Motor / motor（109 条）
+- th：ยานพาหนะ → มอเตอร์、รุ่นรถ → รุ่นมอเตอร์（96 条）
+
+**保留未改**：泰语中作为固定搭配的「รถ」（คืนรถ 还车、ล็อกรถ 锁车、มีรถให้เช่า 有车可租、ที่จอดรถ 停车位）属口语惯用表达，逐词替换会变成病句，故保持原样；不影响术语层的一致性。

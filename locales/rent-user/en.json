@@ -95,8 +95,8 @@
       "offlinePayment": "Offline Payment",
       "batteryNoPlaceholder": "Please enter battery number",
       "typeBattery": "Battery Rental",
-      "typeVehicle": "Vehicle Rental",
-      "typePackage": "Vehicle & Battery Package",
+      "typeVehicle": "Motor Rental",
+      "typePackage": "Motor & Battery Package",
       "fundsTitle": "Order funds",
       "assetTitle": "Rental items",
       "periodList": "Installment details"
@@ -178,14 +178,14 @@
     },
     "vehicles": {
       "addVinPlaceholder": "Please enter VIN",
-      "detail": "Vehicle Details",
+      "detail": "Motor Details",
       "distanceFromYou": "From you",
       "findingVehicle": "Ringing...",
       "historyTrack": "History Track",
       "locationLoading": "Locating…",
       "meter": "m",
-      "model": "Vehicle Model",
-      "noResults": "No Vehicles",
+      "model": "Motor Model",
+      "noResults": "No Motors",
       "selectEndTime": "Select End Time",
       "selectStartTime": "Select Start Time",
       "trackAdjustTimeRetry": "Please adjust the time range and try again",
@@ -195,10 +195,10 @@
       "trackStartPin": "Start",
       "walk": "Walk",
       "walkMin": "min",
-      "info": "Vehicle Info",
+      "info": "Motor Info",
       "bindBattery": "Bind Battery",
       "frameNo": "VIN",
-      "bindVehicle": "Bind Vehicle",
+      "bindVehicle": "Bind Motor",
       "batteryDetail": "Battery Details",
       "batteryInfo": "Battery Info"
     },
@@ -213,7 +213,7 @@
       "packageDownloaded": "Installation package downloaded, installing now",
       "relaunch": "Reopen App",
       "updateComplete": "Update complete! Upgraded to V{version}",
-      "updateDesc": "- Improved vehicle positioning accuracy\n- Added version detection\n- Fixed known issues",
+      "updateDesc": "- Improved motor positioning accuracy\n- Added version detection\n- Fixed known issues",
       "updateNow": "Update Now",
       "later": "Remind Me Later"
     },
@@ -332,9 +332,9 @@
   "user": {
     "orders": {
       "noticeRules": {
-        "1": "Before pickup, inspect the vehicle/battery status and confirm the item is in good condition and working order.",
+        "1": "Before pickup, inspect the motor/battery status and confirm the item is in good condition and working order.",
         "2": "Only the person who placed the order may pick up the item; proxy pickup is not supported.",
-        "3": "Damage to the vehicle/battery will be compensated at the actual repair cost.",
+        "3": "Damage to the motor/battery will be compensated at the actual repair cost.",
         "4": "Please comply with local traffic regulations and ride safely.",
         "5": "Inventory is subject to on-site store stock; we recommend contacting the store in advance to confirm or consult."
       },
@@ -355,21 +355,21 @@
         "3": "If auto renewal fails, you can go to the order details page to renew manually; eligible order types and statuses follow the store configuration, and any unpaid renewal order must be paid first."
       },
       "billingRules": {
-        "1": "The rental start time is when the user binds the vehicle/battery.",
+        "1": "The rental start time is when the user binds the motor/battery.",
         "2": "Rent is calculated based on the rental plan selected for the order (hourly, daily, weekly, monthly).",
         "3": "If the lease term is less than 1 billing period, it is charged as 1 full period."
       },
       "returnTimeLabel": "Return Time",
       "overdueRules": {
-        "1": "Please return the vehicle/battery within the time agreed in the order.",
+        "1": "Please return the motor/battery within the time agreed in the order.",
         "2": "In case of overdue return, the merchant may deduct the related overdue charges from the deposit.",
         "3": "If the deposit is insufficient to cover the deduction, the merchant has the right to claim the difference from the user.",
-        "4": "If the vehicle is not returned beyond the agreed number of days, the merchant has the right to remotely lock the vehicle and restrict battery discharge."
+        "4": "If the motor is not returned beyond the agreed number of days, the merchant has the right to remotely lock the motor and restrict battery discharge."
       },
       "cancelRules": {
         "1": "If the order has not been paid, the user may cancel it on their own.",
-        "2": "If the order has been paid but the vehicle/battery has not been picked up, the user may cancel it on their own.",
-        "3": "After picking up the vehicle/battery, cancellation requires negotiation with the merchant; the actual refund is subject to the agreement between both parties.",
+        "2": "If the order has been paid but the motor/battery has not been picked up, the user may cancel it on their own.",
+        "3": "After picking up the motor/battery, cancellation requires negotiation with the merchant; the actual refund is subject to the agreement between both parties.",
         "4": "Rent and deposit will be refunded via the original payment method within 7 business days after the order is canceled."
       },
       "takeReturnInfo": "Pickup & Return Info",
@@ -398,7 +398,7 @@
       "days7": "7 Days",
       "unitDay": "Days",
       "billDaily": "Billed Daily",
-      "pickupStartHint": "Order duration starts after the vehicle/battery is picked up",
+      "pickupStartHint": "Order duration starts after the motor/battery is picked up",
       "selectPlanAndPay": "Select a rental plan and pay",
       "orderPlaced": "Order placed",
       "refundReason": "Refund Reason",
@@ -446,15 +446,15 @@
         "renewSuccessBodyTpl": "Your order has been auto renewed successfully and {amount} was charged. The order is now valid until {newDueDate}.",
         "renewFailedBodyTpl": "Auto-renewal of your order failed (attempt {failCount}/{threshold}) due to insufficient balance. Please top up soon.",
         "orderExpiringTitle": "Order Due Soon",
-        "orderExpiringBodyTpl": "Your order {orderNo} will expire at {rentEnd}. Please return the vehicle at the store promptly, or renew from the order details.",
+        "orderExpiringBodyTpl": "Your order {orderNo} will expire at {rentEnd}. Please return the motor at the store promptly, or renew from the order details.",
         "orderOverdueTitle": "Order Has Expired",
-        "orderOverdueBodyTpl": "Your order {orderNo} has expired. Please return the vehicle at the store promptly, or renew from the order details.",
-        "orderLeaseBreachLockTitle": "Vehicle/Battery Locked",
-        "orderLeaseBreachBodyTpl": "Your order {orderNo} is {days} days past due. The vehicle and battery have been locked. Please contact the store immediately.",
+        "orderOverdueBodyTpl": "Your order {orderNo} has expired. Please return the motor at the store promptly, or renew from the order details.",
+        "orderLeaseBreachLockTitle": "Motor/Battery Locked",
+        "orderLeaseBreachBodyTpl": "Your order {orderNo} is {days} days past due. The motor and battery have been locked. Please contact the store immediately.",
         "orderLeaseBreachPendingTitle": "Overdue Follow-up Required",
         "orderLeaseBreachNoLockBodyTpl": "Your order {orderNo} is {days} days past due. Please contact the store immediately.",
-        "orderRtoBreachLockTitle": "Vehicle/Battery Locked",
-        "orderRtoBreachBodyTpl": "Installment {k}/{n} of order {orderNo} is {days} days overdue. The vehicle and battery have been locked. Please complete the payment immediately.",
+        "orderRtoBreachLockTitle": "Motor/Battery Locked",
+        "orderRtoBreachBodyTpl": "Installment {k}/{n} of order {orderNo} is {days} days overdue. The motor and battery have been locked. Please complete the payment immediately.",
         "orderRtoBreachPendingTitle": "Overdue Payment Required",
         "orderRtoBreachNoLockBodyTpl": "Installment {k}/{n} of order {orderNo} is {days} days overdue. Please complete the payment immediately.",
         "orderRefundingTitle": "Refund in Progress",
@@ -494,7 +494,7 @@
       "phoneVerify": "Phone Verification",
       "confirmNewPwd": "Confirm New Password",
       "feedback": "Feedback",
-      "myVehiclesCount": "My Vehicles ({n})",
+      "myVehiclesCount": "My Motors ({n})",
       "myBatteriesCount": "My Batteries ({n})",
       "myDevices": "My devices",
       "emailAddressPlaceholder": "Please enter your email address",
@@ -548,34 +548,34 @@
       "moreOps": "More Actions"
     },
     "vehicles": {
-      "vehicleNamePlaceholder": "Please enter vehicle name",
+      "vehicleNamePlaceholder": "Please enter motor name",
       "findVehicle": "Ring",
       "goHomeToBind": "Please place your order on the homepage, then bind",
       "lockOpen": "Start",
-      "unbindVehicleDesc": "This vehicle will be removed from your account and its smart services will be disabled.",
-      "vehicleNameHint": "Enter vehicle name (max 64 chars)",
+      "unbindVehicleDesc": "This motor will be removed from your account and its smart services will be disabled.",
+      "vehicleNameHint": "Enter motor name (max 64 chars)",
       "cmdSending": "Sending command…",
       "noDeviceBound": "No device bound",
       "unbind": "Unbind",
-      "confirmBindVehicle": "Bind this vehicle to your account?",
+      "confirmBindVehicle": "Bind this motor to your account?",
       "noDevice": "No device",
       "noSwitchableDevice": "No switchable device",
       "deviceLocation": "Device Location",
       "companionTime": "Companion Time",
       "track": "Track",
       "companionMileage": "Companion Mileage",
-      "unbindVehicle": "Unbind Vehicle",
+      "unbindVehicle": "Unbind Motor",
       "lockClose": "Stop",
       "serviceEnabled": "Enabled",
       "smartServices": "Smart Services",
-      "vehicleName": "Vehicle Name",
+      "vehicleName": "Motor Name",
       "goHome": "Home",
       "confirmBindBattery": "Bind this battery to your account?",
       "powerOnToast": "Started",
       "powerOffToast": "Powered off",
-      "unnamedVehicle": "Unnamed vehicle",
+      "unnamedVehicle": "Unnamed motor",
       "noBindableBattery": "No battery available to bind",
-      "noBindableVehicle": "No vehicle available to bind",
+      "noBindableVehicle": "No motor available to bind",
       "lockClosed": "Locked",
       "lockOpened": "Unlocked",
       "current": "Current",
@@ -639,8 +639,8 @@
       "noAvailable": "No rental plans available",
       "includedOther": "Other fees included",
       "totalPeriodsN": "{n} periods in total",
-      "typePackage": "Vehicle (with battery)",
-      "typeVehicle": "Vehicle only",
+      "typePackage": "Motor (with battery)",
+      "typeVehicle": "Motor only",
       "typeBattery": "Battery only"
     },
     "wallet": {
@@ -693,7 +693,7 @@
       "resultCount": "{n} stores"
     },
     "tab": {
-      "vehicles": "Vehicles"
+      "vehicles": "Motors"
     },
     "pwd": {
       "resend": "Resend"
@@ -785,11 +785,11 @@
       "motorUnlockedToast": "Unlocked",
       "lockToastOpen": "Unlocked",
       "lockToastClose": "Locked",
-      "confirmArm": "Arm vehicle",
-      "confirmArmDesc": "Arm this vehicle?",
-      "confirmDisarmDesc": "Disarm this vehicle?",
-      "motorLockHint": "The rear-wheel motor will be locked and the vehicle cannot be ridden.",
-      "motorUnlockHint": "The rear-wheel motor will be unlocked and the vehicle can be ridden again."
+      "confirmArm": "Arm motor",
+      "confirmArmDesc": "Arm this motor?",
+      "confirmDisarmDesc": "Disarm this motor?",
+      "motorLockHint": "The rear-wheel motor will be locked and the motor cannot be ridden.",
+      "motorUnlockHint": "The rear-wheel motor will be unlocked and the motor can be ridden again."
     },
     "pricingEntry": {
       "baseRent": "Base rent",

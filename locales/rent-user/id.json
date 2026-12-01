@@ -95,8 +95,8 @@
       "offlinePayment": "Pembayaran Offline",
       "batteryNoPlaceholder": "Masukkan nomor baterai",
       "typeBattery": "Sewa Baterai",
-      "typeVehicle": "Sewa Kendaraan",
-      "typePackage": "Paket Kendaraan & Baterai",
+      "typeVehicle": "Sewa Motor",
+      "typePackage": "Paket Motor & Baterai",
       "fundsTitle": "Dana pesanan",
       "assetTitle": "Item sewaan",
       "periodList": "Rincian angsuran"
@@ -178,14 +178,14 @@
     },
     "vehicles": {
       "addVinPlaceholder": "Masukkan nomor rangka",
-      "detail": "Detail Kendaraan",
+      "detail": "Detail Motor",
       "distanceFromYou": "Jarak dari Anda",
       "findingVehicle": "Membunyikan...",
       "historyTrack": "Lintasan Historis",
       "locationLoading": "Mengambil lokasi…",
       "meter": "m",
-      "model": "Model Kendaraan",
-      "noResults": "Tidak Ada Kendaraan",
+      "model": "Model Motor",
+      "noResults": "Tidak Ada Motor",
       "selectEndTime": "Pilih Waktu Selesai",
       "selectStartTime": "Pilih Waktu Mulai",
       "trackAdjustTimeRetry": "Silakan sesuaikan waktu mulai dan selesai, lalu coba lagi",
@@ -195,10 +195,10 @@
       "trackStartPin": "Mulai",
       "walk": "Berjalan",
       "walkMin": "menit",
-      "info": "Info Kendaraan",
+      "info": "Info Motor",
       "bindBattery": "Ikat Baterai",
       "frameNo": "VIN",
-      "bindVehicle": "Ikat Kendaraan",
+      "bindVehicle": "Ikat Motor",
       "batteryDetail": "Detail Baterai",
       "batteryInfo": "Info Baterai"
     },
@@ -213,7 +213,7 @@
       "packageDownloaded": "Paket instalasi telah diunduh, akan segera dipasang",
       "relaunch": "Buka kembali aplikasi",
       "updateComplete": "Pembaruan selesai! Ditingkatkan ke V{version}",
-      "updateDesc": "- Meningkatkan akurasi posisi kendaraan\n- Menambahkan deteksi versi\n- Memperbaiki masalah yang diketahui",
+      "updateDesc": "- Meningkatkan akurasi posisi motor\n- Menambahkan deteksi versi\n- Memperbaiki masalah yang diketahui",
       "updateNow": "Perbarui Sekarang",
       "later": "Ingatkan Nanti"
     },
@@ -332,9 +332,9 @@
   "user": {
     "orders": {
       "noticeRules": {
-        "1": "Sebelum pengambilan, periksa kondisi kendaraan/baterai dan pastikan barang dalam keadaan baik dan berfungsi normal.",
+        "1": "Sebelum pengambilan, periksa kondisi motor/baterai dan pastikan barang dalam keadaan baik dan berfungsi normal.",
         "2": "Hanya pemesan yang bersangkutan yang dapat mengambil; pengambilan oleh orang lain tidak didukung.",
-        "3": "Kerusakan pada kendaraan/baterai akan diganti sesuai biaya perbaikan yang sebenarnya.",
+        "3": "Kerusakan pada motor/baterai akan diganti sesuai biaya perbaikan yang sebenarnya.",
         "4": "Harap patuhi peraturan lalu lintas setempat dan berkendara dengan aman.",
         "5": "Stok mengikuti ketersediaan toko secara langsung; disarankan menghubungi toko terlebih dahulu untuk konfirmasi atau konsultasi."
       },
@@ -355,21 +355,21 @@
         "3": "Jika perpanjangan otomatis gagal, Anda dapat membuka detail pesanan untuk mengajukan perpanjangan secara manual; jenis dan status pesanan yang dapat diperpanjang mengikuti konfigurasi toko, dan pesanan perpanjangan yang belum dibayar harus dilunasi terlebih dahulu."
       },
       "billingRules": {
-        "1": "Waktu mulai sewa adalah saat pengguna menghubungkan kendaraan/baterai.",
+        "1": "Waktu mulai sewa adalah saat pengguna menghubungkan motor/baterai.",
         "2": "Sewa dihitung berdasarkan paket sewa yang dipilih untuk pesanan (per jam, per hari, mingguan, bulanan).",
         "3": "Jika masa sewa kurang dari 1 periode, dihitung sebagai 1 periode penuh."
       },
       "returnTimeLabel": "Waktu Pengembalian",
       "overdueRules": {
-        "1": "Harap kembalikan kendaraan/baterai dalam waktu yang disepakati dalam pesanan.",
+        "1": "Harap kembalikan motor/baterai dalam waktu yang disepakati dalam pesanan.",
         "2": "Jika terjadi pengembalian terlambat, merchant dapat memotong biaya terkait keterlambatan dari deposit.",
         "3": "Jika deposit tidak cukup untuk potongan, merchant berhak menagih selisihnya kepada pengguna.",
-        "4": "Jika kendaraan tidak dikembalikan melewati jumlah hari yang disepakati, merchant berhak mengunci kendaraan secara jarak jauh dan membatasi pelepasan baterai."
+        "4": "Jika motor tidak dikembalikan melewati jumlah hari yang disepakati, merchant berhak mengunci motor secara jarak jauh dan membatasi pelepasan baterai."
       },
       "cancelRules": {
         "1": "Jika pesanan belum dibayar, pengguna dapat membatalkannya secara mandiri.",
-        "2": "Jika pesanan telah dibayar tetapi kendaraan/baterai belum diambil, pengguna dapat membatalkannya secara mandiri.",
-        "3": "Setelah mengambil kendaraan/baterai, pembatalan perlu dibicarakan dengan merchant; pengembalian dana ditentukan berdasarkan kesepakatan kedua belah pihak.",
+        "2": "Jika pesanan telah dibayar tetapi motor/baterai belum diambil, pengguna dapat membatalkannya secara mandiri.",
+        "3": "Setelah mengambil motor/baterai, pembatalan perlu dibicarakan dengan merchant; pengembalian dana ditentukan berdasarkan kesepakatan kedua belah pihak.",
         "4": "Sewa dan deposit akan dikembalikan melalui metode pembayaran asli dalam 7 hari kerja setelah pesanan dibatalkan."
       },
       "takeReturnInfo": "Info Pengambilan & Pengembalian",
@@ -398,7 +398,7 @@
       "days7": "7 Hari",
       "unitDay": "Hari",
       "billDaily": "Dibebankan per Hari",
-      "pickupStartHint": "Durasi pesanan dihitung setelah kendaraan/baterai diambil",
+      "pickupStartHint": "Durasi pesanan dihitung setelah motor/baterai diambil",
       "selectPlanAndPay": "Pilih paket sewa dan bayar",
       "orderPlaced": "Pesanan dibuat",
       "refundReason": "Alasan Pengembalian Dana",
@@ -446,15 +446,15 @@
         "renewSuccessBodyTpl": "Pesanan Anda berhasil diperpanjang otomatis, dipotong {amount}, masa berlaku pesanan diperpanjang hingga {newDueDate}.",
         "renewFailedBodyTpl": "Perpanjangan otomatis pesanan Anda gagal (percobaan ke-{failCount}/{threshold}) karena saldo tidak cukup. Harap segera isi ulang.",
         "orderExpiringTitle": "Pesanan Segera Berakhir",
-        "orderExpiringBodyTpl": "Pesanan {orderNo} Anda akan berakhir pada {rentEnd}. Harap kembalikan kendaraan di toko tepat waktu, atau perpanjang melalui detail pesanan.",
+        "orderExpiringBodyTpl": "Pesanan {orderNo} Anda akan berakhir pada {rentEnd}. Harap kembalikan motor di toko tepat waktu, atau perpanjang melalui detail pesanan.",
         "orderOverdueTitle": "Pesanan Telah Berakhir",
-        "orderOverdueBodyTpl": "Pesanan {orderNo} Anda telah berakhir. Harap kembalikan kendaraan di toko segera, atau perpanjang melalui detail pesanan.",
-        "orderLeaseBreachLockTitle": "Kendaraan/Baterai Terkunci",
-        "orderLeaseBreachBodyTpl": "Pesanan {orderNo} Anda telah melewati {days} hari. Kendaraan dan baterai telah dikunci. Segera hubungi toko.",
+        "orderOverdueBodyTpl": "Pesanan {orderNo} Anda telah berakhir. Harap kembalikan motor di toko segera, atau perpanjang melalui detail pesanan.",
+        "orderLeaseBreachLockTitle": "Motor/Baterai Terkunci",
+        "orderLeaseBreachBodyTpl": "Pesanan {orderNo} Anda telah melewati {days} hari. Motor dan baterai telah dikunci. Segera hubungi toko.",
         "orderLeaseBreachPendingTitle": "Tindak Lanjut Keterlambatan",
         "orderLeaseBreachNoLockBodyTpl": "Pesanan {orderNo} Anda telah melewati {days} hari. Segera hubungi toko.",
-        "orderRtoBreachLockTitle": "Kendaraan/Baterai Terkunci",
-        "orderRtoBreachBodyTpl": "Cicilan {k}/{n} pesanan {orderNo} telah terlambat {days} hari. Kendaraan dan baterai telah dikunci. Segera selesaikan pembayaran.",
+        "orderRtoBreachLockTitle": "Motor/Baterai Terkunci",
+        "orderRtoBreachBodyTpl": "Cicilan {k}/{n} pesanan {orderNo} telah terlambat {days} hari. Motor dan baterai telah dikunci. Segera selesaikan pembayaran.",
         "orderRtoBreachPendingTitle": "Pembayaran Tertunggak",
         "orderRtoBreachNoLockBodyTpl": "Cicilan {k}/{n} pesanan {orderNo} telah terlambat {days} hari. Segera selesaikan pembayaran.",
         "orderRefundingTitle": "Pengembalian Dana Diproses",
@@ -494,7 +494,7 @@
       "phoneVerify": "Verifikasi Nomor Ponsel",
       "confirmNewPwd": "Konfirmasi Kata Sandi Baru",
       "feedback": "Saran",
-      "myVehiclesCount": "Kendaraan Saya ({n})",
+      "myVehiclesCount": "Motor Saya ({n})",
       "myBatteriesCount": "Baterai Saya ({n})",
       "myDevices": "Perangkat saya",
       "emailAddressPlaceholder": "Masukkan alamat email",
@@ -548,34 +548,34 @@
       "moreOps": "Aksi Lainnya"
     },
     "vehicles": {
-      "vehicleNamePlaceholder": "Masukkan nama kendaraan",
+      "vehicleNamePlaceholder": "Masukkan nama motor",
       "findVehicle": "Bunyikan",
       "goHomeToBind": "Silakan buat pesanan di beranda, lalu hubungkan perangkat",
       "lockOpen": "Nyalakan",
-      "unbindVehicleDesc": "Kendaraan ini akan dihapus dari akun Anda dan layanan pintarnya akan dinonaktifkan.",
-      "vehicleNameHint": "Masukkan nama kendaraan (maks 64 huruf)",
+      "unbindVehicleDesc": "Motor ini akan dihapus dari akun Anda dan layanan pintarnya akan dinonaktifkan.",
+      "vehicleNameHint": "Masukkan nama motor (maks 64 huruf)",
       "cmdSending": "Mengirim perintah…",
       "noDeviceBound": "Perangkat belum diikat",
       "unbind": "Lepas Ikat",
-      "confirmBindVehicle": "Hubungkan kendaraan ini ke akun Anda?",
+      "confirmBindVehicle": "Hubungkan motor ini ke akun Anda?",
       "noDevice": "Tidak ada perangkat",
       "noSwitchableDevice": "Tidak ada perangkat yang dapat diubah",
       "deviceLocation": "Lokasi Perangkat",
       "companionTime": "Waktu Pendamping",
       "track": "Jejak",
       "companionMileage": "Jarak Pendamping",
-      "unbindVehicle": "Lepas Kendaraan",
+      "unbindVehicle": "Lepas Motor",
       "lockClose": "Matikan",
       "serviceEnabled": "Telah Aktif",
       "smartServices": "Layanan Cerdas",
-      "vehicleName": "Nama Kendaraan",
+      "vehicleName": "Nama Motor",
       "goHome": "Beranda",
       "confirmBindBattery": "Hubungkan baterai ini ke akun Anda?",
       "powerOnToast": "Sudah menyala",
       "powerOffToast": "Sudah mati",
-      "unnamedVehicle": "Kendaraan tanpa nama",
+      "unnamedVehicle": "Motor tanpa nama",
       "noBindableBattery": "Tidak ada baterai untuk diikat",
-      "noBindableVehicle": "Tidak ada kendaraan untuk diikat",
+      "noBindableVehicle": "Tidak ada motor untuk diikat",
       "lockClosed": "Terkunci",
       "lockOpened": "Kunci Terbuka",
       "current": "Saat Ini",
@@ -639,8 +639,8 @@
       "noAvailable": "Belum ada paket sewa",
       "includedOther": "Biaya lain sudah termasuk",
       "totalPeriodsN": "total {n} periode",
-      "typePackage": "Kendaraan (dengan baterai)",
-      "typeVehicle": "Hanya kendaraan",
+      "typePackage": "Motor (dengan baterai)",
+      "typeVehicle": "Hanya motor",
       "typeBattery": "Hanya baterai"
     },
     "wallet": {
@@ -693,7 +693,7 @@
       "resultCount": "{n} toko"
     },
     "tab": {
-      "vehicles": "Kendaraan"
+      "vehicles": "Motor"
     },
     "pwd": {
       "resend": "Kirim ulang"
@@ -786,10 +786,10 @@
       "lockToastOpen": "Kunci Terbuka",
       "lockToastClose": "Terkunci",
       "confirmArm": "Aktifkan pengaman",
-      "confirmArmDesc": "Aktifkan pengaman kendaraan?",
-      "confirmDisarmDesc": "Nonaktifkan pengaman kendaraan?",
-      "motorLockHint": "Motor roda belakang akan dikunci sehingga kendaraan tidak dapat dikendarai.",
-      "motorUnlockHint": "Kunci motor roda belakang akan dilepas sehingga kendaraan dapat dikendarai kembali."
+      "confirmArmDesc": "Aktifkan pengaman motor?",
+      "confirmDisarmDesc": "Nonaktifkan pengaman motor?",
+      "motorLockHint": "Motor roda belakang akan dikunci sehingga motor tidak dapat dikendarai.",
+      "motorUnlockHint": "Kunci motor roda belakang akan dilepas sehingga motor dapat dikendarai kembali."
     },
     "pricingEntry": {
       "baseRent": "Sewa dasar",
