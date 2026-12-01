@@ -46,14 +46,14 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 综合（排序） | 外层 | `storeSortMode` | `near` / `far` | `near` | 单选 | 门店排序 |
 | 距离 | 外层 | `storeDistLimit` | `1 / 3 / 5 / 10 / 20 / 0`（0 = 不限） | `20` | 单选 | 门店过滤 |
-| 业务 | 外层 | `storeBizFilter` | `[]` / 子集 `['lease','rentToOwn']` | `[]` | **多选** | 门店过滤 |
+| 业务 | 外层 | `storeBizFilter` | 子集 `['lease','rentToOwn']` | 两项全选 | **多选** | 门店过滤 |
 | 方案 | 外层 | `storePlanSel` | `[]` / 子集 `['hour','day','week','month']` | 全部 4 项 | **多选** | 商品过滤 |
 | 商品类型 | 漏斗 | `storeTypeFilter` | `[]` / 子集 `['vehicle','battery','package']` | 全部 3 项 | **多选** | 商品过滤 |
 | 有车可租 | 漏斗 | `storeStockOnly` | `true / false` | `false` | 单项开关 | 门店过滤 |
 
 ### 3.1 「空数组」与「全选」等价
 
-- `storeBizFilter = []` → 不过滤业务（门店必须至少有一种业务，天然全通过）
+- `storeBizFilter = []` 或 `= ['lease','rentToOwn']` → 不过滤业务（默认两项全选）
 - `storeTypeFilter = []` 或 `= ['vehicle','battery','package']` → 商品全部通过
 - `storePlanSel = []` 或 `= 四项全选` → 商品全部通过
 
@@ -113,7 +113,7 @@ function toggleStoreSel(refArr, v){
 | 商品类型（任意） | 不复用 → `storeTypeFilter = ['package','vehicle','battery']`（全选） |
 | 方案 = 全部（`rentPlanIdx === 0`） | `storePlanSel = ['hour','day','week','month']`（全选） |
 | 方案 = 周租（`rentPlanIdx === 3`） | `storePlanSel = ['week']` |
-| 业务 | 上一页无此筛选 → `storeBizFilter = []` |
+| 业务 | 上一页无此筛选 → `storeBizFilter = ['lease','rentToOwn']`（两项全选） |
 | 有车可租 | 重置为 `false` |
 | 排序 / 距离 | 保持上次进店的值 |
 
@@ -123,7 +123,7 @@ function openStore(){
   storeTypeFilter.value = STORE_TYPE_KEYS.slice();   // 商品类型默认全选
   const pi = Number(rentPlanIdx.value) || 0;
   storePlanSel.value = pi === 0 ? C_PERIOD_KEYS.slice() : [C_PERIOD_KEYS[pi-1]];
-  storeBizFilter.value = [];
+  storeBizFilter.value = ['lease','rentToOwn'];
   storeStockOnly.value = false;
   rentPlanIdx.value = 0;            // 门店页方案筛选独立，商品池取全量
   storeFilterSheet.value = '';      // 收起面板
@@ -153,8 +153,8 @@ function openStore(){
 | --- | --- | --- | --- | --- |
 | 未筛选 | 综合 | 距离 | 业务 | 方案 |
 | 单选 | 距离最远 | 5km 内 / 不限 | 租赁 / 以租代购 | 周租 |
-| 多选 | — | — | 业务·2 | 方案·3 |
-| 恢复默认 | 综合 | 距离（20km） | 业务 | 方案（四项全选） |
+| 多选 | — | — | —（业务最多两项，单选即具体值，两项即默认） | 方案·3 |
+| 恢复默认 | 综合 | 距离（20km） | 业务（两项全选） | 方案（四项全选） |
 
 - 未筛选与「全选」都显示维度名，不显示值
 - 多选统一用 `维度名·数量`
@@ -255,7 +255,7 @@ function storeGoods(s){
 | `storeFilterMoreCount` | 漏斗角标数量 |
 | `storeChipSort` / `storeChipDist` / `storeChipBizText` / `storeChipPlanText` | 4 个 chip 的显示文案 |
 | `storeBizChips` / `storeTypeChips` / `storePlanChips` / `storeStockChips` | 各维度的选项数组 |
-| `resetStoreFilters()` | 恢复默认（业务清空、商品类型/方案全选、有车关闭） |
+| `resetStoreFilters()` | 恢复默认（业务两项全选、商品类型/方案全选、有车关闭） |
 | `toggleStoreSel(refArr, v)` | 多选切换通用函数 |
 | `openStore()` / `NAV_SCREENS.store.close` | 进入 / 离开门店页的状态初始化与清理 |
 
@@ -312,6 +312,7 @@ function storeGoods(s){
 
 | 日期 | 变更 |
 | --- | --- |
+| 2026-12-01 | 业务筛选默认两项全选（租赁 / 以租代购），chip 显示维度名、不计入激活态；重置恢复两项全选 |
 | 2026-12-01 | 漏斗维度「产品」更名「商品类型」；商品类型枚举同步为车辆（含电池）/ 仅车辆 / 仅电池；进店时商品类型固定全选（不沿用列表页筛选） |
 | 2026-11-24 | 筛选重构：4 个外层 chip + 漏斗双栏面板；chip 显示具体值；漏斗固定右侧；多选规则与进店初始化定稿；遮罩只盖列表（8%） |
 | 2026-11-24 | 业务 / 方案从漏斗面板提到外层；双栏只剩「产品 / 有车可租」 |

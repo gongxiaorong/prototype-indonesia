@@ -781,7 +781,7 @@ body.host-single-m #root-user{display:none}
 <span class="text-[13px] whitespace-nowrap">{{ storeChipDist }}</span>
 <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
 </div>
-<div data-cp @click="storeFilterSheet=storeFilterSheet==='biz'?'':'biz'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="storeBizFilter.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="store-chip-biz">
+<div data-cp @click="storeFilterSheet=storeFilterSheet==='biz'?'':'biz'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="storeBizFilter.length&&storeBizFilter.length<storeBizChips.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="store-chip-biz">
 <span class="text-[13px] whitespace-nowrap">{{ storeChipBizText }}</span>
 <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
 </div>
@@ -10100,7 +10100,7 @@ function openStore(){
   storeTypeFilter.value = STORE_TYPE_KEYS.slice();
   var pi=Number(rentPlanIdx.value)||0;
   storePlanSel.value = pi===0 ? (C_PERIOD_KEYS||[]).slice() : [C_PERIOD_KEYS[pi-1]];
-  storeBizFilter.value=[];
+  storeBizFilter.value=['lease','rentToOwn'];
   storeStockOnly.value=false;
   rentPlanIdx.value=0;   /* 门店页方案筛选独立，商品池取全量 */
   storeFilterSheet.value='';storeFilterDim.value='type';
@@ -10134,7 +10134,7 @@ function openStorePlan(s){
 /* ═══ 门店筛选（电商式 chips）：综合 / 距离 / 业务 / 产品 / 方案 / 有车可租 ═══ */
 const storeSortMode=ref('near');        /* near=距离最近(默认) / far=距离最远 */
 const storeDistLimit=ref(20);           /* 距离阈值 km：1/3/5/10/20/0(不限)，默认 20 */
-const storeBizFilter=ref([]);           /* [] 不限；多选：lease / rentToOwn */
+const storeBizFilter=ref(['lease','rentToOwn']);   /* 多选：lease / rentToOwn；全选（默认）= 不限 */
 const storeTypeFilter=ref([]);          /* [] 不限；多选：vehicle / battery / package */
 const storePlanSel=ref([]);             /* [] 不限；多选：hour / day / week / month（门店页独立，不影响列表页 rentPlanIdx） */
 const storeStockOnly=ref(false);        /* 仅看有车可租 */
@@ -10155,7 +10155,7 @@ const storeFilterActiveCount=computed(function(){
   var n=0;
   if(storeSortMode.value!=='near')n++;
   if(Number(storeDistLimit.value)!==20)n++;
-  if(storeBizFilter.value.length)n++;
+  if(storeBizFilter.value.length&&storeBizFilter.value.length<storeBizChips.value.length)n++;
   if(storeTypeFilter.value.length&&storeTypeFilter.value.length<STORE_TYPE_KEYS.length)n++;
   if(storePlanSel.value.length&&storePlanSel.value.length<C_PERIOD_KEYS.length)n++;
   if(storeStockOnly.value)n++;
@@ -10164,7 +10164,7 @@ const storeFilterActiveCount=computed(function(){
 function resetStoreFilters(){
   storeSortMode.value='near';
   storeDistLimit.value=20;
-  storeBizFilter.value=[];
+  storeBizFilter.value=['lease','rentToOwn'];
   storeTypeFilter.value=STORE_TYPE_KEYS.slice();
   storePlanSel.value=(C_PERIOD_KEYS||[]).slice();
   storeStockOnly.value=false;
@@ -10217,9 +10217,8 @@ const storeChipBiz=computed(function(){
 });
 const storeChipBizText=computed(function(){
   var a=storeBizFilter.value;
-  if(!a.length)return t('user.store.filterBiz');
-  if(a.length===1)return t(a[0]==='rentToOwn'?'common.businessMode.rentToOwn':'common.businessMode.lease');
-  return t('user.store.filterBiz')+'·'+a.length;
+  if(!a.length||a.length>=storeBizChips.value.length)return t('user.store.filterBiz');
+  return t(a[0]==='rentToOwn'?'common.businessMode.rentToOwn':'common.businessMode.lease');
 });
 const storeChipPlanText=computed(function(){
   var a=storePlanSel.value;
