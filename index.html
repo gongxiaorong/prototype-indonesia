@@ -12226,10 +12226,8 @@ const mcConfirmPayable=computed(()=>{
   return pcConfirmable(pcOf(do_.value));
 });
 const showPrimaryAction=computed(()=>{
-  if(dSt.value==='created'||dSt.value==='pickup')return orderPerm('order.detail');
-  if(['progress','return','overdue','breach'].includes(dSt.value))return orderPerm('order.detail');
-  if(refundable.value)return orderPerm('order.detail');
-  return false;
+  if(['created','pickup','progress','return','overdue','breach'].indexOf(dSt.value)===-1)return false;
+  return orderPerm('order.detail');
 });
 const showOrderActionsBar=computed(()=>showActions.value&&(showPrimaryAction.value||mcConfirmPayable.value));
 const ordersQ=ref(''),ordersPill=ref(''),ordersType=ref('');
@@ -12591,9 +12589,8 @@ function demoSetChannel(k){var ch=pcNorm(k)||'2C2P';dPm.value=ch==='OFFLINE'?'of
 var filteredDemoPaySts=computed(()=>{if(dSt.value==='created')return[{v:'pending',l:'待支付'}];if(dSt.value==='complete')return[{v:'paid',l:'已支付'},{v:'partialRefund',l:'部分退款'},{v:'fullRefund',l:'全部退款'}];return demoPayStsFixed});
 var payStatus=computed(()=>{var m={pending:t('common.orders.payPending'),paid:t('common.orders.payPaid'),refunding:t('common.orders.refundProcessing'),partialRefund:t('merchant.orders.payPartialRefund'),fullRefund:t('merchant.orders.payFullRefund')};return m[dPaySt.value]||t('common.orders.payPaid')});
 var showPaid=computed(()=>vehSts.concat(['pickup']).indexOf(dSt.value)!==-1||(dSt.value==='cancelled'&&dCanceledPaid.value==='paid'));
-var refundable=computed(function(){var pays=[dPaySt.value];var d=do_.value;if(d&&d.renewSubOrders)d.renewSubOrders.forEach(function(r){if(r&&r.subPayStatus&&!r.cancelRenew)pays.push(r.subPayStatus)});return pays.some(function(s){return s==='paid'||s==='partialRefund'||s==='已支付'||s==='部分退款'||s==='退款中'})});
 var showActions=computed(()=>dSt.value!=='cancelled');
-var primaryLabel=computed(()=>{var _end=isRto(do_.value)?t('merchant.rto.terminate'):t('merchant.orders.endOrder');var m={created:t('common.orders.cancelOrder'),pickup:t('common.orders.cancelOrder'),progress:_end,'return':_end,overdue:_end,breach:_end};var lbl=m[dSt.value]||'';if(!lbl&&refundable.value)return t('common.orders.refund');return lbl;});
+var primaryLabel=computed(()=>{var _end=isRto(do_.value)?t('merchant.rto.terminate'):t('merchant.orders.endOrder');var m={created:t('common.orders.cancelOrder'),pickup:t('common.orders.cancelOrder'),progress:_end,'return':_end,overdue:_end,breach:_end};return m[dSt.value]||'';});
 var primaryDanger=computed(()=>['created','pickup','progress','return','overdue','breach'].indexOf(dSt.value)!==-1);
 function ordersOpenDetail(o){navOpen();const detailCode=o.type==='battery'?'order.battery.detail':o.type==='package'?'order.package.detail':'order.detail';if(!can(detailCode)){deny();return}do_.value=o;dSt.value=o.status;dPaySt.value=o.paySt||(o.status==='created'?'pending':'paid');dPm.value=(pcOf(o)==='OFFLINE'?'offline':'online');dCanceledPaid.value=(o.paySt==='unpaid')?'unpaid':'paid';autoRenew.value=!!(o&&o.autoRenew);ordersOV.value='detail'}
 /* ══ 订单卡片（B 端）回调：复制单号 / 用户信息拨号；业务操作一律进订单详情（卡片不设操作行） ══ */
@@ -12626,7 +12623,7 @@ function goVehicleDetail(vin){navOpen();var v=vehicles.value.find(x=>x.vin===vin
 function goBatteryDetail(no){navOpen();var b=batteries.value.find(x=>x.battNo===no);setTab('orders',true);battOpenDetail(b||{battNo:no})}
 function ordersDoSearch(){}
 var ordersSaving=ref(false);
-function ordersDoPrimary(){if(ordersSaving.value)return;if(!showPrimaryAction.value){deny();return}if(['created','pickup'].indexOf(dSt.value)!==-1){ordersMod.value='cancel'}else if(vehSts.filter(s=>s!=='complete').indexOf(dSt.value)!==-1){openRefund('return')}else if(dSt.value==='complete'){openRefund('refund')}}
+function ordersDoPrimary(){if(ordersSaving.value)return;if(!showPrimaryAction.value){deny();return}if(['created','pickup'].indexOf(dSt.value)!==-1){ordersMod.value='cancel'}else{openRefund('return')}}
 /* 订单级「确认支付」：仅线下支付 / 钱包渠道 + 主订单未收（账期走账期明细的行级确认） */
 function ordersDoConfirmPay(){if(ordersSaving.value)return;if(!mcConfirmPayable.value){deny();return}ordersMod.value='confirmPay'}
 var ordersModTitle=computed(()=>{var m={cancel:t('common.orders.cancelOrder'),confirmPay:t('merchant.orders.confirmPayTitle'),refundConfirm:refundMode.value==='return'?(isRto(do_.value)?t('merchant.rto.terminate'):t('merchant.orders.endOrder')):t('common.wallet.orderRefund'),feeCancelRenew:t('merchant.renewal.cancel'),feePayRenew:t('merchant.orders.confirmPayTitle'),assignVehicle:t('common.vehicles.bindVehicle'),assignBattery:t('common.vehicles.bindBattery'),changeVehicle:t('merchant.orders.opChangeVehicle'),changeBattery:t('merchant.battery.replace')};return m[ordersMod.value]||''});
@@ -15219,7 +15216,7 @@ batteries,battQ,battPill,battPills,battPillCnt,batterFiltered,curBatt,battUser,b
 ordersFsSt,ordersFsPlan,ordersFsPay,ordersFsPaySt,ordersFsStore,ordersFsStart,ordersFsEnd,ordersFsGoods,ordersFsAsset,ordersFsNo,ordersFsUser,ordersFsType,ordersFsStC,ordersFsPlanC,ordersFsPayC,ordersFsPayStC,ordersFsStoreC,ordersFsGoodsC,ordersFsAssetC,ordersFsNoC,ordersFsUserC,ordersFsTypeC,ordersFsPlanOpts,ordersStoreOpts,ordersTypeOpts,ordersPickStore,ordersPickType,ordersPayChannelOpts,ordersFsStartC,ordersFsEndC,ordersHasF,ordersActiveF,ordersFCount,
 ordersDatePicker,ordersDateDraft,ordersDateYears,ordersDateDays,ordersDateWheelYear,ordersDateWheelMonth,ordersDateWheelDay,
 openOrdersDatePicker,cancelOrdersDatePicker,confirmOrdersDatePicker,onOrdersDateWheelScroll,
-do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,refundable,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
+do_,dSt,dPm,dCanceledPaid,dPaySt,demoOpsActive,payStatus,showPaid,showActions,showPrimaryAction,mcConfirmPayable,showOrderActionsBar,opRecords,feeRows,feeSummary,payChannelsText,feeChannelBreakdown,mcRentItems,mcRentTotal,mcFeeRentOpen,mcFeeRentKey,toggleMcFeeRent,mcRowRentItems,mcRowRentSum,mcRentedPeriods,mcRtoNextDue,mcRtoDueDate,mcRtoPerfText,isRto,rtoPaidPeriods,rtoBills,rtoNextDue,rtoBuyoutInfo,rtoProgressOf,rtoPayDayLabel,rtoFinalPayment,mcFeeStat,mcRenewRows,mcEntrySummary,mcItemDesc,mcRtoProg,mcRtoBillSummary,mcRtoPlanType,mcRtoOverdueText,mcPayDayEditable,mcRtoProgressPct,mcRtoDueAmount,mcRtoSegments,mcFeeRowsOrdered,mcFeePayPeriod,mcFeeRefundPeriod,mcPayDaySheet,mcPayDayDraft,mcPayDayOld,mcOpenPayDay,mcPayDaySave,mcAddDays,mcFeeMoreSheet,mcFeeMoreRow,mcFeeHasMore,mcOpenFeeMore,feeRentOpen,feeDepOpen,feeTotalOpen,feeRowOpen,feeRowBreakdown,feeRowChannel,feeRowOnlyOffline,feeAskAction,feeMoreRow,openRowMore,feeActiveIdx,feeActiveRow,feeActiveRealIdx,feeStatRows,feeStatAgg,feeStatChannels,
 primaryLabel,primaryDanger,
 ordersModTitle,ordersModDesc,ordersModDanger,orderPickActive,orderPickIsBatt,pkgScopeText,orderPickQ,orderPickSel,orderPickList,orderPickEmpty,openOrderPick,closeOrderPick,confirmOrderPick,orderPickScan,users,userPickActive,userPickQ,userPickSel,userPickList,userPickEmpty,openUserPick,closeUserPick,confirmUserPick,
 refundMode,rTab,rReason,rRent2c2p,rRentWallet,rRentOffline,rDep2c2p,rDepWallet,rDepOffline,refundTotal,refundValid,refundRentCapCh,refundDepCapCh,orderRefundAgg,refundChannelBreakdown,refundRentOpen,refundDepOpen,refundTotalOpen,rActiveChannel,
