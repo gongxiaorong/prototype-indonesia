@@ -10094,7 +10094,7 @@ const mapStores=computed(function(){
 function selectMapStore(s){openStorePlan(s&&s.ref?s.ref:s)}
 const selectedStore=ref(null);
 var storePtrInit=false;/* 进门店页：把上一页的产品/方案筛选翻译成本页多选——选「全部」即全选，选具体项即只选该项 */
-const STORE_TYPE_KEYS=['vehicle','battery','package'];
+const STORE_TYPE_KEYS=['package','vehicle','battery'];
 function openStore(){
   /* 列表已无产品类型筛选：进门店页默认全选商品类型 */
   storeTypeFilter.value = STORE_TYPE_KEYS.slice();

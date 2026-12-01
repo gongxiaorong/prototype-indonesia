@@ -682,7 +682,7 @@
       "filterSort": "Sort",
       "filterDist": "Distance",
       "filterBiz": "Service",
-      "filterType": "Product",
+      "filterType": "Product Type",
       "filterPlan": "Plan",
       "sortNear": "Nearest",
       "sortFar": "Farthest",

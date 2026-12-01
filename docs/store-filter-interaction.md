@@ -11,7 +11,7 @@
 | 目标 | 落地方式 |
 | --- | --- |
 | 高频筛选一眼可见 | 外层只放 4 个高频维度，横排在搜索框下方 |
-| 低频筛选不占首屏 | 产品 / 有车可租 收进右侧漏斗面板 |
+| 低频筛选不占首屏 | 商品类型 / 有车可租 收进右侧漏斗面板 |
 | 状态可见 | chip 未筛选显示维度名，已筛选显示具体值 |
 | 少一次点击 | 面板贴着筛选栏向下展开，不用底部弹窗 |
 | 不打断列表 | 遮罩只盖列表区，搜索框与筛选栏保持可操作（颜色不变） |
@@ -48,7 +48,7 @@
 | 距离 | 外层 | `storeDistLimit` | `1 / 3 / 5 / 10 / 20 / 0`（0 = 不限） | `20` | 单选 | 门店过滤 |
 | 业务 | 外层 | `storeBizFilter` | `[]` / 子集 `['lease','rentToOwn']` | `[]` | **多选** | 门店过滤 |
 | 方案 | 外层 | `storePlanSel` | `[]` / 子集 `['hour','day','week','month']` | 全部 4 项 | **多选** | 商品过滤 |
-| 产品 | 漏斗 | `storeTypeFilter` | `[]` / 子集 `['vehicle','battery','package']` | 全部 3 项 | **多选** | 商品过滤 |
+| 商品类型 | 漏斗 | `storeTypeFilter` | `[]` / 子集 `['vehicle','battery','package']` | 全部 3 项 | **多选** | 商品过滤 |
 | 有车可租 | 漏斗 | `storeStockOnly` | `true / false` | `false` | 单项开关 | 门店过滤 |
 
 ### 3.1 「空数组」与「全选」等价
@@ -79,7 +79,7 @@
 | 距离 | 单列列表 + 右侧对勾 | 选中即生效 | **是** |
 | 业务 | 多选 chips + 底部「重置 / 确定」 | 点选叠加，再点移出 | **否**（点确定/遮罩关闭） |
 | 方案 | 多选 chips + 底部「重置 / 确定」 | 同上 | **否** |
-| 漏斗（产品 + 有车可租） | 左右双栏，左栏切维度 | 点选叠加，再点移出 | **否** |
+| 漏斗（商品类型 + 有车可租） | 左右双栏，左栏切维度 | 点选叠加，再点移出 | **否** |
 
 ### 4.3 多选的「再点取消」
 
@@ -104,14 +104,13 @@ function toggleStoreSel(refArr, v){
 
 ---
 
-## 5. 进店初始化：把上一页的筛选翻译成本页多选
+## 5. 进店初始化：方案沿用上一页，商品类型不复用
 
-进入门店页时（`openStore()`），读取商品列表页的筛选状态并转换：
+进入门店页时（`openStore()`），只把商品列表页的「租赁方案」转换成本页多选；商品类型不跨页复用，进店默认全选（选择方案页再按 `rentTypeIdx` 过滤）。
 
 | 上一页状态 | 门店页结果 |
 | --- | --- |
-| 产品类型 = 全部（`rentTypeIdx === 0`） | `storeTypeFilter = ['vehicle','battery','package']`（全选） |
-| 产品类型 = 电池租赁（`rentTypeIdx === 2`） | `storeTypeFilter = ['battery']` |
+| 商品类型（任意） | 不复用 → `storeTypeFilter = ['package','vehicle','battery']`（全选） |
 | 方案 = 全部（`rentPlanIdx === 0`） | `storePlanSel = ['hour','day','week','month']`（全选） |
 | 方案 = 周租（`rentPlanIdx === 3`） | `storePlanSel = ['week']` |
 | 业务 | 上一页无此筛选 → `storeBizFilter = []` |
@@ -119,10 +118,9 @@ function toggleStoreSel(refArr, v){
 | 排序 / 距离 | 保持上次进店的值 |
 
 ```js
-const STORE_TYPE_KEYS = ['vehicle','battery','package'];
+const STORE_TYPE_KEYS = ['package','vehicle','battery'];
 function openStore(){
-  const ti = Number(rentTypeIdx.value) || 0;
-  storeTypeFilter.value = ti === 0 ? STORE_TYPE_KEYS.slice() : [STORE_TYPE_KEYS[ti-1]];
+  storeTypeFilter.value = STORE_TYPE_KEYS.slice();   // 商品类型默认全选
   const pi = Number(rentPlanIdx.value) || 0;
   storePlanSel.value = pi === 0 ? C_PERIOD_KEYS.slice() : [C_PERIOD_KEYS[pi-1]];
   storeBizFilter.value = [];
@@ -164,7 +162,7 @@ function openStore(){
 
 ### 7.1 漏斗角标
 
-只统计**漏斗内部**的维度数量（产品非全选 +1、有车可租开启 +1），业务/方案已在外层 chip 自显状态，不重复计数。
+只统计**漏斗内部**的维度数量（商品类型非全选 +1、有车可租开启 +1），业务/方案已在外层 chip 自显状态，不重复计数。
 
 ---
 
@@ -247,7 +245,7 @@ function storeGoods(s){
 | `storeSortMode` | 排序：near / far |
 | `storeDistLimit` | 距离阈值（0 = 不限） |
 | `storeBizFilter` | 业务多选 |
-| `storeTypeFilter` | 产品多选 |
+| `storeTypeFilter` | 商品类型多选 |
 | `storePlanSel` | 方案多选（独立于列表页） |
 | `storeStockOnly` | 有车可租 |
 | `storeFilterSheet` | 当前展开的面板：`'' / sort / dist / biz / plan / more` |
@@ -257,7 +255,7 @@ function storeGoods(s){
 | `storeFilterMoreCount` | 漏斗角标数量 |
 | `storeChipSort` / `storeChipDist` / `storeChipBizText` / `storeChipPlanText` | 4 个 chip 的显示文案 |
 | `storeBizChips` / `storeTypeChips` / `storePlanChips` / `storeStockChips` | 各维度的选项数组 |
-| `resetStoreFilters()` | 恢复默认（业务清空、产品/方案全选、有车关闭） |
+| `resetStoreFilters()` | 恢复默认（业务清空、商品类型/方案全选、有车关闭） |
 | `toggleStoreSel(refArr, v)` | 多选切换通用函数 |
 | `openStore()` / `NAV_SCREENS.store.close` | 进入 / 离开门店页的状态初始化与清理 |
 
@@ -284,7 +282,7 @@ function storeGoods(s){
 | `filterSort` | 综合 | 排序 chip 名 |
 | `filterDist` | 距离 | 距离 chip 名 |
 | `filterBiz` | 业务 | 业务 chip 名 |
-| `filterType` | 产品 | 产品维度名 |
+| `filterType` | 商品类型 | 商品类型维度名 |
 | `filterPlan` | 方案 | 方案 chip 名 |
 | `filterMore` | 筛选 | 漏斗无障碍标签（可选） |
 | `sortNear` / `sortFar` | 距离最近 / 距离最远 | 排序选项 |
@@ -303,7 +301,7 @@ function storeGoods(s){
 | --- | --- |
 | 门店商品是全局商品池的前 2 条（可展开全部），非门店独立库存 | 原型无「门店-商品」映射数据；接真实数据时替换 `storeGoods()` 数据源即可 |
 | 距离与有车状态为 hash 模拟 | 无定位与库存接口，需保证演示稳定性 |
-| 外层只放 4 个 chip，产品留给漏斗 | 460px 宽度下 5 个 chip 会挤压，多语言文案偏长时更明显 |
+| 外层只放 4 个 chip，商品类型留给漏斗 | 460px 宽度下 5 个 chip 会挤压，多语言文案偏长时更明显 |
 | 激活态只用颜色 + 加粗，无下划线/色块 | 保持与订单卡、资金卡等模块的克制风格一致 |
 | 面板内的「重置」恢复为全选而非清空 | 与进店初始化语义一致，避免用户误以为"筛掉了全部" |
 | 移除已选条件 tag 行 | 与 chip 自显值功能重复，且占一行高度 |
@@ -314,6 +312,7 @@ function storeGoods(s){
 
 | 日期 | 变更 |
 | --- | --- |
+| 2026-12-01 | 漏斗维度「产品」更名「商品类型」；商品类型枚举同步为车辆（含电池）/ 仅车辆 / 仅电池；进店时商品类型固定全选（不沿用列表页筛选） |
 | 2026-11-24 | 筛选重构：4 个外层 chip + 漏斗双栏面板；chip 显示具体值；漏斗固定右侧；多选规则与进店初始化定稿；遮罩只盖列表（8%） |
 | 2026-11-24 | 业务 / 方案从漏斗面板提到外层；双栏只剩「产品 / 有车可租」 |
 | 2026-11-24 | 移除价格排序（门店无差异化价格，排序无效） |
