@@ -266,6 +266,7 @@
     "action": {
       "cancel": "Batal",
       "confirm": "Konfirmasi",
+      "clear": "Kosongkan",
       "delete": "Hapus",
       "save": "Simpan",
       "add": "Tambah",
@@ -302,6 +303,7 @@
       "colBill": "Periode tagihan",
       "perfNormal": "Normal",
       "perfOverdue": "Terlambat",
+      "perfStatus": "Status Pemenuhan",
       "totalPeriods": "Total periode",
       "periodRent": "Sewa per periode",
       "voided": "Dibatalkan",
@@ -383,6 +385,10 @@
       "confirmTitle": "Konfirmasi Pesanan",
       "tabCancel": "Pembatalan",
       "mainOrder": "Pesanan Utama",
+      "goRepay": "Bayar",
+      "rentPeriodAsc": "Masa Sewa ↑",
+      "rentPeriodDesc": "Masa Sewa ↓",
+      "filterType": "Tipe",
       "myOrders": "Pesanan Saya",
       "leaseOrders": "Pesanan Sewa",
       "leaseOrdersEntry": "Sewa",
@@ -393,6 +399,15 @@
       "breachReminder": "Terlambat 7 hari, pesanan dikunci. Hubungi toko segera",
       "uploadNotSupported": "Unggahan tidak didukung pada status pesanan saat ini",
       "tabNotice": "Ketentuan Sewa",
+      "rtoBillingRules": {
+        "1": "Angsuran pertama dan deposit dibayar bersama pesanan; angsuran berikutnya dibayar pada tanggal jatuh tempo.",
+        "2": "Setiap angsuran dihitung berdasarkan paket dan jumlah hari per periode. Kurang dari 1 periode dihitung 1 periode penuh."
+      },
+      "rtoOverdueRules": {
+        "1": "Angsuran dianggap terlambat jika belum dibayar setelah jatuh tempo.",
+        "2": "Setelah terlambat, kendaraan dapat dikunci dari jarak jauh. Segera lakukan pembayaran.",
+        "3": "Setelah semua angsuran terlambat dibayar, kendaraan otomatis dibuka."
+      },
       "overdueReminder": "Pesanan telah berakhir, segera kembalikan ke toko",
       "countdownCancel": "Sisa {time}. Pesanan akan dibatalkan otomatis jika belum dibayar",
       "days7": "7 Hari",
@@ -638,7 +653,6 @@
       "priceFrom": "mulai",
       "noAvailable": "Belum ada paket sewa",
       "includedOther": "Biaya lain sudah termasuk",
-      "totalPeriodsN": "total {n} periode",
       "typePackage": "Motor (dengan baterai)",
       "typeVehicle": "Hanya motor",
       "typeBattery": "Hanya baterai"
@@ -678,19 +692,18 @@
       "mapGoogle": "Google Maps",
       "viewMore": "Lihat semua",
       "collapse": "Tutup",
-      "filterSort": "Urutkan",
+      "filterSort": "Urutan",
       "filterDist": "Jarak",
       "filterBiz": "Layanan",
       "filterType": "Jenis Produk",
-      "filterPlan": "Paket",
+      "filterPlan": "Paket Sewa",
       "sortNear": "Terdekat",
       "sortFar": "Terjauh",
       "distWithin": "{n} km",
       "distUnlimited": "Semua jarak",
       "stockOnly": "Tersedia",
       "reset": "Atur ulang",
-      "filterMore": "Filter",
-      "resultCount": "{n} toko"
+      "filterMore": "Filter"
     },
     "tab": {
       "vehicles": "Motor"
@@ -755,7 +768,7 @@
       "walletAutoDeduct": "Biaya perpanjangan dipotong otomatis dari dompet"
     },
     "rto": {
-      "selfBuyout": "Beli putus mandiri",
+      "selfBuyout": "Beli Putus",
       "buyoutTitle": "Konfirmasi beli putus",
       "buyoutDesc": "Harga buyout {price} (termasuk {u} periode belum dibayar {unpaidAmount} + {n} periode tersisa × sewa per periode). Konfirmasi akan membayar sekaligus dan status menjadi \"Sudah dibeli\"; periode tersisa dibatalkan dan tidak ditagih lagi.",
       "buyoutBlocked": "Tidak ada periode yang dapat di-buyout",

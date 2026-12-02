@@ -266,6 +266,7 @@
     "action": {
       "cancel": "取消",
       "confirm": "確定",
+      "clear": "清空",
       "delete": "刪除",
       "save": "儲存",
       "add": "新增",
@@ -302,6 +303,7 @@
       "colBill": "帳期",
       "perfNormal": "正常",
       "perfOverdue": "逾期",
+      "perfStatus": "履約狀態",
       "totalPeriods": "總期數",
       "periodRent": "每期租金",
       "voided": "已作廢",
@@ -383,6 +385,10 @@
       "confirmTitle": "訂單確認",
       "tabCancel": "取消規則",
       "mainOrder": "主訂單",
+      "goRepay": "去還款",
+      "rentPeriodAsc": "租期升序",
+      "rentPeriodDesc": "租期降序",
+      "filterType": "類型",
       "myOrders": "我的訂單",
       "leaseOrders": "租賃訂單",
       "leaseOrdersEntry": "租賃",
@@ -393,6 +399,15 @@
       "breachReminder": "已逾期 7 天，訂單已鎖定，請立即聯繫門店處理",
       "uploadNotSupported": "當前訂單狀態暫不支持上傳",
       "tabNotice": "租賃須知",
+      "rtoBillingRules": {
+        "1": "首期租金與按金隨下單支付，後續每期租金按賬期應繳日支付",
+        "2": "每期租金按所選租賃方案與每期天數計算，不足 1 個週期按 1 個週期計費"
+      },
+      "rtoOverdueRules": {
+        "1": "每期租金超過應繳日未支付即視為逾期",
+        "2": "逾期後車輛可能被遠程鎖定，請盡快付款",
+        "3": "逾期賬期全部支付後，車輛自動解鎖"
+      },
       "overdueReminder": "訂單已到期，請及時前往門店歸還",
       "countdownCancel": "剩餘{time}，超時未付款，訂單將自動取消",
       "days7": "7天",
@@ -638,7 +653,6 @@
       "priceFrom": "起",
       "noAvailable": "暫無可租方案",
       "includedOther": "已含其他費用",
-      "totalPeriodsN": "共 {n} 期",
       "typePackage": "車輛（含電池）",
       "typeVehicle": "僅車輛",
       "typeBattery": "僅電池"
@@ -678,19 +692,18 @@
       "mapGoogle": "谷歌地圖",
       "viewMore": "查看更多",
       "collapse": "收起",
-      "filterSort": "綜合",
+      "filterSort": "排序",
       "filterDist": "距離",
       "filterBiz": "業務",
       "filterType": "商品類型",
-      "filterPlan": "方案",
+      "filterPlan": "租賃方案",
       "sortNear": "距離最近",
       "sortFar": "距離最遠",
       "distWithin": "{n}km 內",
       "distUnlimited": "不限",
       "stockOnly": "有車可租",
       "reset": "重置",
-      "filterMore": "篩選",
-      "resultCount": "{n} 間門店"
+      "filterMore": "篩選"
     },
     "tab": {
       "vehicles": "我的車輛"
@@ -755,8 +768,8 @@
       "walletAutoDeduct": "續租費用從錢包自動扣除"
     },
     "rto": {
-      "selfBuyout": "自助買斷",
-      "buyoutTitle": "確認自助買斷",
+      "selfBuyout": "買斷",
+      "buyoutTitle": "確認買斷",
       "buyoutDesc": "買斷價 {price}（含未付 {u} 期 {unpaidAmount} + 剩餘 {n} 期 × 每期租金）。確認後一次支付並轉為「已買斷」，剩餘帳期作廢、不再扣款。",
       "buyoutBlocked": "目前沒有可買斷的期次",
       "buyoutSuccess": "買斷成功，訂單已轉為已買斷",

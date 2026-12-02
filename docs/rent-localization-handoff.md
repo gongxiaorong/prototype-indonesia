@@ -177,7 +177,7 @@ user.orders.leaseOrdersEntry、user.orders.rtoOrdersEntry、common.label.recharg
 | 商户端 · 页标题「车型管理」 | 车型管理 | 车型管理（不变） | 車型管理 | Vehicle Model Management | Manajemen Model Kendaraan | การจัดการรุ่นรถ |
 | 商户端 · 页标题「电池型号管理」 | 电池型号管理 | 电池型号管理（不变） | 電池型號管理 | Battery Model Management | Manajemen Model Baterai | การจัดการรุ่นแบตเตอรี่ |
 
-**命名规范**：见 docs/label-naming-spec.md（v0.4），核心为「入口可省略、标题必须完整」；L1 模块名（订单管理 / 型号管理 / 设备管理）与详情页「详情」保留。
+**命名规范**：见 locales/label-naming-spec.md（v0.4），核心为「入口可省略、标题必须完整」；L1 模块名（订单管理 / 型号管理 / 设备管理）与详情页「详情」保留。
 
 ## 2026-12-01 术语统一：车 → Motor（en / id / th）
 

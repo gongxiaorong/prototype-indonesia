@@ -266,6 +266,7 @@
     "action": {
       "cancel": "Cancel",
       "confirm": "Confirm",
+      "clear": "Clear",
       "delete": "Delete",
       "save": "Save",
       "add": "Add",
@@ -302,6 +303,7 @@
       "colBill": "Billing period",
       "perfNormal": "Normal",
       "perfOverdue": "Overdue",
+      "perfStatus": "Fulfillment Status",
       "totalPeriods": "Total periods",
       "periodRent": "Rent per period",
       "voided": "Voided",
@@ -383,6 +385,10 @@
       "confirmTitle": "Confirm Order",
       "tabCancel": "Cancellation",
       "mainOrder": "Main Order",
+      "goRepay": "Repay",
+      "rentPeriodAsc": "Lease Term ↑",
+      "rentPeriodDesc": "Lease Term ↓",
+      "filterType": "Type",
       "myOrders": "My Orders",
       "leaseOrders": "Rental Orders",
       "leaseOrdersEntry": "Rental",
@@ -393,6 +399,15 @@
       "breachReminder": "Overdue by 7 days, order locked. Please contact the store immediately",
       "uploadNotSupported": "Upload not supported in the current order status",
       "tabNotice": "Rental Info",
+      "rtoBillingRules": {
+        "1": "The first installment and deposit are paid with the order; later installments are paid on their due dates.",
+        "2": "Each installment is calculated by the selected plan and days per period. Less than 1 period is charged as 1 full period."
+      },
+      "rtoOverdueRules": {
+        "1": "An installment is overdue when unpaid after its due date.",
+        "2": "After overdue, the vehicle may be remotely locked. Please pay as soon as possible.",
+        "3": "After all overdue installments are paid, the vehicle is automatically unlocked."
+      },
       "overdueReminder": "Order has expired, please return to the store promptly",
       "countdownCancel": "{time} remaining. The order will be auto-cancelled if unpaid",
       "days7": "7 Days",
@@ -638,7 +653,6 @@
       "priceFrom": "from",
       "noAvailable": "No rental plans available",
       "includedOther": "Other fees included",
-      "totalPeriodsN": "{n} periods in total",
       "typePackage": "Motor (with battery)",
       "typeVehicle": "Motor only",
       "typeBattery": "Battery only"
@@ -682,15 +696,14 @@
       "filterDist": "Distance",
       "filterBiz": "Service",
       "filterType": "Product Type",
-      "filterPlan": "Plan",
+      "filterPlan": "Rental Plan",
       "sortNear": "Nearest",
       "sortFar": "Farthest",
       "distWithin": "{n} km",
       "distUnlimited": "Any",
       "stockOnly": "Available",
       "reset": "Reset",
-      "filterMore": "Filter",
-      "resultCount": "{n} stores"
+      "filterMore": "Filter"
     },
     "tab": {
       "vehicles": "Motors"
@@ -755,7 +768,7 @@
       "walletAutoDeduct": "Renewal fee auto-deducted from wallet"
     },
     "rto": {
-      "selfBuyout": "Self buyout",
+      "selfBuyout": "Buyout",
       "buyoutTitle": "Confirm buyout",
       "buyoutDesc": "Buyout price {price} (incl. {u} unpaid period(s) {unpaidAmount} + {n} remaining period(s) × period rent). Confirming pays it in one go and marks the order as Bought out; remaining periods become void and are no longer charged.",
       "buyoutBlocked": "No period available for buyout",

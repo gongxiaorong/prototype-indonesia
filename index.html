@@ -768,86 +768,60 @@ body.host-single-m #root-user{display:none}
 <span v-if="storeSearch" data-cp @click="storeSearch='';searchStore()" class="shrink-0 flex items-center cursor-pointer" style="color:#C4C4C4" data-od-id="store-search-clear"><span v-html="luci('x','w-4 h-4')"></span></span>
 </div>
 </div>
-<!-- 电商式筛选 chips（租车流程；钱包选店保留旧样式） -->
+<!-- 筛选栏：排序 / 距离单选外露，多选收进筛选抽屉 -->
 <div v-if="!walletStorePick" class="shrink-0 bg-white flex items-center" style="border-bottom:1px solid #F0F0F0" data-od-id="store-filter-bar">
-<!-- 左侧：可横向滚动的筛选 chips -->
 <div class="flex-1 min-w-0 overflow-x-auto hide-scroll" data-od-id="store-filter-scroll">
 <div class="flex items-center gap-5 pl-4 pr-2 py-2.5" style="min-width:max-content">
-<div data-cp @click="storeFilterSheet=storeFilterSheet==='sort'?'':'sort'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="storeSortMode!=='near'?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="store-chip-sort">
+<div data-cp @click="storeFilterSheet=storeFilterSheet==='sort'?'':'sort'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="{color:'var(--accent)',fontWeight:600}" data-od-id="store-chip-sort">
 <span class="text-[13px] whitespace-nowrap">{{ storeChipSort }}</span>
 <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
 </div>
-<div data-cp @click="storeFilterSheet=storeFilterSheet==='dist'?'':'dist'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="Number(storeDistLimit)!==20?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="store-chip-dist">
+<div data-cp @click="storeFilterSheet=storeFilterSheet==='dist'?'':'dist'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="{color:'var(--accent)',fontWeight:600}" data-od-id="store-chip-dist">
 <span class="text-[13px] whitespace-nowrap">{{ storeChipDist }}</span>
 <span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
 </div>
-<div data-cp @click="storeFilterSheet=storeFilterSheet==='biz'?'':'biz'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="storeBizFilter.length&&storeBizFilter.length<storeBizChips.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="store-chip-biz">
-<span class="text-[13px] whitespace-nowrap">{{ storeChipBizText }}</span>
-<span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
-</div>
-<div data-cp @click="storeFilterSheet=storeFilterSheet==='plan'?'':'plan'" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="storePlanSel.length&&storePlanSel.length<storePlanChips.length?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="store-chip-plan">
-<span class="text-[13px] whitespace-nowrap">{{ storeChipPlanText }}</span>
-<span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
 </div>
 </div>
-</div>
-<!-- 右侧：筛选图标固定，不随 chips 滚动 -->
 <div class="shrink-0 flex items-center pl-1.5 pr-3 py-2.5" data-od-id="store-filter-actions">
 <div style="width:1px;height:16px;background:#F0F1F4;margin-right:8px"></div>
-<div data-cp @click="storeFilterSheet=storeFilterSheet==='more'?'':'more'" class="flex items-center gap-1 cursor-pointer active:opacity-60 relative" :style="storeFilterMoreCount?{color:'var(--accent)'}:{color:'#666666'}" data-od-id="store-chip-more">
-<span v-html="luci('sliders-horizontal','w-[18px] h-[18px]')"></span>
-<span v-if="storeFilterMoreCount" class="absolute -top-1 -right-1 text-[10px] leading-none px-1 py-0.5 rounded-full text-white" style="background:var(--accent)">{{ storeFilterMoreCount }}</span>
+<div data-cp @click="storeOpenMore()" class="relative w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="storeFilterMoreCount?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}" data-od-id="store-chip-more">
+<span v-html="luci('sliders-horizontal','w-4 h-4')"></span>
+<span v-if="storeFilterMoreCount" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold text-white leading-none" style="background:var(--accent-2)" data-od-id="store-filter-more-badge">{{ storeFilterMoreCount }}</span>
 </div>
 </div>
 </div>
-<!-- 下拉筛选面板（贴 chips 下方，非底部弹窗） -->
-<div v-if="!walletStorePick && storeFilterSheet" class="absolute left-0 right-0 z-20" style="top:100%;height:160vh;background:rgba(0,0,0,.08)" data-cp @click="storeFilterSheet=''" data-od-id="store-filter-mask"></div>
-<div v-if="!walletStorePick && storeFilterSheet" class="absolute left-0 right-0 z-30 bg-white flex flex-col" style="top:100%;max-height:62vh;box-shadow:0 3px 10px rgba(0,0,0,.06);border-bottom:1px solid #F0F1F4" data-od-id="store-filter-panel">
-<template v-if="storeFilterSheet==='sort'||storeFilterSheet==='dist'">
+<div v-if="!walletStorePick && (storeFilterSheet==='sort'||storeFilterSheet==='dist')" class="absolute left-0 right-0 z-20" style="top:100%;height:160vh;background:rgba(0,0,0,.08)" data-cp @click="storeFilterSheet=''" data-od-id="store-filter-mask"></div>
+<div v-if="!walletStorePick && (storeFilterSheet==='sort'||storeFilterSheet==='dist')" class="absolute left-0 right-0 z-30 bg-white flex flex-col" style="top:100%;max-height:62vh;box-shadow:0 3px 10px rgba(0,0,0,.06);border-bottom:1px solid #F0F1F4" data-od-id="store-filter-panel">
 <div v-for="(o,i) in storeFilterOpts" :key="i" data-cp @click="setStoreFilterIdx(i)" class="px-4 py-3 text-[14px] flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" :style="i===storeFilterModelIdx?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" :data-od-id="'store-filter-opt-'+i">
 <span class="truncate">{{ o }}</span>
 <span v-if="i===storeFilterModelIdx" class="shrink-0" v-html="luci('check','w-4 h-4')"></span>
 </div>
-</template>
-<template v-else-if="storeFilterSheet==='biz'||storeFilterSheet==='plan'">
-<div class="flex flex-wrap gap-2 px-4 py-3.5">
-<template v-if="storeFilterSheet==='biz'">
-<span v-for="c in storeBizChips" :key="c.v" data-cp @click="setBizChip(c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeBizFilter.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333333'}" :data-od-id="'store-biz-'+c.v">{{ c.l }}</span>
-</template>
-<template v-else>
-<span v-for="c in storePlanChips" :key="c.v" data-cp @click="setPlanChip(c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storePlanSel.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333333'}" :data-od-id="'store-plan-'+c.v">{{ c.l }}</span>
-</template>
 </div>
-<div class="flex shrink-0" style="border-top:1px solid #F0F1F4">
-<div data-cp @click="resetStoreFilters" class="flex-1 h-12 flex items-center justify-center text-[14px] cursor-pointer active:opacity-70" style="color:#666666">{{ $t('user.store.reset') }}</div>
-<div data-cp @click="storeFilterSheet=''" class="flex-1 h-12 flex items-center justify-center text-[14px] font-semibold text-white cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="store-biz-apply">{{ $t('common.action.confirm') }}（{{ $t('user.store.resultCount',{n:storeFiltered.length}) }}）</div>
-</div>
-</template>
-<template v-else>
+<div v-if="!walletStorePick && storeFilterSheet==='more'" class="absolute left-0 right-0 z-20" style="top:100%;height:160vh;background:rgba(0,0,0,.08)" data-cp @click="storeFilterSheet=''" data-od-id="store-more-mask"></div>
+<div v-if="!walletStorePick && storeFilterSheet==='more'" class="absolute left-0 right-0 z-30 bg-white flex flex-col" style="top:100%;max-height:62vh;box-shadow:0 3px 10px rgba(0,0,0,.06);border-bottom:1px solid #F0F1F4" data-od-id="store-more-panel">
 <div class="flex flex-1 min-h-0">
-<div class="w-[104px] shrink-0 overflow-y-auto hide-scroll" style="background:#F7F8FA" data-od-id="store-filter-dims">
-<div v-for="dm in storeFilterDims" :key="dm.k" data-cp @click="storeFilterDim=dm.k" class="px-3 py-3.5 text-[13px] cursor-pointer" :style="storeFilterDim===dm.k?{background:'#fff',color:'var(--accent)',fontWeight:600}:{color:'#333333'}" :data-od-id="'store-dim-'+dm.k">{{ dm.l }}</div>
+<div class="w-[104px] shrink-0 overflow-y-auto hide-scroll" style="background:#F7F8FA" data-od-id="store-more-dims">
+<div v-for="d in [{k:'biz',l:$t('user.store.filterBiz')},{k:'type',l:$t('user.store.filterType')},{k:'plan',l:$t('user.store.filterPlan')},{k:'stock',l:$t('user.store.stockOnly')}]" :key="d.k" data-cp @click="storeSetFilterDim(d.k)" class="px-3 py-3.5 text-[13px] cursor-pointer" :style="storeFilterDim===d.k?{background:'#fff',color:'var(--accent)',fontWeight:600}:{color:'#333333'}" :data-od-id="'store-more-dim-'+d.k">{{ d.l }}</div>
 </div>
-<div class="flex-1 min-w-0 overflow-y-auto hide-scroll p-3" data-od-id="store-filter-options">
+<div class="flex-1 min-w-0 overflow-y-auto hide-scroll p-3" data-od-id="store-more-options">
 <div v-if="storeFilterDim==='biz'" class="flex flex-wrap gap-2">
-<span v-for="c in storeBizChips" :key="c.v" data-cp @click="setBizChip(c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeBizFilter.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333333'}" :data-od-id="'store-biz-'+(c.v||'all')">{{ c.l }}</span>
-</div>
-<div v-else-if="storeFilterDim==='type'" class="flex flex-wrap gap-2">
-<span v-for="c in storeTypeChips" :key="c.v" data-cp @click="setTypeChip(c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeTypeFilter.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333333'}" :data-od-id="'store-type-'+(c.v||'all')">{{ c.l }}</span>
+<span v-for="c in storeBizChips" :key="'mb-'+c.v" data-cp @click="storeToggleDraft('biz',c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeMoreDraft.biz.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333'}" :data-od-id="'store-more-biz-'+c.v">{{ c.l }}</span>
 </div>
 <div v-else-if="storeFilterDim==='plan'" class="flex flex-wrap gap-2">
-<span v-for="c in storePlanChips" :key="c.v" data-cp @click="setPlanChip(c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storePlanSel.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333333'}" :data-od-id="'store-plan-'+c.v">{{ c.l }}</span>
+<span v-for="c in storePlanChips" :key="'mp-'+c.v" data-cp @click="storeToggleDraft('plan',c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeMoreDraft.plan.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333'}" :data-od-id="'store-more-plan-'+c.v">{{ c.l }}</span>
+</div>
+<div v-else-if="storeFilterDim==='type'" class="flex flex-wrap gap-2">
+<span v-for="c in storeTypeChips" :key="'mt-'+c.v" data-cp @click="storeToggleDraft('type',c.v)" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeMoreDraft.type.indexOf(c.v)>=0?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333'}" :data-od-id="'store-more-type-'+c.v">{{ c.l }}</span>
 </div>
 <div v-else class="flex flex-wrap gap-2">
-<span v-for="c in storeStockChips" :key="String(c.v)" data-cp @click="storeStockOnly=!storeStockOnly" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeStockOnly?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333333'}" :data-od-id="'store-stock-'+(c.v?'on':'all')">{{ c.l }}</span>
+<span data-cp @click="storeMoreDraft.stock=!storeMoreDraft.stock" class="px-3.5 py-2 rounded-lg text-[12px] cursor-pointer" :style="storeMoreDraft.stock?{background:'#EEF2FF',color:'var(--accent)',fontWeight:600}:{background:'#F6F7F9',color:'#333'}" data-od-id="store-more-stock">{{ $t('user.store.stockOnly') }}</span>
 </div>
 </div>
 </div>
 <div class="flex shrink-0" style="border-top:1px solid #F0F1F4">
-<div data-cp @click="resetStoreFilters" class="flex-1 h-12 flex items-center justify-center text-[14px] cursor-pointer active:opacity-70" style="color:#666666" data-od-id="store-filter-reset">{{ $t('user.store.reset') }}</div>
-<div data-cp @click="storeFilterSheet=''" class="flex-1 h-12 flex items-center justify-center text-[14px] font-semibold text-white cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="store-filter-apply">{{ $t('common.action.confirm') }}（{{ $t('user.store.resultCount',{n:storeFiltered.length}) }}）</div>
+<div data-cp @click="storeResetMoreDraft" class="flex-1 h-12 flex items-center justify-center text-[14px] cursor-pointer active:opacity-70" style="color:#666666" data-od-id="store-more-reset">{{ $t('user.store.reset') }}</div>
+<div data-cp @click="storeApplyMore" class="flex-1 h-12 flex items-center justify-center text-[14px] font-semibold text-white cursor-pointer active:opacity-90" style="background:var(--accent)" data-od-id="store-more-apply">{{ $t('common.action.confirm') }}</div>
 </div>
-</template>
 </div>
 </div>
 <div class="ptr-indicator" id="ptr-store" data-page-node-id="1XxDGx7vQhFFGfSnhSpBxd"><span class="ptr-text" data-page-node-id="dhlC6JgHzP1jTYovG2mQ34">{{ $t('common.pullToRefresh') }}</span></div>
@@ -862,30 +836,6 @@ body.host-single-m #root-user{display:none}
 <div class="flex items-center gap-1 text-[12px] mt-1" style="color:#6B6B6B">
 <span v-html="luci('map-pin','w-3.5 h-3.5 text-[#999]')"></span>
 <span class="truncate">{{ s.addr }}</span>
-</div>
-<div class="mt-2.5 flex flex-col gap-2">
-<div v-for="v in storeGoods(s)" :key="v.entryId" class="cursor-pointer active:opacity-90" style="background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:10px" data-cp @click.stop="rentNow(v)" data-od-id="store-goods-row">
-<div class="flex items-center gap-2.5">
-<div class="store-thumb vehicle-list-thumb shrink-0" :style="{background:(v.img||'#2B3F5F')+'10'}">
-<span v-html="luci(v.type==='battery'?'battery':'bike','w-10 h-10')" :style="{color:(v.img||'#2B3F5F')}"></span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="text-[15px] font-bold text-[#111] truncate leading-tight">{{ v.name }}</div>
-<div class="text-[11px] mt-0.5 truncate leading-tight" style="color:#999">{{ v.desc }}</div>
-<div class="flex items-center justify-between gap-2 mt-1.5">
-<span class="whitespace-nowrap shrink-0">
-<span class="text-[15px] font-bold tabular-nums leading-none" style="color:#FF6A00">{{ v.priceValue }}</span>
-<span class="text-[11px] font-medium leading-none" style="color:#999">{{ v.priceSuffix }}</span>
-</span>
-<div class="shrink-0 px-2.5 py-1.5 rounded-lg text-white text-[12px] font-semibold leading-none text-center" style="background:#2B3F5F" data-cp @click.stop="rentNow(v,s)">{{ $t('user.plan.rentNow') }}</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div v-if="storeGoodsMore(s)" class="mt-2 flex items-center justify-center gap-1 py-1.5 cursor-pointer active:opacity-70" style="color:#999" data-cp @click.stop="openStorePlan(s)" data-od-id="store-goods-more">
-<span class="text-[12px]">{{ $t('user.store.viewMore') }}</span>
-<span v-html="luci('chevron-down','w-3.5 h-3.5')"></span>
 </div>
 </div>
 </template>
@@ -902,7 +852,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 </div>
-<!-- 筛选改为 chips 下拉面板，不再用底部弹窗 -->
+<!-- 筛选面板贴筛选栏向下展开（非底部弹窗） -->
 </page>
 
 <page :open="showVehicle" :z="1870" oid="vehicle-page" data-page-node-id="1xmCsecazXVzlO5iQLnSPb">
@@ -1010,7 +960,6 @@ body.host-single-m #root-user{display:none}
 <div v-for="e in cActiveCards" :key="e.id" data-cp @click="cSelectEntry(e)" class="rounded-xl px-2 py-3 text-center cursor-pointer transition-all duration-150" :style="cSelectedEntryId===e.id?{border:'1.5px solid #2B3F5F',background:'#F5F7FA'}:{border:'1px solid #E5E5E5',background:'#fff'}" :data-od-id="'conf-entry-'+e.id">
 <div class="text-[13px] font-bold tabular-nums leading-tight" :style="{color:cSelectedEntryId===e.id?'#111':'#333'}">{{ fmtRp(cEntryRent(e)) }}</div>
 <div class="text-[11px] mt-0.5" style="color:#999">{{ cEntryPeriod(e) }}</div>
-<div v-if="cIsRto&&e.totalPeriods" class="text-[11px] mt-1" style="color:#999">{{ $t('user.plan.totalPeriodsN',{n:e.totalPeriods}) }}</div>
 </div>
 </div>
 </template>
@@ -1103,11 +1052,11 @@ body.host-single-m #root-user{display:none}
 <div class="conf-tabs border-b" style="border-color:#F0F0F0" v-long-pan="{hold:0,mouseOnly:true}" data-page-node-id="kPKgn46p32FDI9WYgfGagI">
 <div class="conf-tab" :class="confTab==='notice'?'is-active':''" data-cp @click="confTab='notice'" data-page-node-id="nwTl3vIHSrsNn3EuYdEP45">{{ $t('user.orders.tabNotice') }}</div>
 <div class="conf-tab" :class="confTab==='billing'?'is-active':''" data-cp @click="confTab='billing'" data-page-node-id="rN4bV8zNCwekWYvnyAZYtT">{{ $t('user.orders.tabBilling') }}</div>
-<div class="conf-tab" :class="confTab==='renew'?'is-active':''" data-cp @click="confTab='renew'">{{ $t('user.orders.tabRenew') }}</div>
+<div v-if="!cIsRto" class="conf-tab" :class="confTab==='renew'?'is-active':''" data-cp @click="confTab='renew'">{{ $t('user.orders.tabRenew') }}</div>
 <div class="conf-tab" :class="confTab==='cancel'?'is-active':''" data-cp @click="confTab='cancel'" data-page-node-id="4ZLB2gbE2RHG0yojVMCtaL">{{ $t('user.orders.tabCancel') }}</div>
 <div class="conf-tab" :class="confTab==='overdue'?'is-active':''" data-cp @click="confTab='overdue'" data-page-node-id="d5oDVFMCt6L7S2VJ93Wa7E">{{ $t('user.orders.tabOverdue') }}</div>
 </div>
-<div class="p-4 text-[13px] text-[#666] leading-[1.6] whitespace-pre-line" data-page-node-id="SG67B2cqUkxwenICHqvIbS">{{ rulesOf(confTab) }}</div>
+<div class="p-4 text-[13px] text-[#666] leading-[1.6] whitespace-pre-line" data-page-node-id="SG67B2cqUkxwenICHqvIbS">{{ rulesOf(confTab,cIsRto) }}</div>
 </div>
 </div>
 <div class="absolute bottom-0 left-0 right-0 z-20 bg-white px-4 py-3" style="border-top:1px solid #F0F0F0;box-shadow:0 -4px 16px rgba(0,0,0,.06);padding-bottom:max(12px,env(safe-area-inset-bottom))" data-page-node-id="l1dbrOQz9eBS3AxB2pDK3r">
@@ -2291,7 +2240,7 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.rto.overdueUnreceived')" :value="fmtRp((rtoProg&&rtoProg.overdueAmount)||0)" :value-style="{color:(rtoProg&&rtoProg.overdueAmount>0)?'#E03131':'#333333'}" data-od-id="od-funds-overdue-unpaid"></kv-row>
 </div>
 <div class="h-px bg-[#F0F1F4]"></div>
-<div class="fund-entry-row" style="padding:8px 0" data-cp @click="showFeeDetail=true" data-od-id="od-entry-periods">
+<div class="fund-entry-row" style="padding:8px 0" data-cp @click="openCFeeDetail()" data-od-id="od-entry-periods">
 <span class="flex items-center min-w-0">
 <span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.orders.periodList') }}</span>
 </span>
@@ -2349,12 +2298,12 @@ body.host-single-m #root-user{display:none}
 </div>
 </div>
 </div>
-<div v-if="feeCardRow&&feeCardRow.no&&feeCardRow.payCode!=='paid'" class="mt-2 flex gap-2" data-od-id="od-funds-renew-quick">
-<div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="requestCancelRenew(feeCardRow.no)">{{ $t('user.orders.cancelRenew') }}</div>
-<div v-if="feeCardRow.payCode==='pending'&&pcUserPayable(feeCardRow.payChannel)" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRenewDirect(feeCardRow.no)">{{ $t('user.orders.payNow') }}</div>
+<div v-if="feeCardRow&&feeCardRow.no&&feeCardRow.payCode!=='paid'" class="mt-2 flex items-center justify-end gap-2 min-w-0" data-od-id="od-funds-renew-quick">
+<div class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="requestCancelRenew(feeCardRow.no)">{{ $t('user.orders.cancelRenew') }}</div>
+<div v-if="feeCardRow.payCode==='pending'&&pcUserPayable(feeCardRow.payChannel)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap text-white" style="background:var(--accent)" data-cp @click="payRenewDirect(feeCardRow.no)">{{ $t('user.orders.payNow') }}</div>
 </div>
 <div class="h-px bg-[#F0F1F4]"></div>
-<div class="fund-entry-row" data-cp @click="showRenewRecords=true" style="padding:8px 0" data-od-id="od-entry-renew">
+<div class="fund-entry-row" data-cp @click="openCRenewRecords()" style="padding:8px 0" data-od-id="od-entry-renew">
 <span class="flex items-center min-w-0">
 <span class="text-[13px] truncate" style="color:#3D4351">{{ $t('common.rto.financeDetail') }}</span>
 </span>
@@ -2374,14 +2323,6 @@ body.host-single-m #root-user{display:none}
 </div>
 </kv-card>
 
-<div v-if="canSelfBuyout" class="bg-white rounded-2xl p-4 mb-3 flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" data-od-id="od-buyout-entry" data-cp @click="openBuyout">
-<div class="flex-1 min-w-0 pr-3">
-<div class="text-[14px] font-semibold" style="color:#B8860B">{{ $t('user.rto.selfBuyout') }}</div>
-<div class="text-[12px] text-[#999] mt-0.5">{{ $t('user.rto.buyoutPrice') }} {{ fmtRp(rtoBuyoutInfoCur.price,2) }}</div>
-</div>
-<span v-html="luci('chevron-right','w-4 h-4 text-[#999]')"></span>
-</div>
-
 <kv-card class="mb-3" :class="(orderInfo.status==='created'||orderInfo.status==='pickup')?'cursor-pointer active:bg-[#F6F7F9]':''" data-od-id="od-docs-entry" data-page-node-id="tr8uzpDsfXZw4uNMmbTx5n" data-cp @click="(orderInfo.status==='created'||orderInfo.status==='pickup')&&openIdSelect()">
 <template #title><span class="min-w-0 truncate">{{ $t('common.profile.realName') }}</span></template>
 <template #extra><span v-if="orderInfo.status==='created'||orderInfo.status==='pickup'" class="inline-flex items-center justify-center w-4 h-4 shrink-0" style="transform:translateY(1.5px)" data-page-node-id="jquAZRQlsGyIM2GqBgGi79"><span v-html="luci('chevron-right','w-4 h-4 text-[#999]')" data-page-node-id="c2QzV4KSMoRVZUwQhEeLul"></span></span></template>
@@ -2390,7 +2331,7 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.orders.docIdCard')" :value="maskNo(confirmIdInfo.idNo)"></kv-row>
 <kv-row :label="$t('user.idInfo.license')" :value="confirmIdInfo.driverNo?maskNo(confirmIdInfo.driverNo):'-'"></kv-row>
 </template>
-<div v-else class="text-[13px] text-[#999]" data-page-node-id="G8goiZKUBkL0b1cqR40JiF">{{ $t('user.idInfo.idUnselected') }}</div>
+<div v-else class="text-[13px] text-[#999] pb-2" data-page-node-id="G8goiZKUBkL0b1cqR40JiF">{{ $t('user.idInfo.idUnselected') }}</div>
 <div class="h-px bg-[#F0F0F0]" data-page-node-id="MwhFqCzuht1GUotgB7ucoi"></div>
 <div class="flex items-center py-2 cursor-pointer active:bg-[#F6F7F9]" data-cp @click.stop="navOpen('confirmDocs')" data-page-node-id="5pUK71d35wc1E0ZYOR3rHF">
 <div class="w-10 h-10 rounded-full bg-[#FFF8F3] flex items-center justify-center mr-3 shrink-0" data-page-node-id="1bho60DpzmqcwHBMDJhkQ3"><span v-html="luci('folder-open','w-5 h-5 text-[#FF6A00]')" data-page-node-id="vVQa47Qgl7uk9e0BZQbpjj"></span></div>
@@ -2403,12 +2344,14 @@ body.host-single-m #root-user{display:none}
 </kv-card>
 
 <kv-card v-if="orderInfo.category!=='电池租赁'" :title="$t('common.vehicles.info')" class="mb-3" data-od-id="od-veh-info">
+<template #extra><span v-if="orderInfo.status==='pickup'&&!orderInfo.vin" data-cp @click.stop="startOrderBind('vehicle')" class="cursor-pointer select-none text-[13px] text-[var(--link)] active:opacity-70" data-od-id="od-assign-vehicle">{{ $t('common.action.bind') }}</span></template>
 <kv-row :label="$t('common.vehicles.model')" :value="orderScopeText(orderInfo,'vehicle') || (orderInfo.vModel || orderInfo.model) || '-'"></kv-row>
 <kv-row v-if="orderInfo.frame" :label="$t('common.vehicles.frameNo')" :value="orderInfo.frame" copyable @copy="t=>copyText(t,$t('common.vehicles.frameNo'))"></kv-row>
 <kv-row v-if="orderInfo.status!=='created'&&orderInfo.status!=='pickup'" :label="$t('common.orders.pickupTime')" :value="orderInfo.rentStart||'-'"></kv-row>
 </kv-card>
 
 <kv-card v-if="orderInfo.category!=='车辆租赁'" :title="$t('common.vehicles.batteryInfo')" class="mb-3" data-od-id="od-batt-info">
+<template #extra><span v-if="orderInfo.status==='pickup'&&!orderInfo.battNo" data-cp @click.stop="startOrderBind('battery')" class="cursor-pointer select-none text-[13px] text-[var(--link)] active:opacity-70" data-od-id="od-assign-battery">{{ $t('common.action.bind') }}</span></template>
 <kv-row :label="$t('common.label.model')" :value="orderScopeText(orderInfo,'battery') || (orderInfo.bModel || orderInfo.model) || '-'"></kv-row>
 <kv-row v-if="orderInfo.battNo" :label="$t('user.orders.batteryNo')" :value="orderInfo.battNo" copyable @copy="t=>copyText(t,$t('user.orders.batteryNo'))"></kv-row>
 <kv-row v-if="orderInfo.status!=='created'&&orderInfo.status!=='pickup'" :label="$t('common.orders.pickupTime')" :value="orderInfo.rentStart||'-'"></kv-row>
@@ -2435,15 +2378,17 @@ body.host-single-m #root-user{display:none}
 <div class="conf-tab" :class="orderDetailTab==='cancel'?'is-active':''" data-cp @click="orderDetailTab='cancel'" data-page-node-id="vyJAG4tHGvqj0mnQRIKQ4F">{{ $t('user.orders.tabCancel') }}</div>
 <div class="conf-tab" :class="orderDetailTab==='overdue'?'is-active':''" data-cp @click="orderDetailTab='overdue'" data-page-node-id="3RGFrocmy4DTenIbRajzNk">{{ $t('user.orders.tabOverdue') }}</div>
 </div>
-<div class="p-4 text-[13px] text-[#666] leading-[1.6] whitespace-pre-line" data-page-node-id="l3684LAMl7j7aJbHn8Z0ZX">{{ rulesOf(orderDetailTab) }}</div>
+<div class="p-4 text-[13px] text-[#666] leading-[1.6] whitespace-pre-line" data-page-node-id="l3684LAMl7j7aJbHn8Z0ZX">{{ rulesOf(orderDetailTab,isRto(orderInfo)) }}</div>
 </div>
 </div>
 
-<div v-if="showOrderBottomBar" class="absolute bottom-0 left-0 right-0 bg-white px-4 pt-3 pb-3" style="border-top:1px solid #F0F0F0;box-shadow:0 -4px 16px rgba(0,0,0,.06);padding-bottom:max(12px,env(safe-area-inset-bottom))" data-page-node-id="CckTHGWfsEuAtMj01FYxqb">
+<div v-if="showOrderBottomBar" class="absolute bottom-0 left-0 right-0 bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] z-[10]" style="border-top:1px solid #F0F0F0;box-shadow:0 -4px 16px rgba(0,0,0,.06)" data-page-node-id="CckTHGWfsEuAtMj01FYxqb">
 <div class="flex gap-3">
-<div v-if="orderInfo.status==='created'||orderInfo.status==='pickup'" data-cp @click="showCancelModal=true" class="h-12 flex-1 rounded-xl text-white text-[15px] font-semibold cursor-pointer active:opacity-90 transition-opacity flex items-center justify-center" style="background:#DC2626" data-od-id="detail-cancel-btn">{{ $t('common.orders.cancelOrder') }}</div>
-<div v-if="renewEntryVisible && !isRto(orderInfo)" data-cp @click="openRenew" class="h-12 flex-1 rounded-xl text-white text-[15px] font-semibold flex items-center justify-center cursor-pointer active:opacity-90 transition-opacity" style="background:var(--accent)" data-od-id="detail-renew-btn">{{ $t('common.label.renewal') }}</div>
-<div v-if="orderInfo.status==='created'&& orderInfo.payChannel!=='OFFLINE'" class="h-12 flex-1 rounded-xl text-white text-[15px] font-semibold cursor-pointer active:opacity-90 transition-opacity flex items-center justify-center" style="background:var(--accent)" data-cp @click="openPayOrder()" data-od-id="detail-pay-btn" data-page-node-id="QXryLY8rA0gKJ0jKonk36Q">{{ $t('user.orders.payNow') }}</div>
+<button v-if="orderInfo.status==='created'||orderInfo.status==='pickup'" data-cp @click="showCancelModal=true" :disabled="cancelLoading" class="flex-1 h-12 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer disabled:opacity-50 transition-colors flex items-center justify-center" style="background:#DC2626" data-od-id="detail-cancel-btn">{{ $t('common.orders.cancelOrder') }}</button>
+<button v-if="renewEntryVisible && !isRto(orderInfo)" data-cp @click="openRenew" class="flex-1 h-12 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer disabled:opacity-50 transition-colors flex items-center justify-center" style="background:var(--accent)" data-od-id="detail-renew-btn">{{ $t('common.label.renewal') }}</button>
+<button v-if="canRtoRepay" data-cp @click="openCFeeDetail()" class="flex-1 h-12 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer transition-colors flex items-center justify-center" style="background:var(--accent)" data-od-id="detail-repay-btn">{{ $t('user.orders.goRepay') }}</button>
+<button v-if="canSelfBuyout" data-cp @click="openBuyout" class="flex-1 h-12 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer transition-colors flex items-center justify-center" style="background:var(--accent-2)" data-od-id="detail-buyout-btn">{{ $t('user.rto.selfBuyout') }}</button>
+<button v-if="orderInfo.status==='created'&& orderInfo.payChannel!=='OFFLINE'" :disabled="paymentBusy" class="flex-1 h-12 rounded-xl text-[15px] font-semibold text-white border-none cursor-pointer disabled:opacity-50 transition-colors flex items-center justify-center" style="background:var(--accent)" data-cp @click="openPayOrder()" data-od-id="detail-pay-btn" data-page-node-id="QXryLY8rA0gKJ0jKonk36Q">{{ $t('user.orders.payNow') }}</button>
 </div>
 </div>
 </page>
@@ -2454,7 +2399,7 @@ body.host-single-m #root-user{display:none}
 <confirm-dialog :open="showCancelRenewModal" :title="$t('user.orders.cancelRenew')" :desc="$t('user.orders.cancelRenewConfirm')" :loading="cancelRenewLoading" z="2010" oid="cancel-renew-modal" @close="(showCancelRenewModal=false)" @confirm="confirmCancelRenew()"></confirm-dialog>
 
 <!-- ═══ 以租代购 · 自助买断二次确认（仅 C 端；展示买断价与作废说明） ═══ -->
-<confirm-dialog :open="buyoutOpen" :title="$t('user.rto.buyoutTitle')" :desc="$t('user.rto.buyoutDesc',{price:fmtRp(rtoBuyoutInfoCur.price,2),n:rtoBuyoutInfoCur.periods,u:rtoBuyoutInfoCur.unpaid,unpaidAmount:fmtRp(rtoBuyoutInfoCur.unpaidAmount,2)})" :loading="buyoutLoading" z="2015" oid="user-buyout-confirm" confirm-bg="#B8860B" @close="closeBuyout()" @confirm="confirmBuyout()"></confirm-dialog>
+<confirm-dialog :open="buyoutOpen" :title="$t('user.rto.buyoutTitle')" :desc="$t('user.rto.buyoutDesc',{price:fmtRp(rtoBuyoutInfoCur.price,2),n:rtoBuyoutInfoCur.periods,u:rtoBuyoutInfoCur.unpaid,unpaidAmount:fmtRp(rtoBuyoutInfoCur.unpaidAmount,2)})" :loading="buyoutLoading" z="2015" oid="user-buyout-confirm" confirm-bg="#FF6A00" @close="closeBuyout()" @confirm="confirmBuyout()"></confirm-dialog>
 
 <!-- ═══ 续租方案选择层（复用产品类型/方案选择器） ═══ -->
 <!-- ═══ 续租选卡层（与下单同构）：先选卡 → 再调期数（1–100）；默认主单原卡，原卡失效按同方案同方式回落 ═══ -->
@@ -2490,29 +2435,40 @@ body.host-single-m #root-user{display:none}
 <!-- ═══ 费用明细列表页（参考商户端 feedetail 子页） ═══ -->
 <page :open="showFeeDetail" :z="2005" oid="fee-detail-page" data-page-node-id="g2b6HBFcENuSux4yB8WPSn">
 <nav-bar :title="isRto(orderInfo) ? $t('common.orders.periodList') : $t('common.rto.financeDetail')" data-page-node-id="mCzxMhOsuAVe5xV4fVd6Gm" @back="showFeeDetail=false"></nav-bar>
+<div class="bg-white shrink-0 flex items-center relative" style="border-bottom:1px solid #F0F0F0" data-od-id="c-fee-toolbar">
+<div class="flex-1 min-w-0 overflow-x-auto hide-scroll">
+<div class="flex items-center gap-5 pl-4 pr-2 py-2.5" style="min-width:max-content">
+<div data-cp @click="cFeeSortPanel=!cFeeSortPanel" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="{color:'var(--accent)',fontWeight:600}" data-od-id="c-fee-sort">
+<span class="text-[13px] whitespace-nowrap">{{ cFeeSortLabel() }}</span>
+<span v-html="luci(cFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
+</div>
+</div>
+</div>
+<div class="shrink-0 flex items-center pl-1.5 pr-3 py-1" data-od-id="c-fee-filter-actions">
+<div style="width:1px;height:16px;background:#F0F1F4;margin-right:8px"></div>
+<div data-cp @click="cFeeOpenFs" class="relative w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="cFeeFsCount?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}" data-od-id="c-fee-filter">
+<span v-html="luci('sliders-horizontal','w-4 h-4')"></span>
+<span v-if="cFeeFsCount" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold text-white leading-none" style="background:var(--accent-2)" data-od-id="c-fee-filter-badge">{{ cFeeFsCount }}</span>
+</div>
+</div>
+<div v-if="cFeeSortPanel" class="absolute left-0 right-0 z-20" style="top:100%;height:160vh;background:rgba(0,0,0,.08)" data-cp @click="cFeeSortPanel=false" data-od-id="c-fee-sort-mask"></div>
+<div v-if="cFeeSortPanel" class="absolute left-0 right-0 z-30 bg-white flex flex-col" style="top:100%;box-shadow:0 3px 10px rgba(0,0,0,.06);border-bottom:1px solid #F0F1F4" data-od-id="c-fee-sort-panel">
+<div data-cp @click="cFeeSortAsc=true;cFeeSortPanel=false" class="px-4 py-3 text-[14px] flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" :style="cFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="c-fee-sort-asc">
+<span class="truncate">{{ $t('user.orders.rentPeriodAsc') }}</span>
+<span v-if="cFeeSortAsc" class="shrink-0" v-html="luci('check','w-4 h-4')"></span>
+</div>
+<div data-cp @click="cFeeSortAsc=false;cFeeSortPanel=false" class="px-4 py-3 text-[14px] flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" :style="!cFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="c-fee-sort-desc">
+<span class="truncate">{{ $t('user.orders.rentPeriodDesc') }}</span>
+<span v-if="!cFeeSortAsc" class="shrink-0" v-html="luci('check','w-4 h-4')"></span>
+</div>
+</div>
+</div>
 <div class="flex-1 overflow-y-auto px-4 pt-3 pb-6 hid" style="touch-action:pan-y" data-page-node-id="GyXmMKKdCA3UlEjLFdHpRB">
 <div v-if="feeRows.length===0" class="flex flex-col items-center justify-center pt-24" data-page-node-id="mKFHGZC81KFCk0FrMbNY9Z">
 <span v-html="luci('file-text','w-12 h-12 text-[#CCC]')" class="mb-4" data-page-node-id="7pkXNCeE02YTUmIbrKS8jd"></span>
 <span class="text-[14px] text-[#999]" data-page-node-id="WMaNceD6uJHXIUf6eFsqJD">{{ $t('common.label.emptyFeeDetail') }}</span>
 </div>
 <div v-else class="flex flex-col gap-3" data-page-node-id="OQycqY4MnWQbueCxJr8yM5">
-<kv-card data-od-id="fee-summary">
-<template #title><span>{{ $t('common.rto.financeSummary') }}</span></template>
-<kv-row :label="$t('common.orders.rent')" :value="fmtRp(feeStatAgg.rent)"></kv-row>
-<kv-row :label="$t('common.orders.deposit')" :value="fmtRp(feeStatAgg.deposit)"></kv-row>
-<kv-row v-if="feeStatAgg.final>0" :label="$t('common.rto.finalPayment')" :value="fmtRp(feeStatAgg.final)"></kv-row>
-<kv-row :label="$t('common.profile.total')" :value="fmtRp(feeStatAgg.total)" :value-style="{color:'var(--accent)'}"></kv-row>
-</kv-card>
-<kv-card v-if="isRto(orderInfo)&&rtoProg" data-od-id="fee-rto-progress">
-<kv-row :label="$t('common.rto.progress')" :value="rtoProg.progress" data-od-id="fee-rto-progress-val"></kv-row>
-<kv-row :label="$t('common.rto.receivable')" :value="fmtRp(rtoProg.receivable)"></kv-row>
-<kv-row :label="$t('common.rto.received')" :value="fmtRp(rtoProg.received)"></kv-row>
-<kv-row :label="$t('common.rto.outstanding')" :value="fmtRp(rtoProg.outstanding)"></kv-row>
-<kv-row :label="$t('common.rto.finalPayment')" :value="fmtRp(rtoProg.finalPayment)"></kv-row>
-<kv-row :label="$t('common.rto.payDay')" :value="rtoPayDayLabel(orderInfo,$t)"></kv-row>
-<kv-row :label="$t('common.rto.overdueUnreceived')" :value="fmtRp(rtoProg.overdueAmount)" :value-style="{color:rtoProg.overdueAmount>0?'#DC2626':'#333333'}"></kv-row>
-<kv-row :label="$t('common.rto.overduePeriods')" :value="rtoProg.overdueCount+' '+$t('common.rto.periodUnit')+(rtoProg.overdueDays?' / '+rtoProg.overdueDays+' '+$t('common.rto.days'):'')"></kv-row>
-</kv-card>
 
 
 
@@ -2523,9 +2479,8 @@ body.host-single-m #root-user{display:none}
 
 
 
-
-
-<kv-card v-for="(r,i) in uFeeRowsOrdered" :key="i" :class="r.voided?'opacity-60':''" :data-od-id="'fee-card-'+i">
+<div v-if="!cFeeRowsView.length" class="py-10 text-center text-[13px]" style="color:#999">{{ $t('common.label.emptyFeeDetail') }}</div>
+<kv-card v-for="(r,i) in cFeeRowsView" :key="i" :class="r.voided?'opacity-60':''" :data-od-id="'fee-card-'+i">
 <template #title><span data-od-id="fee-rto-period">{{ r.kindLabel||r.kind }}</span></template>
 <template #extra><span v-if="r.isRtoRow?r.perfStatus:r.payStatus" class="text-[12px] font-semibold" :style="{color:(r.isRtoRow?(r.voided?'#8A94A6':(r.perfColor==='#FF4343'?'#E03131':'#0FA97E')):(r.payCode==='paid'?'#0FA97E':(r.payCode==='pending'?'#D96C0A':'#8A94A6')))}" :data-od-id="'fee-status-'+i">{{ r.isRtoRow?r.perfStatus:r.payStatus }}</span></template>
 <template v-if="r.isRtoRow">
@@ -2538,8 +2493,8 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus"></kv-row>
 <kv-row v-if="r.payTime&&r.payTime!=='-'" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
 <div v-if="r.voided" class="mt-2 text-[12px]" style="color:#999" data-od-id="fee-rto-voided">{{ $t('common.rto.voided') }} · {{ $t('common.rto.notPayable') }}</div>
-<div v-else-if="r.payCode==='pending'&&pcUserPayable(r.payChannel)" class="mt-2 flex gap-2">
-<div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRtoPeriod(r)" :data-od-id="'fee-rto-pay-'+r.periodNo">{{ $t('user.orders.payNow') }}</div>
+<div v-else-if="r.payCode==='pending'&&pcUserPayable(r.payChannel)" class="mt-2 flex items-center justify-end gap-2 min-w-0">
+<div class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap text-white" style="background:var(--accent)" data-cp @click="payRtoPeriod(r)" :data-od-id="'fee-rto-pay-'+r.periodNo">{{ $t('user.orders.payNow') }}</div>
 </div>
 </template>
 <template v-else>
@@ -2560,9 +2515,9 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.profile.total')" :value="fmtRp(r.total,2)"></kv-row>
 <kv-row :label="$t('user.charge.payChannel')" :value="r.payCode==='pending' ? '-' : rechargeChannelText(r.payChannel)"></kv-row>
 <kv-row v-if="r.payTime&&!r.canceled" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
-<div v-if="r.no&&r.payCode!=='paid'&&!r.canceled" class="mt-2 flex gap-2">
-<div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="requestCancelRenew(r.no)">{{ $t('user.orders.cancelRenew') }}</div>
-<div v-if="r.payCode==='pending'&&pcUserPayable(r.payChannel)" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRenewDirect(r.no)">{{ $t('user.orders.payNow') }}</div>
+<div v-if="r.no&&r.payCode!=='paid'&&!r.canceled" class="mt-2 flex items-center justify-end gap-2 min-w-0">
+<div class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="requestCancelRenew(r.no)">{{ $t('user.orders.cancelRenew') }}</div>
+<div v-if="r.payCode==='pending'&&pcUserPayable(r.payChannel)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap text-white" style="background:var(--accent)" data-cp @click="payRenewDirect(r.no)">{{ $t('user.orders.payNow') }}</div>
 </div>
 </template>
 </kv-card>
@@ -2573,9 +2528,38 @@ body.host-single-m #root-user{display:none}
 
 <page :open="showRenewRecords" :z="2005" oid="renew-records-page">
 <nav-bar :title="$t('common.rto.financeDetail')" @back="showRenewRecords=false"></nav-bar>
+<div class="bg-white shrink-0 flex items-center relative" style="border-bottom:1px solid #F0F0F0" data-od-id="c-fee-toolbar">
+<div class="flex-1 min-w-0 overflow-x-auto hide-scroll">
+<div class="flex items-center gap-5 pl-4 pr-2 py-2.5" style="min-width:max-content">
+<div data-cp @click="cFeeSortPanel=!cFeeSortPanel" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="{color:'var(--accent)',fontWeight:600}" data-od-id="c-fee-sort">
+<span class="text-[13px] whitespace-nowrap">{{ cFeeSortLabel() }}</span>
+<span v-html="luci(cFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
+</div>
+</div>
+</div>
+<div class="shrink-0 flex items-center pl-1.5 pr-3 py-1" data-od-id="c-fee-filter-actions">
+<div style="width:1px;height:16px;background:#F0F1F4;margin-right:8px"></div>
+<div data-cp @click="cFeeOpenFs" class="relative w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="cFeeFsCount?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}" data-od-id="c-fee-filter">
+<span v-html="luci('sliders-horizontal','w-4 h-4')"></span>
+<span v-if="cFeeFsCount" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold text-white leading-none" style="background:var(--accent-2)" data-od-id="c-fee-filter-badge">{{ cFeeFsCount }}</span>
+</div>
+</div>
+<div v-if="cFeeSortPanel" class="absolute left-0 right-0 z-20" style="top:100%;height:160vh;background:rgba(0,0,0,.08)" data-cp @click="cFeeSortPanel=false" data-od-id="c-fee-sort-mask"></div>
+<div v-if="cFeeSortPanel" class="absolute left-0 right-0 z-30 bg-white flex flex-col" style="top:100%;box-shadow:0 3px 10px rgba(0,0,0,.06);border-bottom:1px solid #F0F1F4" data-od-id="c-fee-sort-panel">
+<div data-cp @click="cFeeSortAsc=true;cFeeSortPanel=false" class="px-4 py-3 text-[14px] flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" :style="cFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="c-fee-sort-asc">
+<span class="truncate">{{ $t('user.orders.rentPeriodAsc') }}</span>
+<span v-if="cFeeSortAsc" class="shrink-0" v-html="luci('check','w-4 h-4')"></span>
+</div>
+<div data-cp @click="cFeeSortAsc=false;cFeeSortPanel=false" class="px-4 py-3 text-[14px] flex items-center justify-between cursor-pointer active:bg-[#F6F7F9]" :style="!cFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="c-fee-sort-desc">
+<span class="truncate">{{ $t('user.orders.rentPeriodDesc') }}</span>
+<span v-if="!cFeeSortAsc" class="shrink-0" v-html="luci('check','w-4 h-4')"></span>
+</div>
+</div>
+</div>
 <div class="flex-1 overflow-y-auto px-4 pt-3 pb-6 hid" style="touch-action:pan-y">
 <div class="flex flex-col gap-3">
-<kv-card v-for="(r,i) in renewRecordRows" :key="'rr'+i" data-od-id="renew-record-card">
+<div v-if="!cFeeRowsView.length" class="py-10 text-center text-[13px]" style="color:#999">{{ $t('common.label.emptyFeeDetail') }}</div>
+<kv-card v-for="(r,i) in cFeeRowsView" :key="'rr'+i" data-od-id="renew-record-card">
 <template #title><span>{{ r.kindLabel||r.kind }}</span></template>
 <kv-row :label="$t('common.orders.plan')" :value="planText(r)"></kv-row>
 <kv-row :label="$t('user.orders.rentPeriodLabel')" align="top" label-class="leading-[1.5]" value-class="leading-[1.5] whitespace-normal"><template #value><span>{{ r.periodStart }}</span><br><span>{{ r.periodEnd }}</span></template></kv-row>
@@ -2595,15 +2579,70 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('user.charge.payChannel')" :value="rechargeChannelText(r.payChannel)"></kv-row>
 <kv-row :label="$t('user.charge.payStatus')" :value="r.payStatus" :data-od-id="'renew-status-'+i"></kv-row>
 <kv-row v-if="r.payTime&&!r.canceled" :label="$t('user.charge.payTime')" :value="r.payTime"></kv-row>
-<div v-if="r.no&&r.payCode!=='paid'&&!r.canceled" class="mt-2 flex gap-2">
-<div class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-center cursor-pointer active:opacity-90" style="border:1px solid var(--accent);color:var(--accent)" data-cp @click="requestCancelRenew(r.no)">{{ $t('user.orders.cancelRenew') }}</div>
-<div v-if="r.payCode==='pending'&&pcUserPayable(r.payChannel)" class="flex-1 py-2 rounded-xl text-[13px] font-semibold text-white text-center cursor-pointer active:opacity-90" style="background:var(--accent)" data-cp @click="payRenewDirect(r.no)">{{ $t('user.orders.payNow') }}</div>
+<div v-if="r.no&&r.payCode!=='paid'&&!r.canceled" class="mt-2 flex items-center justify-end gap-2 min-w-0">
+<div class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-cp @click="requestCancelRenew(r.no)">{{ $t('user.orders.cancelRenew') }}</div>
+<div v-if="r.payCode==='pending'&&pcUserPayable(r.payChannel)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80 whitespace-nowrap text-white" style="background:var(--accent)" data-cp @click="payRenewDirect(r.no)">{{ $t('user.orders.payNow') }}</div>
 </div>
 </kv-card>
 </div>
 </div>
 
 </page>
+
+<!-- ═══ 用户端订单明细 / 账期明细筛选 ═══ -->
+<bottom-sheet :open="cFeeFsOpen" :title="$t('user.store.filterMore')" :mask-z="2025" max-h="65%" panel-oid="c-fee-fs-sheet" @close="cFeeFsOpen=false">
+<div class="px-5 pb-4">
+<div v-if="!isRto(orderInfo)" class="mb-5" data-od-id="c-fee-fs-type">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[14px] font-semibold">{{ $t('user.orders.filterType') }}</span>
+<div v-if="cFeeTypeD.length" data-cp @click="cFeeClearDraft('type')" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span v-for="p in cFeeTypeOpts" :key="'cft-'+p.v" data-cp @click="cFeeToggleDraft('type',p.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="cFeeTypeD.indexOf(p.v)>=0?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}" :data-od-id="'c-fee-type-'+p.v">{{ p.l }}</span>
+</div>
+</div>
+<div v-if="!isRto(orderInfo)" class="mb-5" data-od-id="c-fee-fs-plan">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[14px] font-semibold">{{ $t('common.orders.plan') }}</span>
+<div v-if="cFeePlanD.length" data-cp @click="cFeeClearDraft('plan')" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span v-for="p in cFeePlanOpts" :key="'cfpl-'+p.v" data-cp @click="cFeeToggleDraft('plan',p.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="cFeePlanD.indexOf(p.v)>=0?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}" :data-od-id="'c-fee-plan-'+p.v">{{ p.l }}</span>
+</div>
+</div>
+<div class="mb-5" data-od-id="c-fee-fs-pay">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[14px] font-semibold">{{ $t('user.charge.payStatus') }}</span>
+<div v-if="cFeePayD.length" data-cp @click="cFeeClearDraft('pay')" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span v-for="p in cFeePayOpts" :key="'cfp-'+p.v" data-cp @click="cFeeToggleDraft('pay',p.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="cFeePayD.indexOf(p.v)>=0?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}" :data-od-id="'c-fee-pay-'+p.v">{{ p.l }}</span>
+</div>
+</div>
+<div v-if="isRto(orderInfo)" class="mb-5" data-od-id="c-fee-fs-perf">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[14px] font-semibold">{{ $t('common.rto.perfStatus') }}</span>
+<div v-if="cFeePerfD.length" data-cp @click="cFeeClearDraft('perf')" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span v-for="p in cFeePerfOpts" :key="'cfpf-'+p.v" data-cp @click="cFeeToggleDraft('perf',p.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="cFeePerfD.indexOf(p.v)>=0?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}" :data-od-id="'c-fee-perf-'+p.v">{{ p.l }}</span>
+</div>
+</div>
+<div data-od-id="c-fee-fs-ch">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[14px] font-semibold">{{ $t('user.charge.payChannel') }}</span>
+<div v-if="cFeeChD.length" data-cp @click="cFeeClearDraft('ch')" class="text-[13px] cursor-pointer active:opacity-70" style="color:var(--link)">{{ $t('common.action.clear') }}</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span v-for="p in cFeeChOpts" :key="'cfch-'+p.v" data-cp @click="cFeeToggleDraft('ch',p.v)" class="px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all" :style="cFeeChD.indexOf(p.v)>=0?{background:'#EBF1FD',color:'var(--link)',border:'1px solid var(--link)'}:{background:'#fff',color:'#666',border:'1px solid #E5E5E5'}" :data-od-id="'c-fee-ch-'+p.v">{{ p.l }}</span>
+</div>
+</div>
+</div>
+<template #footer><div class="flex gap-3 px-5">
+<button data-cp @click="cFeeResetDraft" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold cursor-pointer" style="background:#fff;color:#111;border:1px solid #E5E5E5" data-od-id="c-fee-fs-reset">{{ $t('user.store.reset') }}</button>
+<button data-cp @click="cFeeApplyFs" class="flex-1 py-3.5 rounded-xl text-[15px] font-semibold text-white cursor-pointer" style="background:var(--accent)" data-od-id="c-fee-fs-apply">{{ $t('common.action.confirm') }}</button>
+</div></template>
+</bottom-sheet>
 
 <!-- ═══ 通用支付弹层（单渠道） ═══ -->
 <bottom-sheet :open="showPayment" :title="$t('user.orders.pay')" :handle="false" :mask-z="2020" max-h="92%" panel-oid="cashier-sheet" @close="closeCashier">
@@ -2642,7 +2681,7 @@ body.host-single-m #root-user{display:none}
 <!-- 扫码页（次级页面，样式固定） -->
 <page :open="scanning" :z="1890" oid="scan-page" data-page-node-id="QfMXHkH40r1wWKCBWrjHkx">
 <div class="pt-14 px-4 py-3 flex items-center shrink-0" style="background:rgba(0,0,0,.85)" data-page-node-id="KA2ch11AA9UKNAvdBpJCXj">
-<div class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer text-white" data-cp @click="navBack()" data-page-node-id="aGXK0GCh9DWOBASCEiPCCQ"><span v-html="luci('chevron-left','w-5 h-5')" data-page-node-id="hXASBN8fkD5BELJdJe3nwK"></span></div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer text-white" data-cp @click="closeScanBind()" data-page-node-id="aGXK0GCh9DWOBASCEiPCCQ"><span v-html="luci('chevron-left','w-5 h-5')" data-page-node-id="hXASBN8fkD5BELJdJe3nwK"></span></div>
 </div>
 <div class="flex-1 min-h-0 relative overflow-hidden" style="background:rgba(0,0,0,.85)" data-page-node-id="8r49Ct6GGE6zMTkK0Omi5N">
 <div class="absolute inset-0 flex flex-col" data-page-node-id="qkUexybWj0FOjImeOpQdWv">
@@ -4037,7 +4076,7 @@ body.host-single-m #root-user{display:none}
 <div class="bg-white border border-[#E5E5E5] rounded-xl p-4" v-for="(s,i) in bizStats" :key="s.label" :style="{transitionDelay:i*60+'ms',boxShadow:'0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06)'}">
 <div class="text-xs text-[#6B6B6B] font-medium mb-2">{{ s.label }}</div>
 <div class="flex items-baseline gap-2">
-<span class="text-[22px] font-bold leading-none" style="font-variant-numeric:tabular-nums">{{ s.value }}</span>
+<span class="text-[18px] font-bold leading-none" style="font-variant-numeric:tabular-nums">{{ s.value }}</span>
 <span v-if="s.trend" class="text-[11px] font-semibold px-1.5 py-0.5 rounded-[6px]" :class="s.trend>0?'text-[#17A34A] bg-[#ECFDF3]':'text-[#DC2626] bg-[#FEF2F2]'">{{ s.trend>0?'↑':'↓' }}{{ Math.abs(s.trend) }}%</span>
 </div>
 </div>
@@ -5280,7 +5319,7 @@ body.host-single-m #root-user{display:none}
   <kv-row :label="$t('merchant.orders.docLicense')" :value="do_.driverNo||'-'"></kv-row>
   </div>
   </template>
-  <div v-else class="text-[13px] text-[#999]">{{ $t('merchant.profile.idInfoUnselected') }}</div>
+  <div v-else class="text-[13px] text-[#999] py-2">{{ $t('merchant.profile.idInfoUnselected') }}</div>
   <div class="h-px bg-[#F0F0F0]"></div>
   <div class="flex items-center py-2 cursor-pointer active:bg-[#F6F7F9]" data-cp @click="openDocsPage">
     <div class="w-10 h-10 rounded-full bg-[#EBF1FD] flex items-center justify-center mr-3 shrink-0"><span v-html="luci('folder-open','w-5 h-5 text-[var(--accent)]')"></span></div>
@@ -5569,8 +5608,8 @@ body.host-single-m #root-user{display:none}
    <div class="bg-white shrink-0 flex items-center relative" style="border-bottom:1px solid #F0F0F0" data-od-id="mc-fee-toolbar">
          <div class="flex-1 min-w-0 overflow-x-auto hide-scroll">
            <div class="flex items-center gap-5 pl-4 pr-2 py-2.5" style="min-width:max-content">
-             <div data-cp @click="mcFeeToggleSortPanel" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="mcFeeSortPanel||!mcFeeSortAsc?{color:'var(--accent)',fontWeight:600}:{color:'#333333'}" data-od-id="mc-fee-sort">
-               <span class="text-[13px] whitespace-nowrap">{{ mcFeeSortAsc ? $t('user.orders.rentPeriodLabel') : $t('merchant.orders.rentPeriodDesc') }}</span>
+             <div data-cp @click="mcFeeToggleSortPanel" class="flex items-center gap-0.5 cursor-pointer active:opacity-60 shrink-0" :style="{color:'var(--accent)',fontWeight:600}" data-od-id="mc-fee-sort">
+                           <span class="text-[13px] whitespace-nowrap">{{ mcFeeSortAsc ? $t('merchant.orders.rentPeriodAsc') : $t('merchant.orders.rentPeriodDesc') }}</span>
                <span v-html="luci(mcFeeSortAsc?'chevron-up':'chevron-down','w-3.5 h-3.5')"></span>
              </div>
            </div>
@@ -8985,7 +9024,7 @@ profileBattModels.value=[
     {name:'天能锂电 48V20Ah',count:12,mainImg:true,thumbImg:true,remark:'轻量化锂电，适用于轻便车型',voltage:48,capacity:20,sort:3,createTime:'2025-01-18 14:00:00',time:'2025-01-18 14:00:00'}
   ];
 profilePackages.value=[
-    {name:'乐迪SAA+天能72V20Ah',goodsType:'package',vehicleModels:['雅迪乐跑版'],batteryModels:['天能锂电 72V20Ah'],mainImg:true,thumbImg:true,count:14,plans:{hour:false,day:false,week:false,month:true},priceHour:0,priceDay:0,priceWeek:0,priceMonth:1800000,deposit:600000,depositMonth:600000,remark:'热销组合套餐，含车辆与电池',status:'上架',createTime:'2025-01-20 09:00:00',time:'2025-01-20 09:00:00'},
+    {name:'乐迪SAA+天能72V20Ah',goodsType:'package',vehicleModels:['雅迪乐跑版'],batteryModels:['天能锂电 72V20Ah'],mainImg:true,thumbImg:true,count:14,plans:{hour:true,day:true,week:true,month:true},priceHour:25000,priceDay:150000,priceWeek:900000,priceMonth:1800000,deposit:600000,depositHour:300000,depositDay:400000,depositWeek:500000,depositMonth:600000,remark:'热销组合套餐，含车辆与电池',status:'上架',createTime:'2025-01-20 09:00:00',time:'2025-01-20 09:00:00'},
     {name:'雅迪冠能3+超威黑金',goodsType:'vehicle',vehicleModels:['雅迪冠能Q7'],batteryModels:[],mainImg:true,thumbImg:true,count:9,plans:{hour:true,day:true,week:true,month:true},priceHour:25000,priceDay:150000,priceWeek:900000,priceMonth:3600000,deposit:700000,depositHour:300000,depositDay:400000,depositWeek:500000,depositMonth:700000,remark:'',status:'上架',createTime:'2025-01-19 16:30:00',time:'2025-01-19 16:30:00'},
     {name:'乐迪E8+星恒锂电48V24Ah',goodsType:'battery',vehicleModels:[],batteryModels:['星恒锂电 48V24Ah'],mainImg:true,thumbImg:false,count:11,plans:{hour:false,day:true,week:true,month:true},priceHour:0,priceDay:180000,priceWeek:950000,priceMonth:3800000,deposit:650000,depositDay:450000,depositWeek:550000,depositMonth:650000,remark:'长续航车型套餐',status:'下架',createTime:'2025-01-18 14:00:00',time:'2025-01-18 14:00:00'}
   ];
@@ -8993,9 +9032,9 @@ profilePackages.value=[
 (function(){
   var g=profilePackages.value[0];if(!g)return;
   var pf=normalizePricing(g);
-  var l=pf.lease.entries.filter(function(x){return x.composition==='fixed'})[0];
+  var l=pf.lease.entries.filter(function(x){return x.composition==='fixed'&&x.basePeriod==='month'})[0];
   if(l)l.name='企业长租特惠（含电池保养）';
-  var r=pf.rentToOwn.entries.filter(function(x){return x.composition==='fixed'})[0];
+  var r=pf.rentToOwn.entries.filter(function(x){return x.composition==='fixed'&&x.basePeriod==='month'})[0];
   if(r)r.name='分期特惠方案';
   g.pricing=pf;
 })();
@@ -9308,7 +9347,9 @@ const showOrderBottomBar=computed(function(){
   var canPay=o.status==='created'&&o.payChannel!=='OFFLINE';
   var canRenew=renewEntryVisible.value&&!isRto(o);
   var canCancel=o.status==='created'||o.status==='pickup';
-  return !!(canPay||canRenew||canCancel);
+  var canRepay=!!canRtoRepay.value;
+  var canBuyout=!!canSelfBuyout.value;
+  return !!(canPay||canRenew||canCancel||canRepay||canBuyout);
 });
 const renewEntryVisible=computed(()=>{var c=cfg.value||{};if(!c.renewEnabled||!c.renewManual)return false;var o=orderInfo.value;if(!o)return false;if(!_renewOK(o.status))return false;var st=S2C[o.status];return _cfgHas(c.renewStatuses,st)});
 const rechargeTiers=computed(()=>{var out=[];((rechargeList.value)||[]).forEach(function(r){if(r&&r.status===1)out.push({amount:Number(r.amount)||0,bonus:Number(r.giftAmount)||0})});return out});
@@ -9461,7 +9502,7 @@ const showBatteryUnbind=ref(false);
 const batteryUnbindLoading=ref(false);
 function openBatteryDetail(b){const i=homeBatteries.value.findIndex(x=>x.code===b.code);if(i>=0)currentBatteryIdx.value=i;scanBindMode.value=false;navOpen('batteryDetail');showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600);nextTick(()=>{initPullToRefresh('sc-bd','ptr-bd',refreshBd)})}
 function openBatteryOrder(){var _bo=currentBatteryOrder.value;if(_bo){orderListCategory.value=(_bo.type==='package')?'车电套餐':'电池租赁';openOrderDetailCore(_bo);navOpen('orderDetail')}}
-function closeBatteryDetail(){showBatteryDetail.value=false;if(scanBindMode.value){scanBindMode.value=false;scanBindDevice.value=null}}
+function closeBatteryDetail(){showBatteryDetail.value=false;scanFromOrder.value=false;if(scanBindMode.value){scanBindMode.value=false;scanBindDevice.value=null}}
 function openBatteryUnbind(){if(unbindBlocked(bdDevice.value&&bdDevice.value.status))return;showBatteryUnbind.value=true}
 function closeBatteryUnbind(){showBatteryUnbind.value=false}
 function confirmBatteryUnbind(){if(unbindBlocked(bdDevice.value&&bdDevice.value.status)){showBatteryUnbind.value=false;return}if(batteryUnbindLoading.value)return;batteryUnbindLoading.value=true;setTimeout(()=>{if(SYS_BATTERIES&&SYS_BATTERIES.value&&currentBattery.value&&currentBattery.value.code){var _ub=SYS_BATTERIES.value.find(function(x){return x.battNo===currentBattery.value.code});if(_ub){_ub.status='空闲';_ub.account='';_ub.phone='';_ub.email='';_ub.vin=''}else if(uBatteries&&uBatteries.value){uBatteries.value=uBatteries.value.filter(function(x){return !(x&&x._manual&&x.code===currentBattery.value.code)})}if(typeof publishMerged==='function')publishMerged();}batteryUnbindLoading.value=false;showBatteryUnbind.value=false;navDrop('batteryDetail');toast(t('user.toast.deviceUnbound'),'success');nextTick(function(){if(homeBatteries.value.length===0)homeDevSeg.value='vehicles'})},800)}
@@ -9871,7 +9912,7 @@ function cModConfirm(){
     cMod.value=null;
   },400);
 }
-function closeVehicleDetail(){showVehicleDetail.value=false;if(scanBindMode.value){scanBindMode.value=false;scanBindDevice.value=null}}
+function closeVehicleDetail(){showVehicleDetail.value=false;scanFromOrder.value=false;if(scanBindMode.value){scanBindMode.value=false;scanBindDevice.value=null}}
 function openVNameEdit(){vNameInput.value=currentVehicle.value?currentVehicle.value.displayName:'';vNameLoading.value=false;vNameError.value=false;showVNameEdit.value=true}
 function closeVNameEdit(){showVNameEdit.value=false}
 function saveVNameEdit(){if(vNameLoading.value)return;const n=vNameInput.value.trim();if(!n){vNameError.value=true;return}if(currentVehicle.value){vNameLoading.value=true;setTimeout(()=>{vehicleNames[currentVehicle.value.vin]=n;vNameLoading.value=false;showVNameEdit.value=false;toast(t('common.toast.saveSuccess'),'success')},600)}else{showVNameEdit.value=false}}
@@ -10077,8 +10118,6 @@ function catLbls(){return [t('user.plan.typePackage'),t('user.plan.typeVehicle')
 const rentTypeOptions=computed(()=>[t('common.label.all')].concat(catLbls()));
 const rentTypeLabel=computed(()=>rentTypeOptions.value[rentTypeIdx.value]||rentTypeOptions.value[0]);
 function selectRentType(i){rentTypeIdx.value=Number(i)||0;showRentTypePicker.value=false}
-/* 订单确认页方案：0=时租 1=日租 2=周租 3=月租（与筛选联动，不含「全部」） */
-const rentPeriodIdx=ref(3);
 function planText(v){if(v&&typeof v==='object'){var sp=planSpanOf(v);if(sp)return planLbls()[sp.period]+' × '+sp.count;v=v.plan}var s=String(v||'');if(!s)return s;var m={'时租':t('common.profile.planHour'),'日租':t('common.profile.planDay'),'周租':t('common.label.periodWeek'),'月租':t('common.label.planMonth'),'小时':t('user.orders.unitHour'),'天':t('user.orders.unitDay'),'周':t('common.label.unitWeek'),'月':t('common.label.unitMonth')};return s.replace(/时租|日租|周租|月租|小时|天|周|月/g,function(k){return m[k]})}function planLbls(){return [t('common.profile.planHour'),t('common.profile.planDay'),t('common.label.periodWeek'),t('common.label.planMonth')]}function planUnits(){return [t('user.orders.unitHour'),t('user.orders.unitDay'),t('common.label.unitWeek'),t('common.label.unitMonth')]}function ruleLines(base,n,p){var a=[];for(var i=1;i<=n;i++)a.push(i+'.'+t(base+'.'+i,p||{}));return a.join('\n')}const periodOptions=computed(planLbls);
 /* 以租代购不支持时租（只有日/周/月）：筛选选项与列表生成共用同一期档映射，避免过滤后下标错位 */
 const rtoBizActive=computed(()=>rentBizMode.value==='rentToOwn');
@@ -10091,14 +10130,13 @@ function setBizMode(m){
   if(!storeSupports(m))return;
   rentBizMode.value=m;
   rentPlanIdx.value=0;
-  if(m==='rentToOwn'&&rentPeriodIdx.value===0)rentPeriodIdx.value=3;
 }
 const rentPeriodLabel=computed(()=>rentPlanOptions.value[rentPlanIdx.value]||rentPlanOptions.value[0]);
 const periodPickerTitle=computed(()=>t('common.orders.plan'));
 function rentPeriodSel(i){return rentPlanIdx.value===i}
 function closePeriodPicker(){showPeriodPicker.value=false}
-/* 筛选联动订单方案：选中具体方案即同步订单确认页；选「全部」保留原方案 */
-function selectPeriod(i){var keys=planPeriodKeys.value;rentPlanIdx.value=i;if(i>0&&keys[i-1]!=null)rentPeriodIdx.value=keys[i-1];closePeriodPicker();if(showVehicle.value){showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600)}}
+/* 仅筛选当前方案列表，不再同步订单确认页期档 */
+function selectPeriod(i){rentPlanIdx.value=i;closePeriodPicker();if(showVehicle.value){showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600)}}
 
 const showStore=ref(false);
 const storeSearch=ref('');
@@ -10124,6 +10162,8 @@ const storeFiltered=computed(()=>{
   });
   /* 有车可租 */
   if(storeStockOnly.value)base=base.filter(s=>storeHasStock(s.name));
+  /* 租车流程：只保留有匹配启用 SKU 的门店（钱包选店不受影响） */
+  if(!walletStorePick.value)base=base.filter(function(s2){return storeMatchingSkuCount(s2)>0});
   const limit=Number(storeDistLimit.value)||0;
   const rows=base.map(s=>{
     const dist=s.dist||storeDistOf(s.name);
@@ -10145,14 +10185,14 @@ const mapStores=computed(function(){
 });
 function selectMapStore(s){openStorePlan(s&&s.ref?s.ref:s)}
 const selectedStore=ref(null);
-var storePtrInit=false;/* 进门店页：把上一页的产品/方案筛选翻译成本页多选——选「全部」即全选，选具体项即只选该项 */
+var storePtrInit=false;/* 进门店页：多选筛选默认不选中；仅上一页明确选了某个租赁方案时带入该项 */
 const STORE_TYPE_KEYS=['package','vehicle','battery'];
 function openStore(){
-  /* 列表已无产品类型筛选：进门店页默认全选商品类型 */
-  storeTypeFilter.value = STORE_TYPE_KEYS.slice();
+  /* 进门店页默认不做多选过滤；列表页明确选了单一租赁方案时才带入 */
+  storeTypeFilter.value=[];
   var pi=Number(rentPlanIdx.value)||0;
-  storePlanSel.value = pi===0 ? (C_PERIOD_KEYS||[]).slice() : [C_PERIOD_KEYS[pi-1]];
-  storeBizFilter.value=['lease','rentToOwn'];
+  storePlanSel.value = pi===0 ? [] : [C_PERIOD_KEYS[pi-1]];
+  storeBizFilter.value=[];
   storeStockOnly.value=false;
   rentPlanIdx.value=0;   /* 门店页方案筛选独立，商品池取全量 */
   storeFilterSheet.value='';storeFilterDim.value='type';
@@ -10178,11 +10218,16 @@ function setStoreBiz(mode){
 }
 function openStorePlan(s){
   if(!s)return;
+  navOpen('vehicle');
   selectedStore.value=s;
-  /* 门店只开通一种业务时，进入即切到该业务 */
   var b=(s.biz&&s.biz.length)?s.biz:['lease','rentToOwn'];
-  if(b.indexOf(rentBizMode.value)===-1){rentBizMode.value=b[0];rentPlanIdx.value=0;}
-  navOpen('vehicle');showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600)}
+  if(storeBizFilter.value.length===1)rentBizMode.value=storeBizFilter.value[0];
+  else if(b.indexOf(rentBizMode.value)===-1)rentBizMode.value=b[0];
+  if(storePlanSel.value.length===1){
+    var pi=C_PERIOD_KEYS.indexOf(storePlanSel.value[0]);
+    rentPlanIdx.value=pi<0?0:pi+1;
+  }else rentPlanIdx.value=0;
+  showRentLoading.value=true;setTimeout(()=>{showRentLoading.value=false},600)}
 /* ═══ 门店筛选（电商式 chips）：综合 / 距离 / 业务 / 产品 / 方案 / 有车可租 ═══ */
 const storeSortMode=ref('near');        /* near=距离最近(默认) / far=距离最远 */
 const storeDistLimit=ref(20);           /* 距离阈值 km：1/3/5/10/20/0(不限)，默认 20 */
@@ -10196,10 +10241,12 @@ function storeHasStock(name){
   for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))%100000}
   return (h%2)===0;
 }
-/* 漏斗角标：只统计「产品」「有车可租」（业务/方案已在外层 chip 自显状态） */
+/* 漏斗角标：按生效维度数计（业务 / 方案 / 商品类型 / 有车可租），最多 4 */
 const storeFilterMoreCount=computed(function(){
   var n=0;
-  if(storeTypeFilter.value.length&&storeTypeFilter.value.length<STORE_TYPE_KEYS.length)n++;
+  if(storeBizFilter.value.length)n++;
+  if(storePlanSel.value.length)n++;
+  if(storeTypeFilter.value.length)n++;
   if(storeStockOnly.value)n++;
   return n;
 });
@@ -10216,11 +10263,40 @@ const storeFilterActiveCount=computed(function(){
 function resetStoreFilters(){
   storeSortMode.value='near';
   storeDistLimit.value=20;
-  storeBizFilter.value=['lease','rentToOwn'];
-  storeTypeFilter.value=STORE_TYPE_KEYS.slice();
-  storePlanSel.value=(C_PERIOD_KEYS||[]).slice();
+  storeBizFilter.value=[];
+  storeTypeFilter.value=[];
+  storePlanSel.value=[];
   storeStockOnly.value=false;
 }
+/* 多选筛选抽屉草稿：打开复制生效值，确定才写回 */
+const storeMoreDraft=reactive({biz:[],plan:[],type:[],stock:false});
+function storeOpenMore(){
+  storeMoreDraft.biz=storeBizFilter.value.slice();
+  storeMoreDraft.plan=storePlanSel.value.slice();
+  storeMoreDraft.type=storeTypeFilter.value.slice();
+  storeMoreDraft.stock=!!storeStockOnly.value;
+  storeFilterSheet.value='more';
+}
+function storeResetMoreDraft(){
+  storeMoreDraft.biz=[];
+  storeMoreDraft.plan=[];
+  storeMoreDraft.type=[];
+  storeMoreDraft.stock=false;
+}
+function storeApplyMore(){
+  storeBizFilter.value=storeMoreDraft.biz.slice();
+  storePlanSel.value=storeMoreDraft.plan.slice();
+  storeTypeFilter.value=storeMoreDraft.type.slice();
+  storeStockOnly.value=!!storeMoreDraft.stock;
+  storeFilterSheet.value='';
+}
+function storeToggleDraft(key,v){
+  var a=(storeMoreDraft[key]||[]).slice();
+  var i=a.indexOf(v);
+  if(i>=0)a.splice(i,1);else a.push(v);
+  storeMoreDraft[key]=a;
+}
+function storeSetFilterDim(k){storeFilterDim.value=k}
 /* 筛选面板（chips → 底部选项面板） */
 const storeFilterSheet=ref('');
 /* 筛选面板左侧维度（拼多多式左右双栏） */
@@ -10255,13 +10331,12 @@ function setStoreFilterIdx(i){
 }
 /* chips 当前值（显示在 chip 上） */
 const storeSortKeyMap={near:'user.store.sortNear',far:'user.store.sortFar'};
-/* chip 文案：未选显示维度名，选中显示具体值（多选显示「维度·N」） */
+/* chip 文案：始终显示当前具体值；多选显示「维度名*N」 */
 const storeChipSort=computed(function(){
-  return storeSortMode.value==='near' ? t('user.store.filterSort') : t(storeSortKeyMap[storeSortMode.value]||'user.store.sortNear');
+  return t(storeSortKeyMap[storeSortMode.value]||'user.store.sortNear');
 });
 const storeChipDist=computed(function(){
   var d=Number(storeDistLimit.value);
-  if(d===20)return t('user.store.filterDist');   /* 默认值视为未筛选 */
   return d?t('user.store.distWithin',{n:d}):t('user.store.distUnlimited');
 });
 const storeChipBiz=computed(function(){
@@ -10269,15 +10344,15 @@ const storeChipBiz=computed(function(){
 });
 const storeChipBizText=computed(function(){
   var a=storeBizFilter.value;
-  if(!a.length||a.length>=storeBizChips.value.length)return t('user.store.filterBiz');
-  return t(a[0]==='rentToOwn'?'common.businessMode.rentToOwn':'common.businessMode.lease');
+  if(!a.length)return t('user.store.filterBiz');
+  if(a.length===1)return t(a[0]==='rentToOwn'?'common.businessMode.rentToOwn':'common.businessMode.lease');
+  return t('user.store.filterBiz')+'*'+a.length;
 });
 const storeChipPlanText=computed(function(){
   var a=storePlanSel.value;
-  var total=(C_PERIOD_KEYS||[]).length;
-  if(!a.length||a.length===total)return t('user.store.filterPlan');
+  if(!a.length)return t('user.store.filterPlan');
   if(a.length===1)return t(C_PERIOD_LABEL[a[0]]||a[0]);
-  return t('user.store.filterPlan')+'·'+a.length;
+  return t('user.store.filterPlan')+'*'+a.length;
 });
 const storeChipType=computed(function(){
   var mk={vehicle:'common.orders.typeVehicle',battery:'common.orders.typeBattery',package:'common.orders.typePackage'};
@@ -10324,6 +10399,26 @@ const storePlanLabel=computed(function(){
   var idx=Number(rentPlanIdx.value)||0;
   return arr[idx]||t('common.label.all');
 });
+/* 门店可用 SKU 计数：按已生效业务 / 商品类型 / 方案筛选统计启用定价卡 */
+function storeMatchingSkuCount(s){
+  var sid=s&&s.id;
+  var modes=(storeBizFilter.value&&storeBizFilter.value.length)?storeBizFilter.value.slice():['lease','rentToOwn'];
+  var n=0;
+  cProductNames().forEach(function(nm){
+    var G=(profilePackages.value||[]).filter(function(x){return x&&x.name===nm})[0]||{};
+    var vm=G.vehicleModels||[],bm=G.batteryModels||[];
+    var gtype=G.goodsType||(vm.length&&bm.length?'package':(bm.length&&!vm.length?'battery':'vehicle'));
+    if(storeTypeFilter.value.length&&storeTypeFilter.value.indexOf(gtype)<0)return;
+    modes.forEach(function(biz){
+      cEntriesOf(nm,biz,sid).forEach(function(e){
+        if(!e||e.enabled===false||e.deletedAt)return;
+        if(storePlanSel.value.length&&storePlanSel.value.indexOf(e.basePeriod)<0)return;
+        n++;
+      });
+    });
+  });
+  return n;
+}
 function storeGoods(s){
   /* 门店卡片按该门店的可用性取卡：价格条目 shopIds 不含本店时不展示 */
   var all=cSkuRowsFor(s&&s.id)||[];
@@ -10396,9 +10491,12 @@ const noticeRules=computed(()=>ruleLines('user.orders.noticeRules',5));
 const billingRules=computed(()=>ruleLines('user.orders.billingRules',3));
 const overdueRules=computed(()=>ruleLines('user.orders.overdueRules',4));
 const renewRules=computed(()=>ruleLines('user.orders.renewRules',3,{n:'N'}));
-/* 规则卡片 tab → 文案：订单确认页与订单详情页共用（未知 tab 兜底计费规则） */
+const rtoBillingRules=computed(()=>ruleLines('user.orders.rtoBillingRules',2));
+const rtoOverdueRules=computed(()=>ruleLines('user.orders.rtoOverdueRules',3));
+/* 规则卡片 tab → 文案：RTO 沿用租赁须知，计费/逾期独立；未知 tab 兜底当前模式计费规则 */
 const ruleTexts=computed(()=>({notice:noticeRules.value,billing:billingRules.value,renew:renewRules.value,cancel:cancelRules.value,overdue:overdueRules.value}));
-function rulesOf(tab){return ruleTexts.value[tab]||ruleTexts.value.billing}
+const rtoRuleTexts=computed(()=>({notice:noticeRules.value,billing:rtoBillingRules.value,cancel:cancelRules.value,overdue:rtoOverdueRules.value}));
+function rulesOf(tab,isRtoOrder){var m=isRtoOrder?rtoRuleTexts.value:ruleTexts.value;return m[tab]||m.billing}
 /* ══ C 端定价卡（c-app-pricing-spec v1.2）：选卡即选租期单位，输入期数 ══ */
 const C_PERIOD_KEYS=['hour','day','week','month'];
 const C_PERIOD_LABEL={hour:'common.profile.planHour',day:'common.profile.planDay',week:'common.label.periodWeek',month:'common.label.planMonth'};
@@ -10622,6 +10720,9 @@ const orderCountdownText=computed(()=>{const m=Math.floor(orderCountdown.value/6
 function startOrderTimer(){clearInterval(orderTimer);orderCountdown.value=29*60+59;orderTimer=setInterval(()=>{orderCountdown.value--;if(orderCountdown.value<=0){clearInterval(orderTimer)}},1000)}
 function stopOrderTimer(){clearInterval(orderTimer);orderTimer=null}
 const orderDetailTab=ref('billing');
+/* 租赁 / 以租代购切换时，把当前规则 tab 收敛到两种模式都存在的项 */
+watch(cIsRto,function(v){if(v&&confTab.value==='renew')confTab.value='notice'});
+watch(function(){return isRto(orderInfo.value)},function(v){if(v&&orderDetailTab.value==='renew')orderDetailTab.value='notice'});
 function cancelOrder(){
   if(cancelLoading.value)return;
   cancelLoading.value=true;
@@ -10851,6 +10952,7 @@ const rtoNextDueInfo=computed(()=>rtoNextDue(orderInfo.value));
 const rtoPerfText=computed(()=>{const o=orderInfo.value;if(!isRto(o))return '';const bad=rtoBills(o).some(function(b){return b&&!b.voided&&b.performanceStatus==='逾期'});return bad?t('common.rto.perfOverdue'):t('common.rto.perfNormal')});
 const rtoPerfColor=computed(()=>rtoPerfText.value===t('common.rto.perfOverdue')?'#FF4343':'#22D098');
 const rtoPayableBills=computed(()=>rtoBills(orderInfo.value).filter(function(b){return b&&!b.voided}));
+const canRtoRepay=computed(()=>{const o=orderInfo.value;return isRto(o)&&['progress','return','overdue','breach'].indexOf(o.status)!==-1});
 const canSelfBuyout=computed(()=>{const o=orderInfo.value;return isRto(o)&&!!(cfg&&cfg.value&&cfg.value.rtoSelfBuyout)&&['progress','return','overdue','breach'].indexOf(o.status)!==-1&&!rtoBuyoutInfo(o).blocked});
 const rtoBuyoutInfoCur=computed(()=>rtoBuyoutInfo(orderInfo.value));
 const buyoutOpen=ref(false),buyoutLoading=ref(false);
@@ -11014,13 +11116,44 @@ const showManualVin=ref(false);
 const scanCtx=ref('vehicle');
 /* 由订单详情页「绑定电池/车辆」入口进入扫码时置 true，用于把绑定结果回写到该订单 */
 const scanFromOrder=ref(false);
+function startOrderBind(kind){
+  var o=orderInfo.value;
+  if(!o||o.status!=='pickup')return;
+  scanCtx.value=kind==='battery'?'battery':'vehicle';
+  scanFromOrder.value=true;
+  navOpen('scan');
+}
+function closeScanBind(){
+  scanFromOrder.value=false;
+  scanBindMode.value=false;
+  scanBindDevice.value=null;
+  navBack();
+}
+function applyOrderBind(kind,no,now){
+  var o=orderInfo.value;if(!o)return;
+  var wasPickup=o.status==='pickup';
+  var patch={status:'progress',statusText:t('common.orderStatus.progress'),statusColor:ORDER_ST_COLOR.progress};
+  if(kind==='vehicle')patch.vin=no;else patch.battNo=no;
+  /* 车电套餐绑任一资产即开始租赁；补绑另一资产时不再重置起租时间 */
+  if(wasPickup){
+    patch.pickupTime=now;
+    patch.rentStart=now;
+    patch.rentEnd=o.rentEnd||planEndOf(o.plan,now)||'';
+  }
+  orderInfo.value=Object.assign({},o,patch);
+  var od=(orders.value||[]).find(function(x){return (x.id||x.orderId)===(o.orderId||o.id)});
+  if(od)Object.assign(od,patch);
+  if(kind==='battery'){(orders.value||[]).forEach(function(x){if(x!==od&&x.battNo===no)x.battNo=''})}
+  if(kind==='vehicle'){(orders.value||[]).forEach(function(x){if(x!==od&&x.vin===no)x.vin=''})}
+  stopOrderTimer();
+}
 function openManualInput(){manualVin.value='';navOpen('manualVin')}
 function confirmManualVin(){const n=manualVin.value.trim();if(!n)return;if(scanCtx.value==='charge'){var cd=CHARGE_DEVICES.filter(function(x){return x.no.toLowerCase()===n.toLowerCase()})[0];if(!cd){toast(t('user.charge.deviceNotFound'),'warn');return}if(cd.status!=='空闲'){toast(t('user.charge.deviceInUseRetry'),'warn');return}navDrop('manualVin');navDrop('scan');openChargeOrder(cd);return}navDrop('manualVin');navDrop('scan');scanBindMode.value=true;if(scanCtx.value==='battery'){scanBindDevice.value={kind:'battery',id:n,code:n,model:'天能锂电72V20Ah',soc:100,source:'manual',discharge:true}}else{scanBindDevice.value={kind:'vehicle',id:100+scanBoundVehicles.value.length,name:'雅迪冠能6 TTFAR',vin:n,dark:false,source:'manual',locked:false}}setTimeout(function(){if(scanCtx.value==='battery'){navOpen('batteryDetail')}else{navOpen('vehicleDetail')}},60)}
 const vdDevice=computed(()=>scanBindMode.value&&scanBindDevice.value&&scanBindDevice.value.kind==='vehicle'?scanBindDevice.value:currentVehicle.value);
 const bdDevice=computed(()=>scanBindMode.value&&scanBindDevice.value&&scanBindDevice.value.kind==='battery'?scanBindDevice.value:currentBattery.value);
 function openBindConfirm(){showBindConfirm.value=true}
 function closeBindConfirm(){showBindConfirm.value=false}
-function confirmBind(){if(bindConfirmLoading.value)return;const d=scanBindDevice.value;if(!d)return;bindConfirmLoading.value=true;var _fromOrder=scanFromOrder.value;scanFromOrder.value=false;setTimeout(function(){bindConfirmLoading.value=false;showBindConfirm.value=false;if(d.kind==='vehicle'){scanBoundVehicles.value.push({id:d.id,name:d.name,vin:d.vin,dark:false,source:'manual',locked:false});scanBindMode.value=false;scanBindDevice.value=null;navDrop('vehicleDetail');homeDevSeg.value='vehicles';toast(t('user.toast.deviceBound'),'success')}else{var _bid=d.id;var _sb=(SYS_BATTERIES.value||[]).find(function(b){return b.battNo===_bid});if(_sb){_sb.status='租用中'}else{try{if(typeof uBatteries!=='undefined'&&uBatteries&&uBatteries.value){var _bt=uBatteries.value.slice();if(!_bt.find(function(x){return x.code===_bid})){_bt.push({code:_bid,id:_bid,model:d.model,soc:100,status:'租用中',_manual:true,discharge:true});uBatteries.value=_bt}}}catch(e){}}if(_fromOrder){var _no=orderInfo.value&&orderInfo.value.orderId;var _bnow=formatNow();if(_no){var _od=(orders.value||[]).find(function(o){return (o.id||o.orderId)===_no});if(_od){_od.battNo=_bid;_od.pickupTime=_bnow;_od.rentStart=_bnow;var _oend=planEndOf(_od.plan,_bnow);if(_oend)_od.rentEnd=_oend;_od.status='progress';/* 同一块电池不能同时挂在其他订单上 */;(orders.value||[]).forEach(function(o){if(o!==_od&&o.battNo===_bid)o.battNo=''})}}if(orderInfo.value){var _bend=orderInfo.value.rentEnd||planEndOf(orderInfo.value.plan,_bnow);orderInfo.value={...orderInfo.value,battNo:_bid,status:'progress',statusText:t('common.orderStatus.progress'),statusColor:ORDER_ST_COLOR.progress,pickupTime:_bnow,rentStart:_bnow,rentEnd:_bend||''};stopOrderTimer()}}if(typeof publishMerged==='function')publishMerged();scanBindMode.value=false;scanBindDevice.value=null;navDrop('batteryDetail');homeDevSeg.value='battery';toast(t('user.toast.deviceBound'),'success')}setTab('profile')},600)}
+function confirmBind(){if(bindConfirmLoading.value)return;const d=scanBindDevice.value;if(!d)return;bindConfirmLoading.value=true;var _fromOrder=scanFromOrder.value;scanFromOrder.value=false;setTimeout(function(){bindConfirmLoading.value=false;showBindConfirm.value=false;if(d.kind==='vehicle'){scanBoundVehicles.value.push({id:d.id,name:d.name,vin:d.vin,dark:false,source:'manual',locked:false});if(_fromOrder){var _vv=(SYS_VEHICLES.value||[]).find(function(v){return v.vin===d.vin});if(_vv)_vv.status='租用中';applyOrderBind('vehicle',d.vin,formatNow())}scanBindMode.value=false;scanBindDevice.value=null;navDrop('vehicleDetail');homeDevSeg.value='vehicles';toast(t('user.toast.deviceBound'),'success')}else{var _bid=d.id;var _sb=(SYS_BATTERIES.value||[]).find(function(b){return b.battNo===_bid});if(_sb){_sb.status='租用中'}else{try{if(typeof uBatteries!=='undefined'&&uBatteries&&uBatteries.value){var _bt=uBatteries.value.slice();if(!_bt.find(function(x){return x.code===_bid})){_bt.push({code:_bid,id:_bid,model:d.model,soc:100,status:'租用中',_manual:true,discharge:true});uBatteries.value=_bt}}}catch(e){}}if(_fromOrder){applyOrderBind('battery',_bid,formatNow())}if(typeof publishMerged==='function')publishMerged();scanBindMode.value=false;scanBindDevice.value=null;navDrop('batteryDetail');homeDevSeg.value='battery';toast(t('user.toast.deviceBound'),'success')}if(_fromOrder)navDrop('scan');else setTab('profile')},600)}
 function goUpdate(){updating.value=1;setTimeout(function(){updating.value=2;toast(t('common.version.downloadingPackage'),'info')},200);setTimeout(function(){updating.value=3;toast(t('common.version.packageDownloaded'),'success')},1500);setTimeout(function(){showVersionCheck.value=false;updating.value=0;toast(t('common.version.updateComplete',{version:latestVersion.value}),'success')},2200)}
 function exitApp(){showVersionCheck.value=false;appExited.value=true}
 function relaunchApp(){appExited.value=false}
@@ -11143,7 +11276,7 @@ const renewRecordRows=computed(()=>{
   const subs=rows.filter(r=>r.kind!==t('user.orders.mainOrder')).slice().reverse();
   return main.concat(subs);
 });
-const feeRows=computed(()=>{if(demoListEmpty.value)return[];const o=orderInfo.value;if(!o)return[];if(isRto(o))return rtoFeeRowsOf(o);const _started=o.status!=='created'&&o.status!=='pickup'&&o.status!=='cancelled';const _ps=_started?(o.rentStart||o.pickupTime||''):'';const _pe=_started?(o.rentEnd||planEndOfOrder(o,_ps)):'';const rows=[{kind:'主订单',kindLabel:t('user.orders.mainOrder'),plan:planText(o),periodStart:_ps||confPickupISO.value,periodEnd:_pe||confReturnISO.value,rent:(o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount))||0,deposit:(o.depositRaw!=null?Number(o.depositRaw):parseRp(o.deposit))||0,total:((o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount))||0)+((o.depositRaw!=null?Number(o.depositRaw):parseRp(o.deposit))||0),payStatus:(o.status==='created')?t('common.orders.payPending'):(o.payStatus==='PAID'?t('common.orders.payPaid'):t('common.orders.payPending')),payCode:(o.status==='created')?'pending':(o.payStatus==='PAID'?'paid':'pending'),payChannel:pcOf(o),payTime:(o.status==='created')?'':(o.payStatus==='PAID'?o.payTime:''),createTime:(o.createTime||'-')}];(o.renewOrders||[]).forEach(r=>{const cancelled=!!r.canceled;rows.push({kind:(r.renewType==='auto'?'自动续租':'手动续租'),kindLabel:(r.renewType==='auto'?t('common.orders.autoRenew'):t('common.orders.manualRenew')),plan:planText(r),periodStart:r.newRentStart,periodEnd:r.newRentEnd,rent:r.renewRentFee,deposit:0,total:r.renewRentFee,payStatus:cancelled?t('common.orderStatus.cancelled'):(r.payStatus==='PAID'?t('common.orders.payPaid'):t('common.orders.payPending')),payCode:cancelled?'cancelled':(r.payStatus==='PAID'?'paid':'pending'),payChannel:pcNorm(r.payChannel)||pcOf(o),payTime:r.payStatus==='PAID'?r.payTime:'',createTime:(r.createTime||'-'),canceled:cancelled,no:r.renewNo})});return rows});
+const feeRows=computed(()=>{if(demoListEmpty.value)return[];const o=orderInfo.value;if(!o)return[];if(isRto(o))return rtoFeeRowsOf(o);const _started=o.status!=='created'&&o.status!=='pickup'&&o.status!=='cancelled';const _ps=_started?(o.rentStart||o.pickupTime||''):'';const _pe=_started?(o.rentEnd||planEndOfOrder(o,_ps)):'';const rows=[{kind:'主订单',kindLabel:t('user.orders.mainOrder'),plan:planText(o),planKey:cPlanKeyOf(o),periodStart:_ps||confPickupISO.value,periodEnd:_pe||confReturnISO.value,rent:(o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount))||0,deposit:(o.depositRaw!=null?Number(o.depositRaw):parseRp(o.deposit))||0,total:((o.amountRaw!=null?Number(o.amountRaw):parseRp(o.amount))||0)+((o.depositRaw!=null?Number(o.depositRaw):parseRp(o.deposit))||0),payStatus:(o.status==='created')?t('common.orders.payPending'):(o.payStatus==='PAID'?t('common.orders.payPaid'):t('common.orders.payPending')),payCode:(o.status==='created')?'pending':(o.payStatus==='PAID'?'paid':'pending'),payChannel:pcOf(o),payTime:(o.status==='created')?'':(o.payStatus==='PAID'?o.payTime:''),createTime:(o.createTime||'-')}];(o.renewOrders||[]).forEach(r=>{const cancelled=!!r.canceled;rows.push({kind:(r.renewType==='auto'?'自动续租':'手动续租'),kindLabel:(r.renewType==='auto'?t('common.orders.autoRenew'):t('common.orders.manualRenew')),plan:planText(r),planKey:cPlanKeyOf(r),periodStart:r.newRentStart,periodEnd:r.newRentEnd,rent:r.renewRentFee,deposit:0,total:r.renewRentFee,payStatus:cancelled?t('common.orderStatus.cancelled'):(r.payStatus==='PAID'?t('common.orders.payPaid'):t('common.orders.payPending')),payCode:cancelled?'cancelled':(r.payStatus==='PAID'?'paid':'pending'),payChannel:pcNorm(r.payChannel)||pcOf(o),payTime:r.payStatus==='PAID'?r.payTime:'',createTime:(r.createTime||'-'),canceled:cancelled,no:r.renewNo})});return rows});
 /* ══ 以租代购账期操作：单期支付（模拟扣款成功）与单期退款记录入口 ══ */
 function payRtoPeriod(r){
   if(!r||r.voided)return;
@@ -11213,6 +11346,94 @@ const uFeeRowsOrdered=computed(()=>{
   const subs=rows.filter(r=>r&&!r.isRtoRow&&r.no).slice().reverse();
   return main.concat(subs);
 });
+/* ══ C 端订单明细 / 账期明细：排序 + 筛选（对齐 B 端账单明细） ══ */
+const cFeeSortAsc=ref(true);
+const cFeeSortPanel=ref(false);
+const cFeeFsOpen=ref(false);
+const cFeePay=ref([]),cFeeType=ref([]),cFeePlan=ref([]),cFeePerf=ref([]),cFeeCh=ref([]);
+const cFeePayD=ref([]),cFeeTypeD=ref([]),cFeePlanD=ref([]),cFeePerfD=ref([]),cFeeChD=ref([]);
+function cPlanKeyOf(o){var sp=planSpanOf(o);return sp?(C_PERIOD_KEYS[sp.period]||''):''}
+const cFeePayOpts=computed(function(){
+  return isRto(orderInfo.value)
+    ? [{v:'pending',l:t('common.orders.payPending')},{v:'paid',l:t('common.orders.payPaid')},{v:'voided',l:t('common.rto.voided')}]
+    : [{v:'pending',l:t('common.orders.payPending')},{v:'paid',l:t('common.orders.payPaid')},{v:'cancelled',l:t('common.orderStatus.cancelled')}];
+});
+const cFeeTypeOpts=computed(function(){
+  return [{v:'main',l:t('user.orders.mainOrder')},{v:'manual',l:t('common.orders.manualRenew')},{v:'auto',l:t('common.orders.autoRenew')}];
+});
+const cFeePlanOpts=computed(function(){
+  return [{v:'hour',l:t('common.profile.planHour')},{v:'day',l:t('common.profile.planDay')},{v:'week',l:t('common.label.periodWeek')},{v:'month',l:t('common.label.planMonth')}];
+});
+const cFeePerfOpts=computed(function(){
+  return [{v:'normal',l:t('common.rto.perfNormal')},{v:'overdue',l:t('common.rto.perfOverdue')}];
+});
+const cFeeChOpts=computed(function(){
+  return [{v:'2C2P',l:rechargeChannelText('2C2P')},{v:'OFFLINE',l:rechargeChannelText('OFFLINE')},{v:'WALLET',l:rechargeChannelText('WALLET')}];
+});
+function cFeeTypeKey(r){
+  if(!r||!r.no)return 'main';
+  return r.kindLabel===t('common.orders.autoRenew')?'auto':'manual';
+}
+function cFeePerfKey(r){return r&&r.perfStatus===t('common.rto.perfOverdue')?'overdue':'normal'}
+function cFeeChannelKey(r){
+  var k=r&&r.payCode;
+  if(k==='pending'||k==='cancelled'||k==='voided')return '-';
+  return pcNorm(r&&r.payChannel)||'-';
+}
+const cFeeRowsView=computed(function(){
+  var rows=(feeRows.value||[]).slice();
+  if(cFeePay.value.length)rows=rows.filter(function(r){return cFeePay.value.indexOf(r.payCode||'pending')>=0});
+  if(cFeeCh.value.length)rows=rows.filter(function(r){return cFeeCh.value.indexOf(cFeeChannelKey(r))>=0});
+  if(isRto(orderInfo.value)){
+    if(cFeePerf.value.length)rows=rows.filter(function(r){return cFeePerf.value.indexOf(cFeePerfKey(r))>=0});
+    return rows.sort(function(a,b){
+      var fa=a&&a.isFinalRow?1:0,fb=b&&b.isFinalRow?1:0;
+      if(fa!==fb)return fa-fb;
+      var d=(Number(a&&a.periodNo)||0)-(Number(b&&b.periodNo)||0);
+      return cFeeSortAsc.value?d:-d;
+    });
+  }
+  if(cFeeType.value.length)rows=rows.filter(function(r){return cFeeType.value.indexOf(cFeeTypeKey(r))>=0});
+  if(cFeePlan.value.length)rows=rows.filter(function(r){return cFeePlan.value.indexOf(r.planKey||'')>=0});
+  var main=rows.filter(function(r){return r&&!r.isRtoRow&&!r.no});
+  var subs=rows.filter(function(r){return r&&!r.isRtoRow&&!!r.no});
+  var key=function(r){return String((r&&(r.periodStart||r.createTime))||'')};
+  subs.sort(function(a,b){var x=key(a),y=key(b);return cFeeSortAsc.value?x.localeCompare(y):y.localeCompare(x)});
+  return main.concat(subs);
+});
+const cFeeFsCount=computed(function(){return cFeePay.value.length+cFeeType.value.length+cFeePlan.value.length+cFeePerf.value.length+cFeeCh.value.length});
+function cFeeSortLabel(){return cFeeSortAsc.value?t('user.orders.rentPeriodAsc'):t('user.orders.rentPeriodDesc')}
+function cFeeDraftRef(key){return {pay:cFeePayD,type:cFeeTypeD,plan:cFeePlanD,perf:cFeePerfD,ch:cFeeChD}[key]}
+function cFeeToggleDraft(key,v){
+  var ref=cFeeDraftRef(key);if(!ref)return;
+  if(key==='perf'){ref.value=ref.value.indexOf(v)>=0?[]:[v];return}
+  var a=ref.value.slice(),i=a.indexOf(v);
+  if(i>=0)a.splice(i,1);else a.push(v);
+  ref.value=a;
+}
+function cFeeClearDraft(key){var ref=cFeeDraftRef(key);if(ref)ref.value=[]}
+function cFeeOpenFs(){
+  cFeeSortPanel.value=false;
+  cFeePayD.value=cFeePay.value.slice();
+  cFeeTypeD.value=cFeeType.value.slice();
+  cFeePlanD.value=cFeePlan.value.slice();
+  cFeePerfD.value=cFeePerf.value.slice();
+  cFeeChD.value=cFeeCh.value.slice();
+  cFeeFsOpen.value=true;
+}
+function cFeeResetDraft(){cFeePayD.value=[];cFeeTypeD.value=[];cFeePlanD.value=[];cFeePerfD.value=[];cFeeChD.value=[]}
+function cFeeApplyFs(){
+  cFeePay.value=cFeePayD.value.slice();cFeeType.value=cFeeTypeD.value.slice();
+  cFeePlan.value=cFeePlanD.value.slice();cFeePerf.value=cFeePerfD.value.slice();cFeeCh.value=cFeeChD.value.slice();
+  cFeeFsOpen.value=false;
+}
+function cFeeResetQuery(){
+  cFeePay.value=[];cFeeType.value=[];cFeePlan.value=[];cFeePerf.value=[];cFeeCh.value=[];
+  cFeePayD.value=[];cFeeTypeD.value=[];cFeePlanD.value=[];cFeePerfD.value=[];cFeeChD.value=[];
+  cFeeSortAsc.value=true;cFeeSortPanel.value=false;cFeeFsOpen.value=false;
+}
+function openCFeeDetail(){cFeeResetQuery();showFeeDetail.value=true}
+function openCRenewRecords(){cFeeResetQuery();showRenewRecords.value=true}
 /* ══ C端详情 v4.6：状态色映射（纯文字色，无底色无圆点） ══ */
 var OD_ST_COLOR=ORDER_ST_COLOR;
 /* 详情状态取实时订单（orderInfo 是打开瞬间的快照，列表操作后状态会变） */
@@ -11501,7 +11722,7 @@ if(showChargeList.value)return 'chargeList';
 
 onMounted(()=>{initPullToRefresh('sc-home','ptr-home',refreshHome);buildChargeDevices();setInterval(function(){goHomeBanner((homeBannerIdx.value+1)%homeBanners.length)},4000);if(!fbHistory.value.length)fbHistory.value.push({id:'fb-mock-1',tag:'issue',content:t('user.feedback.mockContent'),photos:[{id:'fb-mock-p1',time:'2026-10-20 09:12:35'},{id:'fb-mock-p2',time:'2026-10-20 09:12:36'}],status:'handled',handleTime:'2026-10-21 10:26:40',reply:t('user.feedback.mockHandledReply'),time:'2026-10-20 09:12:30'})});
 function setLoggedIn(v){loggedIn.value=v}
-return{pcNorm,pcOf,pcConfirmable,pcUserPayable,fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,rentBizMode,showPeriodPicker,rentPlanIdx,rentTypeIdx,showRentTypePicker,rentTypeOptions,rentTypeLabel,selectRentType,rentPeriodIdx,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,curStoreBiz,storeSupports,setStoreBiz,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,openStorePlan,storeGoodsOpen,storeSortMode,storeDistLimit,storeBizFilter,storeTypeFilter,storeStockOnly,storeStockChips,storeHasStock,storeFilterActiveCount,resetStoreFilters,storeBizChips,storePlanSel,toggleStoreSel,storeFilterDim,storeFilterDims,storeTypeChips,storePlanChips,setBizChip,setTypeChip,setPlanChip,storeFilterMoreCount,storeFilterSheet,storeFilterOpts,storeFilterTitle,storeFilterModelIdx,setStoreFilterIdx,storeChipSort,storeChipBizText,storeChipPlanText,storeChipDist,storeChipBiz,storeChipType,storeChipPlan,storePlanSheet,setStorePlan,storePlanLabel,storeGoods,storeGoodsMore,toggleStoreGoods,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,cGroups,cActivePeriod,cActiveCards,cPickPeriod,cSelectedId,cSelected,cSelectedKey,cSelectedEntryId,cPeriods,cSelectEntry,cAddPeriod,cSubPeriod,cPeriodsClamp,cIsRto,cRent,cRtoPeriods,cTotalRent,cFinalPay,cDeposit,cGrand,cDurationText,cFeeItems,confFeeOpen,cFeeHidden,cFeeHiddenLabel,cEntryRent,cPriceSuffix,cEntrySuffix,cEntryPeriod,cEntries,rentNow,showConfirm,selectedVehicle,confTab,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confirmOrder,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,refundTotal,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,closeRenew,confirmRenew,renewSelId,renewPeriods,renewEntries,renewGroups,renewSelEntry,renewPeriodRent,renewTotalRent,renewDurationText,renewAddPeriod,renewSubPeriod,renewPeriodsClamp,pickRenewEntry,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,uFeeRowsOrdered,rtoPayDayLabel,rtoProgressOf,odStatusColor,odLiveOrder,odItemDesc,odPlanLabel,odPlanType,rtoOverdueText,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,showOrderBottomBar,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
+return{pcNorm,pcOf,pcConfirmable,pcUserPayable,fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,startOrderBind,closeScanBind,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,rentBizMode,showPeriodPicker,rentPlanIdx,rentTypeIdx,showRentTypePicker,rentTypeOptions,rentTypeLabel,selectRentType,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,curStoreBiz,storeSupports,setStoreBiz,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,openStorePlan,storeGoodsOpen,storeSortMode,storeDistLimit,storeBizFilter,storeTypeFilter,storeStockOnly,storeStockChips,storeHasStock,storeFilterActiveCount,resetStoreFilters,storeBizChips,storePlanSel,toggleStoreSel,storeFilterDim,storeFilterDims,storeTypeChips,storePlanChips,setBizChip,setTypeChip,setPlanChip,storeFilterMoreCount,storeMoreDraft,storeOpenMore,storeResetMoreDraft,storeApplyMore,storeToggleDraft,storeSetFilterDim,storeFilterSheet,storeFilterOpts,storeFilterTitle,storeFilterModelIdx,setStoreFilterIdx,storeChipSort,storeChipBizText,storeChipPlanText,storeChipDist,storeChipBiz,storeChipType,storeChipPlan,storePlanSheet,setStorePlan,storePlanLabel,storeGoods,storeGoodsMore,toggleStoreGoods,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,cGroups,cActivePeriod,cActiveCards,cPickPeriod,cSelectedId,cSelected,cSelectedKey,cSelectedEntryId,cPeriods,cSelectEntry,cAddPeriod,cSubPeriod,cPeriodsClamp,cIsRto,cRent,cRtoPeriods,cTotalRent,cFinalPay,cDeposit,cGrand,cDurationText,cFeeItems,confFeeOpen,cFeeHidden,cFeeHiddenLabel,cEntryRent,cPriceSuffix,cEntrySuffix,cEntryPeriod,cEntries,rentNow,showConfirm,selectedVehicle,confTab,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confirmOrder,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canRtoRepay,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,refundTotal,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,closeRenew,confirmRenew,renewSelId,renewPeriods,renewEntries,renewGroups,renewSelEntry,renewPeriodRent,renewTotalRent,renewDurationText,renewAddPeriod,renewSubPeriod,renewPeriodsClamp,pickRenewEntry,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,uFeeRowsOrdered,cFeeSortAsc,cFeeSortPanel,cFeeFsOpen,cFeePay,cFeeType,cFeePlan,cFeePerf,cFeeCh,cFeePayD,cFeeTypeD,cFeePlanD,cFeePerfD,cFeeChD,cFeePayOpts,cFeeTypeOpts,cFeePlanOpts,cFeePerfOpts,cFeeChOpts,cFeeRowsView,cFeeFsCount,cFeeSortLabel,cFeeToggleDraft,cFeeClearDraft,cFeeOpenFs,cFeeResetDraft,cFeeApplyFs,cFeeResetQuery,openCFeeDetail,openCRenewRecords,rtoPayDayLabel,rtoProgressOf,odStatusColor,odLiveOrder,odItemDesc,odPlanLabel,odPlanType,rtoOverdueText,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,showOrderBottomBar,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
 });
 
 app.directive('swipe-close',{mounted(el,b){var sx=0,sy=0;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(sx<40&&dx>60&&Math.abs(dy)<Math.abs(dx)*0.5)b.value()},{passive:true})}});
@@ -11577,8 +11798,8 @@ function ignoreReasonLabel(reason){return _IGNORE_REASON_MAP.value[reason]||reas
 const homeOV=ref(null);const homeRefreshing=ref(false);
 /* 首页门店名跟随「我的 → 切换门店」的当前门店 */
 const store=computed(()=>({name:curStore.value||'—'}));
-const bizStats=computed(()=>[{label:t('merchant.home.bizStats.todayRevenue'),value:fmtRp(3240),trend:null},{label:t('merchant.home.bizStats.monthRevenue'),value:fmtRp(28500),trend:null},{label:t('common.orderStatus.progress'),value:'18',trend:null},{label:t('common.orderStatus.return'),value:'8',trend:null}]);
- const vehStats=computed(()=>[{label:t('merchant.home.vehStats.online'),value:'42',online:true},{label:t('merchant.home.vehStats.offline'),value:'8',danger:true,online:false}]);
+const bizStats=computed(()=>[{label:t('merchant.home.bizStats.todayRevenue'),value:fmtRp(3240),trend:null},{label:t('merchant.home.bizStats.monthRevenue'),value:fmtRp(28500),trend:null}]);
+ const vehStats=computed(()=>[{label:t('merchant.home.vehStats.online'),value:'42',online:true},{label:t('merchant.home.vehStats.offline'),value:'8',danger:true,online:false},{label:t('merchant.vehicles.statusIdle'),value:'8'},{label:t('common.orderStatus.progress'),value:'18'}]);
  function goHomeVehStat(s){navOpen();if(!can('home.stats.vehicle')){deny();return}if(!can('vehicle.list')){deny();return}homeOV.value=null;curAlert.value=null;alertMod.value=null;vehOV.value=null;vehQ.value='';vehPill.value='';vehFsModel.value=[];vehFsLost.value=null;vehFsOnline.value=s.online===true?true:s.online===false?false:null;tab.value='vehicles'}
  const ALERTS_SEED=[
   {id:1,vin:'LSVAU2Z0A00888000',type:'车辆离线',lv:'p0',status:'pending',time:'2024-10-24 10:45:18',firstTime:'2024-10-24 08:12:05',duration:'2小时33分',count:3,location:'北京市朝阳区望京街道附近',orderId:'YD202501180004',icon:'wifi-off',ignoreReason:'',closeSource:'',closedTime:'',timeline:[
