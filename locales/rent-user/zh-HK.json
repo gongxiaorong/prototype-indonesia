@@ -409,6 +409,7 @@
         "3": "逾期賬期全部支付後，車輛自動解鎖"
       },
       "overdueReminder": "訂單已到期，請及時前往門店歸還",
+      "rtoOverdueReminder": "目前存在逾期賬期，請盡快還款，逾期可能影響車輛使用",
       "countdownCancel": "剩餘{time}，超時未付款，訂單將自動取消",
       "days7": "7天",
       "unitDay": "天",
@@ -421,6 +422,7 @@
       "cancelRenew": "取消續租",
       "cancelRenewConfirm": "取消本次續租？取消後無法復原。",
       "pay": "付款",
+      "cashier": "收銀台",
       "payPartialRefund": "部分退款",
       "payFullRefund": "全額退款",
       "payProcessing": "付款中",
@@ -769,8 +771,6 @@
     },
     "rto": {
       "selfBuyout": "買斷",
-      "buyoutTitle": "確認買斷",
-      "buyoutDesc": "買斷價 {price}（含未付 {u} 期 {unpaidAmount} + 剩餘 {n} 期 × 每期租金）。確認後一次支付並轉為「已買斷」，剩餘帳期作廢、不再扣款。",
       "buyoutBlocked": "目前沒有可買斷的期次",
       "buyoutSuccess": "買斷成功，訂單已轉為已買斷",
       "buyoutPrice": "買斷價"

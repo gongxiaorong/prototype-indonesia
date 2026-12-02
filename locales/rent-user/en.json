@@ -409,6 +409,7 @@
         "3": "After all overdue installments are paid, the vehicle is automatically unlocked."
       },
       "overdueReminder": "Order has expired, please return to the store promptly",
+      "rtoOverdueReminder": "Some installments are overdue. Please repay as soon as possible; overdue payments may affect vehicle use.",
       "countdownCancel": "{time} remaining. The order will be auto-cancelled if unpaid",
       "days7": "7 Days",
       "unitDay": "Days",
@@ -421,6 +422,7 @@
       "cancelRenew": "Cancel Renewal",
       "cancelRenewConfirm": "Cancel this renewal? This cannot be undone.",
       "pay": "Payment",
+      "cashier": "Checkout",
       "payPartialRefund": "Partial Refund",
       "payFullRefund": "Full Refund",
       "payProcessing": "Paying",
@@ -769,8 +771,6 @@
     },
     "rto": {
       "selfBuyout": "Buyout",
-      "buyoutTitle": "Confirm buyout",
-      "buyoutDesc": "Buyout price {price} (incl. {u} unpaid period(s) {unpaidAmount} + {n} remaining period(s) × period rent). Confirming pays it in one go and marks the order as Bought out; remaining periods become void and are no longer charged.",
       "buyoutBlocked": "No period available for buyout",
       "buyoutSuccess": "Buyout succeeded, order is now “Bought out”",
       "buyoutPrice": "Buyout price"

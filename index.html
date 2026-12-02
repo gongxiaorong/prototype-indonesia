@@ -322,10 +322,9 @@ body{font-family:var(--font-body)}
 .cashier-opt{display:flex;align-items:center;gap:10px;padding:16px;margin:0 -16px;border-top:1px solid #F1F2F4;transition:background .15s}
 .cashier-opt:first-of-type{border-top:0}
 .cashier-opt:active{background:#FAFBFC}
-.cashier-logo{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box}
+.cashier-logo{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;background:#fff;border:1px solid #EDEFF2}
 .cashier-name{font-size:15px;color:#1A1A1A;flex-shrink:0}
-.cashier-sub{font-size:12.5px;color:#8A8F99;flex-shrink:0;margin-left:-4px}
-.cashier-sub.is-err{color:#DC2626}
+.cashier-sub{font-size:12.5px;color:#666666;flex-shrink:0;margin-left:-4px}
 .cashier-radio{width:22px;height:22px;border-radius:50%;border:1.5px solid #D3D6DC;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box}
 .cashier-radio.is-on{background:#FF6A00;border-color:#FF6A00}
 .cashier-foot{padding:16px 16px max(14px,env(safe-area-inset-bottom))}
@@ -2182,10 +2181,10 @@ body.host-single-m #root-user{display:none}
   <span class="text-[13px] text-[#EA580C] font-medium" data-page-node-id="uOx1ctx6qIMkusxgRPcBWc">{{ $t('user.orders.returnReminder') }}</span>
 </div>
 <div v-if="orderInfo.status==='overdue'" class="px-4 py-2.5 bg-[#FEF2F2] flex items-center shrink-0" data-page-node-id="L9XCOjEZBj9XEzknsEl4bA">
-  <span class="text-[13px] text-[#DC2626] font-medium" data-page-node-id="P2yfDWyMJb31Ap4yk6Nwfa">{{ $t('user.orders.overdueReminder') }}</span>
+  <span class="text-[13px] text-[#DC2626] font-medium" data-page-node-id="P2yfDWyMJb31Ap4yk6Nwfa">{{ isRto(orderInfo) ? $t('user.orders.rtoOverdueReminder') : $t('user.orders.overdueReminder') }}</span>
 </div>
 <div v-if="orderInfo.status==='breach'" class="px-4 py-2.5 bg-[#FEF2F2] flex items-center shrink-0" data-page-node-id="nSCd86tVfWv5w8YIOutl33">
-  <span class="text-[13px] text-[#DC2626] font-medium" data-page-node-id="OKCnkbm4D9dNOrRE9wtCRD">{{ $t('user.orders.breachReminder') }}</span>
+  <span class="text-[13px] text-[#DC2626] font-medium" data-page-node-id="OKCnkbm4D9dNOrRE9wtCRD">{{ isRto(orderInfo) ? $t('user.orders.rtoOverdueReminder') : $t('user.orders.breachReminder') }}</span>
 </div>
 <div class="flex-1 overflow-y-auto min-h-0 conf-scroll-hide px-4 pt-3 pb-[96px]" style="touch-action:pan-y;-webkit-overflow-scrolling:touch" data-page-node-id="f6LZUMyfiPLxSFBDY50FyT">
 <kv-card class="mb-3" data-od-id="od-hero">
@@ -2234,7 +2233,6 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.rto.receivable')" :value="fmtRp((rtoProg&&rtoProg.receivable)||0)" data-od-id="od-funds-receivable"></kv-row>
 <kv-row :label="$t('common.rto.received')" :value="fmtRp((rtoProg&&rtoProg.received)||0)" data-od-id="od-funds-received"></kv-row>
 <kv-row :label="$t('common.rto.outstanding')" :value="fmtRp((rtoProg&&rtoProg.outstanding)||0)" data-od-id="od-funds-outstanding"></kv-row>
-<kv-row :label="$t('common.rto.finalPayment')" :value="fmtRp((rtoProg&&rtoProg.finalPayment)||0)" data-od-id="od-funds-final"></kv-row>
 <kv-row :label="$t('common.rto.payDay')" :value="rtoPayDayLabel(orderInfo,$t)" data-od-id="od-funds-payday"></kv-row>
 <kv-row :label="$t('common.rto.perfOverdue')" :value="rtoOverdueText" data-od-id="od-funds-overdue"></kv-row>
 <kv-row :label="$t('common.rto.overdueUnreceived')" :value="fmtRp((rtoProg&&rtoProg.overdueAmount)||0)" :value-style="{color:(rtoProg&&rtoProg.overdueAmount>0)?'#E03131':'#333333'}" data-od-id="od-funds-overdue-unpaid"></kv-row>
@@ -2398,9 +2396,6 @@ body.host-single-m #root-user{display:none}
 <!-- ═══ 取消续租二次确认弹窗 ═══ -->
 <confirm-dialog :open="showCancelRenewModal" :title="$t('user.orders.cancelRenew')" :desc="$t('user.orders.cancelRenewConfirm')" :loading="cancelRenewLoading" z="2010" oid="cancel-renew-modal" @close="(showCancelRenewModal=false)" @confirm="confirmCancelRenew()"></confirm-dialog>
 
-<!-- ═══ 以租代购 · 自助买断二次确认（仅 C 端；展示买断价与作废说明） ═══ -->
-<confirm-dialog :open="buyoutOpen" :title="$t('user.rto.buyoutTitle')" :desc="$t('user.rto.buyoutDesc',{price:fmtRp(rtoBuyoutInfoCur.price,2),n:rtoBuyoutInfoCur.periods,u:rtoBuyoutInfoCur.unpaid,unpaidAmount:fmtRp(rtoBuyoutInfoCur.unpaidAmount,2)})" :loading="buyoutLoading" z="2015" oid="user-buyout-confirm" confirm-bg="#FF6A00" @close="closeBuyout()" @confirm="confirmBuyout()"></confirm-dialog>
-
 <!-- ═══ 续租方案选择层（复用产品类型/方案选择器） ═══ -->
 <!-- ═══ 续租选卡层（与下单同构）：先选卡 → 再调期数（1–100）；默认主单原卡，原卡失效按同方案同方式回落 ═══ -->
 <bottom-sheet :open="showRenewPlan" :title="$t('common.label.renewal')" :mask-z="2010" max-h="92%" @close="closeRenew">
@@ -2409,13 +2404,13 @@ body.host-single-m #root-user{display:none}
 <span class="text-[14px] font-semibold" style="color:#111">{{ $t('user.plan.selectPlan') }}</span>
 <span class="text-[14px] font-semibold" style="color:#FF6A00" data-od-id="renew-total">{{ $t('user.orders.subtotal') }} {{ fmtRp(renewTotalRent) }}</span>
 </div>
-<div v-for="g in renewGroups" :key="g.key" class="mb-3" :data-od-id="'renew-group-'+g.key">
-<div class="text-[12px] font-semibold mb-1.5" style="color:#999">{{ g.label }}</div>
-<div class="grid grid-cols-2 gap-2">
-<div v-for="e in g.entries" :key="e.id" data-cp @click="pickRenewEntry(e)" class="rounded-xl px-3 py-3 cursor-pointer active:opacity-80" :style="renewSelId===e.id?{border:'1px solid var(--accent)',background:'#F5F8FF'}:{border:'1px solid #E5E5E5',background:'#fff'}" :data-od-id="'renew-entry-'+e.id">
+<div class="conf-pay-row mb-3" data-od-id="renew-period-seg">
+<div v-for="g in renewGroups" :key="g.key" class="conf-pay" :class="renewActivePeriod===g.key?'is-selected':''" data-cp @click="pickRenewPeriod(g.key)" :data-od-id="'renew-seg-'+g.key">{{ g.label }}</div>
+</div>
+<div v-if="renewActiveGroup" class="grid grid-cols-2 gap-2" :data-od-id="'renew-group-'+renewActiveGroup.key">
+<div v-for="e in renewActiveGroup.entries" :key="e.id" data-cp @click="pickRenewEntry(e)" class="rounded-xl px-2 py-3 text-center cursor-pointer active:opacity-80" :style="renewSelId===e.id?{border:'1px solid var(--accent)',background:'#F5F8FF'}:{border:'1px solid #E5E5E5',background:'#fff'}" :data-od-id="'renew-entry-'+e.id">
 <div class="text-[16px] font-bold tabular-nums" style="color:#111">{{ fmtRp(cEntryRent(e)) }}</div>
 <div class="text-[12px] mt-0.5" style="color:#999">{{ cEntryPeriod(e) }}</div>
-</div>
 </div>
 </div>
 <div v-if="!renewGroups.length" class="py-10 text-center text-[13px]" style="color:#999">{{ $t('user.plan.noAvailable') }}</div>
@@ -2427,7 +2422,6 @@ body.host-single-m #root-user{display:none}
 <div class="conf-stepper-btn" data-cp @click="renewAddPeriod" data-od-id="renew-period-add">+</div>
 </div>
 </div>
-<div class="mt-2 text-[12px] leading-[1.6]" style="color:#999" data-od-id="renew-duration">{{ renewDurationText }}</div>
 </div>
 <div class="px-5 pt-4 shrink-0"><button data-cp @click="confirmRenew" class="w-full h-12 rounded-xl text-[15px] font-semibold text-white flex items-center justify-center border-none cursor-pointer" style="background:var(--accent)" data-od-id="renew-confirm">{{ $t('common.label.renewal') }}</button></div>
 </bottom-sheet>
@@ -2645,7 +2639,7 @@ body.host-single-m #root-user{display:none}
 </bottom-sheet>
 
 <!-- ═══ 通用支付弹层（单渠道） ═══ -->
-<bottom-sheet :open="showPayment" :title="$t('user.orders.pay')" :handle="false" :mask-z="2020" max-h="92%" panel-oid="cashier-sheet" @close="closeCashier">
+<bottom-sheet :open="showPayment" :title="$t('user.orders.cashier')" :handle="false" :mask-z="2020" max-h="92%" panel-oid="cashier-sheet" @close="closeCashier">
 <div class="cashier-body">
 <div class="cashier-amount" data-page-node-id="mq3I183In4DgBtYd8mEJ3k">
 <div class="cashier-amount-label" data-page-node-id="6f18KbTVnYowJv1WgmI7IB">{{ $t('common.label.amountDue') }}</div>
@@ -2654,21 +2648,21 @@ body.host-single-m #root-user{display:none}
 <div class="cashier-card" data-page-node-id="uLmjbwATAxkRVIlwMNAV2v">
 <div class="cashier-card-title" data-page-node-id="Q85BDODhyStYEpXBRKItmT">{{ $t('common.orders.payment') }}</div>
 <div class="cashier-opt" :class="paymentType==='2c2p'?'is-sel':''" data-cp @click="paymentType='2c2p'" data-page-node-id="E8uMMiEO6pa1FBkHHkOhiB">
-<span class="cashier-logo" style="background:#fff;border:1px solid #EDEFF2;color:#0B4EA2;font-size:9px;font-weight:800;letter-spacing:-.2px">2C2P</span>
+<span class="cashier-logo"><span v-html="luci('credit-card','w-4 h-4')" style="color:#0B4EA2"></span></span>
 <span class="cashier-name">2C2P</span>
 <span class="flex-1"></span>
 <span class="cashier-radio" :class="paymentType==='2c2p'?'is-on':''"><span v-if="paymentType==='2c2p'" v-html="luci('check','w-3.5 h-3.5 text-white')"></span></span>
 </div>
 <div v-if="payOfflineVisible" class="cashier-opt" :class="paymentType==='offline'?'is-sel':''" data-cp @click="paymentType='offline'" data-page-node-id="wgIaibQx2jWoBRsoqhVusX">
-<span class="cashier-logo" style="background:#22C55E"><span v-html="luci('store','w-4 h-4 text-white')"></span></span>
+<span class="cashier-logo"><span v-html="luci('store','w-4 h-4')" style="color:#22C55E"></span></span>
 <span class="cashier-name">{{ $t('common.orders.offlinePayment') }}</span>
 <span class="flex-1"></span>
 <span class="cashier-radio" :class="paymentType==='offline'?'is-on':''"><span v-if="paymentType==='offline'" v-html="luci('check','w-3.5 h-3.5 text-white')"></span></span>
 </div>
 <div class="cashier-opt" :class="paymentType==='balance'?'is-sel':''" data-cp @click="paymentType='balance'" data-page-node-id="2QJUxXdzIUzZ7ZHWMuzw0p">
-<span class="cashier-logo" style="background:#FF6A00"><span v-html="luci('wallet','w-4 h-4 text-white')"></span></span>
+<span class="cashier-logo"><span v-html="luci('wallet','w-4 h-4')" style="color:#FF6A00"></span></span>
 <span class="cashier-name">{{ $t('user.wallet.balancePay') }}</span>
-<span class="cashier-sub" :class="(walletActive&&payTarget&&walletActive.totalBalance<(payTarget.amount||0))?'is-err':''" data-page-node-id="WDWFVwhDxeRsfAUQNHcU0j">{{ walletActive?fmtRp(walletActive.totalBalance,2):'-' }}</span>
+<span class="cashier-sub" data-page-node-id="WDWFVwhDxeRsfAUQNHcU0j">{{ walletActive?fmtRp(walletActive.totalBalance,2):'-' }}</span>
 <span class="flex-1"></span>
 <span class="cashier-radio" :class="paymentType==='balance'?'is-on':''"><span v-if="paymentType==='balance'" v-html="luci('check','w-3.5 h-3.5 text-white')"></span></span>
 </div>
@@ -5217,7 +5211,6 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('common.rto.receivable')" :value="fmtRp((mcRtoProg&&mcRtoProg.receivable)||0)" data-od-id="mc-od-funds-receivable"></kv-row>
 <kv-row :label="$t('common.rto.received')" :value="fmtRp((mcRtoProg&&mcRtoProg.received)||0)" data-od-id="mc-od-funds-received"></kv-row>
 <kv-row :label="$t('common.rto.outstanding')" :value="fmtRp((mcRtoProg&&mcRtoProg.outstanding)||0)" data-od-id="mc-od-funds-outstanding"></kv-row>
-<kv-row :label="$t('common.rto.finalPayment')" :value="fmtRp((mcRtoProg&&mcRtoProg.finalPayment)||0)" data-od-id="mc-od-funds-final"></kv-row>
 <kv-row :label="$t('common.rto.payDay')" data-od-id="mc-od-payday">
 <template #value><span>{{ (mcRtoProg&&mcRtoProg.payDayLabel)||'-' }}</span><span v-if="mcPayDayEditable" data-cp class="ml-2 text-[13px] font-medium cursor-pointer active:opacity-70" style="color:var(--link)" @click.stop="mcOpenPayDay" data-od-id="mc-od-payday-edit">{{ $t('common.action.modify') }}</span></template>
 </kv-row>
@@ -8566,13 +8559,12 @@ function rtoPayDayLabel(o,tr){
   return T('common.rto.payDayAfter',{n:off});
 }
 /* 账期进度聚合（2.2 / CONTEXT 合并呈现）：进度 / 应付总额 / 已付款 / 待付款 / 尾款 / 付款日 / 逾期未付 / 逾期账期
-   已付款为毛额（退款不回冲）；首期随下单出账，计入应收与已付款 */
+   已付款为毛额（退款不回冲）；首期随下单出账，计入应收与已付款；应付 / 已付 / 待付均不含押金 */
 function rtoProgressOf(o){
   if(!o)return null;
   var bills=rtoValidBills(o);
   var fp=rtoFinalPayment(o);
   var rent=(o.amountRaw!=null?Number(o.amountRaw):Number(o.amount))||0;
-  var deposit=(o.depositRaw!=null?Number(o.depositRaw):Number(o.deposit))||0;
   var firstPaid=!(o.paySt==='pending');
   var sum=function(list){return list.reduce(function(s,b){return s+(Number(b.rentAmount)||0)},0)};
   var paidBills=bills.filter(function(b){return b.payStatus==='已支付'});
@@ -8581,8 +8573,9 @@ function rtoProgressOf(o){
   var maxDays=0;
   overdueBills.forEach(function(b){var d=Number(b.overdueDays)||0;if(d>maxDays)maxDays=d});
   var fpAmount=(fp&&!fp.voided)?fp.amount:0;
-  var total=rent+deposit+sum(bills)+fpAmount;
-  var received=(firstPaid?rent+deposit:0)+sum(paidBills)+((fp&&fp.paid&&!fp.voided)?fp.amount:0);
+  /* 账期进度口径不含押金：应收 / 已收 / 待收均只统计租金、账期与尾款 */
+  var total=rent+sum(bills)+fpAmount;
+  var received=(firstPaid?rent:0)+sum(paidBills)+((fp&&fp.paid&&!fp.voided)?fp.amount:0);
   var nextDue=dueBills.slice().sort(function(a,b){return String(a.dueDate||'').localeCompare(String(b.dueDate||''))})[0]||null;
   return {
     N:Number(o.totalPeriods)||0,
@@ -10955,32 +10948,30 @@ const rtoPayableBills=computed(()=>rtoBills(orderInfo.value).filter(function(b){
 const canRtoRepay=computed(()=>{const o=orderInfo.value;return isRto(o)&&['progress','return','overdue','breach'].indexOf(o.status)!==-1});
 const canSelfBuyout=computed(()=>{const o=orderInfo.value;return isRto(o)&&!!(cfg&&cfg.value&&cfg.value.rtoSelfBuyout)&&['progress','return','overdue','breach'].indexOf(o.status)!==-1&&!rtoBuyoutInfo(o).blocked});
 const rtoBuyoutInfoCur=computed(()=>rtoBuyoutInfo(orderInfo.value));
-const buyoutOpen=ref(false),buyoutLoading=ref(false);
-function openBuyout(){const o=orderInfo.value;if(!isRto(o))return;const info=rtoBuyoutInfo(o);if(info.blocked){toast(t('user.rto.buyoutBlocked'),'warn');return}buyoutOpen.value=true}
-function closeBuyout(){buyoutOpen.value=false}
-/* 确认买断：一次性支付（未付账期一并结清）→ 订单转「已完成」→ 剩余未出账期作废 → 释放绑定设备 */
-function confirmBuyout(){
-  const o=orderInfo.value;if(!o||buyoutLoading.value)return;
-  buyoutLoading.value=true;
-  setTimeout(function(){
-    const stamp=fmtISO(new Date());
-    /* 1) 未付账期一并支付（首期 + 已出账未付账期）；尾款随买断价结清 */
-    if(o.paySt==='pending'){o.paySt='paid';o.payTime=stamp}
-    (o.installmentBills||[]).forEach(function(b){if(b&&!b.voided&&b.payStatus!=='已支付'){b.payStatus='已支付';b.payTime=stamp;b.performanceStatus='正常';b.overdueDays=0}});
-    if(Number(o.finalPayment)>0&&!o.finalPaymentVoided&&o.finalPaymentPayStatus!=='已支付'){o.finalPaymentPayStatus='已支付';o.finalPaymentPayTime=stamp}
-    /* 2) 转「已完成」 */
-    o.status='buyout';o.statusText=t('common.orderStatus.completed');o.statusColor=ORDER_ST_COLOR['buyout'];o.buyoutTime=stamp;
-    releaseOrderDevices(o);
-    /* 3) 回写共享订单，保证列表与详情口径一致 */
-    const src=(orders.value||[]).find(function(x){return (x.id||x.orderId)===o.orderId});
-    if(src){
-      src.status='buyout';src.buyoutTime=stamp;src.paySt=o.paySt;src.payTime=o.payTime;
-      if(Number(src.finalPayment)>0&&!src.finalPaymentVoided&&src.finalPaymentPayStatus!=='已支付'){src.finalPaymentPayStatus='已支付';src.finalPaymentPayTime=stamp}
-      (src.installmentBills||[]).forEach(function(b){if(b&&!b.voided&&b.payStatus!=='已支付'){b.payStatus='已支付';b.payTime=stamp;b.performanceStatus='正常';b.overdueDays=0}});
-    }
-    buyoutOpen.value=false;buyoutLoading.value=false;
-    toast(t('user.rto.buyoutSuccess'),'success');
-  },500);
+function openBuyout(){
+  const o=orderInfo.value;if(!isRto(o))return;
+  const info=rtoBuyoutInfo(o);
+  if(info.blocked){toast(t('user.rto.buyoutBlocked'),'warn');return}
+  payTarget.value={type:'buyout',no:o.orderId,amount:info.price};
+  paymentType.value='2c2p';
+  payOfflineVisible.value=false;
+  showPayment.value=true;
+}
+/* 买断支付成功：一次性结清未付账期 → 转「已完成」→ 剩余未出账期作废 → 释放设备 */
+function applyBuyoutPaid(){
+  const o=orderInfo.value;if(!o)return;
+  const stamp=fmtISO(new Date());
+  if(o.paySt==='pending'){o.paySt='paid';o.payTime=stamp}
+  (o.installmentBills||[]).forEach(function(b){if(b&&!b.voided&&b.payStatus!=='已支付'){b.payStatus='已支付';b.payTime=stamp;b.performanceStatus='正常';b.overdueDays=0}});
+  if(Number(o.finalPayment)>0&&!o.finalPaymentVoided&&o.finalPaymentPayStatus!=='已支付'){o.finalPaymentPayStatus='已支付';o.finalPaymentPayTime=stamp}
+  o.status='buyout';o.statusText=t('common.orderStatus.completed');o.statusColor=ORDER_ST_COLOR['buyout'];o.buyoutTime=stamp;
+  releaseOrderDevices(o);
+  const src=(orders.value||[]).find(function(x){return (x.id||x.orderId)===o.orderId});
+  if(src){
+    src.status='buyout';src.buyoutTime=stamp;src.paySt=o.paySt;src.payTime=o.payTime;
+    if(Number(src.finalPayment)>0&&!src.finalPaymentVoided&&src.finalPaymentPayStatus!=='已支付'){src.finalPaymentPayStatus='已支付';src.finalPaymentPayTime=stamp}
+    (src.installmentBills||[]).forEach(function(b){if(b&&!b.voided&&b.payStatus!=='已支付'){b.payStatus='已支付';b.payTime=stamp;b.performanceStatus='正常';b.overdueDays=0}});
+  }
 }
 function copyText(txt,label){var v=(txt||'').trim();if(!v||v==='-'){toast(t('common.toast.nothingToCopy'),'warn');return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){toast(t('common.toast.copySuccess'),'success')},function(){toast(t('common.copyFailed'),'warn')})}else{toast(t('common.copyFailed'),'warn')}}
 
@@ -11187,6 +11178,7 @@ const showCancelRechargeModal=ref(false);
 const cancelRechargeLoading=ref(false);
 /* ══ 续租选卡层：先选卡（按方案分组、sort 升序）→ 再调期数 1–100；押金沿用主单不展示 ══ */
 const renewSelId=ref('');
+const renewActivePeriod=ref('');
 const renewPeriods=ref(1);
 const paymentType=ref('2c2p');
 const paymentBusy=ref(false);
@@ -11215,20 +11207,18 @@ const renewGroups=computed(function(){
   var map={};(renewEntries.value||[]).forEach(function(e){(map[e.basePeriod]=map[e.basePeriod]||[]).push(e)});
   return C_PERIOD_KEYS.filter(function(k){return map[k]&&map[k].length}).map(function(k){return {key:k,label:t(C_PERIOD_LABEL[k]||'common.profile.planDay'),entries:map[k]}});
 });
+const renewActiveGroup=computed(function(){return (renewGroups.value||[]).filter(function(g){return g.key===renewActivePeriod.value})[0]||renewGroups.value[0]||null});
 const renewSelEntry=computed(function(){return (renewEntries.value||[]).filter(function(e){return e.id===renewSelId.value})[0]||null});
 const renewPeriodRent=computed(function(){return renewSelEntry.value?cEntryRent(renewSelEntry.value):0});
 const renewTotalRent=computed(function(){return renewPeriodRent.value*(Number(renewPeriods.value)||1)});
-const renewDurationText=computed(function(){
-  var e=renewSelEntry.value;if(!e)return '';
-  var n=Math.max(1,Number(renewPeriods.value)||1),d=Number(e.duration)||1,total=n*d;
-  if(e.basePeriod==='hour')return t('user.orders.rentDurationTotal',{n:total,unit:t('user.orders.unitHour')});
-  if(e.basePeriod==='day')return t('user.orders.rentDurationTotal',{n:total,unit:t('user.orders.unitDay')});
-  if(e.basePeriod==='week')return n+' '+t('common.label.periodWeek')+' · '+total+' '+t('user.orders.unitDay');
-  return n+' '+t('common.label.planMonth')+' · '+total+' '+t('user.orders.unitDay');
-});
 function renewAddPeriod(){if(renewPeriods.value<100)renewPeriods.value++}
 function renewSubPeriod(){if(renewPeriods.value>1)renewPeriods.value--}
 function renewPeriodsClamp(){var v=Math.round(Number(renewPeriods.value));if(!isFinite(v)||v<1)v=1;if(v>100)v=100;renewPeriods.value=v}
+function pickRenewPeriod(k){
+  renewActivePeriod.value=k;
+  var g=(renewGroups.value||[]).filter(function(x){return x.key===k})[0];
+  if(g&&g.entries.length){renewSelId.value=g.entries[0].id;renewPeriods.value=1}
+}
 function pickRenewEntry(e){renewSelId.value=e.id;renewPeriods.value=1}
 function closeRenew(){showRenewPlan.value=false}
 /* 金额解析：兼容「Rp 5.206」「Rp 5.206,00」「1.234.567,89」——
@@ -11579,6 +11569,7 @@ function openRenew(){
     orig=same[0]||list[0];
   }
   renewSelId.value=orig?orig.id:'';
+  renewActivePeriod.value=orig?orig.basePeriod:((renewGroups.value[0]&&renewGroups.value[0].key)||'');
   renewPeriods.value=1;
   showRenewPlan.value=true;
 }
@@ -11624,10 +11615,11 @@ function confirmPayment(){if(!payTarget.value)return;var pt=payTarget.value;
     showRentLoading.value=false;paymentBusy.value=false;
     if(pt.type==='renew'){markRenewPaid(pt.no,paymentType.value)}
     else if(pt.type==='charge'){var c=chargeOrderInfo.value;if(c){c.payStatus='已支付';c.payTime=formatNow();c.payType=paymentType.value==='balance'?'钱包':'2C2P';if(c.status==='已创建')c.status='充电中'}}
+    else if(pt.type==='buyout'){applyBuyoutPaid()}
     else{var o=orderInfo.value;orderInfo.value={...o,paySt:'paid',payStatus:'PAID',status:o.status==='created'?'pickup':o.status,statusText:o.status==='created'?t('common.orderStatus.pickup'):o.statusText,statusColor:o.status==='created'?'#FF8C1B':o.statusColor,payChannel:paymentType.value==='offline'?'OFFLINE':(paymentType.value==='balance'?'WALLET':'2C2P'),payTime:formatNow()}}
-    if(pt.type!=='charge')SYS_payOrder(orderInfo.value?orderInfo.value.orderId:null,orderInfo.value?orderInfo.value.payChannel:'');
+    if(pt.type!=='charge'&&pt.type!=='buyout')SYS_payOrder(orderInfo.value?orderInfo.value.orderId:null,orderInfo.value?orderInfo.value.payChannel:'');
     showPayment.value=false;
-    toast(t('common.toast.paySuccess'),'success');
+    toast(pt.type==='buyout'?t('user.rto.buyoutSuccess'):t('common.toast.paySuccess'),'success');
   },900)}
 var rentPtrInit=false;function openRent(){navOpen('rent')}
 /* ================= 统一页面导航栈（快照式，实现见下方 createNav） =================
@@ -11722,7 +11714,7 @@ if(showChargeList.value)return 'chargeList';
 
 onMounted(()=>{initPullToRefresh('sc-home','ptr-home',refreshHome);buildChargeDevices();setInterval(function(){goHomeBanner((homeBannerIdx.value+1)%homeBanners.length)},4000);if(!fbHistory.value.length)fbHistory.value.push({id:'fb-mock-1',tag:'issue',content:t('user.feedback.mockContent'),photos:[{id:'fb-mock-p1',time:'2026-10-20 09:12:35'},{id:'fb-mock-p2',time:'2026-10-20 09:12:36'}],status:'handled',handleTime:'2026-10-21 10:26:40',reply:t('user.feedback.mockHandledReply'),time:'2026-10-20 09:12:30'})});
 function setLoggedIn(v){loggedIn.value=v}
-return{pcNorm,pcOf,pcConfirmable,pcUserPayable,fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,startOrderBind,closeScanBind,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,rentBizMode,showPeriodPicker,rentPlanIdx,rentTypeIdx,showRentTypePicker,rentTypeOptions,rentTypeLabel,selectRentType,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,curStoreBiz,storeSupports,setStoreBiz,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,openStorePlan,storeGoodsOpen,storeSortMode,storeDistLimit,storeBizFilter,storeTypeFilter,storeStockOnly,storeStockChips,storeHasStock,storeFilterActiveCount,resetStoreFilters,storeBizChips,storePlanSel,toggleStoreSel,storeFilterDim,storeFilterDims,storeTypeChips,storePlanChips,setBizChip,setTypeChip,setPlanChip,storeFilterMoreCount,storeMoreDraft,storeOpenMore,storeResetMoreDraft,storeApplyMore,storeToggleDraft,storeSetFilterDim,storeFilterSheet,storeFilterOpts,storeFilterTitle,storeFilterModelIdx,setStoreFilterIdx,storeChipSort,storeChipBizText,storeChipPlanText,storeChipDist,storeChipBiz,storeChipType,storeChipPlan,storePlanSheet,setStorePlan,storePlanLabel,storeGoods,storeGoodsMore,toggleStoreGoods,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,cGroups,cActivePeriod,cActiveCards,cPickPeriod,cSelectedId,cSelected,cSelectedKey,cSelectedEntryId,cPeriods,cSelectEntry,cAddPeriod,cSubPeriod,cPeriodsClamp,cIsRto,cRent,cRtoPeriods,cTotalRent,cFinalPay,cDeposit,cGrand,cDurationText,cFeeItems,confFeeOpen,cFeeHidden,cFeeHiddenLabel,cEntryRent,cPriceSuffix,cEntrySuffix,cEntryPeriod,cEntries,rentNow,showConfirm,selectedVehicle,confTab,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confirmOrder,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canRtoRepay,canSelfBuyout,rtoBuyoutInfoCur,buyoutOpen,buyoutLoading,openBuyout,closeBuyout,confirmBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,refundTotal,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,closeRenew,confirmRenew,renewSelId,renewPeriods,renewEntries,renewGroups,renewSelEntry,renewPeriodRent,renewTotalRent,renewDurationText,renewAddPeriod,renewSubPeriod,renewPeriodsClamp,pickRenewEntry,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,uFeeRowsOrdered,cFeeSortAsc,cFeeSortPanel,cFeeFsOpen,cFeePay,cFeeType,cFeePlan,cFeePerf,cFeeCh,cFeePayD,cFeeTypeD,cFeePlanD,cFeePerfD,cFeeChD,cFeePayOpts,cFeeTypeOpts,cFeePlanOpts,cFeePerfOpts,cFeeChOpts,cFeeRowsView,cFeeFsCount,cFeeSortLabel,cFeeToggleDraft,cFeeClearDraft,cFeeOpenFs,cFeeResetDraft,cFeeApplyFs,cFeeResetQuery,openCFeeDetail,openCRenewRecords,rtoPayDayLabel,rtoProgressOf,odStatusColor,odLiveOrder,odItemDesc,odPlanLabel,odPlanType,rtoOverdueText,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,showOrderBottomBar,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
+return{pcNorm,pcOf,pcConfirmable,pcUserPayable,fbTagOpts,fbTag,fbTagErr,fbContent,fbContentErr,fbPhotos,fbHistory,demoFbHandled,setFbHandled,showFbPicker,showFbAction,showFbPreview,fbPreviewItem,fbActionTarget,pickFbTag,pickFbSource,openFbPicker,openFbPreview,openFbPreviewFrom,openFbMore,fbActionReupload,fbActionDelete,fbTagLabel,submitFeedback,goHomeBanner,onHomeBannerScroll,mapStores,selectMapStore,tab,toasts,toast,copyText,setTab,luci,weatherScene,weatherData,demoActive,demoListEmpty,demoSetListEmpty,demoUnpaidRenew,demoSetUnpaidRenew,hasUnpaidRenew,mapCtx,showFindPage,showTrackPage,refundRentOpen,refundDepositOpen,refundTotalOpen,refundChannels,locLoading,locRinging,locFocus,locAddressFull,locAddressShort,locDistM,locWalkMin,locVehPt,locUserPt,openFindPage,openFindPageBattery,closeFindPage,locFocusUser,locFocusVehicle,locRingDevice,locOpenNav,trackStartLabel,trackEndLabel,trackLoading,trackPoints,trackPolyline,trackStartPt,trackEndPt,trackPois,trackTimePicker,openTrackPage,openTrackPageBattery,closeTrackPage,openTrackTimePicker,cancelTrackTimePicker,confirmTrackTimePicker,trackDraft,trackDays,trackMonths,trackYears,trackHours,trackMins,p2u,trackWheelDay,trackWheelMonth,trackWheelYear,trackWheelHour,trackWheelMin,onTrackWheelScroll,vehicles,vehicleCount,setVehicleCount,vehicleSource,setVehicleSource,opLock,opHorn,myVehicleIdx,showVehiclePicker,currentVehicle,toggleVehiclePicker,selectMyVehicle,openMyVehicleFromHome,showMyDevices,openMyDevices,gotoVehicleFromDevices,openVehicleDetail,closeVehicleDetail,cArmed,cMotorLocked,cLockTo,cArmTo,cMotorTo,cMod,cModTarget,cModLoading,cModTitle,cModDesc,cModDanger,cModConfirm,openVNameEdit,closeVNameEdit,saveVNameEdit,vNameLoading,openUnbindConfirm,closeUnbindConfirm,confirmUnbind,notifyTemplates,notifyCatOpts,notifyPrefs,notifyList,notifyMsgs,notifyUnread,toggleNotifyMaster,toggleNotifyCenter,toggleNotifyOs,toggleOsNotifyPerm,centerSwEnabled,osSwEnabled,swCls,enterOsNotify,enterEmailNotify,toggleEmailNotify,toggleNotifyEmail,emailSwEnabled,onNotifyClick,findOrderById,markAllNotifyRead,unbindLoading,showVehicleDetail,showUnbindConfirm,showVNameEdit,vNameInput,vNameError,locked,lockLoading,hornLoading,sendHorn,openMyCarOrder,currentOrder,orderStatusText,refreshHome,refreshRent,openRent,loggedIn,pendingRoute,appLang,appLangLabel,intlLocale,demoSetLang,langOptions,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,openLogin,profileOV,profileSub,profileMod,profileModLoading,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,checkVersion,goUpdate,exitApp,relaunchApp,scanning,doScan,scanTorch,manualVin,showManualVin,scanCtx,scanFromOrder,startOrderBind,closeScanBind,openManualInput,confirmManualVin,scanBindMode,scanBindDevice,vdDevice,bdDevice,showBindConfirm,bindConfirmLoading,openBindConfirm,closeBindConfirm,confirmBind,homeDevSeg,homeBatteries,bSocColor,batteryAdd,showBatteryDetail,currentBattery,currentBatteryOrder,openBatteryDetail,openBatteryOrder,closeBatteryDetail,openBatteryUnbind,closeBatteryUnbind,confirmBatteryUnbind,showBatteryUnbind,batteryUnbindLoading,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,appExited,protoForceUpdate,setProtoForceUpdate,aboutContact,govContact,aboutOpen,selectLang,doLogout,profileMdT,profileMdD,profileMdDanger,profileMdOk,showRent,rentBannerIdx,rentBanners,showRentLoading,homeBannerIdx,homeBanners,rentBizMode,showPeriodPicker,rentPlanIdx,rentTypeIdx,showRentTypePicker,rentTypeOptions,rentTypeLabel,selectRentType,periodOptions,rentPlanOptions,planPeriodKeys,rtoBizActive,setBizMode,curStoreBiz,storeSupports,setStoreBiz,rentPeriodLabel,periodPickerTitle,rentPeriodSel,closePeriodPicker,selectPeriod,showStore,storeSearch,storeFiltered,openStorePlan,storeGoodsOpen,storeSortMode,storeDistLimit,storeBizFilter,storeTypeFilter,storeStockOnly,storeStockChips,storeHasStock,storeFilterActiveCount,resetStoreFilters,storeBizChips,storePlanSel,toggleStoreSel,storeFilterDim,storeFilterDims,storeTypeChips,storePlanChips,setBizChip,setTypeChip,setPlanChip,storeFilterMoreCount,storeMoreDraft,storeOpenMore,storeResetMoreDraft,storeApplyMore,storeToggleDraft,storeSetFilterDim,storeFilterSheet,storeFilterOpts,storeFilterTitle,storeFilterModelIdx,setStoreFilterIdx,storeChipSort,storeChipBizText,storeChipPlanText,storeChipDist,storeChipBiz,storeChipType,storeChipPlan,storePlanSheet,setStorePlan,storePlanLabel,storeGoods,storeGoodsMore,toggleStoreGoods,selectStore,openStore,searchStore,selectedStore,confStore,showVehicle,vehicleList,cGroups,cActivePeriod,cActiveCards,cPickPeriod,cSelectedId,cSelected,cSelectedKey,cSelectedEntryId,cPeriods,cSelectEntry,cAddPeriod,cSubPeriod,cPeriodsClamp,cIsRto,cRent,cRtoPeriods,cTotalRent,cFinalPay,cDeposit,cGrand,cDurationText,cFeeItems,confFeeOpen,cFeeHidden,cFeeHiddenLabel,cEntryRent,cPriceSuffix,cEntrySuffix,cEntryPeriod,cEntries,rentNow,showConfirm,selectedVehicle,confTab,cancelRules,noticeRules,billingRules,overdueRules,renewRules,rulesOf,planText,confirmOrder,isRto,rtoPaidPeriods,rtoNextDueInfo,rtoPerfText,rtoPerfColor,rtoPayableBills,canRtoRepay,canSelfBuyout,rtoBuyoutInfoCur,openBuyout,confPickupDate,confReturnDate,confPickupISO,confReturnISO,showOrderDetail,showRefundList,openRefundList,navBack,navOpen,refundRecords,refundTotal,confirmDocs,autoRenew,toggleAutoRenew,uploadIdEnabled,showConfirmDocs,showDocSheet,docSheetTab,docText,docImageTypes,docDeleteMod,docDeleteTarget,previewImage,openDocSheet,addDocImage,addDocText,requestDeleteDoc,confirmDeleteDoc,showCancelModal,idInfoList,showIdInfoSheet,idInfoTypes,idInfoCount,openIdInfoSheet,idName,idEditingId,openIdAdd,openIdEditRecord,deleteIdRecord,idCardNo,driverNo,idPhotos,driverPhotos,idDetailRec,openIdDetail,openIdDetailPreview,idNameErr,idCardErr,driverErr,idPhotoErr,driverPhotoErr,idActionTarget,openIdEditRecord,deleteIdRecord,showIdDelete,idDeleteTarget,openIdDelete,confirmIdDelete,idSelectMode,confirmIdInfo,openIdSelect,closeIdSelect,confirmIdSelect,showIdAction,idPickerSource,showIdPreview,idPreviewItem,showIdPicker,idPickerKind,idPickerSH,maskNo,maskNoFull,submitIdInfo,openIdPicker,pickIdSource,commitIdPhoto,openIdMore,idActionReupload,doIdReupload,idActionDelete,openIdPreview,cancelLoading,orderCountdown,orderCountdownText,orderDetailTab,cancelOrder,goToPay,orderInfo,orderScopeText,startOrderTimer,stopOrderTimer,showMyOrders,showOrderList,orderListCategory,currentOrderList,openOrderBizList,openMyOrders,openOrderDetailFromList,ocUserCopyNo,orderFilter,orderFilterTabs,orderFilterMap,orderListTitle,setOrderFilter,orderBizFilter,relocateRent,payChannel,setPayChannel,cancelBeforePay,setCancelBeforePay,delDocLoading,showWallet,showWalletLedger,showTopup,walletBalanceVisible,walletAccount,walletActive,walletLedgerActive,walletStorePick,pickStoreForWallet,walletStoreSheet,walletOpenedStores,walletSwitchStore,storeInfoOf,ensureWalletOpened,walletLedger,walletLedgerTab,walletLedgerList,walletLedgerMonthOpen,setWalletLedgerTab,toggleWalletLedgerMonth,rechargeLedger,bonusLedger,topupAmount,topupCustom,topupShowCustom,walletTopupAmounts,walletTopupBonus,openWallet,openWalletLedger,openTopup,selectTopupAmount,confirmTopup,onCustomAmountInput,walletLedgerTxn,walletLedgerTxnOpts,showRenewPlan,openRenew,closeRenew,confirmRenew,renewSelId,renewActivePeriod,renewPeriods,renewEntries,renewGroups,renewActiveGroup,renewSelEntry,renewPeriodRent,renewTotalRent,renewAddPeriod,renewSubPeriod,renewPeriodsClamp,pickRenewEntry,pickRenewPeriod,showFeeDetail,showRenewRecords,renewRecordRows,feeRows,feeCardRow,feeStatRows,feeStatAgg,rtoProg,uFeeRowsOrdered,cFeeSortAsc,cFeeSortPanel,cFeeFsOpen,cFeePay,cFeeType,cFeePlan,cFeePerf,cFeeCh,cFeePayD,cFeeTypeD,cFeePlanD,cFeePerfD,cFeeChD,cFeePayOpts,cFeeTypeOpts,cFeePlanOpts,cFeePerfOpts,cFeeChOpts,cFeeRowsView,cFeeFsCount,cFeeSortLabel,cFeeToggleDraft,cFeeClearDraft,cFeeOpenFs,cFeeResetDraft,cFeeApplyFs,cFeeResetQuery,openCFeeDetail,openCRenewRecords,rtoPayDayLabel,rtoProgressOf,odStatusColor,odLiveOrder,odItemDesc,odPlanLabel,odPlanType,rtoOverdueText,odRentItemsAgg,odDepositItemsAgg,rtoCurrentBill,rtoFinalBill,rtoDueAmount,rtoSegments,odRenewSummary,odPeriodSummary,odRemainText,rtoFinalPayment,feeStatChannels,feeChannelBreakdown,feeSummary,rentOpen,depositOpen,totalOpen,showPayment,closeCashier,confirmPayment,orderRentItems,orderRentTotal,rentedPeriodsOf,feeRentOpenMap,feeRentKey,toggleFeeRent,feeRowRentItems,feeRowRentSum,paymentType,paymentBusy,payOfflineVisible,payTarget,openPayRenew,cancelRenew,requestCancelRenew,confirmCancelRenew,payRenewDirect,payRtoPeriod,openRtoRefund,refundPeriodLabel,showCancelRenewModal,cancelRenewTarget,cancelRenewLoading,openPayOrder,markRenewPaid,deductWallet,parseRp,formatNow,detailOpen,feeRowChannels,showRechargeOrder,rechargeOrder,rechargeStatusTag,payRechargeOrder,rechargeChannelText,fmtRp,openRechargeOrderFromList,openRechargeList,setRechargeFilter,showRechargeList,rechargeFilterTabs,rechargeFilterMap,rechargeFilter,currentRechargeList,dialRechargePhone,setRechargeRefundState,showCancelRechargeModal,cancelRechargeLoading,requestCancelRecharge,confirmCancelRecharge,rechargeCustomFlag,rechargeEnabledFlag,csReceptionFlag,autoRenewEntryVisible,renewEntryVisible,showOrderBottomBar,rechargeTiers,csPhones,storePhoneSheet,storePhoneList,openStorePhone,closeStorePhone,dialStorePhone,storeNavSheet,storeNavOptions,openStoreNav,closeStoreNav,pickStoreNav,batteryCount,setBatteryCount,chargeDevices,chargeUserPt,poiCenter,homeMapShift,fmtDist,showPoiSearch,poiQuery,poiResult,poiDisplay,openPoiSearch,closePoiSearch,poiOpen,poiInputOpen,poiInputQ,poiInputList,openPoiInput,closePoiInput,pickPoiInput,poiHistory,clearPoiHistory,poiLoc,poiRelocate,poiSearchEnter,uLocAppAuth,uLocService,uShowLocAppAuth,uShowLocService,uAllowLocAppAuth,uDenyLocAppAuth,uCancelLocService,uAllowLocService,setULocAppAuth,setULocService,uLocReady,uGoEnableLoc,openChargeList,openChargeListItem,showChargeList,chargeDevice,chargeDeviceSheet,openChargeDevice,closeChargeDevice,chargeFocusUser,openChargeNav,openChargeScan,showChargeOrder,showChargeOrderDetail,chargeOrderMinutes,chargePayType,chargeOrderInfo,chargeOrderAmount,chargeMaxMinutes,chargeDurationOptions,chargeEffectiveMinutes,fmtChargeMinutes,onChargeMinuteInput,commitChargeMinutes,openChargeOrder,closeChargeOrder,closeChargeOrderDetail,chargePickDuration,chargeAddMinutes,chargeSubMinutes,confirmChargeOrder,showChargeOrderList,currentChargeOrderList,chargeFilterTabs,chargeFilter,chargeFilterMap,chargeStatusTag,chargePayTag,openChargeOrderList,setChargeFilter,openChargeOrderFromList,showCancelChargeModal,cancelChargeLoading,requestCancelCharge,confirmCancelCharge,payChargeOrder,setLoggedIn,profileAccount,profileNickname,accDraft,nickDraft,accValid,nickValid,openAccountEdit,saveAccount,openNicknameEdit,saveNickname};}
 });
 
 app.directive('swipe-close',{mounted(el,b){var sx=0,sy=0;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(sx<40&&dx>60&&Math.abs(dy)<Math.abs(dx)*0.5)b.value()},{passive:true})}});

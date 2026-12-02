@@ -409,6 +409,7 @@
         "3": "Setelah semua angsuran terlambat dibayar, kendaraan otomatis dibuka."
       },
       "overdueReminder": "Pesanan telah berakhir, segera kembalikan ke toko",
+      "rtoOverdueReminder": "Ada angsuran yang terlambat. Segera lakukan pembayaran; keterlambatan dapat memengaruhi penggunaan kendaraan.",
       "countdownCancel": "Sisa {time}. Pesanan akan dibatalkan otomatis jika belum dibayar",
       "days7": "7 Hari",
       "unitDay": "Hari",
@@ -421,6 +422,7 @@
       "cancelRenew": "Batalkan Perpanjangan",
       "cancelRenewConfirm": "Batalkan perpanjangan ini? Tindakan ini tidak dapat diurungkan.",
       "pay": "Pembayaran",
+      "cashier": "Kasir",
       "payPartialRefund": "Pengembalian Sebagian",
       "payFullRefund": "Pengembalian Penuh",
       "payProcessing": "Sedang Membayar",
@@ -769,8 +771,6 @@
     },
     "rto": {
       "selfBuyout": "Beli Putus",
-      "buyoutTitle": "Konfirmasi beli putus",
-      "buyoutDesc": "Harga buyout {price} (termasuk {u} periode belum dibayar {unpaidAmount} + {n} periode tersisa × sewa per periode). Konfirmasi akan membayar sekaligus dan status menjadi \"Sudah dibeli\"; periode tersisa dibatalkan dan tidak ditagih lagi.",
       "buyoutBlocked": "Tidak ada periode yang dapat di-buyout",
       "buyoutSuccess": "Beli putus berhasil, pesanan kini “Sudah dibeli”",
       "buyoutPrice": "Harga beli putus"

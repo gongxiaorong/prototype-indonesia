@@ -409,6 +409,7 @@
         "3": "逾期账期全部支付后，车辆自动解锁"
       },
       "overdueReminder": "订单已到期，请及时前往门店归还",
+      "rtoOverdueReminder": "当前存在逾期账期，请尽快还款，逾期可能影响车辆使用",
       "countdownCancel": "剩余{time}，超时未支付，订单将自动取消",
       "days7": "7天",
       "unitDay": "天",
@@ -421,6 +422,7 @@
       "cancelRenew": "取消续租",
       "cancelRenewConfirm": "取消本次续租？取消后不可恢复。",
       "pay": "支付",
+      "cashier": "收银台",
       "payPartialRefund": "部分退款",
       "payFullRefund": "全部退款",
       "payProcessing": "支付中",
@@ -769,8 +771,6 @@
     },
     "rto": {
       "selfBuyout": "买断",
-      "buyoutTitle": "确认买断",
-      "buyoutDesc": "买断价 {price}（含未付 {u} 期 {unpaidAmount} + 剩余 {n} 期 × 每期租金）。确认后一次性支付并转为「已买断」，剩余账期作废、不再扣款。",
       "buyoutBlocked": "当前没有可买断的期次",
       "buyoutSuccess": "买断成功，订单已转为已买断",
       "buyoutPrice": "买断价"
