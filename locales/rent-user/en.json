@@ -432,6 +432,7 @@
       "overdue": "Overdue",
       "overdueUnpaid": "Overdue unpaid",
       "currentDue": "Due this period",
+      "nextDue": "Next due",
       "entryTotal": "{n} records",
       "entryUnpaid": "{n} unpaid",
       "entryOverdue": "{n} periods overdue",

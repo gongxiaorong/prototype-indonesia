@@ -313,6 +313,8 @@
       "perfNormal": "Normal",
       "perfStatus": "Fulfillment Status",
       "progressCardTitle": "Payment Progress",
+      "currentDueRent": "Due this period",
+      "nextDue": "Next due",
       "perfOverdue": "Overdue",
       "totalPeriods": "Total periods",
       "voided": "Voided",

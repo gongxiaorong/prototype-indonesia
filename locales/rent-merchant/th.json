@@ -313,6 +313,8 @@
       "perfNormal": "ปกติ",
       "perfStatus": "สถานะการปฏิบัติตาม",
       "progressCardTitle": "ความคืบหน้าการชำระ",
+      "currentDueRent": "ยอดที่ต้องชำระงวดนี้",
+      "nextDue": "ยอดที่ต้องชำระงวดถัดไป",
       "perfOverdue": "เกินกำหนด",
       "totalPeriods": "จำนวนงวดทั้งหมด",
       "voided": "ยกเลิกแล้ว",

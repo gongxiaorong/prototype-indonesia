@@ -313,6 +313,8 @@
       "perfNormal": "正常",
       "perfStatus": "履约状态",
       "progressCardTitle": "账期进度",
+      "currentDueRent": "本期应付",
+      "nextDue": "下期应付",
       "perfOverdue": "逾期",
       "totalPeriods": "总期数",
       "voided": "已作废",

@@ -432,6 +432,7 @@
       "overdue": "เกินกำหนด",
       "overdueUnpaid": "ค้างชำระเกินกำหนด",
       "currentDue": "ครบกำหนดงวดนี้",
+      "nextDue": "ครบกำหนดงวดถัดไป",
       "entryTotal": "{n} รายการ",
       "entryUnpaid": "ค้างชำระ {n} รายการ",
       "entryOverdue": "เกินกำหนด {n} งวด",

@@ -313,6 +313,8 @@
       "perfNormal": "Normal",
       "perfStatus": "Status Pemenuhan",
       "progressCardTitle": "Progres Pembayaran",
+      "currentDueRent": "Jatuh tempo periode ini",
+      "nextDue": "Jatuh tempo berikutnya",
       "perfOverdue": "Terlambat",
       "totalPeriods": "Total periode",
       "voided": "Dibatalkan",

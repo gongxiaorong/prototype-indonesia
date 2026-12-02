@@ -432,6 +432,7 @@
       "overdue": "Terlambat",
       "overdueUnpaid": "Tunggakan lewat tempo",
       "currentDue": "Jatuh tempo periode ini",
+      "nextDue": "Jatuh tempo berikutnya",
       "entryTotal": "{n} catatan",
       "entryUnpaid": "{n} belum dibayar",
       "entryOverdue": "{n} periode lewat tempo",

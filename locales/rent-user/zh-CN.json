@@ -432,6 +432,7 @@
       "overdue": "逾期",
       "overdueUnpaid": "逾期未付",
       "currentDue": "本期应付",
+      "nextDue": "下期应付",
       "entryTotal": "共{n}笔",
       "entryUnpaid": "{n}笔待付",
       "entryOverdue": "{n}期逾期",
