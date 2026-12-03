@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>雅迪租车 · 用户端 + 商户端</title>
+<!-- 资源提示：5 个 CDN 脚本全部来自这两个域，提前建连省掉串行 DNS/TLS -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="dns-prefetch" href="https://unpkg.com">
 <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime"></script>
 <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"
         onerror="this.onerror=null;this.src='https://unpkg.com/vue@3/dist/vue.global.prod.js'"></script>
@@ -26,6 +31,12 @@ body{font-family:var(--font-body)}
 .fd-enter-from,.fd-leave-to{opacity:0}
 .sh-enter-active,.sh-leave-active{transition:transform .3s cubic-bezier(.32,.72,0,1)}
 .sh-enter-from,.sh-leave-to{transform:translateY(100%)}
+/* 减少动效偏好：过渡改为瞬时完成（不做位移），spinner 放慢而非停转，仍能表达「进行中」 */
+@media (prefers-reduced-motion:reduce){
+  .fd-enter-active,.fd-leave-active,.sh-enter-active,.sh-leave-active,.item-enter-active,.toast-enter-active,.toast-leave-active,.tab-fade-enter-active,.tab-fade-leave-active{transition:none}
+  .fd-enter-from,.fd-leave-to,.sh-enter-from,.sh-leave-to,.item-enter-from,.toast-enter-from,.toast-leave-to,.tab-fade-enter-from,.tab-fade-leave-to{transform:none}
+  .animate-spin,.anim-spin,.yadi-loading .yadi-ring{animation-duration:6s!important}
+}
 .item-enter-active{transition:all .35s cubic-bezier(.32,.72,0,1)}
 .item-enter-from{opacity:0;transform:translateY(12px)}
 /* 底部弹窗触发器 */
@@ -211,7 +222,7 @@ body{font-family:var(--font-body)}
 .track-wheel-mask{position:absolute;left:0;right:0;top:50%;height:36px;margin-top:-18px;pointer-events:none;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5;background:rgba(43,63,95,.04)}
 :where(span):where(:has(> svg.lucide)){display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 /* ═══ 底部弹窗共享组件 token（registerSheetKit·见 AGENTS.md「底部弹窗规范」） ═══ */
-.sheet-mask{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.sheet-mask{position:absolute;inset:0;background:rgba(0,0,0,.4);overflow:hidden;overscroll-behavior:contain}
 .sheet-panel{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;max-height:60%;padding-bottom:max(24px,env(safe-area-inset-bottom));box-sizing:border-box}
 .sheet-panel-md{max-height:70%}
 .sheet-panel-lg{max-height:92%}
@@ -226,17 +237,17 @@ body{font-family:var(--font-body)}
 .sheet-btn{font-size:15px;cursor:pointer;user-select:none;flex-shrink:0}
 .sheet-btn-cancel{color:#999}
 .sheet-btn-confirm{color:var(--accent);font-weight:600}
-.sheet-scroll{flex:1;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.sheet-scroll{flex:1;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sheet-scroll::-webkit-scrollbar{display:none}
 .sheet-scroll{scrollbar-width:none}
 /* 内容行 token：搜索框 */
 .sheet-search{position:relative;margin:0 20px 12px;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:9999px;background:#F6F7F9;border:1px solid #E5E5E5;flex-shrink:0;box-sizing:border-box}
 /* 内容行 token：弹窗内容滚动区（统一 flex-1/min-h-0 + 隐藏滚动条） */
-.sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
 .sheet-body::-webkit-scrollbar{display:none}
 .sheet-footer{position:relative;flex-shrink:0}
 /* OptionSheet 单选列表 */
-.sheet-opt-list{flex:1;overflow-y:auto;min-height:0;padding:0 16px 4px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.sheet-opt-list{flex:1;overflow-y:auto;min-height:0;padding:0 16px 4px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sheet-opt-list::-webkit-scrollbar{display:none}
 .sheet-opt-list{scrollbar-width:none}
 .sheet-opt{width:100%;padding:14px 0;border-radius:12px;text-align:center;font-size:15px;cursor:pointer;transition:background .15s,color .15s;box-sizing:border-box}
@@ -2965,7 +2976,7 @@ body.host-single-m #root-user{display:none}
   <nav-bar :title="$t('user.profile.aboutUs')" border-color="#F0F0F0" data-page-node-id="AboutNavBar" @back="navBack()"></nav-bar>
   <div class="flex-1 overflow-y-auto min-h-0 conf-scroll-hide bg-white flex flex-col" style="touch-action:pan-y;-webkit-overflow-scrolling:touch" data-page-node-id="AboutScroll">
     <div class="flex flex-col items-center pt-[64px] shrink-0" data-page-node-id="AboutBrand">
-      <img src="images/logo.png" class="w-[96px] h-auto select-none" alt="YADEA" draggable="false" data-page-node-id="AboutLogo">
+      <img src="images/logo.png" width="150" height="150" class="w-[96px] h-auto select-none" alt="YADEA" draggable="false" data-page-node-id="AboutLogo">
       <div class="mt-6 text-[20px] font-semibold" style="color:#1A1A1A" data-page-node-id="AboutBrandName">YADEA ChargeGo</div>
       <div class="mt-3 text-[14px]" style="color:#999999" data-page-node-id="AboutVersion">{{ $t('user.about.currentVersion') }}：V1.3.2</div>
     </div>
@@ -9365,7 +9376,7 @@ function registerSheetKit(app){
     emits:['close','confirm'],
     computed:{sizeCls(){return this.size==='md'?'sheet-panel-md':this.size==='lg'?'sheet-panel-lg':''}},
     /* 单根节点：避免 fragment 多根导致 transition 无法正确渲染 */
-    template:'<div class="sheet-root"><transition name="fd"><div v-if="open" class="sheet-mask" :style="{zIndex:maskZ}" :data-od-id="oid||undefined" @click.self="$emit(\'close\')"></div></transition><transition name="sh"><div v-if="open" class="sheet-panel" :class="sizeCls" :style="{zIndex:maskZ+1,maxHeight:maxH||\'\'}" :data-od-id="panelOid||undefined" v-sheet-drag="()=>$emit(\'close\')"><div v-if="handle" class="sheet-handle"></div><div class="sheet-head" :class="type===\'B\'?\'sheet-head-b\':\'sheet-head-a\'"><template v-if="type===\'B\'"><div class="sheet-btn sheet-btn-cancel" @click="$emit(\'close\')">{{ $t(\'common.action.cancel\') }}</div><span class="sheet-title">{{ title }}</span><div class="sheet-btn sheet-btn-confirm" @click="$emit(\'confirm\')">{{ $t(\'common.action.confirm\') }}</div></template><template v-else><span class="sheet-title">{{ title }}</span><div v-if="showX" class="sheet-x" @click="$emit(\'close\')"><span v-html="luci(\'x\',\'w-5 h-5 text-[#999]\')"></span></div></template></div><div class="sheet-scroll"><slot></slot></div><div class="sheet-footer"><slot name="footer"></slot></div></div></transition></div>'
+    template:'<div class="sheet-root"><transition name="fd"><div v-if="open" class="sheet-mask" :style="{zIndex:maskZ}" :data-od-id="oid||undefined" @click.self="$emit(\'close\')"></div></transition><transition name="sh"><div v-if="open" class="sheet-panel" role="dialog" aria-modal="true" :aria-label="title||undefined" :class="sizeCls" :style="{zIndex:maskZ+1,maxHeight:maxH||\'\'}" :data-od-id="panelOid||undefined" v-sheet-drag="()=>$emit(\'close\')"><div v-if="handle" class="sheet-handle"></div><div class="sheet-head" :class="type===\'B\'?\'sheet-head-b\':\'sheet-head-a\'"><template v-if="type===\'B\'"><div class="sheet-btn sheet-btn-cancel" @click="$emit(\'close\')">{{ $t(\'common.action.cancel\') }}</div><span class="sheet-title">{{ title }}</span><div class="sheet-btn sheet-btn-confirm" @click="$emit(\'confirm\')">{{ $t(\'common.action.confirm\') }}</div></template><template v-else><span class="sheet-title">{{ title }}</span><div v-if="showX" class="sheet-x" @click="$emit(\'close\')"><span v-html="luci(\'x\',\'w-5 h-5 text-[#999]\')"></span></div></template></div><div class="sheet-scroll"><slot></slot></div><div class="sheet-footer"><slot name="footer"></slot></div></div></transition></div>'
   });
   /* OptionSheet：单选列表（options=[{value,label}]，v-model 选中值，@select=value，@close=关闭出口） */
   app.component('option-sheet',{
@@ -9374,7 +9385,7 @@ function registerSheetKit(app){
     emits:['update:modelValue','select','close'],
     /* options 支持统一 [{value,label}]，也支持纯字符串/数字数组（此时 value=下标、label=元素本身） */
     methods:{labelOf:function(o){return (o&&o.label!=null)?o.label:o},valOf:function(o,i){return (o&&o.value!=null)?o.value:i},isOn:function(o,i){return this.modelValue!=null&&this.modelValue===this.valOf(o,i)},pick:function(o,i){var v=this.valOf(o,i);this.$emit('update:modelValue',v);this.$emit('select',v)}},
-    template:'<div class="sheet-root"><transition name="fd"><div v-if="open" class="sheet-mask" :style="{zIndex:maskZ}" :data-od-id="oid||undefined" @click.self="$emit(\'close\')"></div></transition><transition name="sh"><div v-if="open" class="sheet-panel" :class="size===\'md\'?\'sheet-panel-md\':size===\'lg\'?\'sheet-panel-lg\':\'\'" :style="{zIndex:maskZ+1}" :data-od-id="panelOid||undefined" v-sheet-drag="()=>$emit(\'close\')"><div v-if="handle" class="sheet-handle"></div><div class="sheet-head sheet-head-a"><span class="sheet-title">{{ title }}</span><div v-if="showX" class="sheet-x" @click="$emit(\'close\')"><span v-html="luci(\'x\',\'w-5 h-5 text-[#999]\')"></span></div></div><div class="sheet-opt-list"><div v-for="(o,i) in options" :key="i" class="sheet-opt" :class="isOn(o,i)?\'sheet-opt-on\':\'sheet-opt-off\'" @click="pick(o,i)">{{ labelOf(o) }}</div></div></div></transition></div>'
+    template:'<div class="sheet-root"><transition name="fd"><div v-if="open" class="sheet-mask" :style="{zIndex:maskZ}" :data-od-id="oid||undefined" @click.self="$emit(\'close\')"></div></transition><transition name="sh"><div v-if="open" class="sheet-panel" role="dialog" aria-modal="true" :aria-label="title||undefined" :class="size===\'md\'?\'sheet-panel-md\':size===\'lg\'?\'sheet-panel-lg\':\'\'" :style="{zIndex:maskZ+1}" :data-od-id="panelOid||undefined" v-sheet-drag="()=>$emit(\'close\')"><div v-if="handle" class="sheet-handle"></div><div class="sheet-head sheet-head-a"><span class="sheet-title">{{ title }}</span><div v-if="showX" class="sheet-x" @click="$emit(\'close\')"><span v-html="luci(\'x\',\'w-5 h-5 text-[#999]\')"></span></div></div><div class="sheet-opt-list"><div v-for="(o,i) in options" :key="i" class="sheet-opt" :class="isOn(o,i)?\'sheet-opt-on\':\'sheet-opt-off\'" @click="pick(o,i)">{{ labelOf(o) }}</div></div></div></transition></div>'
    });   /* NavBar：顶部导航栏（返回按钮 + 居中标题 + 右侧 32px 动作槽）。左右恒 32px 对称，标题 flex-1 text-center 恒居中，
       不再受左右按钮宽度影响（禁止 mr-* 补偿式头部）。
       用法：<nav-bar border-color="#F0F0F0" title="车辆详情" @back="navBack()"></nav-bar>；右侧动作 <template #right>（内容需在 32px 内：单图标或 2 字文本按钮）；
@@ -9398,7 +9409,7 @@ function registerSheetKit(app){
      name:'confirm-dialog',
      props:{open:{default:false},title:{type:String,default:''},desc:{type:String,default:''},loading:{type:Boolean,default:false},z:{type:Number,default:2000},oid:{type:String,default:''},maskClose:{type:Boolean,default:true},showX:{type:Boolean,default:true},confirmBg:{type:String,default:'#2B3F5F'},confirmText:{type:String,default:null},cancelText:{type:String,default:null}},
      emits:['close','confirm'],
-     template:'<div class="sheet-root"><transition name="fd"><div v-if="open" data-cp class="absolute inset-0 flex items-center justify-center" :style="{zIndex:z,background:\'rgba(0,0,0,.45)\'}" :data-od-id="oid||undefined" @click.self="maskClose&&!loading&&$emit(\'close\')"><div class="relative bg-white rounded-xl w-[300px] px-5 pt-6 pb-4 flex flex-col gap-3 overflow-hidden" style="box-shadow:0 4px 12px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.12)"><div v-if="showX" data-cp class="absolute right-3 top-3 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer text-[#999] active:bg-[#F6F7F9]" @click="!loading&&$emit(\'close\')"><span v-html="luci(\'x\',\'w-5 h-5\')"></span></div><div class="text-[17px] font-bold text-center">{{ title }}</div><div v-if="desc" class="text-sm text-[#666] text-center leading-relaxed">{{ desc }}</div><slot></slot><div class="flex gap-3 mt-2"><div v-if="cancelText!==\'\'" data-cp :class="[\'flex-1 py-3 rounded-xl text-[15px] font-medium text-center transition-colors\',loading?\'opacity-40 cursor-not-allowed\':\'cursor-pointer active:bg-[#F6F7F9]\']" style="border:1px solid #E5E5E5;background:#fff" @click="!loading&&$emit(\'close\')">{{ cancelText||$t(\'common.action.cancel\') }}</div><div data-cp :class="[\'flex-1 py-3 rounded-xl text-white text-[15px] font-semibold text-center transition-colors\',loading?\'opacity-40 cursor-not-allowed\':\'active:opacity-90\']" :style="{background:confirmBg}" @click="!loading&&$emit(\'confirm\')">{{ confirmText||$t(\'common.action.confirmLabel\') }}</div></div><div v-if="loading" class="absolute inset-0 flex items-center justify-center" style="background:rgba(255,255,255,.7);backdrop-filter:blur(2px)"><div class="flex flex-col items-center gap-2"><svg class="animate-spin" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#E5E5E5" stroke-width="3"/><path d="M14 3a11 11 0 0 1 11 11" stroke="#2B3F5F" stroke-width="3" stroke-linecap="round"/></svg><div class="text-[12px] text-[#999]">{{ $t(\'common.status.processing\') }}...</div></div></div></div></div></transition></div>'
+     template:'<div class="sheet-root"><transition name="fd"><div v-if="open" data-cp class="absolute inset-0 flex items-center justify-center" :style="{zIndex:z,background:\'rgba(0,0,0,.45)\'}" :data-od-id="oid||undefined" @click.self="maskClose&&!loading&&$emit(\'close\')"><div class="relative bg-white rounded-xl w-[300px] px-5 pt-6 pb-4 flex flex-col gap-3 overflow-hidden" role="dialog" aria-modal="true" :aria-label="title||undefined" style="box-shadow:0 4px 12px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.12)"><div v-if="showX" data-cp class="absolute right-3 top-3 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer text-[#999] active:bg-[#F6F7F9]" @click="!loading&&$emit(\'close\')"><span v-html="luci(\'x\',\'w-5 h-5\')"></span></div><div class="text-[17px] font-bold text-center">{{ title }}</div><div v-if="desc" class="text-sm text-[#666] text-center leading-relaxed">{{ desc }}</div><slot></slot><div class="flex gap-3 mt-2"><div v-if="cancelText!==\'\'" data-cp :class="[\'flex-1 py-3 rounded-xl text-[15px] font-medium text-center transition-colors\',loading?\'opacity-40 cursor-not-allowed\':\'cursor-pointer active:bg-[#F6F7F9]\']" style="border:1px solid #E5E5E5;background:#fff" @click="!loading&&$emit(\'close\')">{{ cancelText||$t(\'common.action.cancel\') }}</div><div data-cp :class="[\'flex-1 py-3 rounded-xl text-white text-[15px] font-semibold text-center transition-colors\',loading?\'opacity-40 cursor-not-allowed\':\'active:opacity-90\']" :style="{background:confirmBg}" @click="!loading&&$emit(\'confirm\')">{{ confirmText||$t(\'common.action.confirmLabel\') }}</div></div><div v-if="loading" class="absolute inset-0 flex items-center justify-center" style="background:rgba(255,255,255,.7);backdrop-filter:blur(2px)"><div class="flex flex-col items-center gap-2"><svg class="animate-spin" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#E5E5E5" stroke-width="3"/><path d="M14 3a11 11 0 0 1 11 11" stroke="#2B3F5F" stroke-width="3" stroke-linecap="round"/></svg><div class="text-[12px] text-[#999]">{{ $t(\'common.status.processing\') }}...</div></div></div></div></div></transition></div>'
    });
    /* LoadingOverlay：全屏 loading 遮罩（fd 淡入 + 品牌 yadi-loading 或 spinner + 可选文案）。
       用法：<loading-overlay :open="showXLoading" oid="xx-loading"></loading-overlay>；brand 模式渲染品牌圆环+logo（与品牌 loading 一致）；
@@ -9406,7 +9417,7 @@ function registerSheetKit(app){
    app.component('loading-overlay',{
      name:'loading-overlay',
      props:{open:{default:false},z:{type:Number,default:3000},text:{type:String,default:''},bg:{type:String,default:'rgba(255,255,255,.7)'},brand:{type:Boolean,default:false},oid:{type:String,default:''}},
-     template:'<div class="sheet-root"><transition name="fd"><div v-if="open" class="absolute inset-0 flex items-center justify-center" :style="{zIndex:z,background:bg}" :data-od-id="oid||undefined"><div v-if="brand" class="yadi-loading"><span class="yadi-ring"></span><img class="yadi-logo" src="images/logo.png" alt="logo"></div><div v-else class="flex flex-col items-center gap-2"><svg class="animate-spin" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#E5E5E5" stroke-width="3"/><path d="M14 3a11 11 0 0 1 11 11" stroke="#2B3F5F" stroke-width="3" stroke-linecap="round"/></svg><div v-if="text" class="text-[12px] text-[#999]">{{ text }}</div></div></div></transition></div>'
+     template:'<div class="sheet-root"><transition name="fd"><div v-if="open" class="absolute inset-0 flex items-center justify-center" :style="{zIndex:z,background:bg}" :data-od-id="oid||undefined"><div v-if="brand" class="yadi-loading"><span class="yadi-ring"></span><img class="yadi-logo" src="images/logo.png" width="150" height="150" alt="logo"></div><div v-else class="flex flex-col items-center gap-2"><svg class="animate-spin" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#E5E5E5" stroke-width="3"/><path d="M14 3a11 11 0 0 1 11 11" stroke="#2B3F5F" stroke-width="3" stroke-linecap="round"/></svg><div v-if="text" class="text-[12px] text-[#999]">{{ text }}</div></div></div></transition></div>'
    });
   /* ImageViewer：黑底资料预览内容（放在 <page trans="fd"> 壳内使用，双端共用）。
      用法：<page :open="previewImage" :z="2500" trans="fd" oid="image-preview"><image-viewer :src="previewImage" @close="previewImage=null"></image-viewer></page>；
