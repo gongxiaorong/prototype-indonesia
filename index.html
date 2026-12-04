@@ -7125,14 +7125,7 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <!-- 预设排序：只重排当前列表，仍需点「保存」才写回；再次点击已选项取消选中且不改变当前顺序 -->
-<bottom-sheet :open="gsPresetOpen" :title="$t('merchant.goodsSort.preset')" :mask-z="620" max-h="50%" panel-oid="gs-preset-sheet" @close="gsPresetOpen=false">
-<div class="px-4 pb-2">
-<div v-for="o in gsPresetOptions" :key="o.v" data-cp @click="gsApplyPreset(o.v)" class="flex items-center px-2 py-3.5 cursor-pointer active:bg-[#F6F7F9]" style="border-bottom:1px solid #EDEDED" :data-od-id="'gs-preset-'+o.v">
-<span class="flex-1 text-[15px]" :style="gsPreset===o.v?{color:'var(--link)',fontWeight:'600'}:{color:'#111'}">{{ o.l }}</span>
-<span v-if="gsPreset===o.v" v-html="luci('check','w-5 h-5 text-[var(--link)]')"></span>
-</div>
-</div>
-</bottom-sheet>
+<option-sheet :open="gsPresetOpen" :title="$t('merchant.goodsSort.preset')" :options="gsPresetOptions.map(o=>({value:o.v,label:o.l}))" :model-value="gsPreset" :mask-z="620" panel-oid="gs-preset-sheet" @select="gsApplyPreset" @close="gsPresetOpen=false"></option-sheet>
 
 <page :open="profileSub==='pkgEdit'" :z="510" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.profile.packageEdit')" border-color="#F0F0F0" @back="goBack"></nav-bar>
@@ -8598,7 +8591,21 @@ body.host-single-m #root-user{display:none}
             <span class="demo-ops-link" data-cp @click="setPermGroup(g.codes,false)">无</span>
           </div>
         </div>
-        <div class="demo-ops-chips">
+        <template v-if="g.subgroups&&g.subgroups.length">
+          <div v-for="sg in g.subgroups" :key="sg.id" class="demo-ops-perm-g">
+            <div class="demo-ops-row">
+              <div class="demo-ops-label" style="margin:0">{{ sg.name }}</div>
+              <div class="flex gap-2">
+                <span class="demo-ops-link" data-cp @click="setPermGroup(sg.codes,true)">全</span>
+                <span class="demo-ops-link" data-cp @click="setPermGroup(sg.codes,false)">无</span>
+              </div>
+            </div>
+            <div class="demo-ops-chips">
+              <div v-for="p in sg.items" :key="p.c" class="demo-ops-chip" :class="can(p.c)?'is-on':'is-off'" data-cp @click="togglePerm(p.c)" :title="p.c">{{ p.n }}<span class="demo-ops-chip-code">{{ p.c }}</span><span class="demo-ops-chip-copy" v-html="luci('copy','w-3 h-3')" data-cp @click.stop="copyPermCode(p.c)" title="复制 code+页面路径"></span></div>
+            </div>
+          </div>
+        </template>
+        <div v-else class="demo-ops-chips">
           <div v-for="p in g.items" :key="p.c" class="demo-ops-chip" :class="can(p.c)?'is-on':'is-off'" data-cp @click="togglePerm(p.c)" :title="p.c">{{ p.n }}<span class="demo-ops-chip-code">{{ p.c }}</span><span class="demo-ops-chip-copy" v-html="luci('copy','w-3 h-3')" data-cp @click.stop="copyPermCode(p.c)" title="复制 code+页面路径"></span></div>
         </div>
       </div>
@@ -12661,7 +12668,7 @@ const permGroups=[
   {id:'ordBatt',name:'电池订单',codes:['order.battery.list','order.battery.detail'],items:[
     {c:'order.battery.list',n:'订单列表'},{c:'order.battery.detail',n:'订单详情'}
   ]},
-  {id:'ordPkg',name:'商品订单',codes:['order.package.list','order.package.detail'],items:[
+  {id:'ordPkg',name:'套餐订单',codes:['order.package.list','order.package.detail'],items:[
     {c:'order.package.list',n:'订单列表'},{c:'order.package.detail',n:'订单详情'}
   ]},
   {id:'ro',name:'充值订单',codes:['recharge_order.list','recharge_order.detail'],items:[
@@ -12670,26 +12677,68 @@ const permGroups=[
   {id:'chargeOrd',name:'充电设备',codes:['charge_device.list','charge_device.detail'],items:[
     {c:'charge_device.list',n:'设备列表'},{c:'charge_device.detail',n:'设备详情'}
   ]},
-  {id:'user',name:'用户管理',codes:['user.list','user.detail'],items:[
+  {id:'common',name:'常用功能',codes:['user.list','user.detail'],items:[
     {c:'user.list',n:'用户列表'},{c:'user.detail',n:'用户详情'}
+  ],subgroups:[
+    {id:'userMgr',name:'用户管理',codes:['user.list','user.detail'],items:[
+      {c:'user.list',n:'用户列表'},{c:'user.detail',n:'用户详情'}
+    ]}
   ]},
-  {id:'sys',name:'我的',codes:['model.list','model.edit','batt_model.list','batt_model.edit','package.list','package.add','package.edit','account.list','account.detail','account.add','account.edit','account.status.disable','account.status.enable','position.list','position.detail','position.add','position.edit','position.delete','order_config.detail','order_config.edit','msg_notice.detail','msg_notice.edit','cs_info.list','cs_info.add','cs_info.edit','cs_info.delete','recharge.list','recharge.add','recharge.edit','recharge.delete'],items:[
-    {c:'model.list',n:'车型列表'},{c:'model.edit',n:'编辑车型'},{c:'batt_model.list',n:'电池型号列表'},{c:'batt_model.edit',n:'编辑电池型号'},{c:'package.list',n:'商品列表'},{c:'package.add',n:'新增商品'},{c:'package.edit',n:'编辑商品'},
-    {c:'account.list',n:'账号列表'},{c:'account.detail',n:'账号详情'},{c:'account.add',n:'新增账号'},{c:'account.edit',n:'编辑账号'},{c:'account.status.disable',n:'禁用账号'},{c:'account.status.enable',n:'启用账号'},
-    {c:'position.list',n:'职位列表'},{c:'position.detail',n:'职位详情'},{c:'position.add',n:'新增职位'},{c:'position.edit',n:'编辑职位'},{c:'position.delete',n:'删除职位'},
+  {id:'model',name:'型号管理',codes:['model.list','model.edit','batt_model.list','batt_model.edit'],items:[
+    {c:'model.list',n:'车型列表'},{c:'model.edit',n:'编辑车型'},{c:'batt_model.list',n:'电池型号列表'},{c:'batt_model.edit',n:'编辑电池型号'}
+  ],subgroups:[
+    {id:'vehicleModel',name:'车型管理',codes:['model.list','model.edit'],items:[
+      {c:'model.list',n:'车型列表'},{c:'model.edit',n:'编辑车型'}
+    ]},
+    {id:'battModel',name:'电池型号管理',codes:['batt_model.list','batt_model.edit'],items:[
+      {c:'batt_model.list',n:'电池型号列表'},{c:'batt_model.edit',n:'编辑电池型号'}
+    ]}
+  ]},
+  {id:'package',name:'套餐管理',codes:['package.list','package.add','package.edit'],items:[
+    {c:'package.list',n:'套餐列表'},{c:'package.add',n:'新增套餐'},{c:'package.edit',n:'编辑套餐'}
+  ]},
+  {id:'ops',name:'运营配置',codes:['order_config.detail','order_config.edit','msg_notice.detail','msg_notice.edit','cs_info.list','cs_info.add','cs_info.edit','cs_info.delete','recharge.list','recharge.add','recharge.edit','recharge.delete'],items:[
     {c:'order_config.detail',n:'订单配置'},{c:'order_config.edit',n:'编辑配置'},
     {c:'msg_notice.detail',n:t('common.label.messageNotify')},{c:'msg_notice.edit',n:t('merchant.profile.editPushConfig')},
     {c:'cs_info.list',n:'客服列表'},{c:'cs_info.add',n:'新增客服'},{c:'cs_info.edit',n:'编辑客服'},{c:'cs_info.delete',n:'删除客服'},
     {c:'recharge.list',n:'充值配置列表'},{c:'recharge.add',n:'新增充值配置'},{c:'recharge.edit',n:'编辑充值配置'},{c:'recharge.delete',n:'删除充值配置'}
+  ],subgroups:[
+    {id:'orderConfig',name:'订单配置',codes:['order_config.detail','order_config.edit'],items:[
+      {c:'order_config.detail',n:'订单配置'},{c:'order_config.edit',n:'编辑配置'}
+    ]},
+    {id:'msgNotice',name:'消息通知',codes:['msg_notice.detail','msg_notice.edit'],items:[
+      {c:'msg_notice.detail',n:t('common.label.messageNotify')},{c:'msg_notice.edit',n:t('merchant.profile.editPushConfig')}
+    ]},
+    {id:'csInfo',name:'客服信息',codes:['cs_info.list','cs_info.add','cs_info.edit','cs_info.delete'],items:[
+      {c:'cs_info.list',n:'客服列表'},{c:'cs_info.add',n:'新增客服'},{c:'cs_info.edit',n:'编辑客服'},{c:'cs_info.delete',n:'删除客服'}
+    ]},
+    {id:'rechargeCfg',name:'充值配置',codes:['recharge.list','recharge.add','recharge.edit','recharge.delete'],items:[
+      {c:'recharge.list',n:'充值配置列表'},{c:'recharge.add',n:'新增充值配置'},{c:'recharge.edit',n:'编辑充值配置'},{c:'recharge.delete',n:'删除充值配置'}
+    ]}
+  ]},
+  {id:'system',name:'系统管理',codes:['account.list','account.detail','account.add','account.edit','account.status.disable','account.status.enable','position.list','position.detail','position.add','position.edit','position.delete'],items:[
+    {c:'account.list',n:'账号列表'},{c:'account.detail',n:'账号详情'},{c:'account.add',n:'新增账号'},{c:'account.edit',n:'编辑账号'},{c:'account.status.disable',n:'禁用账号'},{c:'account.status.enable',n:'启用账号'},
+    {c:'position.list',n:'职位列表'},{c:'position.detail',n:'职位详情'},{c:'position.add',n:'新增职位'},{c:'position.edit',n:'编辑职位'},{c:'position.delete',n:'删除职位'}
+  ],subgroups:[
+    {id:'account',name:'账号管理',codes:['account.list','account.detail','account.add','account.edit','account.status.disable','account.status.enable'],items:[
+      {c:'account.list',n:'账号列表'},{c:'account.detail',n:'账号详情'},{c:'account.add',n:'新增账号'},{c:'account.edit',n:'编辑账号'},{c:'account.status.disable',n:'禁用账号'},{c:'account.status.enable',n:'启用账号'}
+    ]},
+    {id:'position',name:'职位管理',codes:['position.list','position.detail','position.add','position.edit','position.delete'],items:[
+      {c:'position.list',n:'职位列表'},{c:'position.detail',n:'职位详情'},{c:'position.add',n:'新增职位'},{c:'position.edit',n:'编辑职位'},{c:'position.delete',n:'删除职位'}
+    ]}
   ]}
 ];
 function pickPermGroup(id,codeFilter){
   const g=permGroups.find(x=>x.id===id);if(!g)return null;
-  if(!codeFilter||!codeFilter.length)return{id:g.id,name:g.name,codes:[...g.codes],items:g.items.map(i=>({...i}))};
+  if(!codeFilter||!codeFilter.length)return{id:g.id,name:g.name,codes:[...g.codes],items:g.items.map(i=>({...i})),subgroups:(g.subgroups||[]).map(sg=>({...sg,codes:[...sg.codes],items:sg.items.map(i=>({...i}))}))};
   const set=new Set(codeFilter);
   const items=g.items.filter(i=>set.has(i.c));
-  if(!items.length)return null;
-  return{id:g.id,name:g.name,codes:items.map(i=>i.c),items};
+  const subgroups=(g.subgroups||[]).map(sg=>{
+    const sitems=sg.items.filter(i=>set.has(i.c));
+    return sitems.length?{...sg,codes:sitems.map(i=>i.c),items:sitems}:null;
+  }).filter(Boolean);
+  if(!items.length&&!subgroups.length)return null;
+  return{id:g.id,name:g.name,codes:items.map(i=>i.c),items,subgroups};
 }
 const demoPagePermCtx=computed(()=>{
   if(showLogin.value)return{title:'欢迎登录',groups:[]};
@@ -12748,28 +12797,28 @@ const demoPagePermCtx=computed(()=>{
     if(sub==='aDetail'||sub==='aAdd'||sub==='aEdit'||ov==='account'){
       /* 列表页不露 account.list（入口在「我的」菜单）；详情页不露 account.detail */
       const codes=sub==='aAdd'?['account.add']:sub==='aEdit'?['account.edit','account.status.disable','account.status.enable']:sub==='aDetail'?['account.edit','account.status.disable','account.status.enable']:['account.detail','account.add','account.edit','account.status.disable','account.status.enable'];
-      return{title:sub==='aAdd'?'新增账号':sub==='aEdit'?'编辑账号':sub==='aDetail'?'账号详情':'账号管理',groups:[pickPermGroup('sys',codes)].filter(Boolean)};
+      return{title:sub==='aAdd'?'新增账号':sub==='aEdit'?'编辑账号':sub==='aDetail'?'账号详情':'账号管理',groups:[pickPermGroup('system',codes)].filter(Boolean)};
     }
     if(sub==='pDetail'||sub==='pAdd'||sub==='pEdit'||ov==='pos'){
       const codes=sub==='pAdd'?['position.add']:sub==='pEdit'?['position.edit','position.delete']:sub==='pDetail'?['position.add','position.edit','position.delete']:['position.detail','position.add','position.edit','position.delete'];
-      return{title:sub==='pAdd'?'新增职位':sub==='pEdit'?'编辑职位':sub==='pDetail'?'职位详情':'职位管理',groups:[pickPermGroup('sys',codes)].filter(Boolean)};
+      return{title:sub==='pAdd'?'新增职位':sub==='pEdit'?'编辑职位':sub==='pDetail'?'职位详情':'职位管理',groups:[pickPermGroup('system',codes)].filter(Boolean)};
     }
     /* 车型列表页不露 model.list */
-    if(ov==='model')return{title:'车型',groups:[pickPermGroup('sys',['model.edit'])].filter(Boolean)};
+    if(ov==='model')return{title:'车型',groups:[pickPermGroup('model',['model.edit'])].filter(Boolean)};
     /* 电池型号管理 */
-    if(ov==='battModel')return{title:'电池型号管理',groups:[pickPermGroup('sys',['batt_model.edit'])].filter(Boolean)};
+    if(ov==='battModel')return{title:'电池型号管理',groups:[pickPermGroup('model',['batt_model.edit'])].filter(Boolean)};
     /* 套餐管理 */
-    if(sub==='pkgEdit'||sub==='pkgAdd'||ov==='package')return{title:sub==='pkgEdit'?'编辑商品':sub==='pkgAdd'?'新增商品':'商品管理',groups:[pickPermGroup('sys',sub==='pkgEdit'?['package.edit']:sub==='pkgAdd'?['package.add']:['package.add','package.edit'])].filter(Boolean)};
+    if(sub==='pkgEdit'||sub==='pkgAdd'||ov==='package')return{title:sub==='pkgEdit'?'编辑套餐':sub==='pkgAdd'?'新增套餐':'套餐管理',groups:[pickPermGroup('package',sub==='pkgEdit'?['package.edit']:sub==='pkgAdd'?['package.add']:['package.add','package.edit'])].filter(Boolean)};
     /* 客服列表页不露 cs_info.list */
-    if(sub==='csEdit'||ov==='cs')return{title:sub==='csEdit'?(csIdx.value===-1?'新增客服':'编辑客服'):'客服信息',groups:[pickPermGroup('sys',sub==='csEdit'?(csIdx.value===-1?['cs_info.add']:['cs_info.edit','cs_info.delete']):['cs_info.add','cs_info.edit','cs_info.delete'])].filter(Boolean)};
+    if(sub==='csEdit'||ov==='cs')return{title:sub==='csEdit'?(csIdx.value===-1?'新增客服':'编辑客服'):'客服信息',groups:[pickPermGroup('ops',sub==='csEdit'?(csIdx.value===-1?['cs_info.add']:['cs_info.edit','cs_info.delete']):['cs_info.add','cs_info.edit','cs_info.delete'])].filter(Boolean)};
     /* 已在配置页：不露 order_config.detail（入口在「我的」） */
-    if(ov==='config')return{title:'订单配置',groups:[pickPermGroup('sys',['order_config.edit'])].filter(Boolean)};
-    if(ov==='msg')return{title:'消息推送',groups:[pickPermGroup('sys',['msg_notice.edit'])].filter(Boolean)};
-    if(ov==='recharge'||sub==='rechargeEdit')return{title:sub==='rechargeEdit'?(rechargeIdx.value===-1?'新增充值配置':'编辑充值配置'):'充值配置',groups:[pickPermGroup('sys',sub==='rechargeEdit'?[rechargeIdx.value===-1?'recharge.add':'recharge.edit']:['recharge.add','recharge.edit','recharge.delete'])].filter(Boolean)};
+    if(ov==='config')return{title:'订单配置',groups:[pickPermGroup('ops',['order_config.edit'])].filter(Boolean)};
+    if(ov==='msg')return{title:'消息推送',groups:[pickPermGroup('ops',['msg_notice.edit'])].filter(Boolean)};
+    if(ov==='recharge'||sub==='rechargeEdit')return{title:sub==='rechargeEdit'?(rechargeIdx.value===-1?'新增充值配置':'编辑充值配置'):'充值配置',groups:[pickPermGroup('ops',sub==='rechargeEdit'?[rechargeIdx.value===-1?'recharge.add':'recharge.edit']:['recharge.add','recharge.edit','recharge.delete'])].filter(Boolean)};
     if(ov==='store')return{title:'切换门店',groups:[]};
     if(ov==='user'||sub==='userDetail'){
       const uc=sub==='userDetail'?[]:['user.detail'];
-      return{title:sub==='userDetail'?'用户详情':'用户管理',groups:[pickPermGroup('user',uc)].filter(Boolean)}
+      return{title:sub==='userDetail'?'用户详情':'用户管理',groups:[pickPermGroup('common',uc)].filter(Boolean)}
     }
     if(ov==='info'||ov==='settings'||sub==='lang'||sub==='bindPhone'||sub==='bindEmail'||sub==='pwdVerify'||sub==='pwdReset')return{title:ov==='settings'||sub==='lang'?'系统设置':ov==='info'?'个人信息':'我的',groups:[]};
     /* 消息中心 / 账号级通知偏好：均为查看/个人偏好，不挂权限节点 */
@@ -12777,19 +12826,25 @@ const demoPagePermCtx=computed(()=>{
       if(ov==='mcNotify'||ov==='mcNotifyOs'||ov==='mcNotifyEmail'||ov==='mcNotifyCenter')return{title:t('merchant.message.prefsTitle'),groups:[]};
       /* 其它未登记的二级页：不展示任何权限组（避免误显示「我的」） */
       if(ov)return{title:'',groups:[]};
-      /* 我的根页：10 个菜单入口码按页面菜单顺序展示（经营管理→员工与用户→运营配置） */
-      return{title:'我的',groups:[{id:'profileRoot',name:'我的',codes:['model.list','batt_model.list','package.list','account.list','position.list','user.list','order_config.detail','msg_notice.detail','cs_info.list','recharge.list'],items:[
-      {c:'model.list',n:'车型'},{c:'batt_model.list',n:'电池型号'},{c:'package.list',n:'商品管理'},
-      {c:'account.list',n:'账号管理'},{c:'position.list',n:'职位管理'},{c:'user.list',n:'用户管理'},
-      {c:'order_config.detail',n:'订单配置'},{c:'msg_notice.detail',n:'消息推送'},{c:'cs_info.list',n:'客服信息'},{c:'recharge.list',n:'充值配置'}
-    ]}].filter(Boolean)};
+      /* 我的根页：按当前 5 个板块分组展示 */
+      return{title:'我的',groups:[
+        pickPermGroup('common',['user.list']),
+        pickPermGroup('model',['model.list','batt_model.list']),
+        pickPermGroup('package',['package.list']),
+        pickPermGroup('ops',['order_config.detail','msg_notice.detail','cs_info.list','recharge.list']),
+        pickPermGroup('system',['account.list','position.list'])
+      ].filter(Boolean)};
   }
   return{title:'-',groups:[]};
 });
 const demoPagePermGroups=computed(()=>(demoPagePermCtx.value.groups||[]).map(g=>{
   const items=(g.items||[]).filter(i=>!TAB_PERM_CODES.includes(i.c));
-  if(!items.length)return null;
-  return{id:g.id,name:g.name,codes:items.map(i=>i.c),items};
+  const subgroups=(g.subgroups||[]).map(sg=>{
+    const sitems=(sg.items||[]).filter(i=>!TAB_PERM_CODES.includes(i.c));
+    return sitems.length?{...sg,codes:sitems.map(i=>i.c),items:sitems}:null;
+  }).filter(Boolean);
+  if(!items.length&&!subgroups.length)return null;
+  return{id:g.id,name:g.name,codes:items.map(i=>i.c),items,subgroups};
 }).filter(Boolean));
 const demoPagePermTitle=computed(()=>demoPagePermCtx.value.title||'-');
 const demoPagePermCodes=computed(()=>{const s=[];(demoPagePermGroups.value||[]).forEach(g=>(g.codes||[]).forEach(c=>s.push(c)));return s});
