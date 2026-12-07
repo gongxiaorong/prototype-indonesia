@@ -592,6 +592,7 @@
       "serviceEnabled": "Telah Aktif",
       "smartServices": "Layanan Cerdas",
       "vehicleName": "Nama Motor",
+      "plate": "Nomor Polisi",
       "goHome": "Beranda",
       "confirmBindBattery": "Hubungkan baterai ini ke akun Anda?",
       "powerOnToast": "Sudah menyala",

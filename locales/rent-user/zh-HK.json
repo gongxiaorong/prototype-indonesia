@@ -592,6 +592,7 @@
       "serviceEnabled": "已開通",
       "smartServices": "智能服務",
       "vehicleName": "車輛名稱",
+      "plate": "車牌號",
       "goHome": "前往主頁",
       "confirmBindBattery": "將此電池綁定到你的帳號？",
       "powerOnToast": "已啟動",

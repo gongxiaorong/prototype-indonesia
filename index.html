@@ -1353,6 +1353,7 @@ body.host-single-m #root-user{display:none}
     <kv-card :title="$t('common.vehicles.info')" class="mb-3" data-od-id="vd-info-card">
   <kv-row :label="$t('common.vehicles.model')" :value="vdDevice?vdDevice.name:'-'"></kv-row>
   <kv-row :label="$t('common.label.frameNo')" :value="vdDevice?vdDevice.vin:'-'" :copyable="!!(vdDevice&&vdDevice.vin)" @copy="t=>copyText(t,$t('common.label.frameNo'))"></kv-row>
+  <kv-row :label="$t('user.vehicles.plate')" :value="vdDevice&&vdDevice.plate?vdDevice.plate:'-'" data-od-id="vd-plate"></kv-row>
   <kv-row v-if="!scanBindMode&&vdDevice&&vdDevice.status!=='租用中'" :label="$t('user.vehicles.vehicleName')" value-class="flex items-center justify-end gap-1.5">
     <template #value><span class="min-w-0 truncate">{{ vdDevice?vdDevice.displayName:'-' }}</span><span v-if="vdDevice" data-cp @click="openVNameEdit" class="w-4 h-4 rounded-full flex items-center justify-center active:bg-[#F0F0F0] shrink-0" v-html="luci('pencil','w-3.5 h-3.5 text-[#666]')"></span></template>
   </kv-row>
@@ -4306,7 +4307,7 @@ body.host-single-m #root-user{display:none}
 <div class="flex gap-2 items-center">
 <div class="flex-1 rounded-full flex items-center py-1.5 gap-1.5" style="background:#F6F7F9;border:1px solid #E5E5E5;padding-left:14px;padding-right:4px">
 <span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span>
-<input v-model="vehQ" type="text" :placeholder="$t('common.vehicles.addVinPlaceholder')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]" @keyup.enter="vehDoSearch"><button data-cp @click="vehListScan" type="button" class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors active:bg-[#E8EBF1]" style="border:none;background:transparent"><span v-html="luci('scan','w-5 h-5 text-[var(--link)]')"></span></button>
+<input v-model="vehQ" type="text" :placeholder="$t('merchant.vehicles.searchVehicle')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]" @keyup.enter="vehDoSearch" data-od-id="veh-search-input"><button data-cp @click="vehListScan" type="button" class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors active:bg-[#E8EBF1]" style="border:none;background:transparent"><span v-html="luci('scan','w-5 h-5 text-[var(--link)]')"></span></button>
 
 </div>
 <div data-cp @click="vehOpenFS" class="relative w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="vehHasF?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}">
@@ -4465,13 +4466,13 @@ body.host-single-m #root-user{display:none}
   <kv-row :label="$t('merchant.chargingDevice.shop')" :value="storeNameOf(dv.shopId)" align="top" value-class="whitespace-normal break-words"></kv-row>
   <kv-row :label="$t('merchant.vehicles.controller')" :value="dv.ctrl"></kv-row>
   <kv-row :label="$t('common.vehicles.model')" :value="dv.model"></kv-row>
+  <kv-row :label="$t('merchant.vehicles.plate')" :value="dv.plate||'-'" data-od-id="veh-detail-plate"></kv-row>
+  <kv-row :label="$t('merchant.modelForm.protocolType')" :value="dv.protocol||(dvModel&&dvModel.protocolType)||'-'" data-od-id="veh-detail-protocol"></kv-row>
+  <kv-row :label="$t('merchant.modelForm.startMode')" :value="startModeText(dv.startMode||(dvModel&&dvModel.startMode))" data-od-id="veh-detail-start-mode"></kv-row>
   <kv-row :label="$t('common.vehicles.batteryLevel')" :value="$t('common.vehicles.batteryMainShort')+dv.batteryMain+'% / '+$t('merchant.vehicles.batterySubShort')+dv.batterySub+'%'" :value-style="{color:bc(dv.batteryMain)}"></kv-row>
   <kv-row :label="$t('merchant.vehicles.operatingStatus')" :value="vehStatusLabel(dv.status)"></kv-row>
   
-  <div class="flex items-center" style="min-height:40px" data-od-id="veh-detail-motor-status">
-  <span class="text-[13px] shrink-0" style="color:#999;width:5rem">{{ $t('merchant.vehicles.motorStatus') }}</span>
-  <span class="flex-1 text-right text-[13px] font-medium tabular-nums" :style="{color:motorLocked?'#DC2626':'#17A34A'}" data-od-id="veh-detail-motor-status-val">{{ motorLocked?$t('merchant.vehicles.motorOn'):$t('merchant.vehicles.motorOff') }}</span>
-  </div>
+  <kv-row :label="$t('merchant.vehicles.motorStatus')" :value="motorLocked?$t('merchant.vehicles.motorOn'):$t('merchant.vehicles.motorOff')" :value-style="{color:motorLocked?'#DC2626':'#17A34A'}" data-od-id="veh-detail-motor-status"></kv-row>
   <kv-row :label="$t('merchant.vehicles.lastSignalTime')" :value="dv.time"></kv-row>
 </kv-card>
 <div class="bg-white rounded-xl p-4 mb-3" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)" data-od-id="veh-detail-user-card">
@@ -4660,6 +4661,9 @@ body.host-single-m #root-user{display:none}
 <span v-html="luci('chevron-right','w-4 h-4 text-[#999]')"></span>
 </div>
 </form-field>
+<form-field :label="$t('merchant.vehicles.plate')">
+<input v-model="editPlate" type="text" maxlength="20" :placeholder="$t('merchant.vehicles.platePlaceholder')" class="w-full pl-3.5 pr-3 py-3.5 text-[15px]">
+</form-field>
 <form-field v-if="editSelectedProtocol==='TCP'" :label="$t('merchant.vehicles.controller')">
 <input v-model="editCtrl" type="text" maxlength="20" :placeholder="$t('merchant.vehicles.enterControllerId')" class="w-full pl-3.5 pr-3 py-3.5 text-[15px]">
 </form-field>
@@ -4671,8 +4675,8 @@ body.host-single-m #root-user{display:none}
 </page>
 
 <!-- ═══ ADD VEHICLE ═══ -->
-<page :open="vehOV==='add'" :z="500" :swipe-close="()=>{vehOV=null;addModel='';addVin='';addCtrl=''}">
-<nav-bar :title="$t('merchant.vehicles.add')" border-color="#F0F0F0" @back="goBack();vehOV=null;addModel='';addVin='';addCtrl=''"></nav-bar>
+<page :open="vehOV==='add'" :z="500" :swipe-close="()=>{vehOV=null;addModel='';addVin='';addPlate='';addCtrl=''}">
+<nav-bar :title="$t('merchant.vehicles.add')" border-color="#F0F0F0" @back="goBack();vehOV=null;addModel='';addVin='';addPlate='';addCtrl=''"></nav-bar>
 <div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 hide-scroll">
 <div class="form-plain">
 <form-field :label="$t('common.vehicles.model')" box-class="ff-select">
@@ -4685,6 +4689,9 @@ body.host-single-m #root-user{display:none}
 <form-field :label="$t('common.vehicles.frameNo')" :disabled="!addModel">
 <input v-model="addVin" type="text" :placeholder="$t('common.vehicles.addVinPlaceholder')" :disabled="!addModel" class="flex-1 min-w-0 pl-3.5 pr-2 py-3.5 text-[15px]">
 <button data-cp @click="scanVin" type="button" class="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center mr-1.5 cursor-pointer transition-colors active:bg-[#E8EBF1]" style="border:none;background:transparent"><span v-html="luci('scan','w-5 h-5 text-[var(--link)]')"></span></button>
+</form-field>
+<form-field :label="$t('merchant.vehicles.plate')" :disabled="!addModel">
+<input v-model="addPlate" type="text" maxlength="20" :placeholder="$t('merchant.vehicles.platePlaceholder')" :disabled="!addModel" class="w-full pl-3.5 pr-3 py-3.5 text-[15px]">
 </form-field>
 <form-field v-if="selectedProtocol==='TCP'" :label="$t('merchant.vehicles.controller')" :disabled="!addModel">
 <input v-model="addCtrl" type="text" maxlength="20" :placeholder="$t('merchant.vehicles.enterControllerId')" :disabled="!addModel" class="w-full pl-3.5 pr-3 py-3.5 text-[15px]">
@@ -4784,7 +4791,7 @@ body.host-single-m #root-user{display:none}
 <div class="flex gap-2 items-center">
 <div class="flex-1 rounded-full flex items-center py-1.5 gap-1.5" style="background:#F6F7F9;border:1px solid #E5E5E5;padding-left:14px;padding-right:4px">
 <span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span>
-<input v-model="battQ" type="text" :placeholder="$t('common.orders.batteryNoPlaceholder')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]" @keyup.enter="battDoSearch"><button data-cp @click="battListScan" type="button" class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors active:bg-[#E8EBF1]" style="border:none;background:transparent"><span v-html="luci('scan','w-5 h-5 text-[var(--link)]')"></span></button>
+<input v-model="battQ" type="text" :placeholder="$t('merchant.vehicles.searchBattery')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]" @keyup.enter="battDoSearch"><button data-cp @click="battListScan" type="button" class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors active:bg-[#E8EBF1]" style="border:none;background:transparent"><span v-html="luci('scan','w-5 h-5 text-[var(--link)]')"></span></button>
 
 </div>
 <div data-cp @click="battOpenFS" class="relative w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shrink-0" :style="battHasF?{background:'#FFF3E0',border:'1px solid var(--accent-2)',color:'var(--accent-2)'}:{background:'#fff',border:'1px solid #E5E5E5',color:'#666'}"><span v-html="luci('sliders-horizontal','w-4 h-4')"></span><span v-if="battFsCount" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold text-white leading-none" style="background:var(--accent-2)" data-od-id="batt-filter-badge">{{ battFsCount }}</span></div>
@@ -6868,12 +6875,14 @@ body.host-single-m #root-user{display:none}
 </div>
 </page>
 
-<page :open="profileOV==='model'" :z="500" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.menuModel')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+<page :open="profileOV==='model'" :z="500" :swipe-close="()=>goBack()" oid="model-list-page">
+<nav-bar :title="$t('merchant.profile.menuModel')" border-color="#F0F0F0" @back="goBack">
+<template #right><span v-if="can('model.edit')" data-cp class="h-8 flex items-center text-sm font-medium text-[var(--link)] cursor-pointer shrink-0 whitespace-nowrap" @click="modelAddOpen=true" data-od-id="model-add-btn">{{ $t('common.action.add') }}</span></template>
+</nav-bar>
 <!-- 筛选条件（通栏白底） -->
 <div class="bg-white shrink-0 px-4 pt-3 pb-2">
 <div class="rounded-full flex items-center gap-1.5" style="background:#F6F7F9;border:1px solid #E5E5E5;padding-left:14px;padding-right:4px;height:46px">
-<span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span><input v-model="mQ" :placeholder="$t('merchant.profile.modelManageSearch')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]">
+<span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span><input v-model="mQ" :placeholder="$t('merchant.vehicles.searchModel')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]">
 </div>
 </div>
 <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid">
@@ -6885,23 +6894,39 @@ body.host-single-m #root-user{display:none}
 <div class="w-14 h-full min-h-14 rounded-xl flex items-center justify-center shrink-0 overflow-hidden" style="background:#F1F3F6"><template v-if="m.mainImg"><div class="w-full h-full flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-6 h-6 text-white')"></span></div></template><span v-else v-html="luci('image','w-6 h-6 text-[#B4BAC2]')"></span></div>
 </div>
 <div class="flex-1 min-w-0">
-<div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
+<div class="flex items-start gap-2">
+<div class="flex-1 min-w-0 text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
+<span class="shrink-0 text-[12px] font-medium pt-0.5" :style="mdlStatusStyle(m)" :data-od-id="'model-status-'+i">{{ mdlStatusText(m) }}</span>
+</div>
 <div class="text-[12px] text-[#999] mt-1 whitespace-normal break-words leading-[1.5]" data-od-id="model-count">{{ $t('merchant.modelDetail.count') }} {{ m.count }}</div>
 <div class="text-[12px] text-[#999] mt-0.5 whitespace-normal break-words leading-[1.5]" data-od-id="model-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
 </div>
+</div>
+<div v-if="can('model.edit')" class="flex justify-end gap-2 mt-3">
+<div v-if="!m.count" data-cp @click.stop="askDeleteVehModel(m)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-od-id="model-delete-btn">{{ $t('common.action.delete') }}</div>
+<div data-cp @click.stop="toggleVehModelStatus(m)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-od-id="model-status-btn">{{ $t(((m.status||'启用')==='启用')?'common.status.disabled':'common.status.enabled') }}</div>
+<div data-cp @click.stop="openVehModelEdit(m)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-od-id="model-edit-btn">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
 </div>
 <empty-state icon="bike" :text="mQ ? $t('merchant.profile.noMatchingModels') : $t('merchant.profile.noModels')" circle-class="w-14 h-14 rounded-full bg-[#EBF1FD] flex items-center justify-center mb-3" v-else></empty-state>
 </div>
 </page>
+<!-- 新增车型选择（底部弹层：直接新增 / 从模板库选择） -->
+<option-sheet :open="modelAddOpen" :title="$t('common.action.add')" :options="modelAddOptions" mask-z="700" oid="model-add-sheet" panel-oid="model-add-sheet-panel" @select="pickVehModelAdd" @close="modelAddOpen=false"></option-sheet>
+<!-- 删除车型二次确认（数量为 0 才出现入口） -->
+<confirm-dialog :open="!!vmDelTarget" :title="$t('merchant.modelForm.deleteVehicleTitle')" :desc="$t('merchant.modelForm.deleteVehicleDesc')" z="800" oid="model-delete-confirm" @close="vmDelTarget=null" @confirm="confirmDeleteVehModel"></confirm-dialog>
+<!-- 启停二次确认（标题 / 文案对齐管理平台：禁用车型 / 确定要禁用该车型吗？） -->
+<confirm-dialog :open="!!vmStatusTarget" :title="vmStatusTitle" :desc="vmStatusDesc" z="800" oid="model-status-confirm" @close="vmStatusTarget=null" @confirm="confirmToggleVehModelStatus"></confirm-dialog>
 
-<page :open="profileOV==='battModel'" :z="500" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.vehicles.batteryModelManage')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+<page :open="profileOV==='battModel'" :z="500" :swipe-close="()=>goBack()" oid="batt-model-list-page">
+<nav-bar :title="$t('merchant.vehicles.batteryModelManage')" border-color="#F0F0F0" @back="goBack">
+<template #right><span v-if="can('batt_model.edit')" data-cp class="h-8 flex items-center text-sm font-medium text-[var(--link)] cursor-pointer shrink-0 whitespace-nowrap" @click="battAddOpen=true" data-od-id="batt-model-add-btn">{{ $t('common.action.add') }}</span></template>
+</nav-bar>
 <!-- 筛选条件（通栏白底） -->
 <div class="bg-white shrink-0 px-4 pt-3 pb-2">
 <div class="rounded-full flex items-center gap-1.5" style="background:#F6F7F9;border:1px solid #E5E5E5;padding-left:14px;padding-right:4px;height:46px">
-<span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span><input v-model="bmQ" :placeholder="$t('merchant.vehicles.searchBattModelName')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]">
+<span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span><input v-model="bmQ" :placeholder="$t('merchant.vehicles.searchBattModel')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]">
 </div>
 </div>
 <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid">
@@ -6913,16 +6938,30 @@ body.host-single-m #root-user{display:none}
 <div class="w-14 h-full min-h-14 rounded-xl flex items-center justify-center shrink-0 overflow-hidden" style="background:#F1F3F6"><template v-if="m.mainImg"><div class="w-full h-full flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-6 h-6 text-white')"></span></div></template><span v-else v-html="luci('image','w-6 h-6 text-[#B4BAC2]')"></span></div>
 </div>
 <div class="flex-1 min-w-0">
-<div class="text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
+<div class="flex items-start gap-2">
+<div class="flex-1 min-w-0 text-[15px] font-semibold text-[#111] truncate">{{ m.name }}</div>
+<span class="shrink-0 text-[12px] font-medium pt-0.5" :style="mdlStatusStyle(m)" :data-od-id="'batt-model-status-'+i">{{ mdlStatusText(m) }}</span>
+</div>
 <div class="text-[12px] text-[#999] mt-1 whitespace-normal break-words leading-[1.5]" data-od-id="batt-model-count">{{ $t('merchant.modelDetail.count') }} {{ m.count }}</div>
 <div class="text-[12px] text-[#999] mt-0.5 whitespace-normal break-words leading-[1.5]" data-od-id="batt-model-updated-at">{{ $t('common.label.updateTime') }} {{ m.time }}</div>
 </div>
+</div>
+<div v-if="can('batt_model.edit')" class="flex justify-end gap-2 mt-3">
+<div v-if="!m.count" data-cp @click.stop="askDeleteBattModel(m)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-od-id="batt-model-delete-btn">{{ $t('common.action.delete') }}</div>
+<div data-cp @click.stop="toggleBattModelStatus(m)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-od-id="batt-model-status-btn">{{ $t(((m.status||'启用')==='启用')?'common.status.disabled':'common.status.enabled') }}</div>
+<div data-cp @click.stop="openBattModelEdit(m)" class="h-7 px-4 rounded-lg text-[12px] font-medium flex items-center justify-center cursor-pointer active:opacity-80" style="border:1px solid #B5BFC8;background:#fff;color:#1A1A1A" data-od-id="batt-model-edit-btn">{{ $t('common.action.edit') }}</div>
 </div>
 </div>
 </div>
 <empty-state icon="battery-charging" :text="bmQ ? $t('merchant.vehicles.batteryNoMatchModel') : $t('merchant.vehicles.batteryNoModel')" circle-class="w-14 h-14 rounded-full bg-[#EBF1FD] flex items-center justify-center mb-3" v-else></empty-state>
 </div>
 </page>
+<!-- 新增型号选择（底部弹层：直接新增 / 从模板库选择） -->
+<option-sheet :open="battAddOpen" :title="$t('common.action.add')" :options="battAddOptions" mask-z="700" oid="batt-model-add-sheet" panel-oid="batt-model-add-sheet-panel" @select="pickBattModelAdd" @close="battAddOpen=false"></option-sheet>
+<!-- 删除电池型号二次确认（数量为 0 才出现入口） -->
+<confirm-dialog :open="!!bmDelTarget" :title="$t('merchant.modelForm.deleteBatteryTitle')" :desc="$t('merchant.modelForm.deleteBatteryDesc')" z="800" oid="batt-model-delete-confirm" @close="bmDelTarget=null" @confirm="confirmDeleteBattModel"></confirm-dialog>
+<!-- 启停二次确认（标题 / 文案对齐管理平台：禁用型号 / 确定要禁用该型号吗？） -->
+<confirm-dialog :open="!!bmStatusTarget" :title="bmStatusTitle" :desc="bmStatusDesc" z="800" oid="batt-model-status-confirm" @close="bmStatusTarget=null" @confirm="confirmToggleBattModelStatus"></confirm-dialog>
 
 <page :open="profileOV==='package'" :z="500" :swipe-close="()=>goBack()">
 <nav-bar :title="$t('merchant.profile.rentalGoods')" border-color="#F0F0F0" right-wide @back="goBack"><template #right><div class="flex items-center gap-4"><span v-if="can('package.add')" class="h-8 flex items-center text-sm font-medium text-[var(--link)] cursor-pointer shrink-0 whitespace-nowrap" data-cp @click="openPackageAdd">{{ $t('common.action.add') }}</span></div></template></nav-bar>
@@ -7043,7 +7082,10 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('merchant.modelDetail.vehicleIntro')" :value="modelDetail.modelIntro||'-'" align="top" value-class="whitespace-normal break-words" data-od-id="model-detail-intro"></kv-row>
 <kv-row :label="$t('merchant.modelDetail.vehicleImage')"><template #value><span v-if="modelDetail.mainImg" data-cp @click="imgPreviewTitle=$t('merchant.modelDetail.vehicleImage');pkgImgPreview='main'" class="inline-block w-10 h-10 rounded-lg cursor-pointer active:opacity-80" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)" data-od-id="model-detail-main-img"></span><span v-else>-</span></template></kv-row>
 <kv-row :label="$t('merchant.modelDetail.thumbnail')"><template #value><span v-if="modelDetail.thumbImg" data-cp @click="imgPreviewTitle=$t('merchant.modelDetail.thumbnail');pkgImgPreview='thumb'" class="inline-block w-10 h-10 rounded-lg cursor-pointer active:opacity-80" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)" data-od-id="model-detail-thumb-img"></span><span v-else>-</span></template></kv-row>
+<kv-row :label="$t('merchant.modelForm.protocolType')" :value="modelDetail.protocolType||'-'" data-od-id="model-detail-protocol"></kv-row>
+<kv-row :label="$t('merchant.modelForm.startMode')" :value="startModeText(modelDetail.startMode)" data-od-id="model-detail-start-mode"></kv-row>
 <kv-row :label="$t('merchant.modelDetail.count')" :value="modelDetail.count"></kv-row>
+<kv-row :label="$t('common.label.status')"><template #value><span class="text-[12px] font-medium" :style="mdlStatusStyle(modelDetail)" data-od-id="model-detail-status">{{ mdlStatusText(modelDetail) }}</span></template></kv-row>
 <kv-row :label="$t('common.label.updateTime')" :value="modelDetail.time||'-'"></kv-row>
 </kv-card>
 </div>
@@ -7061,9 +7103,140 @@ body.host-single-m #root-user{display:none}
 <kv-row :label="$t('merchant.modelDetail.voltage')" :value="battModelDetail.voltage?battModelDetail.voltage+'V':'-'"></kv-row>
 <kv-row :label="$t('merchant.modelDetail.capacity')" :value="battModelDetail.capacity?battModelDetail.capacity+'Ah':'-'"></kv-row>
 <kv-row :label="$t('merchant.modelDetail.count')" :value="battModelDetail.count"></kv-row>
+<kv-row :label="$t('common.label.status')"><template #value><span class="text-[12px] font-medium" :style="mdlStatusStyle(battModelDetail)" data-od-id="batt-model-detail-status">{{ mdlStatusText(battModelDetail) }}</span></template></kv-row>
 <kv-row :label="$t('common.createTime')" :value="battModelDetail.createTime||'-'"></kv-row>
 <kv-row :label="$t('common.label.updateTime')" :value="battModelDetail.time||'-'"></kv-row>
 </kv-card>
+</div>
+</page>
+
+<!-- 新增 / 编辑车型（数量只读、无品牌 / 代理商 / 排序；中控类型 HTTP 时展示启动方式） -->
+<page :open="profileSub==='mForm'" :z="510" :swipe-close="()=>goBack()" oid="model-form-page">
+<nav-bar :title="vmMode==='edit'?$t('merchant.profile.modelEdit'):$t('merchant.modelForm.addVehicle')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-24 hid">
+<div class="form-plain">
+<form-field :label="$t('merchant.profile.modelName')" required :error="vmErr.name" :counter="(vmForm.name||'').length" counter-max="64" oid="model-form-name">
+<input v-model="vmForm.name" type="text" maxlength="64" :placeholder="$t('merchant.modelForm.nameVehiclePlaceholder')" @input="clearVmErr('name')" class="w-full pl-3.5 pr-14 py-3.5 text-[15px]">
+</form-field>
+<form-field :label="$t('merchant.modelDetail.vehicleImage')" required :error="vmErr.mainImg" :hint="$t('merchant.common.uploadSpec')+'：454px × 454px'" box-class="ff-upload py-5" oid="model-form-main-img">
+<div data-cp @click="vmForm.mainImg=!vmForm.mainImg;clearVmErr('mainImg')" class="flex flex-col items-center justify-center cursor-pointer transition-colors active:opacity-90">
+<template v-if="vmForm.mainImg"><div class="w-20 h-20 rounded-xl flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-9 h-9 text-white')"></span></div></template>
+<template v-else><span v-html="luci('camera','w-6 h-6 text-[#999]')"></span><span class="text-[13px] text-[#999] mt-1">{{ $t('merchant.common.clickUpload') }}</span></template>
+</div>
+</form-field>
+<form-field :label="$t('merchant.modelDetail.thumbnail')" :hint="$t('merchant.common.uploadSpec')+'：170px × 170px'" box-class="ff-upload py-5" oid="model-form-thumb-img">
+<div data-cp @click="vmForm.thumbImg=!vmForm.thumbImg" class="flex flex-col items-center justify-center cursor-pointer transition-colors active:opacity-90">
+<template v-if="vmForm.thumbImg"><div class="w-20 h-20 rounded-xl flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-9 h-9 text-white')"></span></div></template>
+<template v-else><span v-html="luci('camera','w-6 h-6 text-[#999]')"></span><span class="text-[13px] text-[#999] mt-1">{{ $t('merchant.common.clickUpload') }}</span></template>
+</div>
+</form-field>
+<form-field :label="$t('merchant.modelForm.protocolType')" required :error="vmErr.protocolType" bare oid="model-form-protocol">
+<div class="grid grid-cols-2 gap-2">
+<div data-cp @click="pickProtocol('HTTP')" class="h-11 flex items-center justify-center rounded-[10px] text-[14px] font-medium cursor-pointer transition-colors" :class="vmForm.protocolType==='HTTP'?'text-white':'bg-white'" :style="vmForm.protocolType==='HTTP'?{background:'var(--accent)'}:{border:'1px solid #E5E5E5',color:'#666'}" data-od-id="model-form-protocol-http">HTTP</div>
+<div data-cp @click="pickProtocol('TCP')" class="h-11 flex items-center justify-center rounded-[10px] text-[14px] font-medium cursor-pointer transition-colors" :class="vmForm.protocolType==='TCP'?'text-white':'bg-white'" :style="vmForm.protocolType==='TCP'?{background:'var(--accent)'}:{border:'1px solid #E5E5E5',color:'#666'}" data-od-id="model-form-protocol-tcp">TCP</div>
+</div>
+</form-field>
+<form-field v-if="vmForm.protocolType==='HTTP'" :label="$t('merchant.modelForm.startMode')" required :error="vmErr.startMode" bare oid="model-form-start-mode">
+<div class="grid grid-cols-2 gap-2">
+<div data-cp @click="vmForm.startMode='oneKey';clearVmErr('startMode')" class="h-11 flex items-center justify-center rounded-[10px] text-[14px] font-medium cursor-pointer transition-colors" :class="vmForm.startMode==='oneKey'?'text-white':'bg-white'" :style="vmForm.startMode==='oneKey'?{background:'var(--accent)'}:{border:'1px solid #E5E5E5',color:'#666'}" data-od-id="model-form-start-one-key">{{ $t('merchant.modelForm.startModeOneKey') }}</div>
+<div data-cp @click="vmForm.startMode='knobUnlock';clearVmErr('startMode')" class="h-11 flex items-center justify-center rounded-[10px] text-[14px] font-medium cursor-pointer transition-colors" :class="vmForm.startMode==='knobUnlock'?'text-white':'bg-white'" :style="vmForm.startMode==='knobUnlock'?{background:'var(--accent)'}:{border:'1px solid #E5E5E5',color:'#666'}" data-od-id="model-form-start-knob">{{ $t('merchant.modelForm.startModeKnobUnlock') }}</div>
+</div>
+</form-field>
+<form-field :label="$t('merchant.modelDetail.vehicleIntro')" :counter="(vmForm.modelIntro||'').length" counter-max="255" box-class="is-area" oid="model-form-intro">
+<textarea v-model="vmForm.modelIntro" maxlength="255" :placeholder="$t('merchant.modelForm.introVehiclePlaceholder')" class="w-full p-3.5 pb-8 text-[15px]" style="min-height:90px;resize:none;line-height:1.5"></textarea>
+</form-field>
+</div>
+</div>
+<div class="shrink-0 bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))]" style="border-top:1px solid #F0F0F0;box-shadow:0 -4px 16px rgba(0,0,0,.06)">
+<button data-cp @click="saveVehModel" :disabled="vmSaving" class="w-full h-12 flex items-center justify-center rounded-xl text-white text-[15px] font-semibold border-none cursor-pointer disabled:opacity-50 transition-colors" style="background:var(--accent)" data-od-id="model-form-save">{{ $t('common.action.save') }}</button>
+</div>
+</page>
+
+<!-- 新增 / 编辑电池型号（数量只读、无品牌 / 代理商 / 排序） -->
+<page :open="profileSub==='bmForm'" :z="510" :swipe-close="()=>goBack()" oid="batt-model-form-page">
+<nav-bar :title="bmMode==='edit'?$t('merchant.modelForm.editBattery'):$t('merchant.modelForm.addBattery')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-24 hid">
+<div class="form-plain">
+<form-field :label="$t('merchant.vehicles.batteryModelName')" required :error="bmErr.name" :counter="(bmForm.name||'').length" counter-max="64" oid="batt-model-form-name">
+<input v-model="bmForm.name" type="text" maxlength="64" :placeholder="$t('merchant.modelForm.nameBatteryPlaceholder')" @input="clearBmErr('name')" class="w-full pl-3.5 pr-14 py-3.5 text-[15px]">
+</form-field>
+<form-field :label="$t('merchant.modelDetail.batteryImage')" required :error="bmErr.mainImg" :hint="$t('merchant.common.uploadSpec')+'：454px × 454px'" box-class="ff-upload py-5" oid="batt-model-form-main-img">
+<div data-cp @click="bmForm.mainImg=!bmForm.mainImg;clearBmErr('mainImg')" class="flex flex-col items-center justify-center cursor-pointer transition-colors active:opacity-90">
+<template v-if="bmForm.mainImg"><div class="w-20 h-20 rounded-xl flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-9 h-9 text-white')"></span></div></template>
+<template v-else><span v-html="luci('camera','w-6 h-6 text-[#999]')"></span><span class="text-[13px] text-[#999] mt-1">{{ $t('merchant.common.clickUpload') }}</span></template>
+</div>
+</form-field>
+<form-field :label="$t('merchant.modelDetail.thumbnail')" :hint="$t('merchant.common.uploadSpec')+'：170px × 170px'" box-class="ff-upload py-5" oid="batt-model-form-thumb-img">
+<div data-cp @click="bmForm.thumbImg=!bmForm.thumbImg" class="flex flex-col items-center justify-center cursor-pointer transition-colors active:opacity-90">
+<template v-if="bmForm.thumbImg"><div class="w-20 h-20 rounded-xl flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-9 h-9 text-white')"></span></div></template>
+<template v-else><span v-html="luci('camera','w-6 h-6 text-[#999]')"></span><span class="text-[13px] text-[#999] mt-1">{{ $t('merchant.common.clickUpload') }}</span></template>
+</div>
+</form-field>
+<form-field :label="$t('merchant.modelDetail.voltage')" required :error="bmErr.voltage" oid="batt-model-form-voltage">
+<input v-model="bmForm.voltage" type="number" inputmode="decimal" min="0" max="96" :placeholder="$t('merchant.modelForm.voltagePlaceholder')" @input="clearBmErr('voltage')" class="flex-1 min-w-0 pl-3.5 pr-2 py-3.5 text-[15px]">
+<span class="shrink-0 pr-3.5 text-[15px] text-[#666]">V</span>
+</form-field>
+<form-field :label="$t('merchant.modelDetail.capacity')" required :error="bmErr.capacity" oid="batt-model-form-capacity">
+<input v-model="bmForm.capacity" type="number" inputmode="decimal" min="0" max="100" :placeholder="$t('merchant.modelForm.capacityPlaceholder')" @input="clearBmErr('capacity')" class="flex-1 min-w-0 pl-3.5 pr-2 py-3.5 text-[15px]">
+<span class="shrink-0 pr-3.5 text-[15px] text-[#666]">Ah</span>
+</form-field>
+<form-field :label="$t('merchant.modelDetail.batteryIntro')" :counter="(bmForm.remark||'').length" counter-max="255" box-class="is-area" oid="batt-model-form-intro">
+<textarea v-model="bmForm.remark" maxlength="255" :placeholder="$t('merchant.modelForm.introBatteryPlaceholder')" class="w-full p-3.5 pb-8 text-[15px]" style="min-height:90px;resize:none;line-height:1.5"></textarea>
+</form-field>
+</div>
+</div>
+<div class="shrink-0 bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))]" style="border-top:1px solid #F0F0F0;box-shadow:0 -4px 16px rgba(0,0,0,.06)">
+<button data-cp @click="saveBattModel" :disabled="bmSaving" class="w-full h-12 flex items-center justify-center rounded-xl text-white text-[15px] font-semibold border-none cursor-pointer disabled:opacity-50 transition-colors" style="background:var(--accent)" data-od-id="batt-model-form-save">{{ $t('common.action.save') }}</button>
+</div>
+</page>
+
+<!-- 车型模板选择（仅启用模板、名称搜索、每页 10 条触底加载；点击回填新增表单） -->
+<page :open="profileSub==='mTpl'" :z="510" :swipe-close="()=>goBack()" oid="model-template-picker">
+<nav-bar :title="$t('merchant.modelForm.fromTemplate')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+<div class="bg-white shrink-0 px-4 pt-3 pb-2">
+<div class="rounded-full flex items-center gap-1.5" style="background:#F6F7F9;border:1px solid #E5E5E5;padding-left:14px;padding-right:4px;height:46px">
+<span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span><input v-model="vmTplQ" @input="vmTplLimit=10" :placeholder="$t('merchant.vehicles.searchModel')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]" data-od-id="model-template-search">
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid" @scroll="onVmTplScroll" data-od-id="model-template-scroll">
+<div v-if="vmTplList.length" class="text-[12px] mb-2.5" style="color:#999" data-od-id="model-template-total">{{ $t('common.listTotal',{n:vmTplFiltered.length}) }}</div>
+<div v-if="vmTplList.length" class="flex flex-col gap-2.5" data-od-id="model-template-list">
+<div v-for="(t,i) in vmTplList" :key="t.name" data-cp @click="pickVehModelTpl(t)" class="bg-white rounded-2xl p-3.5 flex items-stretch gap-3" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" :data-od-id="'model-template-card-'+i">
+<div class="w-14 min-h-14 rounded-xl flex items-center justify-center shrink-0 overflow-hidden" style="background:#F1F3F6"><template v-if="t.mainImg"><div class="w-full h-full flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-6 h-6 text-white')"></span></div></template><span v-else v-html="luci('image','w-6 h-6 text-[#B4BAC2]')"></span></div>
+<div class="flex-1 min-w-0">
+<div class="text-[15px] font-semibold text-[#111] truncate">{{ t.name }}</div>
+<div class="text-[12px] text-[#999] mt-1 whitespace-normal break-words leading-[1.5]">{{ t.modelIntro||'-' }}</div>
+</div>
+<span class="self-center shrink-0" v-html="luci('chevron-right','w-4 h-4 text-[#C4C9CF]')"></span>
+</div>
+</div>
+<div v-if="vmTplList.length" class="py-3 text-center text-[12px] text-[#999]" data-od-id="model-template-footer"><span v-if="vmTplLoading">{{ $t('merchant.modelForm.loadingMore') }}</span><span v-else-if="!vmTplHasMore">{{ $t('merchant.modelForm.noMore') }}</span></div>
+<empty-state v-else icon="" :text="$t('merchant.modelForm.noTemplate')" root-class="flex flex-col items-center justify-center pt-24" text-class="text-[14px] font-normal text-[#999]" data-od-id="model-template-empty"></empty-state>
+</div>
+</page>
+
+<!-- 电池型号模板选择（交互同车型模板页） -->
+<page :open="profileSub==='bmTpl'" :z="510" :swipe-close="()=>goBack()" oid="batt-model-template-picker">
+<nav-bar :title="$t('merchant.modelForm.fromTemplate')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+<div class="bg-white shrink-0 px-4 pt-3 pb-2">
+<div class="rounded-full flex items-center gap-1.5" style="background:#F6F7F9;border:1px solid #E5E5E5;padding-left:14px;padding-right:4px;height:46px">
+<span v-html="luci('search','w-4 h-4 text-[#999] shrink-0')"></span><input v-model="bmTplQ" @input="bmTplLimit=10" :placeholder="$t('merchant.vehicles.searchBattModel')" class="flex-1 bg-transparent border-none text-sm outline-none min-w-0 placeholder:text-[#999]" data-od-id="batt-model-template-search">
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid" @scroll="onBmTplScroll" data-od-id="batt-model-template-scroll">
+<div v-if="bmTplList.length" class="text-[12px] mb-2.5" style="color:#999" data-od-id="batt-model-template-total">{{ $t('common.listTotal',{n:bmTplFiltered.length}) }}</div>
+<div v-if="bmTplList.length" class="flex flex-col gap-2.5" data-od-id="batt-model-template-list">
+<div v-for="(t,i) in bmTplList" :key="t.name" data-cp @click="pickBattModelTpl(t)" class="bg-white rounded-2xl p-3.5 flex items-stretch gap-3" style="border:1px solid #E5E5E5;box-shadow:0 1px 3px rgba(0,0,0,.04)" :data-od-id="'batt-model-template-card-'+i">
+<div class="w-14 min-h-14 rounded-xl flex items-center justify-center shrink-0 overflow-hidden" style="background:#F1F3F6"><template v-if="t.mainImg"><div class="w-full h-full flex items-center justify-center" style="background:linear-gradient(145deg,var(--accent) 0%,#22324A 100%)"><span v-html="luci('image','w-6 h-6 text-white')"></span></div></template><span v-else v-html="luci('image','w-6 h-6 text-[#B4BAC2]')"></span></div>
+<div class="flex-1 min-w-0">
+<div class="text-[15px] font-semibold text-[#111] truncate">{{ t.name }}</div>
+<div class="text-[12px] text-[#999] mt-1 whitespace-normal break-words leading-[1.5]">{{ t.remark||'-' }}</div>
+</div>
+<span class="self-center shrink-0" v-html="luci('chevron-right','w-4 h-4 text-[#C4C9CF]')"></span>
+</div>
+</div>
+<div v-if="bmTplList.length" class="py-3 text-center text-[12px] text-[#999]" data-od-id="batt-model-template-footer"><span v-if="bmTplLoading">{{ $t('merchant.modelForm.loadingMore') }}</span><span v-else-if="!bmTplHasMore">{{ $t('merchant.modelForm.noMore') }}</span></div>
+<empty-state v-else icon="" :text="$t('merchant.modelForm.noTemplate')" root-class="flex flex-col items-center justify-center pt-24" text-class="text-[14px] font-normal text-[#999]" data-od-id="batt-model-template-empty"></empty-state>
 </div>
 </page>
 
@@ -9326,14 +9499,16 @@ const profileModels=Vue.ref([]);
 const profileBattModels=Vue.ref([]);
 const profilePackages=Vue.ref([]);
 profileModels.value=[
-    {name:'雅迪 E-Bike Pro',count:15,mainImg:true,thumbImg:true,modelIntro:'城市通勤车型，轻量化车身，续航稳定',sort:1,createTime:'2025-01-20 09:00:00',time:'2025-01-20 09:00:00'},
-    {name:'雅迪 City Cruiser',count:8,mainImg:true,thumbImg:true,modelIntro:'舒适巡航车型，适合长距离通勤',sort:2,createTime:'2025-01-19 16:30:00',time:'2025-01-19 16:30:00'},
-    {name:'雅迪 Mountain X',count:22,mainImg:true,thumbImg:true,modelIntro:'山地越野车型，高扭矩电机，爬坡有力',sort:3,createTime:'2025-01-18 14:00:00',time:'2025-01-18 14:00:00'}
+    {name:'雅迪 E-Bike Pro',count:15,mainImg:true,thumbImg:true,protocolType:'HTTP',startMode:'oneKey',status:'启用',modelIntro:'城市通勤车型，轻量化车身，续航稳定',sort:1,createTime:'2025-01-20 09:00:00',time:'2025-01-20 09:00:00'},
+    {name:'雅迪 City Cruiser',count:8,mainImg:true,thumbImg:true,protocolType:'TCP',startMode:'',status:'启用',modelIntro:'舒适巡航车型，适合长距离通勤',sort:2,createTime:'2025-01-19 16:30:00',time:'2025-01-19 16:30:00'},
+    {name:'雅迪 Mountain X',count:22,mainImg:true,thumbImg:true,protocolType:'HTTP',startMode:'knobUnlock',status:'禁用',modelIntro:'山地越野车型，高扭矩电机，爬坡有力',sort:3,createTime:'2025-01-18 14:00:00',time:'2025-01-18 14:00:00'},
+    /* 演示用：数量为 0，列表可见「删除」入口（删除二次确认可直接验证） */
+    {name:'雅迪 试驾体验车 T1',count:0,mainImg:true,thumbImg:true,protocolType:'HTTP',startMode:'oneKey',status:'启用',modelIntro:'门店试驾体验车型，暂未绑车，可直接删除',sort:4,createTime:'2025-01-17 10:00:00',time:'2025-01-17 10:00:00'}
   ];
 profileBattModels.value=[
-    {name:'天能锂电 72V20Ah',count:26,mainImg:true,thumbImg:true,remark:'磷酸铁锂电芯，循环寿命长，适配城市通勤车型',voltage:72,capacity:20,sort:1,createTime:'2025-01-20 09:00:00',time:'2025-01-20 09:00:00'},
-    {name:'超威黑金 72V32Ah',count:18,mainImg:true,thumbImg:true,remark:'黑金石墨烯电池，低温性能好，动力强劲',voltage:72,capacity:32,sort:2,createTime:'2025-01-19 16:30:00',time:'2025-01-19 16:30:00'},
-    {name:'天能锂电 48V20Ah',count:12,mainImg:true,thumbImg:true,remark:'轻量化锂电，适用于轻便车型',voltage:48,capacity:20,sort:3,createTime:'2025-01-18 14:00:00',time:'2025-01-18 14:00:00'}
+    {name:'天能锂电 72V20Ah',count:26,mainImg:true,thumbImg:true,status:'启用',remark:'磷酸铁锂电芯，循环寿命长，适配城市通勤车型',voltage:72,capacity:20,sort:1,createTime:'2025-01-20 09:00:00',time:'2025-01-20 09:00:00'},
+    {name:'超威黑金 72V32Ah',count:18,mainImg:true,thumbImg:true,status:'启用',remark:'黑金石墨烯电池，低温性能好，动力强劲',voltage:72,capacity:32,sort:2,createTime:'2025-01-19 16:30:00',time:'2025-01-19 16:30:00'},
+    {name:'天能锂电 48V20Ah',count:0,mainImg:true,thumbImg:true,status:'禁用',remark:'轻量化锂电，适用于轻便车型',voltage:48,capacity:20,sort:3,createTime:'2025-01-18 14:00:00',time:'2025-01-18 14:00:00'}
   ];
 profilePackages.value=[
     {name:'乐迪SAA+天能72V20Ah',goodsType:'package',vehicleModels:['雅迪乐跑版'],batteryModels:['天能锂电 72V20Ah'],mainImg:true,thumbImg:true,count:14,plans:{hour:true,day:true,week:true,month:true},priceHour:25000,priceDay:150000,priceWeek:900000,priceMonth:1800000,deposit:600000,depositHour:300000,depositDay:400000,depositWeek:500000,depositMonth:600000,remark:'热销组合套餐，含车辆与电池',status:'上架',createTime:'2025-01-20 09:00:00',time:'2025-01-20 09:00:00'},
@@ -12342,19 +12517,29 @@ const vehRefreshing=ref(false);
 const locked=ref(false),pressProgress=ref(0),lockJustDone=ref(false);
 let pressTimer=null,pressStart=0;const PRESS_DURATION=1500;
 
-const vehModels=[{name:'雅迪 E-Bike Pro',protocolType:'HTTP'},{name:'雅迪 City Cruiser',protocolType:'TCP'},{name:'雅迪 Mountain X',protocolType:'HTTP'}];
+/* 车型下拉数据源：跟随「车型管理」（新增 / 改名 / 删除即时生效；禁用车型仍保留，供筛选与编辑回显） */
+const vehModels=computed(()=>profileModels.value.map(m=>({name:m.name,protocolType:m.protocolType||'HTTP'})));
 const vehQ=ref(''),vehPill=ref(''),vehFsModel=ref([]),vehFsOnline=ref(null),vehFsLost=ref(null),vehFsMotor=ref(null),vehFsModelC=ref([]),vehFsOnlineC=ref(null),vehFsLostC=ref(null),vehFsMotorC=ref(null);
 const vehView=ref('list'),mapSelectedVin=ref(null);
 /* 高亮口径：只看弹窗筛选条件；快捷 chips（vehPill）不参与，避免筛选图标与快捷筛选联动 */
 const vehHasF=computed(()=>!!vehFsModel.value.length||vehFsOnline.value!==null||vehFsLost.value!==null||vehFsMotor.value!==null);
 const vehFsCount=computed(()=>((vehFsModel.value.length?1:0)+(vehFsOnline.value!==null?1:0)+(vehFsLost.value!==null?1:0)+(vehFsMotor.value!==null?1:0)));
+/* 列表搜索框：车架号 / 车牌号 组合匹配（去空、忽略大小写的子串命中任一即可） */
+function vehKeywordHit(v){
+  var q=(vehQ.value||'').trim().toLowerCase();
+  if(!q)return true;
+  return (v.vin||'').toLowerCase().indexOf(q)!==-1||(v.plate||'').toLowerCase().indexOf(q)!==-1;
+}
 const pills=computed(()=>[{l:t('common.label.all'),v:''},{l:t('merchant.vehicles.statusIdle'),v:'空闲'},{l:t('merchant.vehicles.statusOccupied'),v:'占用中'},{l:t('merchant.vehicles.statusRented'),v:'租用中'}]);
-const pillCnt=computed(()=>{const base=demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehFsMotor.value!==null&&!!v.motorLocked!==vehFsMotor.value)return false;if(vehQ.value&&!v.vin.toLowerCase().includes(vehQ.value.toLowerCase()))return false;return true});const m={};let n=0;base.forEach(v=>{m[v.status]=(m[v.status]||0)+1;n++});return{'':n,'空闲':m['空闲']||0,'占用中':m['占用中']||0,'租用中':m['租用中']||0}});
-const filtered=computed(()=>demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehPill.value&&v.status!==vehPill.value)return false;if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehFsMotor.value!==null&&!!v.motorLocked!==vehFsMotor.value)return false;if(vehQ.value&&!v.vin.toLowerCase().includes(vehQ.value.toLowerCase()))return false;return true}));
+const pillCnt=computed(()=>{const base=demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehFsMotor.value!==null&&!!v.motorLocked!==vehFsMotor.value)return false;if(!vehKeywordHit(v))return false;return true});const m={};let n=0;base.forEach(v=>{m[v.status]=(m[v.status]||0)+1;n++});return{'':n,'空闲':m['空闲']||0,'占用中':m['占用中']||0,'租用中':m['租用中']||0}});
+const filtered=computed(()=>demoListEmpty.value?[]:vehicles.value.filter(v=>{if(vehPill.value&&v.status!==vehPill.value)return false;if(vehFsModel.value.length&&vehFsModel.value.indexOf(v.model)===-1)return false;if(vehFsOnline.value!==null&&v.online!==vehFsOnline.value)return false;if(vehFsLost.value!==null&&(v.lost||false)!==vehFsLost.value)return false;if(vehFsMotor.value!==null&&!!v.motorLocked!==vehFsMotor.value)return false;if(!vehKeywordHit(v))return false;return true}));
 const mapVehicles=computed(()=>filtered.value.filter(v=>v.lat!=null&&v.lng!=null&&!Number.isNaN(v.lat)&&!Number.isNaN(v.lng)));
 const vehNoLocationCount=computed(()=>filtered.value.filter(v=>v.lat==null||v.lng==null||Number.isNaN(v.lat)||Number.isNaN(v.lng)).length);
 const mapSelectedVeh=computed(()=>mapSelectedVin.value?filtered.value.find(v=>v.vin===mapSelectedVin.value)||null:null);
 const dv=ref({vin:'',ctrl:'',model:'',plate:'',status:'',online:true,batteryMain:0,batterySub:0,time:'',lost:false,lat:null,lng:null,location:''});
+/* 详情补全：车辆自身未记录中控类型 / 启动方式时，回落到所属车型配置 */
+const dvModel=computed(()=>profileModels.value.find(m=>m.name===dv.value.model)||null);
+function startModeText(v){var k=String(v||'');if(k==='oneKey'||k==='onekey')return t('merchant.modelForm.startModeOneKey');if(k==='knobUnlock'||k==='knobunlock')return t('merchant.modelForm.startModeKnobUnlock');return '-'}
 function vehToggleView(){vehView.value=vehView.value==='list'?'map':'list';mapSelectedVin.value=null}
 function vehMapSelect(v){mapSelectedVin.value=v?v.vin:null}
 function vehMapPinStyle(v,i){
@@ -12371,7 +12556,7 @@ function vehMapPinStyle(v,i){
 const vehCluster=ref(true);
 const armed=ref(false),motorLocked=ref(false),findLoading=ref(false);
 const editCtrl=ref(''),editModel=ref(''),editPlate=ref('');
-const editSelectedModel=computed(()=>vehModels.find(m=>m.name===editModel.value)||null);
+const editSelectedModel=computed(()=>vehModels.value.find(m=>m.name===editModel.value)||null);
 const editSelectedProtocol=computed(()=>(editSelectedModel.value?.protocolType)||'HTTP');
 function openVehEdit(){navOpen();if(!can('vehicle.edit')){deny();return}editCtrl.value=dv.value.ctrl;editModel.value=dv.value.model;editPlate.value=dv.value.plate;vehOV.value='edit'}
 function saveVehEdit(){dv.value.ctrl=editCtrl.value;dv.value.model=editModel.value;dv.value.plate=editPlate.value;dv.value.protocol=editSelectedProtocol.value;dv.value.startMode=dv.value.startMode||'onekey';const idx=vehicles.value.findIndex(v=>v.vin===dv.value.vin);if(idx>=0){vehicles.value[idx].ctrl=editCtrl.value;vehicles.value[idx].model=editModel.value;vehicles.value[idx].plate=editPlate.value;vehicles.value[idx].protocol=editSelectedProtocol.value;vehicles.value[idx].startMode=vehicles.value[idx].startMode||'onekey'}navDrop();vehOV.value='detail';toast(t('merchant.vehicles.infoSaved'),'success')}
@@ -12568,11 +12753,16 @@ const vehModTitle=computed(()=>{if(vehMod.value==='arm')return vehModTarget.valu
 const vehModDesc=computed(()=>{if(vehMod.value==='arm')return vehModTarget.value?t('merchant.vehicles.confirmArmDesc'):t('merchant.vehicles.confirmDisarmDesc');if(vehMod.value==='motorLock')return vehModTarget.value?t('merchant.vehicles.motorLockHint'):t('merchant.vehicles.motorUnlockHint');if(vehMod.value==='unbind')return t('merchant.vehicles.confirmUnbindVehicle');return''});
 const vehModDanger=computed(()=>(vehMod.value==='arm'&&!vehModTarget.value)||(vehMod.value==='motorLock'&&!!vehModTarget.value));
 const vehModLoading=ref(false); function vehConfirmMod(){if(vehModLoading.value)return;vehModLoading.value=true;setTimeout(()=>{vehModLoading.value=false;if(vehMod.value==='arm'){armed.value=(typeof vehModTarget.value==='boolean')?vehModTarget.value:!armed.value;if(armed.value)motorLocked.value=false;toast(t(armed.value?'merchant.vehicles.armSuccess':'merchant.vehicles.disarmSuccess'),'success')}if(vehMod.value==='motorLock'){motorLocked.value=(typeof vehModTarget.value==='boolean')?vehModTarget.value:!motorLocked.value;if(motorLocked.value)armed.value=false;toast(t(motorLocked.value?'merchant.vehicles.motorLockedToast':'merchant.vehicles.motorUnlockedToast'),'success')}if(vehMod.value==='unbind'){if(!dvUser.value){vehMod.value=null;return}vehUnboundFromOrder.value=true;if(dv.value&&dv.value.vin){var _mv=vehicles.value.find(function(v){return v.vin===dv.value.vin});if(_mv){_mv.status='空闲';_mv.account='';_mv.phone='';_mv.email=''}dv.value.account='';dv.value.phone='';dv.value.email='';dv.value.status='空闲'}toast(t('merchant.vehicles.unbindSuccess'),'success')}vehMod.value=null},600)}
-const addModel=ref(''),addVin=ref(''),addCtrl=ref(''),modelQ=ref('');
-const selectedModel=computed(()=>vehModels.find(m=>m.name===addModel.value)||null);
+const addModel=ref(''),addVin=ref(''),addPlate=ref(''),addCtrl=ref(''),modelQ=ref('');
+const selectedModel=computed(()=>vehModels.value.find(m=>m.name===addModel.value)||null);
 const selectedProtocol=computed(()=>selectedModel.value?selectedModel.value.protocolType:'HTTP');
 const canSubmit=computed(()=>!!addModel.value&&!!addVin.value.trim()&&(selectedProtocol.value!=='TCP'||!!addCtrl.value.trim()));
-const filteredModels=computed(()=>modelQ.value?vehModels.filter(m=>m.name.toLowerCase().includes(modelQ.value.toLowerCase())):vehModels);
+/* 选择车型：禁用车型不可选；但当前已绑定的车型即使被禁用仍保留（编辑回显，避免值被清空） */
+const vehModelSelectable=computed(()=>{
+  var cur=(vehOV.value==='edit'?editModel.value:addModel.value)||'';
+  return profileModels.value.filter(m=>((m.status||'启用')==='启用')||m.name===cur).map(m=>({name:m.name,protocolType:m.protocolType||'HTTP'}));
+});
+const filteredModels=computed(()=>modelQ.value?vehModelSelectable.value.filter(m=>m.name.toLowerCase().includes(modelQ.value.toLowerCase())):vehModelSelectable.value);
 function pickModel(m){if(vehOV.value==='edit'){editModel.value=m.name}else{addModel.value=m.name};vehShowModelSheet.value=false}
 const scanning=ref(false),scanTarget=ref('vin'),scanFrom=ref('');function scanVin(){scanFrom.value='';scanTarget.value='vin';scanning.value=true}
 function scanBattNo(){scanFrom.value='';scanTarget.value='battNo';scanning.value=true}
@@ -12595,7 +12785,7 @@ const uUnbindLoading=ref(false); function confirmUUnbind(){if(uUnbindLoading.val
 },600)}
 function openManualInput(){manualVin.value='';showManualInput.value=true}
 function confirmManualVin(){const n=manualVin.value.trim();if(!n){toast(t(scanTarget.value==='battNo'?'common.orders.batteryNoPlaceholder':'common.vehicles.addVinPlaceholder'),'warn');return}if(scanFrom.value==='vehList'){vehQ.value=n;vehDoSearch()}else if(scanFrom.value==='battList'){battQ.value=n;battDoSearch()}else if(orderPickActive.value){orderPickQ.value=n}else if(uBindMod.value){uBindQ.value=n}else if(scanTarget.value==='battNo'){battAddNo.value=n}else{addVin.value=n}showManualInput.value=false;scanFrom.value='';scanning.value=false}
-function submitAdd(){if(!canSubmit.value)return;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;toast(t('merchant.vehicles.addSuccess'),'success');vehOV.value=null;addModel.value='';addVin.value='';addCtrl.value=''},600)}
+function submitAdd(){if(!canSubmit.value)return;brandLoading.value=true;setTimeout(function(){brandLoading.value=false;toast(t('merchant.vehicles.addSuccess'),'success');vehOV.value=null;addModel.value='';addVin.value='';addPlate.value='';addCtrl.value=''},600)}
 function vehOpenFS(){vehFsModelC.value=vehFsModel.value.slice();vehFsOnlineC.value=vehFsOnline.value;vehFsLostC.value=vehFsLost.value;vehFsMotorC.value=vehFsMotor.value;vehShowFS.value=true}
 /* 车型多选：点一次加入/移出草稿集合，空集合=不限 */
 function vehToggleFSModel(m){var a=vehFsModelC.value.slice();var i=a.indexOf(m);if(i===-1)a.push(m);else a.splice(i,1);vehFsModelC.value=a}
@@ -13065,8 +13255,14 @@ function battSetPill(v){battPill.value=battPill.value===v?'':v;brandLoading.valu
 function battClearFilters(){battQ.value='';battPill.value='';battFsModel.value=[];battFsOnline.value=null;battFsLost.value=null;battFsModelC.value=[];battFsOnlineC.value=null;battFsLostC.value=null}
 /* ══ 新增电池（镜像新增车辆，仅 型号/电池编号 两字段）══ */
 const battAddModel=ref(''),battAddNo=ref(''),battModelQ=ref(''),battShowModelSheet=ref(false);
-const battModels=['天能锂电 72V20Ah','天能锂电 48V20Ah','天能锂电 60V32Ah','超威黑金 72V32Ah','超威黑金 60V23Ah','星恒锂电 48V24Ah'];
-const battFilteredModels=computed(()=>battModelQ.value?battModels.filter(m=>m.toLowerCase().includes(battModelQ.value.toLowerCase())):battModels);
+/* 电池型号下拉数据源：跟随「电池型号管理」（新增 / 改名 / 删除即时生效） */
+const battModels=computed(()=>profileBattModels.value.map(m=>m.name));
+/* 选择电池型号：禁用型号不可选；当前已绑定型号即使被禁用仍保留（编辑回显） */
+const battModelSelectable=computed(()=>{
+  var cur=(ordersOV.value==='battEdit'?battEditModel.value:battAddModel.value)||'';
+  return profileBattModels.value.filter(m=>((m.status||'启用')==='启用')||m.name===cur).map(m=>m.name);
+});
+const battFilteredModels=computed(()=>battModelQ.value?battModelSelectable.value.filter(m=>m.toLowerCase().includes(battModelQ.value.toLowerCase())):battModelSelectable.value);
 const canBattSubmit=computed(()=>!!battAddModel.value&&!!battAddNo.value.trim());
 function pickBattModel(m){if(ordersOV.value==='battEdit'){battEditModel.value=m}else{battAddModel.value=m}battShowModelSheet.value=false}
 function openBattAdd(){navOpen();if(!can('battery.add')){deny();return}ordersOV.value='battAdd'}
@@ -14553,6 +14749,122 @@ function togglePriceStatus(){
 /* 车型详情：只读展示（无编辑入口） */
 const modelDetail=ref(null);
 function openModelDetail(m){navOpen();modelDetail.value=m;profileSub.value='mDetail'}
+/* ══ 车型管理：状态 / 新增编辑 / 模板库（b-app-model-template-spec） ══ */
+/* 管理平台车型模板（演示数据）：enabled=false 不出现在模板选择页 */
+const VEH_MODEL_TEMPLATES=[
+  {name:'雅迪 G5 都市版',protocolType:'HTTP',startMode:'oneKey',modelIntro:'城市通勤车型，轻量化车身，续航稳定',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 V20 通勤版',protocolType:'TCP',startMode:'',modelIntro:'轻便通勤车型，中控直连，维护成本低',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 冠能 Q7 运动版',protocolType:'HTTP',startMode:'knobUnlock',modelIntro:'运动化调校，高扭矩电机，起步更快',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 莱昂 城市版',protocolType:'TCP',startMode:'',modelIntro:'城市代步车型，坐垫加宽，骑行舒适',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 乐骑 青春版',protocolType:'HTTP',startMode:'oneKey',modelIntro:'面向年轻用户，车身轻巧，配色活泼',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 锐能 T5',protocolType:'HTTP',startMode:'oneKey',modelIntro:'长续航通勤车型，电池仓容量大',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 极光 S9',protocolType:'TCP',startMode:'',modelIntro:'流线型车身，风阻低，适合长距离骑行',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 小飞侠 迷你版',protocolType:'HTTP',startMode:'knobUnlock',modelIntro:'迷你车身，折叠后占地小，便于存放',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 巡航者 C8',protocolType:'TCP',startMode:'',modelIntro:'巡航定位，坐姿舒展，适合中长途',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 探索者 X3',protocolType:'HTTP',startMode:'oneKey',modelIntro:'越野取向，减震行程长，通过性好',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 轻骑 L1',protocolType:'HTTP',startMode:'oneKey',modelIntro:'入门轻骑车型，结构简单，易于维护',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 都市漫步 M2',protocolType:'TCP',startMode:'',modelIntro:'城市慢行车型，操控灵活，转向轻便',mainImg:true,thumbImg:true,enabled:true},
+  {name:'雅迪 山野猎人 H6',protocolType:'HTTP',startMode:'knobUnlock',modelIntro:'山地越野车型，爬坡有力（模板已停用）',mainImg:true,thumbImg:true,enabled:false},
+  {name:'雅迪 经典复古 R1',protocolType:'TCP',startMode:'',modelIntro:'复古造型，适合门店展示（模板已停用）',mainImg:true,thumbImg:true,enabled:false}
+];
+/* 列表卡片状态标签（车型 / 电池型号共用口径） */
+function mdlStatusText(m){return t(((m&&m.status)||'启用')==='启用'?'common.status.enabled':'common.status.disabled')}
+function mdlStatusStyle(m){return ((m&&m.status)||'启用')==='启用'?{color:'#17A34A'}:{color:'#999'}}
+/* 列表导航「新增」：底部弹层选择「新增车型 / 从模板库选择」（遵循移动端动作选择规范，不用顶部下拉） */
+const modelAddOpen=ref(false);
+const modelAddOptions=computed(function(){return [{value:'blank',label:t('merchant.modelForm.addVehicle')},{value:'tpl',label:t('merchant.modelForm.fromTemplate')}]});
+function pickVehModelAdd(v){modelAddOpen.value=false;if(v==='blank')openVehModelAdd();else if(v==='tpl')openVehModelTpl()}
+const vmMode=ref('add'),vmTarget=ref(null),vmSaving=ref(false),vmErr=ref({}),vmDelTarget=ref(null),vmStatusTarget=ref(null);
+/* 启停二次确认：标题 / 文案对齐管理平台（禁用车型 / 启用车型 + 确定要禁用该车型吗？） */
+const vmStatusIsOn=computed(()=>!!vmStatusTarget.value&&((vmStatusTarget.value.status||'启用')==='启用'));
+const vmStatusTitle=computed(()=>t(vmStatusIsOn.value?'merchant.modelForm.disableVehicleTitle':'merchant.modelForm.enableVehicleTitle'));
+const vmStatusDesc=computed(()=>t(vmStatusIsOn.value?'merchant.modelForm.disableVehicleDesc':'merchant.modelForm.enableVehicleDesc'));
+const VM_BLANK={name:'',mainImg:false,thumbImg:false,protocolType:'',startMode:'',modelIntro:'',count:0};
+const vmForm=reactive({...VM_BLANK});
+function clearVmErr(k){if(vmErr.value[k]){var o={...vmErr.value};delete o[k];vmErr.value=o}}
+function openVehModelAdd(){
+  modelAddOpen.value=false;if(!can('model.edit')){deny();return}
+  navOpen();vmMode.value='add';vmTarget.value=null;Object.assign(vmForm,VM_BLANK);vmErr.value={};profileSub.value='mForm';
+}
+function openVehModelEdit(m){
+  modelAddOpen.value=false;if(!can('model.edit')){deny();return}
+  navOpen();vmMode.value='edit';vmTarget.value=m;
+  Object.assign(vmForm,{name:m.name||'',mainImg:!!m.mainImg,thumbImg:!!m.thumbImg,protocolType:m.protocolType||'',startMode:m.startMode||'',modelIntro:m.modelIntro||'',count:m.count||0});
+  vmErr.value={};profileSub.value='mForm';
+}
+function pickProtocol(v){vmForm.protocolType=v;if(v!=='HTTP')vmForm.startMode='';clearVmErr('protocolType');clearVmErr('startMode')}
+function validateVehModel(){
+  var e={},f=vmForm,name=(f.name||'').trim();
+  if(!name)e.name=t('merchant.modelForm.nameVehiclePlaceholder');
+  else if(profileModels.value.some(function(x){return x!==vmTarget.value&&x.name===name&&(x.protocolType||'')===(f.protocolType||'')}))e.name=t('merchant.modelForm.uniqueVehicle');
+  if(!f.mainImg)e.mainImg=t('merchant.modelForm.mainImageVehicleRequired');
+  if(!f.protocolType)e.protocolType=t('merchant.modelForm.protocolRequired');
+  if(f.protocolType==='HTTP'&&!f.startMode)e.startMode=t('merchant.modelForm.startModeRequired');
+  vmErr.value=e;return !Object.keys(e).length;
+}
+function saveVehModel(){
+  if(vmSaving.value)return;
+  if(!can('model.edit')){deny();return}
+  if(!validateVehModel())return;
+  vmSaving.value=true;brandLoading.value=true;
+  setTimeout(function(){
+    brandLoading.value=false;
+    var f=vmForm,payload={name:(f.name||'').trim(),mainImg:!!f.mainImg,thumbImg:!!f.thumbImg,protocolType:f.protocolType||'',startMode:f.protocolType==='HTTP'?(f.startMode||''):'',modelIntro:f.modelIntro||'',time:now()};
+    if(vmMode.value==='edit'&&vmTarget.value){Object.assign(vmTarget.value,payload)}
+    else{profileModels.value.unshift(Object.assign({count:0,status:'启用',createTime:now(),sort:profileModels.value.length+1},payload))}
+    toast(t(vmMode.value==='edit'?'merchant.modelForm.updated':'merchant.modelForm.added'),'success');
+    vmSaving.value=false;navDrop();profileSub.value=null;
+  },400);
+}
+/* 启停：即时生效 + toast，无二次确认 */
+function toggleVehModelStatus(m){
+  if(!can('model.edit')){deny();return}
+  vmStatusTarget.value=m;
+}
+function confirmToggleVehModelStatus(){
+  var m=vmStatusTarget.value;vmStatusTarget.value=null;
+  if(!m)return;
+  var on=((m.status||'启用')!=='启用');
+  m.status=on?'启用':'禁用';m.time=now();
+  toast(t(on?'merchant.modelForm.vehicleEnabled':'merchant.modelForm.vehicleDisabled'),'success');
+}
+function askDeleteVehModel(m){
+  if(!can('model.edit')){deny();return}
+  if((m.count||0)>0){toast(t('merchant.modelForm.vehicleHasVehicles'),'warn');return}
+  vmDelTarget.value=m;
+}
+function confirmDeleteVehModel(){
+  var m=vmDelTarget.value;vmDelTarget.value=null;
+  if(!m)return;
+  var i=profileModels.value.indexOf(m);if(i>=0)profileModels.value.splice(i,1);
+  toast(t('merchant.modelForm.deleted'),'success');
+}
+/* 车型模板选择页：仅启用模板、名称搜索、每页 10 条触底加载 */
+const vmTplQ=ref(''),vmTplLimit=ref(10),vmTplLoading=ref(false);
+const vmTplFiltered=computed(function(){
+  var q=(vmTplQ.value||'').trim().toLowerCase();
+  return VEH_MODEL_TEMPLATES.filter(function(x){return x.enabled!==false&&(!q||x.name.toLowerCase().indexOf(q)!==-1)});
+});
+const vmTplList=computed(()=>vmTplFiltered.value.slice(0,vmTplLimit.value));
+const vmTplHasMore=computed(()=>vmTplList.value.length<vmTplFiltered.value.length);
+function openVehModelTpl(){
+  modelAddOpen.value=false;if(!can('model.edit')){deny();return}
+  navOpen();vmTplQ.value='';vmTplLimit.value=10;vmTplLoading.value=false;profileSub.value='mTpl';
+}
+function onVmTplScroll(e){
+  var el=e.target;
+  if(!vmTplHasMore.value||vmTplLoading.value)return;
+  if(el.scrollTop+el.clientHeight>=el.scrollHeight-24){
+    vmTplLoading.value=true;
+    setTimeout(function(){vmTplLimit.value+=10;vmTplLoading.value=false},300);
+  }
+}
+/* 模板回填：仅描述字段；不预填数量 / 状态；不保存模板来源 */
+function pickVehModelTpl(tpl){
+  Object.assign(vmForm,{name:tpl.name||'',mainImg:!!tpl.mainImg,thumbImg:!!tpl.thumbImg,protocolType:tpl.protocolType||'',startMode:tpl.startMode||'',modelIntro:tpl.modelIntro||'',count:0});
+  vmMode.value='add';vmTarget.value=null;vmErr.value={};
+  navDrop();navOpen();profileSub.value='mForm';
+}
 /* ══ 定价卡片页（b-app-pricing-spec）状态与动作 ══ */
 var priceTarget=ref(null),priceDraft=ref(null),priceMode=ref('add'),priceBiz=ref('lease');
 const showPricePreview=ref(false),previewSource=ref(null);
@@ -14808,6 +15120,115 @@ const bmFilter=computed(()=>demoListEmpty.value?[]:bmQ.value?profileBattModels.v
 /* 电池型号详情：只读展示（无编辑入口） */
 const battModelDetail=ref(null);
 function openBattModelDetail(m){navOpen();battModelDetail.value=m;profileSub.value='bmDetail'}
+/* ══ 电池型号管理：状态 / 新增编辑 / 模板库（b-app-model-template-spec） ══ */
+/* 管理平台电池型号模板（演示数据）：enabled=false 不出现在模板选择页 */
+const BATT_MODEL_TEMPLATES=[
+  {name:'天能石墨烯 72V24Ah',voltage:72,capacity:24,remark:'石墨烯电芯，低温性能稳定',mainImg:true,thumbImg:true,enabled:true},
+  {name:'超威黑金 60V20Ah',voltage:60,capacity:20,remark:'黑金配方，循环寿命长',mainImg:true,thumbImg:true,enabled:true},
+  {name:'星恒锂电 48V24Ah',voltage:48,capacity:24,remark:'轻量化锂电，适合轻便车型',mainImg:true,thumbImg:true,enabled:true},
+  {name:'天能锂电 72V32Ah',voltage:72,capacity:32,remark:'大容量锂电，长续航车型首选',mainImg:true,thumbImg:true,enabled:true},
+  {name:'力神锂电 60V30Ah',voltage:60,capacity:30,remark:'磷酸铁锂电芯，安全性高',mainImg:true,thumbImg:true,enabled:true},
+  {name:'超威锂电 48V20Ah',voltage:48,capacity:20,remark:'标准通勤电池，性价比高',mainImg:true,thumbImg:true,enabled:true},
+  {name:'天能铅酸 72V20Ah',voltage:72,capacity:20,remark:'铅酸电池，维护简单，成本低',mainImg:true,thumbImg:true,enabled:true},
+  {name:'星恒锰锂 60V24Ah',voltage:60,capacity:24,remark:'锰酸锂电芯，放电平稳',mainImg:true,thumbImg:true,enabled:true},
+  {name:'力神磷酸铁锂 72V40Ah',voltage:72,capacity:40,remark:'高容量磷酸铁锂，适合长租场景',mainImg:true,thumbImg:true,enabled:true},
+  {name:'超威石墨烯 72V32Ah',voltage:72,capacity:32,remark:'石墨烯技术，低温放电表现好',mainImg:true,thumbImg:true,enabled:true},
+  {name:'天能锂电 48V16Ah',voltage:48,capacity:16,remark:'小容量锂电，轻便代步车型适用',mainImg:true,thumbImg:true,enabled:true},
+  {name:'星恒锂电 72V20Ah',voltage:72,capacity:20,remark:'通用型锂电（模板已停用）',mainImg:true,thumbImg:true,enabled:false}
+];
+const battAddOpen=ref(false);
+const battAddOptions=computed(function(){return [{value:'blank',label:t('merchant.modelForm.addBattery')},{value:'tpl',label:t('merchant.modelForm.fromTemplate')}]});
+function pickBattModelAdd(v){battAddOpen.value=false;if(v==='blank')openBattModelAdd();else if(v==='tpl')openBattModelTpl()}
+const bmMode=ref('add'),bmTarget=ref(null),bmSaving=ref(false),bmErr=ref({}),bmDelTarget=ref(null),bmStatusTarget=ref(null);
+/* 电池型号启停二次确认：标题 / 文案对齐管理平台（禁用型号 / 启用型号 + 确定要禁用该型号吗？） */
+const bmStatusIsOn=computed(()=>!!bmStatusTarget.value&&((bmStatusTarget.value.status||'启用')==='启用'));
+const bmStatusTitle=computed(()=>t(bmStatusIsOn.value?'merchant.modelForm.disableBatteryTitle':'merchant.modelForm.enableBatteryTitle'));
+const bmStatusDesc=computed(()=>t(bmStatusIsOn.value?'merchant.modelForm.disableBatteryDesc':'merchant.modelForm.enableBatteryDesc'));
+const BM_BLANK={name:'',mainImg:false,thumbImg:false,voltage:'',capacity:'',remark:'',count:0};
+const bmForm=reactive({...BM_BLANK});
+function clearBmErr(k){if(bmErr.value[k]){var o={...bmErr.value};delete o[k];bmErr.value=o}}
+function openBattModelAdd(){
+  battAddOpen.value=false;if(!can('batt_model.edit')){deny();return}
+  navOpen();bmMode.value='add';bmTarget.value=null;Object.assign(bmForm,BM_BLANK);bmErr.value={};profileSub.value='bmForm';
+}
+function openBattModelEdit(m){
+  battAddOpen.value=false;if(!can('batt_model.edit')){deny();return}
+  navOpen();bmMode.value='edit';bmTarget.value=m;
+  Object.assign(bmForm,{name:m.name||'',mainImg:!!m.mainImg,thumbImg:!!m.thumbImg,voltage:(m.voltage===0?0:(m.voltage||'')),capacity:(m.capacity===0?0:(m.capacity||'')),remark:m.remark||'',count:m.count||0});
+  bmErr.value={};profileSub.value='bmForm';
+}
+function validateBattModel(){
+  var e={},f=bmForm,name=(f.name||'').trim();
+  if(!name)e.name=t('merchant.modelForm.nameBatteryPlaceholder');
+  else if(profileBattModels.value.some(function(x){return x!==bmTarget.value&&x.name===name}))e.name=t('merchant.modelForm.uniqueBattery');
+  if(!f.mainImg)e.mainImg=t('merchant.modelForm.mainImageBatteryRequired');
+  var v=f.voltage;if(v===''||v===null||v===undefined)e.voltage=t('merchant.modelForm.voltagePlaceholder');
+  else if(!(Number(v)>=0&&Number(v)<=96))e.voltage=t('merchant.modelForm.voltageRange');
+  var c=f.capacity;if(c===''||c===null||c===undefined)e.capacity=t('merchant.modelForm.capacityPlaceholder');
+  else if(!(Number(c)>=0&&Number(c)<=100))e.capacity=t('merchant.modelForm.capacityRange');
+  bmErr.value=e;return !Object.keys(e).length;
+}
+function saveBattModel(){
+  if(bmSaving.value)return;
+  if(!can('batt_model.edit')){deny();return}
+  if(!validateBattModel())return;
+  bmSaving.value=true;brandLoading.value=true;
+  setTimeout(function(){
+    brandLoading.value=false;
+    var f=bmForm,payload={name:(f.name||'').trim(),mainImg:!!f.mainImg,thumbImg:!!f.thumbImg,voltage:Number(f.voltage)||0,capacity:Number(f.capacity)||0,remark:f.remark||'',time:now()};
+    if(bmMode.value==='edit'&&bmTarget.value){Object.assign(bmTarget.value,payload)}
+    else{profileBattModels.value.unshift(Object.assign({count:0,status:'启用',createTime:now(),sort:profileBattModels.value.length+1},payload))}
+    toast(t(bmMode.value==='edit'?'merchant.modelForm.updated':'merchant.modelForm.added'),'success');
+    bmSaving.value=false;navDrop();profileSub.value=null;
+  },400);
+}
+function toggleBattModelStatus(m){
+  if(!can('batt_model.edit')){deny();return}
+  bmStatusTarget.value=m;
+}
+function confirmToggleBattModelStatus(){
+  var m=bmStatusTarget.value;bmStatusTarget.value=null;
+  if(!m)return;
+  var on=((m.status||'启用')!=='启用');
+  m.status=on?'启用':'禁用';m.time=now();
+  toast(t(on?'merchant.modelForm.batteryEnabled':'merchant.modelForm.batteryDisabled'),'success');
+}
+function askDeleteBattModel(m){
+  if(!can('batt_model.edit')){deny();return}
+  if((m.count||0)>0){toast(t('merchant.modelForm.batteryHasBatteries'),'warn');return}
+  bmDelTarget.value=m;
+}
+function confirmDeleteBattModel(){
+  var m=bmDelTarget.value;bmDelTarget.value=null;
+  if(!m)return;
+  var i=profileBattModels.value.indexOf(m);if(i>=0)profileBattModels.value.splice(i,1);
+  toast(t('merchant.modelForm.deleted'),'success');
+}
+/* 电池型号模板选择页：仅启用模板、名称搜索、每页 10 条触底加载 */
+const bmTplQ=ref(''),bmTplLimit=ref(10),bmTplLoading=ref(false);
+const bmTplFiltered=computed(function(){
+  var q=(bmTplQ.value||'').trim().toLowerCase();
+  return BATT_MODEL_TEMPLATES.filter(function(x){return x.enabled!==false&&(!q||x.name.toLowerCase().indexOf(q)!==-1)});
+});
+const bmTplList=computed(()=>bmTplFiltered.value.slice(0,bmTplLimit.value));
+const bmTplHasMore=computed(()=>bmTplList.value.length<bmTplFiltered.value.length);
+function openBattModelTpl(){
+  battAddOpen.value=false;if(!can('batt_model.edit')){deny();return}
+  navOpen();bmTplQ.value='';bmTplLimit.value=10;bmTplLoading.value=false;profileSub.value='bmTpl';
+}
+function onBmTplScroll(e){
+  var el=e.target;
+  if(!bmTplHasMore.value||bmTplLoading.value)return;
+  if(el.scrollTop+el.clientHeight>=el.scrollHeight-24){
+    bmTplLoading.value=true;
+    setTimeout(function(){bmTplLimit.value+=10;bmTplLoading.value=false},300);
+  }
+}
+function pickBattModelTpl(tpl){
+  Object.assign(bmForm,{name:tpl.name||'',mainImg:!!tpl.mainImg,thumbImg:!!tpl.thumbImg,voltage:tpl.voltage,capacity:tpl.capacity,remark:tpl.remark||'',count:0});
+  bmMode.value='add';bmTarget.value=null;bmErr.value={};
+  navDrop();navOpen();profileSub.value='bmForm';
+}
 const pkgQ=ref('');
 
 /* 商品筛选：生效值 / 草稿（各维度数组为空 = 不过滤）；清空只清草稿，确定才写回 */
@@ -14967,7 +15388,12 @@ function gsSave(){
 function openPackageAdd(){if(!can('package.add')){deny();return}navOpen();fpk.value={name:'',goodsType:'package',vehicleModels:[],batteryModels:[],mainImg:false,thumbImg:false,remark:'',status:'上架',pricing:normalizePricing({},t)};fE.value={};profileSub.value='pkgAdd'}
 const pkgPicker=ref(null);
 const pkgPickerQ=ref('');
-const pkgPickerList=computed(()=>pkgPicker.value==='vehicle'?profileModels.value.map(m=>m.name):pkgPicker.value==='battery'?profileBattModels.value.map(m=>m.name):[]);
+/* 商品关联车型 / 电池型号：禁用项不可新选；已在商品内的禁用项保留，避免编辑时丢失既有选择 */
+const pkgPickerList=computed(()=>{
+  var sel=pkgPickerSel.value||[];
+  var keep=function(m){return ((m.status||'启用')==='启用')||sel.indexOf(m.name)!==-1};
+  return pkgPicker.value==='vehicle'?profileModels.value.filter(keep).map(m=>m.name):pkgPicker.value==='battery'?profileBattModels.value.filter(keep).map(m=>m.name):[];
+});
 const pkgPickerFiltered=computed(()=>{const q=pkgPickerQ.value.toLowerCase();return q?pkgPickerList.value.filter(n=>n.toLowerCase().includes(q)):pkgPickerList.value});
 const pkgPickerSel=ref([]);
 function openPkgPicker(mode){pkgPickerQ.value='';pkgPickerSel.value=(mode==='vehicle'?fpk.value.vehicleModels:fpk.value.batteryModels).slice();pkgPicker.value=mode}
@@ -16098,8 +16524,8 @@ function initI18nData(){
 }
 watch(protoForceUpdate,(newVal)=>{if(newVal!=='none'&&!showVersionCheck.value){setTimeout(()=>checkVersion(),100)}});
 (function(){if(!uWallet.value||(!uWallet.value.total&&!uWallet.value.rechargeBalance&&!uWallet.value.bonusBalance))uWallet.value=(typeof walletFor==="function")?walletFor("user001"):uWallet.value})();
-function publishMerged(){MERGED_REFRESH.fn=publishMerged;try{MERGED.orderCount=(( (orders.value||orders)||[]).length)||0;MERGED.vehicleCount=(vehicles?(((vehicles.value||vehicles)||[]).length)||0:0);MERGED.batteryCount=(batteries?(((batteries.value||batteries)||[]).length)||0:0);MERGED.walletBalance=(uWallet&&uWallet.total)?uWallet.total:0;var _o=(((orders.value||orders)||[])[0])||null;MERGED.lastOrderId=_o?(_o.orderId||_o.id||"-"):"-";MERGED.updatedAt=Date.now();MERGED.myVehicles=(function(){var _fr=(((vehicles&&vehicles.value)||[]).filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return {vin:v.vin,model:v.model,status:v.status||(v.online?"在线":"离线"),online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}}));if(uVehicles&&uVehicles.value)uVehicles.value.forEach(function(x){if(x&&x._manual&&_fr.findIndex(function(f){return f.vin===x.vin})<0)_fr.push(x)});return _fr})();MERGED.myBatteries=(function(){var _fb=(((batteries&&batteries.value)||[]).filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return {code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge||(b.online?"在线":"离线")}}));if(uBatteries&&uBatteries.value)uBatteries.value.forEach(function(x){if(x&&x._manual&&_fb.findIndex(function(f){return f.code===x.code})<0)_fb.push(x)});return _fb})();MERGED.myWallet=(function(){var _w=(uWallet&&uWallet.value)?uWallet.value:null;return (_w)?{totalBalance:_w.total,rechargeBalance:_w.rechargeBalance,bonusBalance:_w.bonusBalance,rechargeFrozen:_w.rechargeFrozen,bonusFrozen:_w.bonusFrozen,totalFrozen:(_w.rechargeFrozen||0)+(_w.bonusFrozen||0)}:null})();MERGED.myOrders=(function(){var _cols=ORDER_ST_COLOR,_txt={created:t('common.orderStatus.created'),pickup:t('common.orderStatus.pickup'),progress:t('common.orderStatus.progress'),'return':t('common.orderStatus.return'),overdue:t('common.orderStatus.overdue'),breach:t('common.orderStatus.breachRto'),complete:t('merchant.status.completed'),cancelled:t('common.orderStatus.cancelled')};var _shop=(stores&&stores.value&&stores.value[0])?(stores.value[0].name||"测试门店"):"测试门店";return (((orders.value||orders)||[]).filter(function(o){return true})||[]).map(function(o){return {id:o.id||o.orderId||"",status:o.status,statusText:_txt[o.status]||"已创建",statusColor:_cols[o.status]||"#FF8C1B",model:o.item||o.type||"",img:"#FF6A00",desc:"",store:_shop,plan:o.plan||"",created:o.created||"",payTime:o.payTime||"",pickupTime:o.rentStart||o.created||"",returnTime:o.rentEnd||planEndOf(o.plan,o.rentStart||o.created),amount:o.amount||0,frame:o.vin||"",battNo:o.battNo||"",type:o.type||"",vModel:o.item||o.type||""}})})();MERGED.stores=(stores&&stores.value)?stores.value.map(function(s){return s.name}):[];}catch(e){}}
-(function(){if(!(uVehicles&&uVehicles.value&&uVehicles.value.length)){uVehicles.value=vehicles.value.filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return{vin:v.vin,model:v.model,status:v.status,online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}})}if(!(uBatteries&&uBatteries.value&&uBatteries.value.length)){uBatteries.value=batteries.value.filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return{code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge}})}})();
+function publishMerged(){MERGED_REFRESH.fn=publishMerged;try{MERGED.orderCount=(( (orders.value||orders)||[]).length)||0;MERGED.vehicleCount=(vehicles?(((vehicles.value||vehicles)||[]).length)||0:0);MERGED.batteryCount=(batteries?(((batteries.value||batteries)||[]).length)||0:0);MERGED.walletBalance=(uWallet&&uWallet.total)?uWallet.total:0;var _o=(((orders.value||orders)||[])[0])||null;MERGED.lastOrderId=_o?(_o.orderId||_o.id||"-"):"-";MERGED.updatedAt=Date.now();MERGED.myVehicles=(function(){var _fr=(((vehicles&&vehicles.value)||[]).filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return {vin:v.vin,model:v.model,plate:v.plate,status:v.status||(v.online?"在线":"离线"),online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}}));if(uVehicles&&uVehicles.value)uVehicles.value.forEach(function(x){if(x&&x._manual&&_fr.findIndex(function(f){return f.vin===x.vin})<0)_fr.push(x)});return _fr})();MERGED.myBatteries=(function(){var _fb=(((batteries&&batteries.value)||[]).filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return {code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge||(b.online?"在线":"离线")}}));if(uBatteries&&uBatteries.value)uBatteries.value.forEach(function(x){if(x&&x._manual&&_fb.findIndex(function(f){return f.code===x.code})<0)_fb.push(x)});return _fb})();MERGED.myWallet=(function(){var _w=(uWallet&&uWallet.value)?uWallet.value:null;return (_w)?{totalBalance:_w.total,rechargeBalance:_w.rechargeBalance,bonusBalance:_w.bonusBalance,rechargeFrozen:_w.rechargeFrozen,bonusFrozen:_w.bonusFrozen,totalFrozen:(_w.rechargeFrozen||0)+(_w.bonusFrozen||0)}:null})();MERGED.myOrders=(function(){var _cols=ORDER_ST_COLOR,_txt={created:t('common.orderStatus.created'),pickup:t('common.orderStatus.pickup'),progress:t('common.orderStatus.progress'),'return':t('common.orderStatus.return'),overdue:t('common.orderStatus.overdue'),breach:t('common.orderStatus.breachRto'),complete:t('merchant.status.completed'),cancelled:t('common.orderStatus.cancelled')};var _shop=(stores&&stores.value&&stores.value[0])?(stores.value[0].name||"测试门店"):"测试门店";return (((orders.value||orders)||[]).filter(function(o){return true})||[]).map(function(o){return {id:o.id||o.orderId||"",status:o.status,statusText:_txt[o.status]||"已创建",statusColor:_cols[o.status]||"#FF8C1B",model:o.item||o.type||"",img:"#FF6A00",desc:"",store:_shop,plan:o.plan||"",created:o.created||"",payTime:o.payTime||"",pickupTime:o.rentStart||o.created||"",returnTime:o.rentEnd||planEndOf(o.plan,o.rentStart||o.created),amount:o.amount||0,frame:o.vin||"",battNo:o.battNo||"",type:o.type||"",vModel:o.item||o.type||""}})})();MERGED.stores=(stores&&stores.value)?stores.value.map(function(s){return s.name}):[];}catch(e){}}
+(function(){if(!(uVehicles&&uVehicles.value&&uVehicles.value.length)){uVehicles.value=vehicles.value.filter(function(v){return v.vin && v.status!=='空闲'}).map(function(v){return{vin:v.vin,model:v.model,plate:v.plate,status:v.status,online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}})}if(!(uBatteries&&uBatteries.value&&uBatteries.value.length)){uBatteries.value=batteries.value.filter(function(b){return b.battNo && b.status!=='空闲'}).map(function(b){return{code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge}})}})();
 watch(function(){return[(((orders.value||orders)||[]).length)||0,(vehicles?(((vehicles.value||vehicles)||[]).length)||0:0),(batteries?(((batteries.value||batteries)||[]).length)||0:0),(uWallet&&uWallet.total)||0,(vehicles?JSON.stringify((vehicles.value||[]).map(function(v){return v.status+':'+(v.locked?'1':'0')+':'+(v.engineOn?'1':'0')})):''),(batteries?JSON.stringify((batteries.value||[]).map(function(b){return b.status})):'')]},publishMerged,{immediate:true});
 publishMerged();
 onMounted(()=>{brandLoading.value=true;initI18nData();setTimeout(()=>{brandLoading.value=false;paint();if(protoForceUpdate.value!=='none'&&!showVersionCheck.value)checkVersion()},800)});
@@ -16114,7 +16540,7 @@ return{luci,planText,roleLabel,roleText,alertTypeLabel,vehStatusLabel,ignoreReas
 vehOV,vehMod,vehShowModelSheet,vehShowFS,dvUser,assetOrderOf,vehRefreshing,locked,pressProgress,lockJustDone,
 vehicles,vehModels,vehQ,vehPill,vehFsModel,vehFsOnline,vehFsLost,vehFsMotor,vehFsModelC,vehFsOnlineC,vehFsLostC,vehFsMotorC,vehHasF,vehFsCount,vehToggleFSMotor,pills,pillCnt,filtered,
 vehView,mapVehicles,vehNoLocationCount,mapSelectedVin,mapSelectedVeh,vehToggleView,vehMapSelect,vehMapPinStyle,vehCluster,
-dv,armed,motorLocked,findLoading,addModel,addVin,addCtrl,modelQ,selectedModel,selectedProtocol,filteredModels,canSubmit,
+dv,dvModel,startModeText,armed,motorLocked,findLoading,addModel,addVin,addPlate,addCtrl,modelQ,selectedModel,selectedProtocol,filteredModels,canSubmit,
 vehModTitle,vehModDesc,vehModDanger,
 vehOpenDetail,vehOpenAdd,vehToggleViewSafe,vehDoSearch,startPress,endPress,doFind,vehArmTo,vehMotorTo,vehModTarget,vehConfirmMod,pickModel,scanVin,doScan,scanning,scanTorch,showManualInput,manualVin,openManualInput,confirmManualVin,submitAdd,
 vehOpenFS,vehToggleFSModel,vehClearFSModel,vehToggleFSOnline,vehResetFS,vehApplyFS,vehClearFilters,vehSetPill,sc,bi,bc,
@@ -16146,7 +16572,7 @@ sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,ocMcCall,demoSetChannel,demo
   profileOV,profileSub,profileMod,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,homeVersionBanner,protoForceUpdate,appExited,brandLoading,checkVersion,goUpdate,exitApp,relaunchApp,goBack,navOpen,hdrTitle,hdrAction,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,pwdErr,
   curStore,menuGroups,openMenu,stores,doSwitch,orderStoreNameOf,orderPaidAmountOf,orderUnpaidAmountOf,shopPickTarget,shopPickQ,shopPickList,shopPickCurId,shopPickSelId,openShopPick,closeShopPick,pickShop,confirmShopPick,
 appLang,appLangLabel,intlLocale,demoSetLang,langOptions,selectLang,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,closeLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,loginErr,doLogout,demoLogin,demoLogout,
-fmtRp,pcNorm,pcOf,pcConfirmable,pcUserPayable,mQ,profileModels,mFilter,priceTarget,priceDraft,priceMode,priceBiz,showPricePreview,previewSource,pricePreview,openPricePreview,closePricePreview,priceListBiz,pdItemsOpen,pdDownItemsOpen,entryTitle,pePeriodText,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceEntryBack,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,entryDownPayment,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceDetailPreview,togglePriceStatus,openPriceEdit,openPriceAdd,priceDraftPeriod,priceClampPayDay,priceDraftItems,priceDraftAddItem,priceDraftDelItem,setDownComp,priceDraftAddDownItem,priceDraftDelDownItem,peDownDrag,peDownIdx,peDownItemDown,peDrag,peIdx,peItemDown,priceDraftAmount,savePriceEntry,deletePriceEntry,mPlanText,bmQ,profileBattModels,bmFilter,pkgQ,profilePackages,pkgFilter,pkgFs,pkgFsDraft,pkgFsOpen,pkgFsCount,pkgOpenFS,pkgFsToggle,pkgFsClear,pkgFsClearGroup,pkgFsPickStatus,pkgFsApply,pkgTypeKey,pkgTypeStyle,pkgScopeSummary,pkgToggleStatus,pkgStatusTarget,pkgStatusTitle,pkgStatusDesc,confirmPkgToggleStatus,pkgDetail,pkgImgPreview,imgPreviewTitle,openPackageDetail,modelDetail,openModelDetail,battModelDetail,openBattModelDetail,setGoodsType,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,displayOrder,openGoodsSort,gsBiz,gsPreset,gsPresetOpen,gsPresetOptions,gsPresetLabel,gsRows,gsDrag,gsIdx,gsDown,gsSwitchBiz,gsApplyPreset,gsSave,peShopsOpen,peShopsQ,peShopsSel,peShopsList,openPeShops,closePeShops,peShopsToggle,peShopsAll,peShopsClear,peShopsText,peShopNamesText,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerAllSel,pkgPickerToggleAll,pkgPickerConfirm,closePkgPicker,
+fmtRp,pcNorm,pcOf,pcConfirmable,pcUserPayable,mQ,profileModels,mFilter,priceTarget,priceDraft,priceMode,priceBiz,showPricePreview,previewSource,pricePreview,openPricePreview,closePricePreview,priceListBiz,pdItemsOpen,pdDownItemsOpen,entryTitle,pePeriodText,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceEntryBack,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,entryDownPayment,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceDetailPreview,togglePriceStatus,openPriceEdit,openPriceAdd,priceDraftPeriod,priceClampPayDay,priceDraftItems,priceDraftAddItem,priceDraftDelItem,setDownComp,priceDraftAddDownItem,priceDraftDelDownItem,peDownDrag,peDownIdx,peDownItemDown,peDrag,peIdx,peItemDown,priceDraftAmount,savePriceEntry,deletePriceEntry,mPlanText,bmQ,profileBattModels,bmFilter,pkgQ,profilePackages,pkgFilter,pkgFs,pkgFsDraft,pkgFsOpen,pkgFsCount,pkgOpenFS,pkgFsToggle,pkgFsClear,pkgFsClearGroup,pkgFsPickStatus,pkgFsApply,pkgTypeKey,pkgTypeStyle,pkgScopeSummary,pkgToggleStatus,pkgStatusTarget,pkgStatusTitle,pkgStatusDesc,confirmPkgToggleStatus,pkgDetail,pkgImgPreview,imgPreviewTitle,openPackageDetail,modelDetail,openModelDetail,battModelDetail,openBattModelDetail,mdlStatusText,mdlStatusStyle,modelAddOpen,modelAddOptions,pickVehModelAdd,battAddOpen,battAddOptions,pickBattModelAdd,vmMode,vmTarget,vmForm,vmErr,vmSaving,vmDelTarget,vmStatusTarget,vmStatusTitle,vmStatusDesc,confirmToggleVehModelStatus,clearVmErr,openVehModelAdd,openVehModelEdit,pickProtocol,saveVehModel,toggleVehModelStatus,askDeleteVehModel,confirmDeleteVehModel,vmTplQ,vmTplLimit,vmTplLoading,vmTplFiltered,vmTplList,vmTplHasMore,openVehModelTpl,onVmTplScroll,pickVehModelTpl,bmMode,bmTarget,bmForm,bmErr,bmSaving,bmDelTarget,bmStatusTarget,bmStatusTitle,bmStatusDesc,confirmToggleBattModelStatus,clearBmErr,openBattModelAdd,openBattModelEdit,saveBattModel,toggleBattModelStatus,askDeleteBattModel,confirmDeleteBattModel,bmTplQ,bmTplLimit,bmTplLoading,bmTplFiltered,bmTplList,bmTplHasMore,openBattModelTpl,onBmTplScroll,pickBattModelTpl,setGoodsType,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,displayOrder,openGoodsSort,gsBiz,gsPreset,gsPresetOpen,gsPresetOptions,gsPresetLabel,gsRows,gsDrag,gsIdx,gsDown,gsSwitchBiz,gsApplyPreset,gsSave,peShopsOpen,peShopsQ,peShopsSel,peShopsList,openPeShops,closePeShops,peShopsToggle,peShopsAll,peShopsClear,peShopsText,peShopNamesText,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerAllSel,pkgPickerToggleAll,pkgPickerConfirm,closePkgPicker,
 aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,uWallet,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletOps,openUWalletOps,opsPick,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
 pQ,positions,pFilter,dp,pdRows,fp,pTreeP,pTreeM,gCb,togG,selAll,openPosDetail,openPosEdit,openPosAdd,savePos,posSaving,delPos,
 csList,csIdx,fc,openCsEdit,saveCs,csSaving,delCs,csReceptionEnabled,cfg,saveCfg,msgCfg,msgCatOpts,msgEventOpts,msgPrefsCatOpts,msgChannelOpts,msgSaving,saveMsgCfg,toggleMsgChannel,msgAud,openMsgPage,msgAudOpts,switchMsgAud,msgTryClose,msgLeaveConfirm,cancelMsgLeave,confirmMsgLeave,toggleMsgEnabled,toggleMsgCat,toggleMsgEv,mcNotifyMsgs,mcNotifyMsgsShow,mcNotifyUnread,mcReadOne,markAllMcRead,openMsgSettings,mcNotifyPrefs,mcSwCls,mcOsSwEnabled,mcEmailSwEnabled,mcCenterSwEnabled,toggleMcOsPerm,toggleMcEmail,toggleMcMaster,toggleMcOs,toggleMcEmailCat,toggleMcCenterCat,openMcNotifyOs,openMcNotifyEmail,openMcNotifyCenter,notifyBodySample,cfgSaving,cfgErr,renewStatusOpts,toggleCfgArr,cfgMode,openCfgPage,cfgModeOpts,switchCfgMode,cfgTryClose,cfgLeaveConfirm,cfgPending,cancelCfgLeave,confirmCfgLeave,cfgSnap,cfgDirty,cfgPick,CFG_LEASE_KEYS,CFG_RTO_KEYS,CFG_RTO_RULES,rechargeEnabled,rechargeCustom,rechargeList,rechargeIdx,rfc,openRechargeEdit,saveRecharge,rechargeSaving,rfcErr,delRecharge,p2,
