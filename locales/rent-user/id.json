@@ -385,6 +385,9 @@
       "rentTotal": "Total sewa",
 
       "rentCycle": "Masa sewa",
+      "feeDetailShort": "Rincian",
+      "rtoPlanDetail": "Detail Rencana",
+      "firstPeriodRent": "Periode pertama",
       "confirmOrder": "Konfirmasi Pesanan",
       "unitHour": "Jam",
       "confirmTitle": "Konfirmasi Pesanan",

@@ -385,6 +385,9 @@
       "rentTotal": "ค่าเช่ารวม",
 
       "rentCycle": "ระยะเวลาเช่า",
+      "feeDetailShort": "รายละเอียด",
+      "rtoPlanDetail": "รายละเอียดแผน",
+      "firstPeriodRent": "งวดแรก",
       "confirmOrder": "ยืนยันคำสั่งซื้อ",
       "unitHour": "ชั่วโมง",
       "confirmTitle": "ยืนยันคำสั่งซื้อ",

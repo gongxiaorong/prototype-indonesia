@@ -385,6 +385,9 @@
       "rentTotal": "总租金",
 
       "rentCycle": "租期",
+      "feeDetailShort": "明细",
+      "rtoPlanDetail": "方案详情",
+      "firstPeriodRent": "首期",
       "confirmOrder": "确认订单",
       "unitHour": "小时",
       "confirmTitle": "订单确认",

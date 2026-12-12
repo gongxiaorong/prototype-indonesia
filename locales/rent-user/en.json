@@ -385,6 +385,9 @@
       "rentTotal": "Total rent",
 
       "rentCycle": "Lease term",
+      "feeDetailShort": "Details",
+      "rtoPlanDetail": "Plan Overview",
+      "firstPeriodRent": "First period",
       "confirmOrder": "Confirm Order",
       "unitHour": "Hours",
       "confirmTitle": "Confirm Order",

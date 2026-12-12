@@ -385,6 +385,9 @@
       "rentTotal": "總租金",
 
       "rentCycle": "租期",
+      "feeDetailShort": "明細",
+      "rtoPlanDetail": "方案詳情",
+      "firstPeriodRent": "首期",
       "confirmOrder": "確認訂單",
       "unitHour": "小時",
       "confirmTitle": "訂單確認",
