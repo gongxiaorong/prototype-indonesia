@@ -595,6 +595,7 @@
       "serviceEnabled": "已开通",
       "smartServices": "智能服务",
       "vehicleName": "车辆名称",
+      "plate": "车牌号",
       "goHome": "前往首页",
       "confirmBindBattery": "将此电池绑定到你的账号？",
       "powerOnToast": "已启动",

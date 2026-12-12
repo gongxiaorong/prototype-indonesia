@@ -595,6 +595,7 @@
       "serviceEnabled": "Enabled",
       "smartServices": "Smart Services",
       "vehicleName": "Motor Name",
+      "plate": "License Plate",
       "goHome": "Home",
       "confirmBindBattery": "Bind this battery to your account?",
       "powerOnToast": "Started",
