@@ -606,9 +606,20 @@
       "lockClosed": "已关锁",
       "lockOpened": "已开锁",
       "current": "当前",
-      "motorStatus": "电机状态",
+      "motorStatus": "电机锁状态",
       "motorOn": "已锁",
-      "motorOff": "未锁"
+      "motorOff": "未锁",
+      "tabLive": "实时状态",
+      "tabInfo": "车辆信息",
+      "batteryMainLevel": "主电量",
+      "batterySubLevel": "副电量",
+      "rentRemaining": "租期剩余",
+      "orderDue": "到期",
+      "orderDetailBtn": "详情",
+      "online": "在线",
+      "offline": "离线",
+      "locateUser": "用户定位",
+      "locateVehicle": "车辆定位"
     },
     "battery": {
       "unbind": "解绑电池",
@@ -812,7 +823,10 @@
       "confirmArmDesc": "确定对车辆设防？",
       "confirmDisarmDesc": "确定对车辆解除设防？",
       "motorLockHint": "锁车后，后轮电机将锁止，车辆无法骑行。",
-      "motorUnlockHint": "解锁后，后轮电机将解除锁止，车辆可恢复骑行。"
+      "motorUnlockHint": "解锁后，后轮电机将解除锁止，车辆可恢复骑行。",
+      "controller": "中控编号",
+      "color": "颜色",
+      "motorNo": "电机编号"
     },
     "pricingEntry": {
       "baseRent": "基础租金",

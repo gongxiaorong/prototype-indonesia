@@ -606,9 +606,20 @@
       "lockClosed": "Terkunci",
       "lockOpened": "Kunci Terbuka",
       "current": "Saat Ini",
-      "motorStatus": "Status motor",
+      "motorStatus": "Status kunci motor",
       "motorOn": "Terkunci",
-      "motorOff": "Tidak terkunci"
+      "motorOff": "Tidak terkunci",
+      "tabLive": "Status Real-time",
+      "tabInfo": "Informasi Kendaraan",
+      "batteryMainLevel": "Baterai Utama",
+      "batterySubLevel": "Baterai Cadangan",
+      "rentRemaining": "Sisa Sewa",
+      "orderDue": "Jatuh Tempo",
+      "orderDetailBtn": "Detail",
+      "online": "Online",
+      "offline": "Offline",
+      "locateUser": "Lokasi Pengguna",
+      "locateVehicle": "Lokasi Kendaraan"
     },
     "battery": {
       "unbind": "Lepas Baterai",
@@ -812,7 +823,10 @@
       "confirmArmDesc": "Aktifkan pengaman motor?",
       "confirmDisarmDesc": "Nonaktifkan pengaman motor?",
       "motorLockHint": "Motor roda belakang akan dikunci sehingga motor tidak dapat dikendarai.",
-      "motorUnlockHint": "Kunci motor roda belakang akan dilepas sehingga motor dapat dikendarai kembali."
+      "motorUnlockHint": "Kunci motor roda belakang akan dilepas sehingga motor dapat dikendarai kembali.",
+      "controller": "IMEI",
+      "color": "Warna",
+      "motorNo": "Nomor Motor"
     },
     "pricingEntry": {
       "baseRent": "Sewa dasar",

@@ -606,9 +606,20 @@
       "lockClosed": "Locked",
       "lockOpened": "Unlocked",
       "current": "Current",
-      "motorStatus": "Motor status",
+      "motorStatus": "Motor lock status",
       "motorOn": "Locked",
-      "motorOff": "Unlocked"
+      "motorOff": "Unlocked",
+      "tabLive": "Real-time Status",
+      "tabInfo": "Vehicle Information",
+      "batteryMainLevel": "Main Battery",
+      "batterySubLevel": "Sub Battery",
+      "rentRemaining": "Rent Remaining",
+      "orderDue": "Due",
+      "orderDetailBtn": "Details",
+      "online": "Online",
+      "offline": "Offline",
+      "locateUser": "User Location",
+      "locateVehicle": "Vehicle Location"
     },
     "battery": {
       "unbind": "Unbind Battery",
@@ -812,7 +823,10 @@
       "confirmArmDesc": "Arm this motor?",
       "confirmDisarmDesc": "Disarm this motor?",
       "motorLockHint": "The rear-wheel motor will be locked and the motor cannot be ridden.",
-      "motorUnlockHint": "The rear-wheel motor will be unlocked and the motor can be ridden again."
+      "motorUnlockHint": "The rear-wheel motor will be unlocked and the motor can be ridden again.",
+      "controller": "IMEI",
+      "color": "Color",
+      "motorNo": "Motor No."
     },
     "pricingEntry": {
       "baseRent": "Base rent",

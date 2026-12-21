@@ -606,9 +606,20 @@
       "lockClosed": "已關鎖",
       "lockOpened": "已開鎖",
       "current": "當前",
-      "motorStatus": "電機狀態",
+      "motorStatus": "電機鎖狀態",
       "motorOn": "已鎖",
-      "motorOff": "未鎖"
+      "motorOff": "未鎖",
+      "tabLive": "實時狀態",
+      "tabInfo": "車輛資訊",
+      "batteryMainLevel": "主電量",
+      "batterySubLevel": "副電量",
+      "rentRemaining": "租期剩餘",
+      "orderDue": "到期",
+      "orderDetailBtn": "詳情",
+      "online": "在線",
+      "offline": "離線",
+      "locateUser": "用戶定位",
+      "locateVehicle": "車輛定位"
     },
     "battery": {
       "unbind": "解綁電池",
@@ -812,7 +823,10 @@
       "confirmArmDesc": "確定對車輛設防？",
       "confirmDisarmDesc": "確定對車輛解除設防？",
       "motorLockHint": "鎖車後，後輪電機將鎖止，車輛無法騎行。",
-      "motorUnlockHint": "解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。"
+      "motorUnlockHint": "解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。",
+      "controller": "中控編號",
+      "color": "顏色",
+      "motorNo": "電機編號"
     },
     "pricingEntry": {
       "baseRent": "基礎租金",
