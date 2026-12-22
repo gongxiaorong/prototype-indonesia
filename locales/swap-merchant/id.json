@@ -9,7 +9,7 @@
       "service": {
         "rent": "Sewa",
         "repair": "Purnajual/Perbaikan",
-        "sell": "Penjualan Kendaraan/Baterai"
+        "sell": "Penjualan Motor/Baterai"
       },
       "searchPlaceholder": "Cari nama toko",
       "empty": "Tidak ada toko",

@@ -5,11 +5,11 @@
   },
   "merchant": {
     "store": {
-      "formTitle": "Store Information",
+      "formTitle": "Store Info",
       "service": {
         "rent": "Rental",
         "repair": "After-sales/Repair",
-        "sell": "Vehicle/Battery Sales"
+        "sell": "Motor/Battery Sales"
       },
       "searchPlaceholder": "Search store name",
       "empty": "No Stores",
@@ -33,7 +33,7 @@
       "coverRequired": "Please upload a store cover image",
       "addrRequired": "Please enter or select a store address",
       "stationTaken": "This station is already linked to another store",
-      "saveSuccess": "Store information saved",
+      "saveSuccess": "Store info saved",
       "addSuccess": "Store added"
     },
     "tab": {
@@ -213,7 +213,7 @@
       "phoneInvalid": "Invalid contact format",
       "coverRequired": "Please upload a station cover image",
       "addrRequired": "Please enter or select a station address",
-      "saveSuccess": "Station information saved",
+      "saveSuccess": "Station info saved",
       "addSuccess": "Station added"
     },
     "filter": {
@@ -312,11 +312,11 @@
       "codePlaceholder": "Please enter verification code",
       "needAgree": "Please read and agree to the Privacy Policy first",
       "passwordLabel": "Password",
-      "codeLabel": "Verification Code",
+      "codeLabel": "Code",
       "getCode": "Get Code",
       "agreePrefix": "I have read and agree to the",
       "login": "Sign In",
-      "codeSub": "Verification Code",
+      "codeSub": "Code",
       "passwordSub": "Password",
       "emailMode": "Email",
       "accountMode": "Account",
@@ -347,7 +347,7 @@
       "pwdUpdated": "Password updated",
       "namePlaceholder": "Please enter your name",
       "positionDefaultName": "Current Location",
-      "personalInfo": "Personal Information",
+      "personalInfo": "Personal Info",
       "avatar": "Avatar",
       "notBound": "Not Bound",
       "emailAddress": "Email Address",
@@ -435,7 +435,7 @@
     },
     "version": {
       "newVersion": "New Version Found",
-      "latest": "Already the latest version",
+      "latest": "Up to date",
       "gotIt": "Got it"
     },
     "copied": "Copied",
@@ -457,7 +457,7 @@
       "lengthToast": "Password must be 6-64 characters",
       "phoneVerify": "Phone Verification",
       "newPlaceholder": "Please enter a new password (6-64 characters)",
-      "confirmLabel": "Confirm New Password"
+      "confirmLabel": "Confirm Password"
     },
     "idInfo": {
       "photoMaxTwo": "Up to 2 photos",
