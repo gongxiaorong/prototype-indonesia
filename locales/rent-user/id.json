@@ -413,11 +413,11 @@
       },
       "rtoOverdueRules": {
         "1": "Angsuran dianggap terlambat jika belum dibayar setelah jatuh tempo.",
-        "2": "Setelah terlambat, kendaraan dapat dikunci dari jarak jauh. Segera lakukan pembayaran.",
-        "3": "Setelah semua angsuran terlambat dibayar, kendaraan otomatis dibuka."
+        "2": "Setelah terlambat, motor dapat dikunci dari jarak jauh. Segera lakukan pembayaran.",
+        "3": "Setelah semua angsuran terlambat dibayar, motor otomatis dibuka."
       },
       "overdueReminder": "Pesanan telah berakhir, segera kembalikan ke toko",
-      "rtoOverdueReminder": "Ada angsuran yang terlambat. Segera lakukan pembayaran; keterlambatan dapat memengaruhi penggunaan kendaraan.",
+      "rtoOverdueReminder": "Ada angsuran yang terlambat. Segera lakukan pembayaran; keterlambatan dapat memengaruhi penggunaan motor.",
       "countdownCancel": "Sisa {time}. Pesanan akan dibatalkan otomatis jika belum dibayar",
       "days7": "7 Hari",
       "unitDay": "Hari",
@@ -610,7 +610,7 @@
       "motorOn": "Terkunci",
       "motorOff": "Tidak terkunci",
       "tabLive": "Status Real-time",
-      "tabInfo": "Informasi Kendaraan",
+      "tabInfo": "Informasi Motor",
       "batteryMainLevel": "Baterai Utama",
       "batterySubLevel": "Baterai Cadangan",
       "rentRemaining": "Sisa Sewa",
@@ -619,7 +619,7 @@
       "online": "Online",
       "offline": "Offline",
       "locateUser": "Lokasi Pengguna",
-      "locateVehicle": "Lokasi Kendaraan"
+      "locateVehicle": "Lokasi Motor"
     },
     "battery": {
       "unbind": "Lepas Baterai",

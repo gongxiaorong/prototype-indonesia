@@ -413,11 +413,11 @@
       },
       "rtoOverdueRules": {
         "1": "An installment is overdue when unpaid after its due date.",
-        "2": "After overdue, the vehicle may be remotely locked. Please pay as soon as possible.",
-        "3": "After all overdue installments are paid, the vehicle is automatically unlocked."
+        "2": "After overdue, the motor may be remotely locked. Please pay as soon as possible.",
+        "3": "After all overdue installments are paid, the motor is automatically unlocked."
       },
       "overdueReminder": "Order has expired, please return to the store promptly",
-      "rtoOverdueReminder": "Some installments are overdue. Please repay as soon as possible; overdue payments may affect vehicle use.",
+      "rtoOverdueReminder": "Some installments are overdue. Please repay as soon as possible; overdue payments may affect motor use.",
       "countdownCancel": "{time} remaining. The order will be auto-cancelled if unpaid",
       "days7": "7 Days",
       "unitDay": "Days",
@@ -610,7 +610,7 @@
       "motorOn": "Locked",
       "motorOff": "Unlocked",
       "tabLive": "Real-time Status",
-      "tabInfo": "Vehicle Information",
+      "tabInfo": "Motor Info",
       "batteryMainLevel": "Main Battery",
       "batterySubLevel": "Sub Battery",
       "rentRemaining": "Rent Remaining",
@@ -619,7 +619,7 @@
       "online": "Online",
       "offline": "Offline",
       "locateUser": "User Location",
-      "locateVehicle": "Vehicle Location"
+      "locateVehicle": "Motor Location"
     },
     "battery": {
       "unbind": "Unbind Battery",
@@ -757,7 +757,7 @@
       "durationAria": "Charging Duration (minutes)",
       "orderAmount": "Order Amount",
       "payChannel": "Payment Channel",
-      "basicInfo": "Basic Information",
+      "basicInfo": "Basic Info",
       "chargeDetail": "Charging Details",
       "store": "Store",
       "payStatus": "Payment Status",

@@ -19,8 +19,8 @@
 | 解除设防按钮 | 解除设防 | 解除设防 | 解除設防 | Disarm | Matikan alarm | ปิดกันขโมย |
 | 锁车确认弹窗标题 | 锁电机 | 确认锁车 | 確認鎖車 | Confirm Lock | Konfirmasi Kunci | ยืนยันล็อก |
 | 解锁确认弹窗标题 | 解锁电机 | 确认解锁 | 確認解鎖 | Confirm Unlock | Konfirmasi Buka Kunci | ยืนยันปลดล็อก |
-| 锁车确认弹窗正文 | 电机锁定后车辆将无法骑行 | 锁车后，后轮电机将锁止，车辆无法骑行。 | 鎖車後，後輪電機將鎖止，車輛無法騎行。 | The rear-wheel motor will be locked and the vehicle cannot be ridden. | Motor roda belakang akan dikunci sehingga kendaraan tidak dapat dikendarai. | เมื่อล็อกรถ มอเตอร์ล้อหลังจะถูกล็อกและไม่สามารถขี่รถได้ |
-| 解锁确认弹窗正文 | 电机解锁后车辆将恢复骑行 | 解锁后，后轮电机将解除锁止，车辆可恢复骑行。 | 解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。 | The rear-wheel motor will be unlocked and the vehicle can be ridden again. | Kunci motor roda belakang akan dilepas sehingga kendaraan dapat dikendarai kembali. | เมื่อปลดล็อกมอเตอร์ล้อหลัง จะกลับมาขี่รถได้ |
+| 锁车确认弹窗正文 | 电机锁定后车辆将无法骑行 | 锁车后，后轮电机将锁止，车辆无法骑行。 | 鎖車後，後輪電機將鎖止，車輛無法騎行。 | The rear-wheel motor will be locked and the motor cannot be ridden. | Motor roda belakang akan dikunci sehingga motor tidak dapat dikendarai. | เมื่อล็อกรถ มอเตอร์ล้อหลังจะถูกล็อกและไม่สามารถขี่รถได้ |
+| 解锁确认弹窗正文 | 电机解锁后车辆将恢复骑行 | 解锁后，后轮电机将解除锁止，车辆可恢复骑行。 | 解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。 | The rear-wheel motor will be unlocked and the motor can be ridden again. | Kunci motor roda belakang akan dilepas sehingga motor dapat dikendarai kembali. | เมื่อปลดล็อกมอเตอร์ล้อหลัง จะกลับมาขี่รถได้ |
 | 锁车成功提示 | 锁电机成功 | 锁车成功 | 鎖車成功 | Locked | Berhasil dikunci | ล็อกสำเร็จ |
 | 解锁成功提示 | 解锁电机成功 | 解锁成功 | 解鎖成功 | Unlocked | Berhasil dibuka kuncinya | ปลดล็อกสำเร็จ |
 | 设防成功提示 | 设防成功 | 设防成功 | 設防成功 | Armed | Alarm aktif | เปิดกันขโมยแล้ว |
@@ -60,9 +60,9 @@
 | 取消订单弹窗正文 | 确定取消该订单？取消后不可恢复 | 取消此订单？取消后不可恢复。 | 取消此訂單？取消後無法復原。 | Cancel this order? This cannot be undone. | Batalkan pesanan ini? Tindakan ini tidak dapat diurungkan. | ยกเลิกคำสั่งซื้อนี้หรือไม่? ไม่สามารถย้อนกลับได้ |
 | 取消续租弹窗正文 | 确定取消该续租？取消后不可恢复 | 取消本次续租？取消后不可恢复。 | 取消本次續租？取消後無法復原。 | Cancel this renewal? This cannot be undone. | Batalkan perpanjangan ini? Tindakan ini tidak dapat diurungkan. | ยกเลิกการต่ออายุนี้หรือไม่? ไม่สามารถย้อนกลับได้ |
 | 退出登录弹窗正文 | 确定要退出当前账号吗？退出后需重新登录。 | 退出后需重新登录。 | 登出後須重新登入。 | You’ll need to sign in again. | Anda perlu masuk kembali. | คุณจะต้องเข้าสู่ระบบอีกครั้ง |
-| 绑定车辆弹窗正文 | 确认将该车辆绑定到你的账号？ | 将此车辆绑定到你的账号？ | 將此車輛綁定到你的帳號？ | Bind this vehicle to your account? | Hubungkan kendaraan ini ke akun Anda? | ผูกยานพาหนะนี้กับบัญชีของคุณหรือไม่? |
+| 绑定车辆弹窗正文 | 确认将该车辆绑定到你的账号？ | 将此车辆绑定到你的账号？ | 將此車輛綁定到你的帳號？ | Bind this motor to your account? | Hubungkan motor ini ke akun Anda? | ผูกมอเตอร์นี้กับบัญชีของคุณหรือไม่? |
 | 绑定电池弹窗正文 | 确认将该电池绑定到你的账号？ | 将此电池绑定到你的账号？ | 將此電池綁定到你的帳號？ | Bind this battery to your account? | Hubungkan baterai ini ke akun Anda? | ผูกแบตเตอรี่นี้กับบัญชีของคุณหรือไม่? |
-| 解绑车辆弹窗正文 | 解绑后该车辆将从你的账号下移除，相关智能服务将一并失效 | 此车辆将从你的账号移除，相关智能服务将停用。 | 此車輛將從你的帳號移除，相關智能服務將停用。 | This vehicle will be removed from your account and its smart services will be disabled. | Kendaraan ini akan dihapus dari akun Anda dan layanan pintarnya akan dinonaktifkan. | รถคันนี้จะถูกนำออกจากบัญชีของคุณและบริการอัจฉริยะจะถูกปิด |
+| 解绑车辆弹窗正文 | 解绑后该车辆将从你的账号下移除，相关智能服务将一并失效 | 此车辆将从你的账号移除，相关智能服务将停用。 | 此車輛將從你的帳號移除，相關智能服務將停用。 | This motor will be removed from your account and its smart services will be disabled. | Motor ini akan dihapus dari akun Anda dan layanan pintarnya akan dinonaktifkan. | รถคันนี้จะถูกนำออกจากบัญชีของคุณและบริการอัจฉริยะจะถูกปิด |
 | 解绑电池弹窗正文 | 解绑后该电池将从你的账号下移除 | 此电池将从你的账号移除。 | 此電池將從你的帳號移除。 | This battery will be removed from your account. | Baterai ini akan dihapus dari akun Anda. | แบตเตอรี่นี้จะถูกนำออกจากบัญชีของคุณ |
 | 删除资料弹窗正文 | 确定删除这份资料吗？ | 删除这份资料？ | 刪除這份資料？ | Delete this document? | Hapus dokumen ini? | ลบเอกสารนี้หรือไม่? |
 | 删除用车人弹窗正文 | 确定要删除该用车人吗？删除后不可恢复 | 删除此用车人？删除后不可恢复。 | 刪除此用車人？刪除後無法復原。 | Delete this renter? This cannot be undone. | Hapus penyewa ini? Tindakan ini tidak dapat diurungkan. | ลบผู้เช่านี้หรือไม่? ไม่สามารถย้อนกลับได้ |
@@ -105,14 +105,14 @@
 | 自动续租设置行数字后文案 | 天自动续租 | 天自动续租 | 天自動續租 | days before expiry | hari sebelum jatuh tempo | วันก่อนครบกำหนด |
 | 长按启动按钮 | 长按开锁 | 长按启动 | 長按啟動 | Long Press to Start | Nyalakan (tahan) | เปิดรถ (กดค้าง) |
 | 长按关闭按钮 | 长按关锁 | 长按关闭 | 長按關閉 | Long Press to Stop | Matikan (tahan) | ปิดรถ (กดค้าง) |
-| 锁车按钮 | 锁电机 | 锁车 | 鎖車 | Lock | Kunci | ล็อก |
+| 锁车按钮 | 锁电机 | 锁定 | 鎖定 | Lock | Kunci | ล็อก |
 | 解锁按钮 | 解锁电机 | 解锁 | 解鎖 | Unlock | Buka Kunci | ปลดล็อก |
 | 锁车确认弹窗标题 | 锁电机 | 确认锁车 | 確認鎖車 | Confirm Lock | Konfirmasi Kunci | ยืนยันล็อก |
 | 解锁确认弹窗标题 | 解锁电机 | 确认解锁 | 確認解鎖 | Confirm Unlock | Konfirmasi Buka Kunci | ยืนยันปลดล็อก |
 | 设防按钮 | 设防 | 设防 | 設防 | Arm | Aktifkan alarm | เปิดกันขโมย |
 | 解除设防按钮 | 解除设防 | 解除设防 | 解除設防 | Disarm | Matikan alarm | ปิดกันขโมย |
-| 锁车确认弹窗正文 | 电机锁定后车辆将无法骑行 | 锁车后，后轮电机将锁止，车辆无法骑行。 | 鎖車後，後輪電機將鎖止，車輛無法騎行。 | The rear-wheel motor will be locked and the vehicle cannot be ridden. | Motor roda belakang akan dikunci sehingga kendaraan tidak dapat dikendarai. | เมื่อล็อกรถ มอเตอร์ล้อหลังจะถูกล็อกและไม่สามารถขี่รถได้ |
-| 解锁确认弹窗正文 | 电机解锁后车辆将恢复骑行 | 解锁后，后轮电机将解除锁止，车辆可恢复骑行。 | 解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。 | The rear-wheel motor will be unlocked and the vehicle can be ridden again. | Kunci motor roda belakang akan dilepas sehingga kendaraan dapat dikendarai kembali. | เมื่อปลดล็อกมอเตอร์ล้อหลัง จะกลับมาขี่รถได้ |
+| 锁车确认弹窗正文 | 电机锁定后车辆将无法骑行 | 锁车后，后轮电机将锁止，车辆无法骑行。 | 鎖車後，後輪電機將鎖止，車輛無法騎行。 | The rear-wheel motor will be locked and the motor cannot be ridden. | Motor roda belakang akan dikunci sehingga motor tidak dapat dikendarai. | เมื่อล็อกรถ มอเตอร์ล้อหลังจะถูกล็อกและไม่สามารถขี่รถได้ |
+| 解锁确认弹窗正文 | 电机解锁后车辆将恢复骑行 | 解锁后，后轮电机将解除锁止，车辆可恢复骑行。 | 解鎖後，後輪電機將解除鎖止，車輛可恢復騎行。 | The rear-wheel motor will be unlocked and the motor can be ridden again. | Kunci motor roda belakang akan dilepas sehingga motor dapat dikendarai kembali. | เมื่อปลดล็อกมอเตอร์ล้อหลัง จะกลับมาขี่รถได้ |
 | 锁车成功提示 | 锁电机成功 | 锁车成功 | 鎖車成功 | Locked | Berhasil dikunci | ล็อกสำเร็จ |
 | 解锁成功提示 | 解锁电机成功 | 解锁成功 | 解鎖成功 | Unlocked | Berhasil dibuka kuncinya | ปลดล็อกสำเร็จ |
 | 设防成功提示 | 设防成功 | 设防成功 | 設防成功 | Armed | Alarm aktif | เปิดกันขโมยแล้ว |
@@ -169,12 +169,12 @@ user.orders.leaseOrdersEntry、user.orders.rtoOrdersEntry、common.label.recharg
 | 商户端 · 菜单入口「用户」 | 用户管理 | 用户 | 用戶 | User | Pengguna | ผู้ใช้ |
 | 商户端 · 菜单入口「账号」 | 账号管理 | 账号 | 賬號 | Account | Akun | บัญชี |
 | 商户端 · 菜单入口「职位」 | 职位管理 | 职位 | 職位 | Position | Jabatan | ตำแหน่ง |
-| 商户端 · 菜单入口「车型」 | 车型管理 | 车型 | 車型 | Vehicle Model | Model Kendaraan | รุ่นรถ |
+| 商户端 · 菜单入口「车型」 | 车型管理 | 车型 | 車型 | Motor Model | Model Motor | รุ่นมอเตอร์ |
 | 商户端 · 菜单入口「电池型号」 | 电池型号管理 | 电池型号 | 電池型號 | Battery Model | Model Baterai | รุ่นแบตเตอรี่ |
 | 商户端 · 页标题「用户管理」 | 用户管理 | 用户管理（不变，解耦为标题键） | 用戶管理 | User Management | Manajemen Pengguna | การจัดการผู้ใช้ |
 | 商户端 · 页标题「账号管理」 | 账号管理 | 账号管理（不变） | 帳號管理 | Account Management | Manajemen Akun | การจัดการบัญชี |
 | 商户端 · 页标题「职位管理」 | 职位管理 | 职位管理（不变） | 職位管理 | Position Management | Manajemen Posisi | การจัดการตำแหน่ง |
-| 商户端 · 页标题「车型管理」 | 车型管理 | 车型管理（不变） | 車型管理 | Vehicle Model Management | Manajemen Model Kendaraan | การจัดการรุ่นรถ |
+| 商户端 · 页标题「车型管理」 | 车型管理 | 车型管理（不变） | 車型管理 | Motor Model Management | Manajemen Model Motor | การจัดการรุ่นมอเตอร์ |
 | 商户端 · 页标题「电池型号管理」 | 电池型号管理 | 电池型号管理（不变） | 電池型號管理 | Battery Model Management | Manajemen Model Baterai | การจัดการรุ่นแบตเตอรี่ |
 
 **命名规范**：见 locales/label-naming-spec.md（v0.4），核心为「入口可省略、标题必须完整」；L1 模块名（订单管理 / 型号管理 / 设备管理）与详情页「详情」保留。
@@ -196,3 +196,78 @@ user.orders.leaseOrdersEntry、user.orders.rtoOrdersEntry、common.label.recharg
 - th：ยานพาหนะ → มอเตอร์、รุ่นรถ → รุ่นมอเตอร์（96 条）
 
 **保留未改**：泰语中作为固定搭配的「รถ」（คืนรถ 还车、ล็อกรถ 锁车、มีรถให้เช่า 有车可租、ที่จอดรถ 停车位）属口语惯用表达，逐词替换会变成病句，故保持原样；不影响术语层的一致性。
+
+
+## 2026-12-21 车辆/电池管理与「我的爱车」改版新增词条
+
+**规则**：五语同步（zh-CN 为权威源），已执行 `node scripts/i18n_bundle.mjs`；变量占位符保留 `{n}`、`{unit}` 等结构。
+
+### 用户端（rent-user）
+
+| 展示场景 | key | 最终中文 | 繁体中文 | 英语 | 印尼语 | 泰语 |
+|---|---|---|---|---|---|---|
+| 用户端 · 我的爱车 tab「实时状态」 | `user.vehicles.tabLive` | 实时状态 | 實時狀態 | Real-time Status | Status Real-time | สถานะเรียลไทม์ |
+| 用户端 · 我的爱车 tab「车辆信息」 | `user.vehicles.tabInfo` | 车辆信息 | 車輛資訊 | Motor Info | Informasi Motor | ข้อมูลมอเตอร์ |
+| 用户端 · 实时状态指标「主电量」 | `user.vehicles.batteryMainLevel` | 主电量 | 主電量 | Main Battery | Baterai Utama | แบตเตอรี่หลัก |
+| 用户端 · 实时状态指标「副电量」 | `user.vehicles.batterySubLevel` | 副电量 | 副電量 | Sub Battery | Baterai Cadangan | แบตเตอรี่สำรอง |
+| 用户端 · 租用中订单卡「租期剩余」 | `user.vehicles.rentRemaining` | 租期剩余 | 租期剩餘 | Rent Remaining | Sisa Sewa | เวลาเช่าคงเหลือ |
+| 用户端 · 租用中订单卡「到期」 | `user.vehicles.orderDue` | 到期 | 到期 | Due | Jatuh Tempo | ครบกำหนด |
+| 用户端 · 租用中订单卡详情按钮 | `user.vehicles.orderDetailBtn` | 详情 | 詳情 | Details | Detail | รายละเอียด |
+| 用户端 · 车辆在线状态 | `user.vehicles.online` | 在线 | 在線 | Online | Online | ออนไลน์ |
+| 用户端 · 车辆离线状态 | `user.vehicles.offline` | 离线 | 離線 | Offline | Offline | ออฟไลน์ |
+| 用户端 · 地图 FAB「用户定位」提示 | `user.vehicles.locateUser` | 用户定位 | 用戶定位 | User Location | Lokasi Pengguna | ตำแหน่งผู้ใช้ |
+| 用户端 · 地图 FAB「车辆定位」提示 | `user.vehicles.locateVehicle` | 车辆定位 | 車輛定位 | Motor Location | Lokasi Motor | ตำแหน่งมอเตอร์ |
+| 用户端 · 车辆信息「中控编号」 | `merchant.vehicles.controller` | 中控编号 | 中控編號 | IMEI | IMEI | IMEI |
+| 用户端 · 车辆信息「颜色」 | `merchant.vehicles.color` | 颜色 | 顏色 | Color | Warna | สี |
+| 用户端 · 车辆信息「电机编号」 | `merchant.vehicles.motorNo` | 电机编号 | 電機編號 | Motor No. | Nomor Motor | หมายเลขมอเตอร์ |
+
+### 商户端（rent-merchant）
+
+| 展示场景 | key | 最终中文 | 繁体中文 | 英语 | 印尼语 | 泰语 |
+|---|---|---|---|---|---|---|
+| 商户端 · 用户信息卡「解绑」 | `common.action.unbind` | 解绑 | 解綁 | Unbind | Lepas | ยกเลิกการผูก |
+| 商户端 · 车辆/电池运营状态「已买断」 | `merchant.vehicles.statusBuyout` | 已买断 | 已買斷 | Bought out | Sudah dibeli | ซื้อขาดแล้ว |
+| 商户端 · 车辆表单「颜色」 | `merchant.vehicles.color` | 颜色 | 顏色 | Color | Warna | สี |
+| 商户端 · 颜色输入占位 | `merchant.vehicles.colorPlaceholder` | 请输入颜色 | 請輸入顏色 | Enter color | Masukkan warna | กรุณากรอกสี |
+| 商户端 · 车辆表单「电机编号」 | `merchant.vehicles.motorNo` | 电机编号 | 電機編號 | Motor No. | Nomor Motor | หมายเลขมอเตอร์ |
+| 商户端 · 电机编号输入占位 | `merchant.vehicles.motorNoPlaceholder` | 请输入电机编号 | 請輸入電機編號 | Enter motor No. | Masukkan nomor motor | กรุณากรอกหมายเลขมอเตอร์ |
+| 商户端 · 删除车辆确认标题 | `merchant.vehicles.deleteVehicleTitle` | 删除车辆 | 刪除車輛 | Delete Motor | Hapus Motor | ลบมอเตอร์ |
+| 商户端 · 删除车辆确认正文 | `merchant.vehicles.deleteVehicleDesc` | 确定要删除该车辆吗？ | 確定要刪除該車輛嗎？ | Are you sure you want to delete this motor? | Yakin ingin menghapus motor ini? | ยืนยันต้องการลบมอเตอร์นี้หรือไม่? |
+| 商户端 · 车辆详情 tab「实时状态」 | `merchant.vehicles.tabLive` | 实时状态 | 實時狀態 | Real-time Status | Status Real-time | สถานะเรียลไทม์ |
+| 商户端 · 车辆详情 tab「车辆信息」 | `merchant.vehicles.tabInfo` | 车辆信息 | 車輛資訊 | Motor Info | Informasi Motor | ข้อมูลมอเตอร์ |
+| 商户端 · 实时状态指标「主电量」 | `merchant.vehicles.batteryMainLevel` | 主电量 | 主電量 | Main Battery | Baterai Utama | แบตเตอรี่หลัก |
+| 商户端 · 实时状态指标「副电量」 | `merchant.vehicles.batterySubLevel` | 副电量 | 副電量 | Sub Battery | Baterai Cadangan | แบตเตอรี่สำรอง |
+| 商户端 · 地图 FAB「用户定位」提示 | `merchant.vehicles.locateUser` | 用户定位 | 用戶定位 | User Location | Lokasi Pengguna | ตำแหน่งผู้ใช้ |
+| 商户端 · 地图 FAB「车辆定位」提示 | `merchant.vehicles.locateVehicle` | 车辆定位 | 車輛定位 | Motor Location | Lokasi Motor | ตำแหน่งมอเตอร์ |
+| 商户端 · 地址行「导航」按钮 | `merchant.vehicles.nav` | 导航 | 導航 | Navigate | Navigasi | นำทาง |
+| 商户端 · 导航弹层「高德地图」 | `merchant.vehicles.mapAmap` | 高德地图 | 高德地圖 | Amap | Amap | Amap |
+| 商户端 · 导航弹层「百度地图」 | `merchant.vehicles.mapBaidu` | 百度地图 | 百度地圖 | Baidu Maps | Baidu Maps | Baidu Maps |
+| 商户端 · 导航弹层「谷歌地图」 | `merchant.vehicles.mapGoogle` | 谷歌地图 | 谷歌地圖 | Google Maps | Google Maps | Google Maps |
+| 商户端 · 租用中订单卡「租期剩余」 | `merchant.vehicles.rentRemaining` | 租期剩余 | 租期剩餘 | Rent Remaining | Sisa Sewa | เวลาเช่าคงเหลือ |
+| 商户端 · 租用中订单卡「到期」 | `merchant.vehicles.orderDue` | 到期 | 到期 | Due | Jatuh Tempo | ครบกำหนด |
+| 商户端 · 租用中订单卡详情按钮 | `merchant.vehicles.viewOrder` | 详情 | 詳情 | Details | Detail | รายละเอียด |
+| 商户端 · 电机锁操作「锁定」按钮 | `merchant.vehicles.motorLockBtn` | 锁定 | 鎖定 | Lock | Kunci | ล็อก |
+| 商户端 · 临时解锁弹窗标题 | `merchant.vehicles.tempUnlockTitle` | 临时解锁 | 臨時解鎖 | Temporary Unlock | Buka Kunci Sementara | ปลดล็อกชั่วคราว |
+| 商户端 · 临时解锁「解锁时长」 | `merchant.vehicles.unlockDuration` | 解锁时长 | 解鎖時長 | Unlock Duration | Durasi Buka Kunci | ระยะเวลาปลดล็อก |
+| 商户端 · 临时解锁时长输入占位 | `merchant.vehicles.unlockDurationPlaceholder` | 请输入时长 | 請輸入時長 | Enter duration | Masukkan durasi | กรุณากรอกระยะเวลา |
+| 商户端 · 临时解锁时长校验提示 | `merchant.vehicles.unlockDurationInvalid` | 请输入大于等于 1 的整数 | 請輸入大於等於 1 的整數 | Enter an integer greater than or equal to 1 | Masukkan bilangan bulat lebih dari atau sama dengan 1 | กรุณากรอกจำนวนเต็มตั้งแต่ 1 ขึ้นไป |
+| 商户端 · 临时解锁成功提示 | `merchant.vehicles.tempUnlocked` | 已临时解锁 {n} {unit} | 已臨時解鎖 {n} {unit} | Temporarily unlocked for {n} {unit} | Dibuka sementara selama {n} {unit} | ปลดล็อกชั่วคราวแล้ว {n} {unit} |
+| 商户端 · 删除电池确认标题 | `merchant.battery.deleteBatteryTitle` | 删除电池 | 刪除電池 | Delete Battery | Hapus Baterai | ลบแบตเตอรี่ |
+| 商户端 · 删除电池确认正文 | `merchant.battery.deleteBatteryDesc` | 确定要删除该电池吗？ | 確定要刪除該電池嗎？ | Are you sure you want to delete this battery? | Yakin ingin menghapus baterai ini? | ยืนยันต้องการลบแบตเตอรี่นี้หรือไม่? |
+
+### 既有词条调整（中文或译文变更）
+
+| 端 / key | 调整说明 | 最终中文 | 英语 | 印尼语 | 泰语 |
+|---|---|---|---|---|---|
+| 用户端 `user.vehicles.motorStatus` | 电机状态 → 电机锁状态 | 电机锁状态 | Motor lock status | Status kunci motor | สถานะล็อกมอเตอร์ |
+| 商户端 `merchant.vehicles.motorStatus` | 电机状态 → 电机锁状态 | 电机锁状态 | Motor lock status | Status kunci motor | สถานะล็อกมอเตอร์ |
+| 商户端 `merchant.vehicles.batteryMotorStatus` | 电机状态 → 电机锁状态 | 电机锁状态 | Motor lock status | Status kunci motor | สถานะล็อกมอเตอร์ |
+| 商户端 `merchant.vehicles.batteryLockMotor` | 操作按钮文案不变（锁车），另见 `motorLockBtn` 锁定 | 锁车 | Lock | Kunci | ล็อก |
+| 用户端 `user.orders.rtoOverdueRules.2` | 仅译文：vehicle/kendaraan/ยานพาหนะ → Motor/motor/มอเตอร์ | 逾期后车辆可能被远程锁定，请尽快支付 | After overdue, the motor may be remotely locked. Please pay as soon as possible. | Setelah terlambat, motor dapat dikunci dari jarak jauh. Segera lakukan pembayaran. | เมื่อเกินกำหนด มอเตอร์อาจถูกล็อคจากระยะไกล กรุณาชำระโดยเร็ว |
+| 用户端 `user.orders.rtoOverdueRules.3` | 仅译文：vehicle/kendaraan/ยานพาหนะ → Motor/motor/มอเตอร์ | 逾期账期全部支付后，车辆自动解锁 | After all overdue installments are paid, the motor is automatically unlocked. | Setelah semua angsuran terlambat dibayar, motor otomatis dibuka. | เมื่อชำระงวดที่เกินกำหนดครบแล้ว มอเตอร์จะปลดล็อคอัตโนมัติ |
+| 用户端 `user.orders.rtoOverdueReminder` | 仅译文：vehicle/kendaraan/ยานพาหนะ → Motor/motor/มอเตอร์ | 当前存在逾期账期，请尽快还款，逾期可能影响车辆使用 | Some installments are overdue. Please repay as soon as possible; overdue payments may affect motor use. | Ada angsuran yang terlambat. Segera lakukan pembayaran; keterlambatan dapat memengaruhi penggunaan motor. | มีงวดที่เกินกำหนด กรุณาชำระโดยเร็ว การเกินกำหนดอาจส่งผลต่อการใช้งานมอเตอร์ |
+| 用户端 `user.charge.basicInfo` | 仅英文：Basic Information → Basic Info | 基础信息 | Basic Info | Info Dasar | ข้อมูลพื้นฐาน |
+| 商户端 `merchant.chargingOrder.basicInfo` | 仅英文：Basic Information → Basic Info | 基础信息 | Basic Info | Info Dasar | ข้อมูลพื้นฐาน |
+| 商户端 `merchant.profile.basicInfo` | 仅英文：Basic Information → Basic Info | 基础信息 | Basic Info | Info Dasar | ข้อมูลพื้นฐาน |
+
+**说明**：本次同时对租车双端遗漏的 9 条 `Vehicle / Kendaraan / ยานพาหนะ` 文案完成 Motor 化替换，并将英文 `Information` 统一缩短为 `Info`；替换仅改值不改键，空行/缩进格式保持不变。
