@@ -822,8 +822,8 @@
       "confirmArm": "Arm motor",
       "confirmArmDesc": "Arm this motor?",
       "confirmDisarmDesc": "Disarm this motor?",
-      "motorLockHint": "The rear-wheel motor will be locked and the motor cannot be ridden.",
-      "motorUnlockHint": "The rear-wheel motor will be unlocked and the motor can be ridden again.",
+      "motorLockHint": "The rear-wheel motor will be locked and the vehicle cannot be ridden.",
+      "motorUnlockHint": "The rear-wheel motor will be unlocked and the vehicle can be ridden again.",
       "controller": "IMEI",
       "color": "Color",
       "motorNo": "Motor No."
