@@ -4211,10 +4211,22 @@ body.host-single-m #root-user{display:none}
 <template v-if="tab==='home'">
 <div class="pt-14 px-4 pb-3 bg-white shrink-0">
 <div class="flex justify-between items-center">
-<h1 class="text-[22px] font-bold tracking-[-.3px]">{{ store.name }}</h1>
-
+<div data-cp @click="toggleHomeStorePicker" class="flex items-center gap-1.5 cursor-pointer active:opacity-70 min-w-0" data-od-id="mc-home-store-trigger">
+<h1 class="text-[22px] font-bold tracking-[-.3px] truncate">{{ store.name }}</h1>
+<span class="shrink-0 flex items-center" v-html="luci('chevron-down','w-5 h-5 text-[#666] '+(showStorePicker?'rotate-180 transition-transform duration-150':'transition-transform duration-150'))"></span>
 </div>
 </div>
+</div>
+<!-- 门店下拉（参考用户端「我的爱车」设备选择） -->
+<transition name="fd">
+<div v-if="showStorePicker" class="absolute left-3 right-3 top-[100px] z-[95] bg-white rounded-2xl overflow-hidden" style="border:1px solid #E5E5E5;box-shadow:0 8px 24px rgba(0,0,0,.12)" data-od-id="mc-home-store-list">
+<div v-for="s in homeStoreOptions" :key="s.id" data-cp @click="pickHomeStore(s)" class="px-4 py-3 flex items-center gap-3 cursor-pointer active:bg-[#F6F7F9]" :style="curStore===s.name?'border-left:3px solid var(--accent)':'border-left:3px solid transparent'" :data-od-id="'mc-home-store-'+s.id">
+<div class="w-9 h-9 rounded-lg bg-[#EBF1FD] flex items-center justify-center shrink-0"><span v-html="luci('store','w-5 h-5 text-[var(--accent)]')"></span></div>
+<span class="flex-1 text-[14px] truncate">{{ s.name }}</span>
+<span v-if="curStore===s.name" class="text-[12px] font-semibold shrink-0" style="color:var(--accent)">{{ $t('merchant.profile.current') }}</span>
+</div>
+</div>
+</transition>
 <div class="ptr-indicator" id="ptr-home"><span class="ptr-text">{{ $t('common.pullToRefresh') }}</span></div>
 <div id="sc-home" @vue:mounted="()=>initPullToRefresh('sc-home','ptr-home',refreshHome)" class="flex-1 overflow-y-auto min-h-0 px-4 pt-4 pb-24 hide-scroll" style="touch-action:pan-y;-webkit-overflow-scrolling:touch">
 
@@ -6964,14 +6976,13 @@ body.host-single-m #root-user{display:none}
      </div>
    </page>
   
-  <page :open="profileOV==='store'" :z="500" :swipe-close="()=>goBack()">
-<nav-bar :title="$t('merchant.profile.storeList')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+  <page :open="profileOV==='store'" :z="500" :swipe-close="()=>goBack()" oid="store-switch-page">
+<nav-bar :title="$t('merchant.profile.menuStore')" border-color="#F0F0F0" @back="goBack"></nav-bar>
 <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid">
 <transition-group name="item">
-<div v-for="(s,i) in stores" :key="s.name" data-cp @click="doSwitch(s.name)" class="rounded-xl p-4 mb-2.5 flex items-center cursor-pointer active:bg-[#F6F7F9]" :style="{background:curStore===s.name?'#F5F8FF':'#fff',border:'1px solid '+(curStore===s.name?'var(--accent)':'#E5E5E5'),boxShadow:'0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)',transitionDelay:i*50+'ms'}">
-<div class="w-10 h-10 rounded-xl bg-[#EBF1FD] flex items-center justify-center mr-3 shrink-0"><span v-html="luci('building-2','w-5 h-5 text-[var(--accent)]')"></span></div>
-<div class="flex-1 min-w-0"><div class="text-[15px] font-semibold mb-0.5">{{ s.name }}</div><div class="text-xs text-[#999] truncate">{{ s.addr }}</div></div>
-<span v-if="curStore===s.name" v-html="luci('check','w-5 h-5 text-[var(--accent)] shrink-0')"></span>
+<div v-for="(op,i) in storeOperators" :key="op.name" data-cp @click="doSwitchOperator(op.name)" class="rounded-xl p-4 mb-2.5 flex items-center cursor-pointer active:bg-[#F6F7F9]" :style="{background:curOperator===op.name?'#F5F8FF':'#fff',border:'1px solid '+(curOperator===op.name?'var(--accent)':'#E5E5E5'),boxShadow:'0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06)',transitionDelay:i*50+'ms'}" :data-od-id="'store-op-'+i">
+<div class="flex-1 min-w-0"><div class="text-[15px] font-semibold mb-0.5 truncate" :style="{color:curOperator===op.name?'var(--accent)':'#111'}">{{ op.name }}</div><div class="text-xs text-[#999] truncate">{{ $t('merchant.profile.storeCount',{n:op.stores.length}) }}</div></div>
+<span v-if="curOperator===op.name" v-html="luci('check','w-5 h-5 text-[var(--accent)] shrink-0')"></span>
 </div>
 </transition-group>
 </div>
@@ -12491,7 +12502,7 @@ function vehStatusLabel(status){return _VEH_STATUS_MAP.value[status]||status}
 function ignoreReasonLabel(reason){return _IGNORE_REASON_MAP.value[reason]||reason}
 /* ══ HOME ══ */
 const homeOV=ref(null);const homeRefreshing=ref(false);
-/* 首页门店名跟随「我的 → 切换门店」的当前门店 */
+/* 首页门店名跟随首页门店下拉 / 「我的 → 切换运营商」的当前门店 */
 const store=computed(()=>({name:curStore.value||'—'}));
 const bizStats=computed(()=>[{label:t('merchant.home.bizStats.todayRevenue'),value:fmtRp(3240),trend:null},{label:t('merchant.home.bizStats.monthRevenue'),value:fmtRp(28500),trend:null}]);
  const vehStats=computed(()=>[{label:t('merchant.home.vehStats.online'),value:'42',online:true},{label:t('merchant.home.vehStats.offline'),value:'8',danger:true,online:false},{label:t('merchant.vehicles.statusIdle'),value:'8'},{label:t('common.orderStatus.progress'),value:'18'}]);
@@ -13169,7 +13180,7 @@ const demoPagePermCtx=computed(()=>{
     if(ov==='config')return{title:'订单配置',groups:[pickPermGroup('ops',['order_config.edit'])].filter(Boolean)};
     if(ov==='msg')return{title:'消息推送',groups:[pickPermGroup('ops',['msg_notice.edit'])].filter(Boolean)};
     if(ov==='recharge'||sub==='rechargeEdit')return{title:sub==='rechargeEdit'?(rechargeIdx.value===-1?'新增充值配置':'编辑充值配置'):'充值配置',groups:[pickPermGroup('ops',sub==='rechargeEdit'?[rechargeIdx.value===-1?'recharge.add':'recharge.edit']:['recharge.add','recharge.edit','recharge.delete'])].filter(Boolean)};
-    if(ov==='store')return{title:'切换门店',groups:[]};
+    if(ov==='store')return{title:'切换运营商',groups:[]};
     if(ov==='user'||sub==='userDetail'){
       const uc=sub==='userDetail'?[]:['user.detail'];
       return{title:sub==='userDetail'?'用户详情':'用户管理',groups:[pickPermGroup('common',uc)].filter(Boolean)}
@@ -14768,6 +14779,29 @@ function goBack(){navBack()}
 const hdrTitle=computed(()=>{const m={info:t('common.profile.personalInfo'),store:t('merchant.profile.storeList'),model:t('merchant.profile.menuModel'),battModel:t('merchant.vehicles.batteryModelManage'),package:t('merchant.profile.rentalGoods'),account:t('merchant.profile.menuAccount'),pos:t('merchant.profile.menuPosition'),cs:t('merchant.profile.csInfo'),config:t('merchant.profile.menuConfig'),recharge:t('merchant.wallet.rechargeConfig'),user:t('merchant.profile.userManage'),settings:t('common.profile.settings')};const s={pkgEdit:t('merchant.profile.packageEdit'),pkgAdd:t('merchant.profile.packageAdd'),aDetail:t('merchant.profile.accountDetail'),aAdd:t('merchant.profile.accountAdd'),aEdit:t('merchant.profile.accountEdit'),pDetail:t('merchant.profile.positionDetail'),pAdd:t('merchant.profile.positionAdd'),pEdit:t('merchant.profile.positionEdit'),csEdit:csIdx.value===-1?t('merchant.profile.csAdd'):t('merchant.profile.csEdit'),lang:t('common.action.switchLang'),bindPhone:t('common.profile.bindPhone'),bindEmail:t('common.profile.bindEmail'),pwdVerify:t('common.profile.changePassword'),pwdReset:t('common.profile.resetPassword'),userDetail:t('merchant.profile.userDetail')};return profileSub.value?(s[profileSub.value]||''):(m[profileOV.value]||'')});
 const hdrAction=computed(()=>{if(profileOV.value==='account'&&can('account.add'))return{label:t('common.action.add'),fn:()=>openAccAdd()};if(profileOV.value==='cs'&&can('cs_info.add'))return{label:t('common.action.add'),fn:()=>openCsEdit(-1)};if(profileOV.value==='recharge'&&can('recharge.add'))return{label:t('common.action.add'),fn:()=>openRechargeEdit(-1)};if(profileSub.value==='pDetail'&&can('position.add'))return{label:t('common.action.add'),fn:()=>openPosAdd(dp.value.name)};if(profileOV.value==='config'&&can('order_config.edit'))return{label:t('common.action.save'),fn:saveCfg};return null});
 const curStore=ref('');
+/* 切换运营商：一级运营商列表（不展示门店）；门店改由首页下拉选择（参考用户端「我的爱车」设备选择） */
+const curOperator=ref('');
+const storeOperators=computed(function(){
+  var list=[],map={};
+  (stores.value||[]).forEach(function(s){
+    var op=(s&&s.operator)||'';
+    if(!map[op]){map[op]={name:op,stores:[]};list.push(map[op])}
+    map[op].stores.push(s);
+  });
+  return list;
+});
+const showStorePicker=ref(false);
+const homeStoreOptions=computed(function(){
+  var all=(stores.value||[]);
+  var op=curOperator.value;
+  if(!op)return all;
+  var list=all.filter(function(s){return (s&&s.operator||'')===op});
+  return list.length?list:all;
+});
+function toggleHomeStorePicker(){showStorePicker.value=!showStorePicker.value}
+function pickHomeStore(s){if(!s)return;curStore.value=s.name;curOperator.value=s.operator||'';showStorePicker.value=false}
+watch(tab,function(v){if(v!=='home')showStorePicker.value=false});
+watch(homeOV,function(v){if(v)showStorePicker.value=false});
 /* 「我的」菜单按业务域分四组：分组即卡片（每组一张白卡、组内最多 4 列）；
    整组无权限项时该组整卡不渲染 */
 const menuGroups=computed(()=>{
@@ -14921,7 +14955,7 @@ function loginValid(){var m=loginMode.value,s=loginSub.value;if(m==='phone'){var
 function doLogin(){if(!loginAgree.value){toast(t('common.login.needAgree'),'warn');return}var err=loginValid();loginErr.value={};if(err){loginErr.value[err.field]=err.msg;return}brandLoading.value=true;setTimeout(function(){brandLoading.value=false;showLogin.value=false;resetLoginForm();loginErr.value={};tab.value=can('home.view')?'home':'profile';enforceTabPerms();toast(t('common.toast.loginSuccess'),'success')},600)}
 watch([loginPhone,loginPwd,loginCode,loginEmail,loginAccount],()=>{if(Object.keys(loginErr.value).length)loginErr.value={}});
 
-function doSwitch(n){if(n===curStore.value){navDrop();profileOV.value=null;return}curStore.value=n;navDrop();profileOV.value=null}
+function doSwitchOperator(n){var op=(storeOperators.value||[]).find(function(o){return o.name===n});if(!op)return;curOperator.value=n;if(!op.stores.some(function(s){return s.name===curStore.value}))curStore.value=op.stores[0]?op.stores[0].name:'';showStorePicker.value=false;navDrop();profileOV.value=null}
 const mQ=ref('');
 
 const mFilter=computed(()=>demoListEmpty.value?[]:mQ.value?profileModels.value.filter(m=>m.name.toLowerCase().includes(mQ.value.toLowerCase())):profileModels.value);
@@ -16706,14 +16740,16 @@ function initI18nData(){
     o.driverNo=(_h%3)?'4403**********'+String(1000+((_h>>4)%9000)):'';
   });
   stores.value=[
-    /* biz：门店开通的业务模式（lease 租赁 / rentToOwn 以租代购），同一门店可能只有一种 */
-    {id:'shop_1',name:'雅迪电动车(双流区雅和北路店)',addr:'四川省成都市双流区雅和北路博瑞都市花园西侧约90米处',biz:['lease','rentToOwn']},
-    {id:'shop_2',name:'雅迪电动车(锦江区春熙路店)',addr:'四川省成都市锦江区春熙路西段太升南路与北纱帽街交汇处',biz:['lease','rentToOwn']},
-    {id:'shop_3',name:'雅迪电动车(武侯区磨子桥店)',addr:'四川省成都市武侯区磨子桥科华北路与一环路南二段交汇',biz:['lease','rentToOwn']},
-    {id:'shop_4',name:'雅迪电动车(高新区天府大道店)',addr:'四川省成都市高新区天府大道中段天府软件园B区附近',biz:['lease','rentToOwn']}
+    /* operator：所属运营商（切换运营商页仅列运营商；门店由首页下拉按当前运营商筛选）；biz：门店开通的业务模式（lease 租赁 / rentToOwn 以租代购），同一门店可能只有一种 */
+    {id:'shop_1',operator:'成都南区运营商',name:'雅迪电动车(双流区雅和北路店)',addr:'四川省成都市双流区雅和北路博瑞都市花园西侧约90米处',biz:['lease','rentToOwn']},
+    {id:'shop_2',operator:'成都中心区运营商',name:'雅迪电动车(锦江区春熙路店)',addr:'四川省成都市锦江区春熙路西段太升南路与北纱帽街交汇处',biz:['lease','rentToOwn']},
+    {id:'shop_3',operator:'成都中心区运营商',name:'雅迪电动车(武侯区磨子桥店)',addr:'四川省成都市武侯区磨子桥科华北路与一环路南二段交汇',biz:['lease','rentToOwn']},
+    {id:'shop_4',operator:'成都南区运营商',name:'雅迪电动车(高新区天府大道店)',addr:'四川省成都市高新区天府大道中段天府软件园B区附近',biz:['lease','rentToOwn']}
   ];
-  /* 当前门店必须落在门店列表内，否则「切换门店」里没有任何一项能显示选中态 */
+  /* 当前门店必须落在门店列表内，否则首页门店下拉里没有任何一项能显示选中态 */
   if(!stores.value.some(function(s){return s.name===curStore.value}))curStore.value=stores.value[0]?stores.value[0].name:'';
+  var _initStore=stores.value.find(function(s){return s.name===curStore.value});
+  curOperator.value=_initStore?(_initStore.operator||''):(stores.value[0]?stores.value[0].operator||'':'');
   /* 门店手机号（联系门店用） */
   const _storePhones=['138 8001 2345','139 8002 6789','137 8003 4567','136 8004 7890'];
   stores.value.forEach(function(s,i){if(!s.phone)s.phone=_storePhones[i]||_storePhones[_storePhones.length-1]});
@@ -16789,7 +16825,7 @@ sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,ocMcCall,demoSetChannel,demo
  ordersOpenFS,ordersResetFS,ordersApplyFS,ordersSetPill,ordersPickSt,ordersPickPlan,ordersPickPay,ordersPickPaySt,ordersPillActive,ordersClearFilters,ordersSaving,
   showDocCard,canEditDocs,curDocs,showDocSheet,docSheetTab,docText,docImageTypes,openDocsPage,openDocSheet,addDocImage,addDocText,deleteDoc,confirmDeleteDoc,docDeleteMod,previewImage,
   profileOV,profileSub,profileMod,showVersionCheck,hasNewVersion,latestVersion,updateDesc,updating,homeVersionBanner,protoForceUpdate,appExited,brandLoading,checkVersion,goUpdate,exitApp,relaunchApp,goBack,navOpen,hdrTitle,hdrAction,hasPhone,hasEmail,hasPwd,boundPhone,boundEmail,bpArea,bpPhone,bpCode,bpCd,beEmail,beCode,beCd,openBindPhone,openBindEmail,sendBpCode,doBindPhone,sendBeCode,doBindEmail,pwdChannel,pwdCode,pwdCd,npwd,npwd2,npwdVis,npwd2Vis,canConfirmPwd,openPwdFlow,switchPwdChannel,sendPwdCode,nextPwdVerify,doResetPwd,pwdErr,
-  curStore,menuGroups,openMenu,stores,doSwitch,orderStoreNameOf,orderPaidAmountOf,orderUnpaidAmountOf,shopPickTarget,shopPickQ,shopPickList,shopPickCurId,shopPickSelId,openShopPick,closeShopPick,pickShop,confirmShopPick,
+  curStore,curOperator,storeOperators,doSwitchOperator,showStorePicker,homeStoreOptions,toggleHomeStorePicker,pickHomeStore,menuGroups,openMenu,stores,orderStoreNameOf,orderPaidAmountOf,orderUnpaidAmountOf,shopPickTarget,shopPickQ,shopPickList,shopPickCurId,shopPickSelId,openShopPick,closeShopPick,pickShop,confirmShopPick,
 appLang,appLangLabel,intlLocale,demoSetLang,langOptions,selectLang,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,closeLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,loginErr,doLogout,demoLogin,demoLogout,
 fmtRp,pcNorm,pcOf,pcConfirmable,pcUserPayable,mQ,profileModels,mFilter,priceTarget,priceDraft,priceMode,priceBiz,showPricePreview,previewSource,pricePreview,openPricePreview,closePricePreview,priceListBiz,pdItemsOpen,pdDownItemsOpen,entryTitle,pePeriodText,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceEntryBack,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,entryDownPayment,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceDetailPreview,togglePriceStatus,openPriceEdit,openPriceAdd,priceDraftPeriod,priceClampPayDay,priceDraftItems,priceDraftAddItem,priceDraftDelItem,setDownComp,priceDraftAddDownItem,priceDraftDelDownItem,peDownDrag,peDownIdx,peDownItemDown,peDrag,peIdx,peItemDown,priceDraftAmount,savePriceEntry,deletePriceEntry,mPlanText,bmQ,profileBattModels,bmFilter,pkgQ,profilePackages,pkgFilter,pkgFs,pkgFsDraft,pkgFsOpen,pkgFsCount,pkgOpenFS,pkgFsToggle,pkgFsClear,pkgFsClearGroup,pkgFsPickStatus,pkgFsApply,pkgTypeKey,pkgTypeStyle,pkgScopeSummary,pkgToggleStatus,pkgStatusTarget,pkgStatusTitle,pkgStatusDesc,confirmPkgToggleStatus,pkgDetail,pkgImgPreview,imgPreviewTitle,openPackageDetail,modelDetail,openModelDetail,battModelDetail,openBattModelDetail,mdlStatusText,mdlStatusStyle,modelAddOpen,modelAddOptions,pickVehModelAdd,battAddOpen,battAddOptions,pickBattModelAdd,vmMode,vmTarget,vmForm,vmErr,vmSaving,vmDelTarget,vmStatusTarget,vmStatusTitle,vmStatusDesc,confirmToggleVehModelStatus,clearVmErr,openVehModelAdd,openVehModelEdit,pickProtocol,saveVehModel,toggleVehModelStatus,askDeleteVehModel,confirmDeleteVehModel,vmTplQ,vmTplLimit,vmTplLoading,vmTplFiltered,vmTplList,vmTplHasMore,openVehModelTpl,onVmTplScroll,pickVehModelTpl,bmMode,bmTarget,bmForm,bmErr,bmSaving,bmDelTarget,bmStatusTarget,bmStatusTitle,bmStatusDesc,confirmToggleBattModelStatus,clearBmErr,openBattModelAdd,openBattModelEdit,saveBattModel,toggleBattModelStatus,askDeleteBattModel,confirmDeleteBattModel,bmTplQ,bmTplLimit,bmTplLoading,bmTplFiltered,bmTplList,bmTplHasMore,openBattModelTpl,onBmTplScroll,pickBattModelTpl,setGoodsType,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,displayOrder,openGoodsSort,gsBiz,gsPreset,gsPresetOpen,gsPresetOptions,gsPresetLabel,gsRows,gsDrag,gsIdx,gsDown,gsSwitchBiz,gsApplyPreset,gsSave,peShopsOpen,peShopsQ,peShopsSel,peShopsList,openPeShops,closePeShops,peShopsToggle,peShopsAll,peShopsClear,peShopsText,peShopNamesText,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerAllSel,pkgPickerToggleAll,pkgPickerConfirm,closePkgPicker,
 aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,uWallet,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletOps,openUWalletOps,opsPick,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
