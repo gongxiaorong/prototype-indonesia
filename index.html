@@ -8714,19 +8714,17 @@ body.host-single-m #root-user{display:none}
   <!-- 基础信息 -->
   <kv-card :title="$t('merchant.profile.basicInfo')" class="mb-3" label-width="5rem">
     <kv-row :label="$t('common.label.account')" :value="du.account||'-'" :copyable="!!du.account" @copy="t=>copyText(t,$t('common.label.account'))"></kv-row>
-    <kv-row :label="$t('common.phone')">
-      <template #value>{{ du.phone||'-' }}<span v-if="du.phone" v-html="luci('phone','w-3.5 h-3.5 text-[var(--accent)] cursor-pointer active:opacity-70')" data-cp @click="callPhone(du.phone)" class="shrink-0 ml-1"></span><span v-if="du.phone" v-html="luci('copy','w-4 h-4 text-[#999] cursor-pointer active:text-[var(--accent)]')" data-cp @click="copyText(du.phone,$t('common.phone'))" class="shrink-0 ml-1"></span></template>
-    </kv-row>
-    <kv-row :label="$t('common.label.email')" :value="du.email||'-'" :copyable="!!du.email" @copy="t=>copyText(t,$t('common.label.email'))"></kv-row>
     <kv-row :label="$t('common.profile.nickname')" :value="du.nickname||'-'"></kv-row>
     <kv-row :label="$t('common.label.status')" :value="du.status||$t('merchant.status.normal')"></kv-row>
     <kv-row :label="$t('common.label.registrationTime')" :value="du.created||'-'"></kv-row>
+    <kv-row v-if="can('user.detail')" :label="$t('merchant.profile.accountSecurity')" value-class="leading-none" data-cp @click="openUSecurity" data-od-id="user-security-entry">
+      <template #value><span class="inline-flex items-center" v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span></template>
+    </kv-row>
   </kv-card>
 
   <!-- 用户钱包 -->
   <template v-if="can('user.detail')">
   <kv-card :title="$t('merchant.profile.userWallet')" class="mb-5" label-width="5rem">
-    <template #extra><span data-cp @click="openUWalletOps" class="w-4 h-4 flex items-center justify-center cursor-pointer active:opacity-70" :title="$t('merchant.wallet.moreOps')" data-od-id="wallet-more-btn"><span v-html="luci('more-horizontal','w-4 h-4 text-[#666]')"></span></span></template>
     <kv-row :label="$t('merchant.wallet.totalBalance')" :value="'Rp '+(uWallet.total+uWallet.rechargeFrozen+uWallet.bonusFrozen)" value-style="color:var(--accent)"></kv-row>
     <kv-row :label="$t('common.wallet.availableBalance')" :value="'Rp '+uWallet.total" value-style="color:#555"></kv-row>
     <kv-row :label="$t('common.wallet.rechargeBalance')">
@@ -8783,7 +8781,7 @@ body.host-single-m #root-user{display:none}
 
 <!-- ═══ 用户钱包 · 流水 ═══ -->
 <page :open="uWalletView==='flow'" :z="520" :swipe-close="closeUWallet" oid="wallet-flow-page">
-<nav-bar :title="$t('common.label.balanceFlow')" border-color="#F0F0F0" @back="closeUWallet"></nav-bar>
+<nav-bar :title="$t('common.label.balanceFlow')" border-color="#F0F0F0" @back="closeUWallet"><template #right><span v-if="uFlowType==='bonus'&&can('user.detail')" data-cp @click="openUAdjust" class="text-sm font-medium cursor-pointer active:opacity-70 whitespace-nowrap shrink-0" style="color:var(--link)" data-od-id="wallet-bonus-edit-btn">{{ $t('common.action.edit') }}</span></template></nav-bar>
 <div class="wallet-ledger-tabs">
 <div class="tab" :class="uFlowType==='recharge'?'on':''" data-cp @click="uFlowType='recharge';uFlowTxn='全部'">{{ $t('common.wallet.rechargeBalance') }}</div>
 <div class="tab" :class="uFlowType==='bonus'?'on':''" data-cp @click="uFlowType='bonus';uFlowTxn='全部'">{{ $t('common.wallet.bonusBalance') }}</div>
@@ -8833,13 +8831,84 @@ body.host-single-m #root-user{display:none}
 </div>
 </template></bottom-sheet>
 
-<!-- ═══ 用户钱包 · 更多操作 ═══ -->
-<bottom-sheet :open="uWalletOps" :title="$t('merchant.common.moreOps')" :mask-z="600" panel-oid="wallet-ops-sheet" @close="uWalletOps=false">
-<div class="pt-1">
-<div v-if="can('user.detail')" data-cp @click="opsPick('adjust')" class="flex items-center justify-center px-5 py-3 cursor-pointer active:bg-[#F6F7F9]"><span class="text-[15px] font-medium">{{ $t('merchant.wallet.giftEdit') }}</span></div>
-</div></bottom-sheet>
-
 </page>
+
+<!-- ═══ 用户详情 · 账号与安全 ═══ -->
+<page :open="profileSub==='userSecurity'" :z="520" :swipe-close="()=>goBack()" oid="user-security-page">
+<nav-bar :title="$t('merchant.profile.accountSecurity')" border-color="#F0F0F0" @back="goBack"></nav-bar>
+<div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 hid">
+  <kv-card label-width="5rem" data-od-id="user-security-page-card">
+    <kv-row :label="$t('merchant.profile.loginPassword')">
+      <template #value><span class="inline-flex items-center gap-1.5">
+        <span data-cp @click="openUResetPwd" class="text-[13px] font-medium cursor-pointer active:opacity-70" style="color:var(--link)" data-od-id="user-reset-pwd-link">{{ $t('common.profile.resetPassword') }}</span>
+      </span></template>
+    </kv-row>
+    <kv-row :label="$t('common.phone')" data-cp @click="openUPhoneManage" data-od-id="user-phone-row">
+      <template #value><span class="inline-flex items-center gap-1 min-w-0">
+        <span class="truncate" data-od-id="user-phone-value">{{ du.phone ? (du.phoneCode+' '+du.phone) : '-' }}</span>
+        <span v-if="!du.phone" class="text-[13px] font-medium shrink-0" style="color:var(--link)">{{ $t('common.action.bind') }}</span>
+        <span class="shrink-0" v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
+      </span></template>
+    </kv-row>
+    <kv-row :label="$t('common.label.email')" data-cp @click="openUEmailManage" data-od-id="user-email-row">
+      <template #value><span class="inline-flex items-center gap-1 min-w-0">
+        <span class="truncate" data-od-id="user-email-value">{{ du.email||'-' }}</span>
+        <span v-if="!du.email" class="text-[13px] font-medium shrink-0" style="color:var(--link)">{{ $t('common.action.bind') }}</span>
+        <span class="shrink-0" v-html="luci('chevron-right','w-4 h-4 text-[#C0C4CC]')"></span>
+      </span></template>
+    </kv-row>
+  </kv-card>
+</div>
+</page>
+
+<!-- ═══ 用户详情 · 重置密码 / 手机号 / 邮箱 弹窗 ═══ -->
+<confirm-dialog :open="uResetPwdConfirm" :title="$t('common.profile.resetPassword')" :desc="$t('merchant.profile.resetPwdConfirmDesc')" z="2000" confirm-bg="var(--accent)" :confirm-text="$t('common.action.confirm')" oid="user-reset-pwd-confirm" @close="uResetPwdConfirm=false" @confirm="confirmUResetPwd()"></confirm-dialog>
+<confirm-dialog :open="uResetPwdResult" :title="$t('merchant.profile.resetPwdSuccess')" z="2000" confirm-bg="var(--accent)" oid="user-reset-pwd-result" :show-x="false" :mask-close="false" :cancel-text="''" :confirm-text="$t('common.version.gotIt')" @close="uResetPwdResult=false" @confirm="uResetPwdResult=false">
+<div class="flex items-center justify-center gap-1.5 py-1">
+  <span class="text-[14px]" style="color:#333" data-od-id="user-new-password">{{ $t('merchant.profile.newPasswordValue',{password:uNewPassword}) }}</span>
+  <span data-cp @click="copyText(uNewPassword,$t('common.profile.newPassword'))" class="w-6 h-6 rounded-full flex items-center justify-center cursor-pointer active:bg-[#F6F7F9] shrink-0" data-od-id="user-new-password-copy" v-html="luci('copy','w-4 h-4 text-[var(--link)]')"></span>
+</div>
+</confirm-dialog>
+<confirm-dialog :open="uPhoneUnbindConfirm" :title="$t('merchant.profile.unbindPhoneTitle')" :desc="$t('merchant.profile.unbindPhoneDesc')" z="2000" confirm-bg="var(--accent)" :confirm-text="$t('common.action.confirm')" oid="user-phone-unbind-confirm" @close="uPhoneUnbindConfirm=false" @confirm="confirmUPhoneUnbind()"></confirm-dialog>
+<confirm-dialog :open="uEmailUnbindConfirm" :title="$t('merchant.profile.unbindEmailTitle')" :desc="$t('merchant.profile.unbindEmailDesc')" z="2000" confirm-bg="var(--accent)" :confirm-text="$t('common.action.confirm')" oid="user-email-unbind-confirm" @close="uEmailUnbindConfirm=false" @confirm="confirmUEmailUnbind()"></confirm-dialog>
+<bottom-sheet :open="uPhoneManage" :title="$t('merchant.profile.phoneManageTitle')" :mask-z="600" panel-oid="user-phone-manage-sheet" @close="uPhoneManage=false">
+<div class="pt-1">
+<div data-cp @click="uPhoneManage=false;openUPhoneEdit()" class="flex items-center justify-center px-5 py-3.5 cursor-pointer active:bg-[#F6F7F9]" data-od-id="user-phone-manage-edit"><span class="text-[15px] font-medium text-[#111]">{{ $t('merchant.profile.editPhoneTitle') }}</span></div>
+<div data-cp @click="uPhoneManage=false;openUPhoneUnbind()" class="flex items-center justify-center px-5 py-3.5 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED" data-od-id="user-phone-manage-unbind"><span class="text-[15px] font-medium" style="color:#DC2626">{{ $t('merchant.profile.unbindPhoneTitle') }}</span></div>
+</div>
+</bottom-sheet>
+<bottom-sheet :open="uEmailManage" :title="$t('merchant.profile.emailManageTitle')" :mask-z="600" panel-oid="user-email-manage-sheet" @close="uEmailManage=false">
+<div class="pt-1">
+<div data-cp @click="uEmailManage=false;openUEmailEdit()" class="flex items-center justify-center px-5 py-3.5 cursor-pointer active:bg-[#F6F7F9]" data-od-id="user-email-manage-edit"><span class="text-[15px] font-medium text-[#111]">{{ $t('merchant.profile.editEmailTitle') }}</span></div>
+<div data-cp @click="uEmailManage=false;openUEmailUnbind()" class="flex items-center justify-center px-5 py-3.5 cursor-pointer active:bg-[#F6F7F9]" style="border-top:1px solid #EDEDED" data-od-id="user-email-manage-unbind"><span class="text-[15px] font-medium" style="color:#DC2626">{{ $t('merchant.profile.unbindEmailTitle') }}</span></div>
+</div>
+</bottom-sheet>
+<bottom-sheet :open="uContactSheet" :title="uContactSheet==='phone' ? (uContactEdit ? $t('merchant.profile.editPhoneTitle') : $t('common.profile.bindPhone')) : (uContactEdit ? $t('merchant.profile.editEmailTitle') : $t('common.profile.bindEmail'))" :mask-z="600" oid="user-contact-sheet-mask" panel-oid="user-contact-sheet" @close="closeUContactSheet">
+<div class="px-5 py-3 sheet-body">
+<template v-if="uContactSheet==='phone'">
+<form-field :label="$t('common.phone')" required bare :error="uContactErr">
+<div class="flex gap-2.5">
+<div class="ff-box ff-box-gray relative" style="width:110px;flex-shrink:0">
+<select v-model="uContactForm.code" class="w-full px-3 py-3.5 text-[15px] bg-transparent border-none outline-none appearance-none" data-od-id="user-phone-code">
+<option v-for="c in uPhoneCodes" :key="c" :value="c">{{ c }}</option>
+</select>
+<span class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" v-html="luci('chevron-down','w-4 h-4 text-[#999]')"></span>
+</div>
+<div class="ff-box ff-box-gray" :class="uContactErr?'is-error':''" style="flex:1">
+<input v-model.trim="uContactForm.phone" type="tel" inputmode="numeric" maxlength="20" :placeholder="$t('common.login.phonePlaceholder')" class="w-full px-3.5 py-3.5 text-[15px] bg-transparent border-none outline-none" data-od-id="user-phone-input" @input="uContactErr=''">
+</div>
+</div>
+</form-field>
+</template>
+<template v-else>
+<form-field :label="$t('common.label.email')" required box-class="ff-box-gray" :error="uContactErr">
+<input v-model.trim="uContactForm.email" type="email" :placeholder="$t('common.login.emailPlaceholder')" class="w-full px-3.5 py-3.5 text-[15px] bg-transparent border-none outline-none" data-od-id="user-email-input" @input="uContactErr=''">
+</form-field>
+</template>
+</div>
+<template #footer><div class="px-5 pt-2"><button data-cp @click="confirmUContact" class="w-full py-3.5 rounded-xl text-white text-[15px] font-semibold cursor-pointer border-none" style="background:var(--accent)" data-od-id="user-contact-confirm">{{ $t('common.action.confirm') }}</button></div></template>
+</bottom-sheet>
+
 
 <bottom-sheet :open="uBindMod" :title="uBindIsBatt?$t('common.vehicles.bindBattery'):$t('common.vehicles.bindVehicle')" :mask-z="600" max-h="70%" panel-oid="user-bind-modal" @close="closeUBind">
 <div class="sheet-search">
@@ -15915,10 +15984,63 @@ function walletFor(acc){
   var bonusAvail=bonus-fg;
   return{total:rechargeAvail+bonusAvail,rechargeBalance:rechargeAvail,rechargeFrozen:fr,bonusBalance:bonusAvail,bonusFrozen:fg};
 }
+/* ══ 用户详情：重置密码 / 手机号 / 邮箱管理 ══ */
+const uResetPwdConfirm=ref(false),uResetPwdResult=ref(false),uNewPassword=ref('');
+const uPhoneUnbindConfirm=ref(false),uEmailUnbindConfirm=ref(false);
+const uPhoneManage=ref(false),uEmailManage=ref(false);
+const uContactSheet=ref(''),uContactEdit=ref(false),uContactErr=ref('');
+const uContactForm=reactive({code:'+62',phone:'',email:''});
+const uPhoneCodes=['+62','+86','+60','+65','+63','+852'];
+function uSyncUserContact(){
+  var acc=du.value&&du.value.account;if(!acc)return;
+  var phoneStr=du.value.phone?(du.value.phoneCode+' '+du.value.phone):'';
+  var em=du.value.email||'';
+  userList.value.forEach(function(u){if(u&&u.account===acc){u.phone=phoneStr;u.email=em}});
+  (orders.value||[]).forEach(function(o){if(o&&o.account===acc){o.phone=phoneStr;o.email=em}});
+}
+function openUSecurity(){if(!can('user.detail')){deny();return}navOpen();profileSub.value='userSecurity'}
+function openUResetPwd(){if(!can('user.detail')){deny();return}uResetPwdConfirm.value=true}
+function confirmUResetPwd(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',p='';
+  for(var i=0;i<8;i++)p+=chars.charAt(Math.floor(Math.random()*chars.length));
+  uNewPassword.value=p;uResetPwdConfirm.value=false;uResetPwdResult.value=true;
+}
+function openUPhoneManage(){if(!can('user.detail')){deny();return}if(du.value.phone)uPhoneManage.value=true;else openUPhoneBind()}
+function openUEmailManage(){if(!can('user.detail')){deny();return}if(du.value.email)uEmailManage.value=true;else openUEmailBind()}
+function openUPhoneBind(){if(!can('user.detail')){deny();return}uContactSheet.value='phone';uContactEdit.value=false;uContactForm.code='+62';uContactForm.phone='';uContactErr.value=''}
+function openUPhoneEdit(){if(!can('user.detail')){deny();return}uContactSheet.value='phone';uContactEdit.value=true;uContactForm.code=du.value.phoneCode||'+62';uContactForm.phone=du.value.phone||'';uContactErr.value=''}
+function openUEmailBind(){if(!can('user.detail')){deny();return}uContactSheet.value='email';uContactEdit.value=false;uContactForm.email='';uContactErr.value=''}
+function openUEmailEdit(){if(!can('user.detail')){deny();return}uContactSheet.value='email';uContactEdit.value=true;uContactForm.email=du.value.email||'';uContactErr.value=''}
+function closeUContactSheet(){uContactSheet.value='';uContactErr.value=''}
+function confirmUContact(){
+  if(uContactSheet.value==='phone'){
+    var ph=String(uContactForm.phone||'').trim();
+    if(!ph){uContactErr.value=t('common.login.phonePlaceholder');return}
+    if(!/^\d{8,20}$/.test(ph)){uContactErr.value=t('merchant.profile.phoneFormatError');return}
+    var isEdit=!!du.value.phone;
+    du.value.phoneCode=uContactForm.code||'+62';du.value.phone=ph;
+    uSyncUserContact();closeUContactSheet();
+    toast(t(isEdit?'merchant.profile.phoneUpdated':'merchant.profile.phoneBound'),'success');
+  }else{
+    var em=String(uContactForm.email||'').trim();
+    if(!em){uContactErr.value=t('common.login.emailPlaceholder');return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){uContactErr.value=t('merchant.profile.emailFormatError');return}
+    var isEditE=!!du.value.email;
+    du.value.email=em;
+    uSyncUserContact();closeUContactSheet();
+    toast(t(isEditE?'merchant.profile.emailUpdated':'merchant.profile.emailBound'),'success');
+  }
+}
+function openUPhoneUnbind(){if(!can('user.detail')){deny();return}uPhoneUnbindConfirm.value=true}
+function confirmUPhoneUnbind(){du.value.phone='';du.value.phoneCode='+62';uSyncUserContact();uPhoneUnbindConfirm.value=false;toast(t('merchant.profile.phoneUnbound'),'success')}
+function openUEmailUnbind(){if(!can('user.detail')){deny();return}uEmailUnbindConfirm.value=true}
+function confirmUEmailUnbind(){du.value.email='';uSyncUserContact();uEmailUnbindConfirm.value=false;toast(t('merchant.profile.emailUnbound'),'success')}
 function openUserDetail(u){
   if(!can('user.detail')){deny();return}
   navOpen();
-  du.value={...u,phone:(PROFILE&&PROFILE.phone)||u.phone,email:(PROFILE&&PROFILE.email)||u.email};
+  var _rawP=String(u.phone||'').trim(),_pm=_rawP.match(/^(\+\d+)\s*(.*)$/);
+  du.value={...u,phoneCode:_pm?_pm[1]:'+62',phone:_pm?_pm[2]:_rawP,email:u.email||''};
+  uResetPwdConfirm.value=false;uResetPwdResult.value=false;uPhoneUnbindConfirm.value=false;uEmailUnbindConfirm.value=false;uPhoneManage.value=false;uEmailManage.value=false;uContactSheet.value='';uContactErr.value='';
   uWallet.value=walletFor(u.account);
   uVehicles.value=vehicles.value.filter(function(v){return v.account===u.account&&v.vin}).map(function(v){return{vin:v.vin,model:v.model,status:v.status,online:v.online,batteryMain:v.batteryMain,batterySub:v.batterySub,locked:!!v.locked,motorLocked:!!v.motorLocked,armed:!!v.armed}});
   uBatteries.value=batteries.value.filter(function(b){return b.account===u.account&&b.battNo}).map(function(b){return{code:b.battNo,id:b.battNo,model:b.model,soc:b.level,status:b.status,lost:b.lost,discharge:b.discharge}});
@@ -15962,9 +16084,6 @@ function uFlowAmt(r){const neg=String(r.amount).trim().charAt(0)==='-';return{ne
 function openUFlow(type){if(!can('user.detail')){deny();return}navOpen();uFlowType.value=type;uFlowTxn.value='全部';uWalletView.value='flow'}
 function openUAdjust(){if(!can('user.detail')){deny();return}Object.assign(uAdjust,{txnType:'ADD',amount:null,remark:''});uAdjustErr.amount='';uWalletSheet.value='adjust'}
 function closeUWallet(){navBack()}
-const uWalletOps=ref(false);
-function openUWalletOps(){if(!can('user.detail')){deny();return}uWalletOps.value=true}
-function opsPick(k){uWalletOps.value=false;if(k==='adjust')openUAdjust()}
 function handleUBalanceChange(nr){uWallet.value.rechargeBalance=nr;uWallet.value.total=uWallet.value.rechargeBalance+uWallet.value.bonusBalance}
 function submitUAdjust(){if(!uAdjust.txnType){toast(t('merchant.wallet.selectType'),'warn');return}if(!uAdjust.amount||uAdjust.amount<=0){uAdjustErr.amount=t('merchant.wallet.amountRequired');return}uAdjustErr.amount='';if(uAdjust.txnType==='DEDUCT'&&uAdjust.amount>uWallet.value.bonusBalance){toast(t('merchant.wallet.deductExceedGift'),'warn');return}uWallet.value.bonusBalance+=(uAdjust.txnType==='ADD'?uAdjust.amount:-uAdjust.amount);uWallet.value.total=uWallet.value.rechargeBalance+uWallet.value.bonusBalance;toast(t('merchant.wallet.giftAdjustSuccess'),'success');uWalletSheet.value=null}
 function goUserDetail(account){
@@ -16995,7 +17114,7 @@ sl,stg,hasVehicle,fmtRp,ordersOpenDetail,ocMcCopyNo,ocMcCall,demoSetChannel,demo
   curStore,menuGroups,openMenu,stores,doSwitch,orderStoreNameOf,orderPaidAmountOf,orderUnpaidAmountOf,shopPickTarget,shopPickQ,shopPickList,shopPickCurId,shopPickSelId,openShopPick,closeShopPick,pickShop,confirmShopPick,
 appLang,appLangLabel,intlLocale,demoSetLang,langOptions,selectLang,showLogin,loginView,loginCodeChannel,loginSwitchEntries,loginSocialEntries,loginEnvOptions,loginEnv,loginBrand,loginEnvSheet,loginEnvDraft,loginBrandDraft,loginEnvWheel,loginBrandWheel,loginBrandOptions,openLoginEnv,setLoginEnvDraft,onLoginEnvWheelScroll,setLoginBrandDraft,onLoginBrandWheelScroll,confirmLoginEnv,loginMode,loginSub,loginDial,loginPhone,loginEmail,loginAccount,loginPwd,loginCode,loginPwdVisible,loginAgree,loginCd,dialQ,dialFiltered,showDialPicker,activeDialCode,closeDialPicker,canSendCode,canLogin,closeLogin,loginOpenLang,selectLangFromLogin,openDialCode,pickDial,setLoginMode,openRegister,setLoginSub,sendLoginCode,doLogin,socialLogin,loginSocialClick,loginErr,doLogout,demoLogin,demoLogout,
 fmtRp,pcNorm,pcOf,pcConfirmable,pcUserPayable,mQ,profileModels,mFilter,priceTarget,priceDraft,priceMode,priceBiz,showPricePreview,previewSource,pricePreview,openPricePreview,closePricePreview,priceListBiz,pdItemsOpen,pdDownItemsOpen,entryTitle,pePeriodText,priceEntryErrors,priceDelConfirm,askDeletePriceEntry,priceEntryBack,PRICE_KEYS,PRICE_RTO_KEYS,PRICE_LABEL_KEY,entryName,entryAmount,entryDownPayment,pricePayDayText,activePricingForm,activeEntries,saveActivePricing,priceToast,openPriceDetail,openPriceDetailPreview,togglePriceStatus,openPriceEdit,openPriceAdd,priceDraftPeriod,priceClampPayDay,priceDraftItems,priceDraftAddItem,priceDraftDelItem,setDownComp,priceDraftAddDownItem,priceDraftDelDownItem,peDownDrag,peDownIdx,peDownItemDown,peDrag,peIdx,peItemDown,priceDraftAmount,savePriceEntry,deletePriceEntry,mPlanText,bmQ,profileBattModels,bmFilter,pkgQ,profilePackages,pkgFilter,pkgFs,pkgFsDraft,pkgFsOpen,pkgFsCount,pkgOpenFS,pkgFsToggle,pkgFsClear,pkgFsClearGroup,pkgFsPickStatus,pkgFsApply,pkgTypeKey,pkgTypeStyle,pkgScopeSummary,pkgToggleStatus,pkgStatusTarget,pkgStatusTitle,pkgStatusDesc,confirmPkgToggleStatus,pkgDetail,pkgImgPreview,imgPreviewTitle,openPackageDetail,modelDetail,openModelDetail,battModelDetail,openBattModelDetail,mdlStatusText,mdlStatusStyle,modelAddOpen,modelAddOptions,pickVehModelAdd,battAddOpen,battAddOptions,pickBattModelAdd,vmMode,vmTarget,vmForm,vmErr,vmSaving,vmDelTarget,vmStatusTarget,vmStatusTitle,vmStatusDesc,confirmToggleVehModelStatus,clearVmErr,openVehModelAdd,openVehModelEdit,pickProtocol,saveVehModel,toggleVehModelStatus,askDeleteVehModel,confirmDeleteVehModel,vmTplQ,vmTplLimit,vmTplLoading,vmTplFiltered,vmTplList,vmTplHasMore,openVehModelTpl,onVmTplScroll,pickVehModelTpl,bmMode,bmTarget,bmForm,bmErr,bmSaving,bmDelTarget,bmStatusTarget,bmStatusTitle,bmStatusDesc,confirmToggleBattModelStatus,clearBmErr,openBattModelAdd,openBattModelEdit,saveBattModel,toggleBattModelStatus,askDeleteBattModel,confirmDeleteBattModel,bmTplQ,bmTplLimit,bmTplLoading,bmTplFiltered,bmTplList,bmTplHasMore,openBattModelTpl,onBmTplScroll,pickBattModelTpl,setGoodsType,fpk,openPackageEdit,openPackagePrice,savePackagePrice,savePackageInfo,openPackageAdd,submitPackageAdd,packageSaving,displayOrder,openGoodsSort,gsBiz,gsPreset,gsPresetOpen,gsPresetOptions,gsPresetLabel,gsRows,gsDrag,gsIdx,gsDown,gsSwitchBiz,gsApplyPreset,gsSave,peShopsOpen,peShopsQ,peShopsSel,peShopsList,openPeShops,closePeShops,peShopsToggle,peShopsAll,peShopsClear,peShopsText,peShopNamesText,pkgPicker,pkgPickerQ,pkgPickerList,pkgPickerFiltered,pkgPickerSel,openPkgPicker,pkgToggle,pkgPickerAllSel,pkgPickerToggleAll,pkgPickerConfirm,closePkgPicker,
-aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,walletFor,uWallet,vehOrderView,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletOps,openUWalletOps,opsPick,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
+aQ,allRoles,accounts,aFilter,fa,da,adRows,mask,togRole,openAccDetail,openAccEdit,openAccAdd,saveAccEdit,saveAccAdd,accSaving,toggleAcc,accState,isAccEdit,accBasicDisabled,onAccBlur,onAccInput,newAccCred,copyCred,closeAccCred,uQ,uStatus,uSearchScope,uSearchScopeOpen,uSearchScopeOpts,uSearchScopeLabel,uSearchPH,setUSearchScope,uStatusTabs,uPillCnt,uDoSearch,uSetPill,uClearFilters,userList,uFiltered,openUserDetail,du,walletFor,uResetPwdConfirm,uResetPwdResult,uNewPassword,uPhoneUnbindConfirm,uEmailUnbindConfirm,uPhoneManage,uEmailManage,openUPhoneManage,openUEmailManage,uContactSheet,uContactEdit,uContactErr,uContactForm,uPhoneCodes,openUSecurity,openUResetPwd,confirmUResetPwd,openUPhoneBind,openUPhoneEdit,openUEmailBind,openUEmailEdit,closeUContactSheet,confirmUContact,openUPhoneUnbind,confirmUPhoneUnbind,openUEmailUnbind,confirmUEmailUnbind,uWallet,vehOrderView,uVehicles,uBatteries,uBindMod,uBindQ,uBindSel,uBindIsBatt,uBindList,uBindEmpty,openUBind,closeUBind,confirmUBind,uBindScan,uUnbindMod,uUnbindTarget,uUnbindTitle,uUnbindDesc,openUUnbind,confirmUUnbind,goUserDetail,openUFlow,openUAdjust,closeUWallet,uWalletView,uWalletSheet,uFlowType,uFlowTxn,uFlowList,uFlowAmt,uAdjust,uAdjustErr,submitUAdjust,handleUBalanceChange,uFlowAll,walletLedgerTxnOpts,
 pQ,positions,pFilter,dp,pdRows,fp,pTreeP,pTreeM,gCb,togG,selAll,openPosDetail,openPosEdit,openPosAdd,savePos,posSaving,delPos,
 csList,csIdx,fc,openCsEdit,saveCs,csSaving,delCs,csReceptionEnabled,cfg,saveCfg,msgCfg,msgCatOpts,msgEventOpts,msgPrefsCatOpts,msgChannelOpts,msgSaving,saveMsgCfg,toggleMsgChannel,msgAud,openMsgPage,msgAudOpts,switchMsgAud,msgTryClose,msgLeaveConfirm,cancelMsgLeave,confirmMsgLeave,toggleMsgEnabled,toggleMsgCat,toggleMsgEv,mcNotifyMsgs,mcNotifyMsgsShow,mcNotifyUnread,mcReadOne,markAllMcRead,openMsgSettings,mcNotifyPrefs,mcSwCls,mcOsSwEnabled,mcEmailSwEnabled,mcCenterSwEnabled,toggleMcOsPerm,toggleMcEmail,toggleMcMaster,toggleMcOs,toggleMcEmailCat,toggleMcCenterCat,openMcNotifyOs,openMcNotifyEmail,openMcNotifyCenter,notifyBodySample,cfgSaving,cfgErr,renewStatusOpts,toggleCfgArr,cfgMode,openCfgPage,cfgModeOpts,switchCfgMode,cfgTryClose,cfgLeaveConfirm,cfgPending,cancelCfgLeave,confirmCfgLeave,cfgSnap,cfgDirty,cfgPick,CFG_LEASE_KEYS,CFG_RTO_KEYS,CFG_RTO_RULES,rechargeEnabled,rechargeCustom,rechargeList,rechargeIdx,rfc,openRechargeEdit,saveRecharge,rechargeSaving,rfcErr,delRecharge,p2,
 hmPicker,hmDraft,hmMins,hmWheelHour,hmWheelMin,openHmPicker,setHmHour,setHmMin,cancelHmPicker,confirmHmPicker,onHmWheelScroll,
