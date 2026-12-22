@@ -5683,7 +5683,7 @@ body.host-single-m #root-user{display:none}
 </div>
 </form-field>
 <form-field v-if="rescheduleDraft.periodKey!=='day'" :label="$t('merchant.pricingEntry.durationLabel')" required>
-<input v-model.number="rescheduleDraft.duration" type="number" min="1" max="365" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="mc-rs-duration">
+<input v-model.number="rescheduleDraft.duration" @input="rsClampPayDay" type="number" min="1" max="365" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="mc-rs-duration">
 </form-field>
 <form-field :label="$t('common.rto.totalPrice')">
 <div class="w-full px-3.5 py-3.5 flex items-center justify-between gap-2 cursor-not-allowed" data-readonly="1" style="background:#F7F8FA;border-radius:10px" data-od-id="mc-rs-total">
@@ -5757,9 +5757,18 @@ body.host-single-m #root-user{display:none}
 <form-field :label="$t('common.rto.finalPayment')">
 <input v-model.number="rescheduleDraft.finalPayment" type="number" min="0" class="w-full px-3.5 py-3.5 text-[15px] tabular-nums" style="border:none;outline:none;background:transparent" data-od-id="mc-rs-final">
 </form-field>
-<form-field :label="$t('common.rto.payDay')">
-<div class="flex items-center justify-end text-[12px] px-3.5 pt-3" style="color:#666"><span>{{ rescheduleDraft.payDayOffset }} {{ $t('common.rto.days') }}</span></div>
-<input v-model.number="rescheduleDraft.payDayOffset" type="range" min="0" :max="(Number(rescheduleDraft.duration)||1)*2" class="w-full px-3.5 pb-3" style="accent-color:var(--accent)" data-od-id="mc-rs-payday">
+<form-field :label="$t('common.rto.payDay')" required bare>
+<div class="rounded-xl p-3.5" style="background:#fff;border:1px solid #E5E5E5" data-od-id="mc-rs-payday-box">
+<div class="flex items-center justify-between text-[11px] mb-2" style="color:#999"><span>{{ $t('merchant.pricingEntry.payDayStart') }}</span><span>{{ $t('merchant.pricingEntry.dayN',{n:(Number(rescheduleDraft.duration)||1)}) }}</span></div>
+<input v-model.number="rescheduleDraft.payDayOffset" type="range" min="0" :max="((Number(rescheduleDraft.duration)||1)*2)" step="1" class="w-full" style="accent-color:var(--accent)" data-od-id="mc-rs-payday">
+<div class="grid grid-cols-3 mt-1.5" data-od-id="mc-rs-payday-marks">
+<span class="flex flex-col items-start gap-0.5 text-[11px] leading-none" style="color:#999"><span class="w-px h-1.5" style="background:#C8C8C8"></span><span>{{ $t('merchant.pricingEntry.payDayMarkStart') }}</span></span>
+<span class="flex flex-col items-center gap-0.5 text-[11px] leading-none" style="color:#999"><span class="w-px h-1.5" style="background:#C8C8C8"></span><span>{{ $t('merchant.pricingEntry.payDayMarkEnd') }}</span></span>
+<span class="flex flex-col items-end gap-0.5 text-[11px] leading-none" style="color:#999"><span class="w-px h-1.5" style="background:#C8C8C8"></span><span>{{ $t('merchant.pricingEntry.payDayMarkNext') }}</span></span>
+</div>
+<div class="text-[13px] font-semibold mt-2" style="color:#111" data-od-id="mc-rs-payday-label">{{ pricePayDayText(rescheduleDraft.payDayOffset, rescheduleDraft.duration, $t) }}</div>
+<div class="text-[11px] mt-1.5 leading-[1.7]" style="color:#999">{{ $t('merchant.pricingEntry.payDayHint') }}</div>
+</div>
 </form-field>
 </div>
 </div>
@@ -13939,7 +13948,8 @@ function rsSyncTotal(){var d=rescheduleDraft.value;if(!d)return;d.total=Number((
 function rsSetComp(kind,mode){var d=rescheduleDraft.value;if(!d)return;if(kind==='down'){d.downPaymentComposition=mode==='itemized'?'itemized':'fixed';if(mode==='fixed')d.downPayment=null;else if(!(d.downPaymentItems||[]).length)rsAddItem('down')}else{d.composition=mode==='itemized'?'itemized':'fixed';if(mode==='fixed')d.rent=null;else if(!(d.items||[]).length)rsAddItem('rent')}rsSyncTotal()}
 function rsAddItem(kind){var d=rescheduleDraft.value;if(!d)return;var key=kind==='down'?'downPaymentItems':'items';d[key]=d[key]||[];if(d[key].length>=20)return;d[key].push({id:'rsi'+Date.now().toString(36)+d[key].length,name:t(kind==='down'?'common.rto.downPayment':'merchant.pricingEntry.baseRent'),amount:null,visible:true});rsSyncTotal()}
 function rsDelItem(kind,i){var d=rescheduleDraft.value;if(!d)return;var key=kind==='down'?'downPaymentItems':'items';if(d[key])d[key].splice(i,1);rsSyncTotal()}
-function rsSetPeriod(k){var d=rescheduleDraft.value;if(!d)return;d.periodKey=k;d.duration=_rsDuration(k)}
+function rsClampPayDay(){var d=rescheduleDraft.value;if(!d)return;var max=(Number(d.duration)||1)*2;d.payDayOffset=Math.max(0,Math.min(Number(d.payDayOffset)||0,max))}
+function rsSetPeriod(k){var d=rescheduleDraft.value;if(!d)return;d.periodKey=k;d.duration=_rsDuration(k);rsClampPayDay()}
 const rescheduleRows=computed(function(){
   var d=rescheduleDraft.value;if(!d)return[];var rows=[],step=Math.max(1,Number(d.duration)||1),off=Number(d.payDayOffset)||0;
   var rsDown=rsDownAmount(d),rsRent=rsRentAmount(d),hasDown=d.rebuild&&rsDown>0;
@@ -13958,7 +13968,7 @@ function openReschedule(){
   var cnt=rebuild?(Number(o.installmentCount)||Math.max(1,(Number(o.totalPeriods)||1)-1)):Math.max(1,bills.length);
   var rent=rebuild?(Number(o.periodRent)||0):(bills[0]?Number(bills[0].rentAmount)||0:Number(o.periodRent)||0);
   rescheduleDraft.value={rebuild:rebuild,periodKey:_rsPeriodKey(o),duration:_rsDuration(_rsPeriodKey(o)),periods:Math.min(100,cnt),rent:rent,downPayment:rebuild?(Number(o.downPayment!=null?o.downPayment:o.amount)||0):0,downPaymentComposition:rebuild?(o.downPaymentComposition||'fixed'):'fixed',downPaymentItems:rebuild?((o.downPaymentItems||[]).slice()):[],composition:'fixed',items:[],deposit:rebuild?(Number(o.depositRaw!=null?o.depositRaw:o.deposit)||0):0,finalPayment:Number(o.finalPayment)||0,payDayOffset:Number(o.payDayOffset)||0,total:0,paidCount:paid.length,beforeOutstanding:rebuild?rent*cnt:(bills.reduce(function(s,b){return s+(Number(b.rentAmount)||0)},0))};
-  rsSyncTotal();showReschedule.value=true;
+  rsClampPayDay();rsSyncTotal();showReschedule.value=true;
 }
 function submitReschedule(){
   var o=do_.value,d=rescheduleDraft.value;if(!o||!d||rescheduleSaving.value)return;
