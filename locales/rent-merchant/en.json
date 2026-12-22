@@ -846,7 +846,7 @@
       "tempUnlockTitle": "Temp Unlock",
       "unlockDuration": "Duration",
       "unlockDurationPlaceholder": "Enter duration",
-      "unlockDurationInvalid": "Enter an integer greater than or equal to 1",
+      "unlockDurationInvalid": "Enter unlock duration",
       "tempUnlocked": "Unlocked for {n} {unit}"
     },
     "alert": {

@@ -846,7 +846,7 @@
       "tempUnlockTitle": "臨時解鎖",
       "unlockDuration": "解鎖時長",
       "unlockDurationPlaceholder": "請輸入時長",
-      "unlockDurationInvalid": "請輸入大於等於 1 的整數",
+      "unlockDurationInvalid": "請輸入解鎖時長",
       "tempUnlocked": "已臨時解鎖 {n} {unit}"
     },
     "alert": {

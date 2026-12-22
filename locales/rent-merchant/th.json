@@ -846,7 +846,7 @@
       "tempUnlockTitle": "ปลดล็อกชั่วคราว",
       "unlockDuration": "ระยะเวลาปลดล็อก",
       "unlockDurationPlaceholder": "กรุณากรอกระยะเวลา",
-      "unlockDurationInvalid": "กรุณากรอกจำนวนเต็มตั้งแต่ 1 ขึ้นไป",
+      "unlockDurationInvalid": "กรุณากรอกระยะเวลาปลดล็อก",
       "tempUnlocked": "ปลดล็อกชั่วคราวแล้ว {n} {unit}"
     },
     "alert": {

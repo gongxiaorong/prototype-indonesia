@@ -846,7 +846,7 @@
       "tempUnlockTitle": "Buka Kunci Sementara",
       "unlockDuration": "Durasi Buka Kunci",
       "unlockDurationPlaceholder": "Masukkan durasi",
-      "unlockDurationInvalid": "Masukkan bilangan bulat lebih dari atau sama dengan 1",
+      "unlockDurationInvalid": "Masukkan durasi buka kunci",
       "tempUnlocked": "Dibuka sementara selama {n} {unit}"
     },
     "alert": {

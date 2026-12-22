@@ -249,7 +249,7 @@
 | 商户端 · 临时解锁弹窗标题 | 临时解锁 | 臨時解鎖 | Temp Unlock | Buka Kunci Sementara | ปลดล็อกชั่วคราว |
 | 商户端 · 临时解锁「解锁时长」 | 解锁时长 | 解鎖時長 | Duration | Durasi Buka Kunci | ระยะเวลาปลดล็อก |
 | 商户端 · 临时解锁时长输入占位 | 请输入时长 | 請輸入時長 | Enter duration | Masukkan durasi | กรุณากรอกระยะเวลา |
-| 商户端 · 临时解锁时长校验提示 | 请输入大于等于 1 的整数 | 請輸入大於等於 1 的整數 | Enter an integer greater than or equal to 1 | Masukkan bilangan bulat lebih dari atau sama dengan 1 | กรุณากรอกจำนวนเต็มตั้งแต่ 1 ขึ้นไป |
+| 商户端 · 临时解锁时长校验提示 | 请输入解锁时长 | 請輸入解鎖時長 | Enter unlock duration | Masukkan durasi buka kunci | กรุณากรอกระยะเวลาปลดล็อก |
 | 商户端 · 临时解锁成功提示 | 已临时解锁 {n} {unit} | 已臨時解鎖 {n} {unit} | Unlocked for {n} {unit} | Dibuka sementara selama {n} {unit} | ปลดล็อกชั่วคราวแล้ว {n} {unit} |
 | 商户端 · 删除电池确认标题 | 删除电池 | 刪除電池 | Delete Battery | Hapus Baterai | ลบแบตเตอรี่ |
 | 商户端 · 删除电池确认正文 | 确定要删除该电池吗？ | 確定要刪除該電池嗎？ | Are you sure you want to delete this battery? | Yakin ingin menghapus baterai ini? | ยืนยันต้องการลบแบตเตอรี่นี้หรือไม่? |

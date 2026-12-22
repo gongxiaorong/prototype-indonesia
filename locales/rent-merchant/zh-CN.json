@@ -846,7 +846,7 @@
       "tempUnlockTitle": "临时解锁",
       "unlockDuration": "解锁时长",
       "unlockDurationPlaceholder": "请输入时长",
-      "unlockDurationInvalid": "请输入大于等于 1 的整数",
+      "unlockDurationInvalid": "请输入解锁时长",
       "tempUnlocked": "已临时解锁 {n} {unit}"
     },
     "alert": {
