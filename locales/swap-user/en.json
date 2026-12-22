@@ -24,7 +24,7 @@
       "expired": "Expired",
       "active": "Active",
       "remainTimes": "Remaining Uses",
-      "borrowableBattery": "Borrowable Batteries",
+      "borrowableBattery": "Available Batteries",
       "validity": "Validity",
       "validUntil": "Valid Until",
       "empty": "No Packages",
@@ -56,7 +56,7 @@
       "paid": "Paid",
       "unpaid": "Unpaid",
       "free": "Deposit Waived",
-      "refundNotice": "Deposit Refund Notice",
+      "refundNotice": "Refund Notice",
       "notice": "Deposit Notice",
       "refunding": "Refund Under Review",
       "refundTipDesc": "You currently have an active swap package. After the deposit is refunded, your swap benefits will be suspended. Confirm the refund request?",
@@ -106,7 +106,7 @@
       "noMatch": "No matching region found"
     },
     "profile": {
-      "idVerify": "Identity Verification",
+      "idVerify": "ID Verification",
       "verified": "Verified",
       "unverified": "Not verified",
       "currentBound": "Currently bound: {v}",
@@ -115,7 +115,7 @@
     "pwd": {
       "phoneVerify": "Phone Verification",
       "newPlaceholder": "Please enter a new password (6-64 characters)",
-      "confirmLabel": "Confirm New Password",
+      "confirmLabel": "Confirm Password",
       "confirmPlaceholder": "Please enter the new password again",
       "lengthToast": "Password must be 6-64 characters"
     },
@@ -158,10 +158,10 @@
     },
     "borrow": {
       "title": "Confirm Borrowing",
-      "unavailable": "Borrowing Unavailable",
+      "unavailable": "Cannot Borrow",
       "fromPrefix": "Will borrow from",
       "oneBattery": "Borrow one fully charged battery",
-      "availableFull": "Available Full Batteries",
+      "availableFull": "Full Batteries",
       "noFullBattery": "This cabinet has no full battery available. Please go to another cabinet or station.",
       "noFullBatteryToast": "No fully charged battery available in this cabinet",
       "successToast": "Battery borrowed successfully. It has been saved to My Batteries"
@@ -173,16 +173,16 @@
       "noBattery": "You have no battery to return"
     },
     "network": {
-      "title": "Network Disconnected",
+      "title": "No Network",
       "desc": "The network connection is lost. Please check your network."
     },
     "swapFlow": {
-      "step1": "Open Full Battery Slot",
+      "step1": "Open Battery Slot",
       "step2": "Take Out Battery",
       "opening": "Opening full battery door",
       "openFailed": "Failed to open the door",
       "stepPutOld": "Insert Old Battery",
-      "stepTakeNew": "Take Out New Battery",
+      "stepTakeNew": "Take Out Battery",
       "doorOpening": "Opening cabinet door",
       "putAndClose": "Please insert the old battery and close the door",
       "takeAndClose": "Please take the battery and close the door",
@@ -224,10 +224,10 @@
         "active": "Active",
         "refunded": "Refunded"
       },
-      "infoTitle": "Order Information",
+      "infoTitle": "Order Info",
       "amount": "Order Amount",
       "paidAmount": "Amount Paid",
-      "refundInfo": "Refund Information",
+      "refundInfo": "Refund Info",
       "refundAmount": "Refund Amount",
       "refundTime": "Refund Time"
     },
@@ -330,13 +330,13 @@
       "phonePlaceholder": "Please enter phone number",
       "passwordLabel": "Password",
       "passwordPlaceholder": "Please enter password",
-      "codeLabel": "Verification Code",
+      "codeLabel": "Code",
       "codePlaceholder": "Please enter verification code",
       "getCode": "Get Code",
       "accountPlaceholder": "Please enter account",
       "agreePrefix": "I have read and agree to the",
       "login": "Sign In",
-      "codeSub": "Verification Code",
+      "codeSub": "Code",
       "passwordSub": "Password",
       "emailMode": "Email",
       "accountMode": "Account",
@@ -352,7 +352,7 @@
       "assistantName": "Xiaodi"
     },
     "profile": {
-      "personalInfo": "Personal Information",
+      "personalInfo": "Personal Info",
       "avatar": "Avatar",
       "nickname": "Nickname",
       "notBound": "Not Bound",
@@ -400,7 +400,7 @@
     },
     "version": {
       "newVersion": "New Version Found",
-      "latest": "Already the latest version",
+      "latest": "Up to date",
       "downloading": "Downloading…",
       "updateNow": "Update Now",
       "gotIt": "Got it"
@@ -446,11 +446,11 @@
   },
   "merchant": {
     "store": {
-      "formTitle": "Store Information",
+      "formTitle": "Store Info",
       "service": {
         "rent": "Rental",
         "repair": "After-sales/Repair",
-        "sell": "Vehicle/Battery Sales"
+        "sell": "Motor/Battery Sales"
       }
     },
     "tab": {
